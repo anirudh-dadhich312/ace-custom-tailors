@@ -1,0 +1,27 @@
+import type { Metadata } from 'next'
+import Hero from '@/components/custom-made-suits/Hero'
+import AboutSection from '@/components/custom-made-suits/AboutSection'
+
+export const metadata: Metadata = {
+  title: 'Custom Made Suits | Bespoke Elegance',
+  description:
+    "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+  alternates: { canonical: 'https://www.acecustomtailors.com/custom-made-suits' },
+  openGraph: {
+    title: 'Custom Made Suits | Bespoke Elegance | Ace Custom Tailors',
+    description:
+      "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    url: 'https://www.acecustomtailors.com/custom-made-suits',
+    siteName: 'Ace Custom Tailors',
+    type: 'website',
+  },
+}
+
+export default function CustomMadeSuitsPage() {
+  return (
+    <>
+      <Hero />
+      <AboutSection />
+    </>
+  )
+}

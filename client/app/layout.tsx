@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Roboto, Inter, Prompt, Playfair_Display } from 'next/font/google'
+import { Roboto, Inter, Prompt, Playfair_Display, Bebas_Neue } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
@@ -40,6 +40,14 @@ const playfair = Playfair_Display({
   display: 'swap',
 })
 
+// Bebas Neue – condensed display typeface used for the Custom Made Suits hero.
+const bebasNeue = Bebas_Neue({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-bebas',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_URL),
   title: {
@@ -58,7 +66,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${roboto.variable} ${inter.variable} ${prompt.variable} ${playfair.variable} font-sans text-ink antialiased`}
+        className={`${roboto.variable} ${inter.variable} ${prompt.variable} ${playfair.variable} ${bebasNeue.variable} font-sans text-ink antialiased`}
       >
         <PromoBanner />
         <Header />

@@ -1,0 +1,31 @@
+# Docker Compose file for Ace Custom Tailors local infrastructure.
+# Currently: PostgreSQL database for the Strapi backend.
+# Start with:  docker compose up -d
+# Stop with:   docker compose down   (data is kept in the named volume)
+
+services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL database
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine # official Postgres 16 image (small "alpine" variant)
+    container_name: ace-postgres # friendly name instead of a random hash
+    restart: unless-stopped # auto-restart the container unless we stop it ourselves
+    environment:
+      POSTGRES_DB: ace_tailors # database created on first boot
+      POSTGRES_USER: ace_admin # database user created on first boot
+      POSTGRES_PASSWORD: ace_local_pw_2026 # that user's password (local dev only)
+    ports:
+      - '5432:5432' # map Windows localhost:5432 -> container:5432
+    volumes:
+      - ace_pgdata:/var/lib/postgresql/data # persist DB files outside the container
+    healthcheck:
+      # Compose can tell when Postgres is truly ready to accept connections.
+      test: ['CMD-SHELL', 'pg_isready -U ace_admin -d ace_tailors']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+# Named volume: survives `docker compose down`; removed only with `down -v`.
+volumes:
+  ace_pgdata:

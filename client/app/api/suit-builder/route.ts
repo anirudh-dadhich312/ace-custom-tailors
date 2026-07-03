@@ -1,0 +1,83 @@
+import { NextResponse } from 'next/server'
+import { strapiPost } from '@/lib/strapi'
+import {
+  sendSuitOrderConfirmation,
+  sendSuitOrderAdminNotification,
+} from '@/lib/email'
+
+const REQUIRED = [
+  'customerName',
+  'customerEmail',
+  'fabric',
+  'style',
+  'lapel',
+  'buttons',
+  'lining',
+  'fit',
+] as const
+
+export async function POST(req: Request) {
+  let body: Record<string, unknown>
+  try {
+    body = await req.json()
+  } catch {
+    return NextResponse.json(
+      { success: false, message: 'Invalid request body.' },
+      { status: 400 }
+    )
+  }
+
+  const missing = REQUIRED.filter((k) => !body[k])
+  if (missing.length) {
+    return NextResponse.json(
+      { success: false, message: `Missing fields: ${missing.join(', ')}` },
+      { status: 400 }
+    )
+  }
+
+  // 1. Persist to Strapi.
+  let orderId: string | number | null = null
+  try {
+    const res = await strapiPost('suit-build-orders', body)
+    orderId = res?.data?.id ?? null
+  } catch (e) {
+    console.error('Strapi suit order save failed:', e)
+  }
+
+  // 2. Emails.
+  try {
+    await Promise.allSettled([
+      sendSuitOrderConfirmation({
+        customerEmail: String(body.customerEmail),
+        customerName: String(body.customerName),
+        fabric: String(body.fabric),
+        style: String(body.style),
+        lapel: String(body.lapel),
+        buttons: String(body.buttons),
+        lining: String(body.lining),
+        fit: String(body.fit),
+      }),
+      sendSuitOrderAdminNotification({
+        customerName: String(body.customerName),
+        customerEmail: String(body.customerEmail),
+        customerPhone: body.customerPhone
+          ? String(body.customerPhone)
+          : undefined,
+        fabric: String(body.fabric),
+        style: String(body.style),
+        lapel: String(body.lapel),
+        buttons: String(body.buttons),
+        lining: String(body.lining),
+        fit: String(body.fit),
+        totalPrice: Number(body.totalPrice) || 0,
+        additionalNotes: body.additionalNotes
+          ? String(body.additionalNotes)
+          : undefined,
+      }),
+    ])
+  } catch (e) {
+    console.error('Suit order email failed:', e)
+  }
+
+  return NextResponse.json({ success: true, orderId })
+}

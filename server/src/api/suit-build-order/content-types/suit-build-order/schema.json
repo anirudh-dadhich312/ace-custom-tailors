@@ -1,0 +1,66 @@
+{
+  "kind": "collectionType",
+  "collectionName": "suit_build_orders",
+  "info": {
+    "singularName": "suit-build-order",
+    "pluralName": "suit-build-orders",
+    "displayName": "Suit Build Order",
+    "description": "Custom suit builder orders"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "customerName": {
+      "type": "string",
+      "required": true
+    },
+    "customerEmail": {
+      "type": "email",
+      "required": true
+    },
+    "customerPhone": {
+      "type": "string"
+    },
+    "fabric": {
+      "type": "string",
+      "required": true
+    },
+    "style": {
+      "type": "string",
+      "required": true
+    },
+    "lapel": {
+      "type": "string",
+      "required": true
+    },
+    "buttons": {
+      "type": "string",
+      "required": true
+    },
+    "lining": {
+      "type": "string",
+      "required": true
+    },
+    "fit": {
+      "type": "string",
+      "required": true
+    },
+    "measurements": {
+      "type": "json"
+    },
+    "additionalNotes": {
+      "type": "text"
+    },
+    "totalPrice": {
+      "type": "decimal",
+      "default": 0
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "in-progress", "completed", "cancelled"],
+      "default": "new"
+    }
+  }
+}

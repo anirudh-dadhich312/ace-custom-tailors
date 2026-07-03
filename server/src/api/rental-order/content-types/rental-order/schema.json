@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "rental_orders",
+  "info": {
+    "singularName": "rental-order",
+    "pluralName": "rental-orders",
+    "displayName": "Rental Order",
+    "description": "Tuxedo rental enquiries"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "customerName": {
+      "type": "string",
+      "required": true
+    },
+    "customerEmail": {
+      "type": "email",
+      "required": true
+    },
+    "customerPhone": {
+      "type": "string"
+    },
+    "eventDate": {
+      "type": "date"
+    },
+    "eventType": {
+      "type": "enumeration",
+      "enum": ["wedding", "prom", "gala", "corporate", "other"]
+    },
+    "tuxedoStyle": {
+      "type": "string"
+    },
+    "shirtStyle": {
+      "type": "string"
+    },
+    "measurements": {
+      "type": "json"
+    },
+    "accessories": {
+      "type": "json"
+    },
+    "rentalStartDate": {
+      "type": "date"
+    },
+    "rentalEndDate": {
+      "type": "date"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "confirmed", "returned", "cancelled"],
+      "default": "new"
+    }
+  }
+}

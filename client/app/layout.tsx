@@ -1,0 +1,71 @@
+import type { Metadata } from 'next'
+import { Roboto, Inter, Prompt, Playfair_Display } from 'next/font/google'
+import './globals.css'
+import Header from '@/components/layout/Header'
+import Footer from '@/components/layout/Footer'
+import PromoBanner from '@/components/home/PromoBanner'
+import TawkChat from '@/components/chat/TawkChat'
+import { CANONICAL_URL } from '@/lib/constants'
+
+// Body / UI font (Figma: Roboto 500/600)
+const roboto = Roboto({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-roboto',
+  display: 'swap',
+})
+
+// Navigation font (Figma: Inter 500)
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+// Promo bar font (Figma: Prompt 400)
+const prompt = Prompt({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-prompt',
+  display: 'swap',
+})
+
+// Hero display serif. Figma specifies "Scheherazade"; we use Playfair Display
+// as the Latin serif equivalent for elegant display headings.
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+})
+
+export const metadata: Metadata = {
+  metadataBase: new URL(CANONICAL_URL),
+  title: {
+    default: 'Ace Custom Tailors | Louisville KY',
+    template: '%s | Ace Custom Tailors',
+  },
+  description:
+    'Expert custom tailoring in Louisville, KY. Bespoke suits, shirts, and pants crafted to your exact measurements with premium fabrics and master craftsmanship.',
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${roboto.variable} ${inter.variable} ${prompt.variable} ${playfair.variable} font-sans text-ink antialiased`}
+      >
+        <PromoBanner />
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        <TawkChat />
+      </body>
+    </html>
+  )
+}

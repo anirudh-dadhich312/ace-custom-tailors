@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lead_inquiries",
+  "info": {
+    "singularName": "lead-inquiry",
+    "pluralName": "lead-inquiries",
+    "displayName": "Lead Inquiry",
+    "description": "Contact form / lead submissions"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "serviceInterest": {
+      "type": "string"
+    },
+    "message": {
+      "type": "text",
+      "required": true
+    },
+    "source": {
+      "type": "string",
+      "default": "contact-form"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "contacted", "closed"],
+      "default": "new"
+    }
+  }
+}

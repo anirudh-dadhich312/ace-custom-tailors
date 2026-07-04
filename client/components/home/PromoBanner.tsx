@@ -10,17 +10,25 @@ const SOCIALS = [
 
 export default function PromoBanner() {
   return (
-    <div className="bg-ink text-white">
+    <div className="bg-[#1C1811] text-white">
       <div className="container-site flex items-center justify-between gap-4 py-2 text-xs">
-        <p className="font-prompt tracking-wide">
-          Exciting offers are available, shop now to grab them!{' '}
-          <Link
-            href="/account"
-            className="font-semibold text-gold-bright underline-offset-2 hover:underline"
-          >
-            CREATE ACCOUNT
-          </Link>
-        </p>
+        <div className="w-[70%] overflow-hidden">
+              <div className="marquee-track inline-flex whitespace-nowrap text-xs font-nav text-ink/70">
+                <span className="mx-8 text-white">✨ Exciting offers are available, shop now to grab them!</span>
+                <span className="mx-8 text-white">🎉 Free shipping on orders over $200</span>
+                <span className="mx-8 text-white">👔 Custom suits starting at $499</span>
+                <span className="mx-8 text-white">✨ Exciting offers are available, shop now to grab them!</span>
+                <span className="mx-8 text-white">🎉 Free shipping on orders over $200</span>
+                <span className="mx-8 text-white">👔 Custom suits starting at $499</span>
+                {/* Duplicate for seamless loop */}
+                <span className="mx-8 text-white">✨ Exciting offers are available, shop now to grab them!</span>
+                <span className="mx-8 text-white">🎉 Free shipping on orders over $200</span>
+                <span className="mx-8 text-white">👔 Custom suits starting at $499</span>
+                <span className="mx-8 text-white">✨ Exciting offers are available, shop now to grab them!</span>
+                <span className="mx-8 text-white">🎉 Free shipping on orders over $200</span>
+                <span className="mx-8 text-white">👔 Custom suits starting at $499</span>
+              </div>
+            </div>
         <div className="hidden items-center gap-3 sm:flex">
           {SOCIALS.map((s) => (
             <a

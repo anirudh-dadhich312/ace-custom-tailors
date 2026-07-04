@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Roboto, Inter, Prompt, Playfair_Display } from 'next/font/google'
+import { Roboto, Inter, Prompt, Playfair_Display, Open_Sans } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
@@ -20,6 +20,14 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+// Open Sans font for navigation
+const openSans = Open_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-open-sans',
   display: 'swap',
 })
 
@@ -58,7 +66,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${roboto.variable} ${inter.variable} ${prompt.variable} ${playfair.variable} font-sans text-ink antialiased`}
+        className={`${roboto.variable} ${inter.variable} ${openSans.variable} ${prompt.variable} ${playfair.variable} font-sans text-ink antialiased`}
       >
         <PromoBanner />
         <Header />

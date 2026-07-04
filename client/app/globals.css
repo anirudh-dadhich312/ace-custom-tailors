@@ -24,7 +24,7 @@ body {
   /* Centered site container matching the 1440 design width. */
   .container-site {
     width: 100%;
-    max-width: 80rem; /* 1280px content area inside 1440 design */
+    max-width: 90rem; /* 1280px content area inside 1440 design */
     margin-left: auto;
     margin-right: auto;
     padding-left: 1rem;

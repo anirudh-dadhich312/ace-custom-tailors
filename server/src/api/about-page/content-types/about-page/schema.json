@@ -1,0 +1,44 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_pages",
+  "info": {
+    "singularName": "about-page",
+    "pluralName": "about-pages",
+    "displayName": "About Page",
+    "description": "Content for the About Us page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "component": "sections.hero",
+      "repeatable": false
+    },
+    "story": {
+      "type": "richtext"
+    },
+    "sections": {
+      "type": "component",
+      "component": "sections.content-block",
+      "repeatable": true
+    },
+    "features": {
+      "type": "component",
+      "component": "sections.feature",
+      "repeatable": true
+    },
+    "yearsOfExperience": {
+      "type": "integer",
+      "default": 40
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    }
+  }
+}

@@ -3,7 +3,16 @@ import {
   products,
   testimonials,
   weddingPackages,
+  productImageFiles,
+  productEnrichment,
+  faqItems,
+  customSuitsPage,
+  weddingSuitsPage,
+  customDressesPage,
+  aboutPage,
+  contactInfo,
 } from './data'
+import { uploadImage, assetPath } from './upload'
 
 // Seeds sample content on boot IF the catalog is empty. Idempotent: once
 // products exist, it does nothing. Runs inside Strapi so no API permissions
@@ -11,34 +20,75 @@ import {
 export async function seed(strapi: any) {
   const existing = await strapi.entityService.count('api::product.product')
   if (existing > 0) {
-    return // already seeded
+    await seedSingletons(strapi) // ensure page singletons exist even on re-run
+    return
   }
 
   strapi.log.info('[seed] empty catalog — seeding sample content…')
 
-  // Categories first (products link to them).
+  // --- Upload the shared image pool once, map filename -> media id ----------
+  const imageIdByFile: Record<string, number | null> = {}
+  for (const file of productImageFiles) {
+    imageIdByFile[file] = await uploadImage(strapi, assetPath(file))
+  }
+  strapi.log.info(
+    `[seed] uploaded ${Object.values(imageIdByFile).filter(Boolean).length} images`
+  )
+  const imgId = (file?: string) =>
+    file && imageIdByFile[file] ? imageIdByFile[file] : null
+
+  // --- Categories (each gets a cycled image) --------------------------------
   const categoryIdBySlug: Record<string, number> = {}
+  categories.forEach // noop to keep import order
+  let ci = 0
   for (const cat of categories) {
+    const image = imgId(productImageFiles[ci % productImageFiles.length])
+    ci++
     const created = await strapi.entityService.create('api::category.category', {
-      data: cat,
+      data: { ...cat, image },
     })
     categoryIdBySlug[cat.slug] = created.id
   }
   strapi.log.info(`[seed] created ${categories.length} categories`)
 
-  // Products (resolve category relation, publish immediately).
+  // --- Products (enriched + cycled image gallery) ---------------------------
+  const createdProductIds: number[] = []
+  let pi = 0
   for (const p of products) {
     const { categorySlug, ...rest } = p
-    await strapi.entityService.create('api::product.product', {
+    // Give each product a 2-image gallery cycled from the pool.
+    const g1 = imgId(productImageFiles[pi % productImageFiles.length])
+    const g2 = imgId(productImageFiles[(pi + 1) % productImageFiles.length])
+    pi++
+    const images = [g1, g2].filter(Boolean)
+    const created = await strapi.entityService.create('api::product.product', {
       data: {
         ...rest,
+        ...productEnrichment,
+        sizes: (rest as any).sizes ?? productEnrichment.suitSizes,
+        reviewCount: 12 + pi,
+        rating: 4.5,
         category: categoryIdBySlug[categorySlug] ?? null,
+        images: images.length ? images : undefined,
         publishedAt: new Date(),
       },
     })
+    createdProductIds.push(created.id)
   }
-  strapi.log.info(`[seed] created ${products.length} products`)
+  // Wire "related products" (each links to the next 4 in a ring).
+  for (let i = 0; i < createdProductIds.length; i++) {
+    const related = [1, 2, 3, 4].map(
+      (k) => createdProductIds[(i + k) % createdProductIds.length]
+    )
+    await strapi.entityService.update(
+      'api::product.product',
+      createdProductIds[i],
+      { data: { relatedProducts: related } }
+    )
+  }
+  strapi.log.info(`[seed] created ${products.length} products (enriched)`)
 
+  // --- Testimonials ---------------------------------------------------------
   for (const t of testimonials) {
     await strapi.entityService.create('api::testimonial.testimonial', {
       data: t,
@@ -46,12 +96,108 @@ export async function seed(strapi: any) {
   }
   strapi.log.info(`[seed] created ${testimonials.length} testimonials`)
 
+  // --- Wedding packages (each gets an image) --------------------------------
+  let wi = 0
   for (const w of weddingPackages) {
+    const image = imgId(productImageFiles[wi % productImageFiles.length])
+    wi++
     await strapi.entityService.create('api::wedding-package.wedding-package', {
-      data: w,
+      data: { ...w, image },
     })
   }
   strapi.log.info(`[seed] created ${weddingPackages.length} wedding packages`)
 
+  await seedSingletons(strapi, imageIdByFile)
   strapi.log.info('[seed] done')
+}
+
+// Seeds single-type page content (idempotent — only when empty).
+async function seedSingletons(
+  strapi: any,
+  imageIdByFile?: Record<string, number | null>
+) {
+  const imgId = async (file?: string) => {
+    if (!file) return null
+    if (imageIdByFile && imageIdByFile[file] !== undefined)
+      return imageIdByFile[file]
+    return uploadImage(strapi, assetPath(file))
+  }
+
+  const buildHero = async (hero: any, heroImageFile?: string) => ({
+    ...hero,
+    image: await imgId(heroImageFile),
+  })
+
+  const buildSections = async (sections: any[] = []) =>
+    Promise.all(
+      sections.map(async (s) => ({
+        eyebrow: s.eyebrow,
+        title: s.title,
+        body: s.body,
+        ctaLabel: s.ctaLabel,
+        ctaHref: s.ctaHref,
+        image: await imgId(s.imageFile),
+      }))
+    )
+
+  // FAQ (global)
+  const faqExisting = await strapi.entityService.findMany('api::faq.faq')
+  if (!faqExisting) {
+    await strapi.entityService.create('api::faq.faq', {
+      data: { items: faqItems },
+    })
+    strapi.log.info('[seed] created FAQ')
+  }
+
+  // Contact info
+  const contactExisting = await strapi.entityService.findMany(
+    'api::contact-info.contact-info'
+  )
+  if (!contactExisting) {
+    await strapi.entityService.create('api::contact-info.contact-info', {
+      data: contactInfo,
+    })
+    strapi.log.info('[seed] created contact info')
+  }
+
+  // Landing pages + about
+  const pages: [string, any][] = [
+    ['api::custom-suits-page.custom-suits-page', customSuitsPage],
+    ['api::wedding-suits-page.wedding-suits-page', weddingSuitsPage],
+    ['api::custom-dresses-page.custom-dresses-page', customDressesPage],
+  ]
+  for (const [uid, page] of pages) {
+    const found = await strapi.entityService.findMany(uid)
+    if (found) continue
+    await strapi.entityService.create(uid, {
+      data: {
+        hero: await buildHero(page.hero, page.heroImage),
+        sections: await buildSections(page.sections),
+        features: page.features,
+        faqs: faqItems.slice(0, 4),
+        seoTitle: page.seoTitle,
+        seoDescription: page.seoDescription,
+      },
+    })
+    strapi.log.info(`[seed] created ${uid}`)
+  }
+
+  // About page
+  const aboutExisting = await strapi.entityService.findMany(
+    'api::about-page.about-page'
+  )
+  if (!aboutExisting) {
+    await strapi.entityService.create('api::about-page.about-page', {
+      data: {
+        hero: await buildHero(aboutPage.hero, aboutPage.heroImage),
+        story: aboutPage.story,
+        sections: await buildSections(aboutPage.sections),
+        features: aboutPage.features,
+        yearsOfExperience: aboutPage.yearsOfExperience,
+        seoTitle: aboutPage.seoTitle,
+        seoDescription: aboutPage.seoDescription,
+      },
+    })
+    strapi.log.info('[seed] created about page')
+  }
 }

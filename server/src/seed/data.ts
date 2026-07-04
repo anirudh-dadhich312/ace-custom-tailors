@@ -249,3 +249,231 @@ export const weddingPackages = [
     isActive: true,
   },
 ]
+
+// ---------------------------------------------------------------------------
+// Image files (in server/scripts/figma/assets) cycled onto seeded products.
+// ---------------------------------------------------------------------------
+export const productImageFiles = [
+  'hero-suit.png',
+  'mosaic-men.png',
+  'mosaic-customize.png',
+  'mosaic-women.png',
+  'wedding-banner.png',
+  'mosaic-accessories.png',
+]
+
+// Enrichment applied to every product at seed time (Figma detail-page fields).
+export const productEnrichment = {
+  productType: 'Formal Suit',
+  fits: ['Slim Fit', 'Modern Fit', 'Classic Fit'],
+  suitSizes: ['38', '40', '42', '44', '46', '48', '50', '52'],
+  colors: ['#1f2a44', '#3a2f2a', '#0f172a', '#6b7280', '#111111'],
+  fabricDetail: 'Ermenegildo Zegna — 100% Wool',
+  pattern: 'Solid',
+  descriptionTab:
+    'Elegant one-button dinner jacket featuring a refined shawl lapel and piping pocket details. Crafted with a premium half-canvas structure for a superior fit. Made from fine Italian fabric, ensuring luxury and comfort. Available in Classic and Slim fits.',
+  fabricTab:
+    'Woven from premium all-season wool sourced from the world’s finest mills. Breathable, durable, and refined — with a natural stretch and a soft hand feel.',
+  instructionTab:
+    'Dry clean only. Store on a wide wooden hanger inside a breathable garment bag. Steam lightly to remove wrinkles; avoid direct high-heat ironing on the lapels.',
+  shippingTab:
+    'Free shipping on all US orders over $200. Custom garments ship within 3–4 weeks after your final fitting. Returns accepted within 30 days for exchange.',
+}
+
+// ---------------------------------------------------------------------------
+// Global FAQ (Figma homepage + shop + detail pages)
+// ---------------------------------------------------------------------------
+export const faqItems = [
+  {
+    question: 'When should you make an appointment?',
+    answer:
+      'For custom suits and weddings we recommend booking 6–8 weeks before your event to allow time for fittings. Alterations can often be turned around in a few days — book anytime that suits you.',
+  },
+  {
+    question: 'Do you do home and office visits?',
+    answer:
+      'Yes. For groups and corporate clients we offer on-site measurement and consultation across the Louisville area. Contact us to arrange a visit.',
+  },
+  {
+    question: 'Where can I find the best custom made suits in Louisville, KY, USA?',
+    answer:
+      'Ace Custom Tailors has been crafting bespoke suits in Louisville for over 40 years, combining premium fabrics with master tailoring for a flawless, personalized fit.',
+  },
+  {
+    question: 'Who is the top-rated suit tailor in Louisville, KY, USA?',
+    answer:
+      'Our experienced master tailors are consistently rated among the best in Louisville for quality, fit, and service — see our customer reviews.',
+  },
+  {
+    question: 'Where can I get affordable bespoke suits in Louisville, KY, USA?',
+    answer:
+      'We offer custom tailoring across a range of fabrics and price points. Use our suit builder for an instant estimate, or book a consultation for a personalized quote.',
+  },
+  {
+    question: 'How long does a custom suit take?',
+    answer:
+      'A typical custom suit takes 3–4 weeks from measurement to final delivery, including a fitting session. Rush options may be available — just ask.',
+  },
+]
+
+// ---------------------------------------------------------------------------
+// Landing pages (custom suits / wedding suits / custom dresses)
+// heroImage key references a file in productImageFiles/assets.
+// ---------------------------------------------------------------------------
+export const customSuitsPage = {
+  heroImage: 'hero-suit.png',
+  hero: {
+    eyebrow: 'Custom Made Suits',
+    heading: 'Tailored to Perfection, Made Just for',
+    highlight: 'You',
+    subheading:
+      'Experience the art of bespoke tailoring. Every suit is cut and constructed to your exact measurements using the world’s finest fabrics.',
+    primaryCtaLabel: 'Book Consultation',
+    primaryCtaHref: '/book-appointment',
+    secondaryCtaLabel: 'Build Your Suit',
+    secondaryCtaHref: '/build-your-suit',
+  },
+  sections: [
+    {
+      eyebrow: 'The Process',
+      title: 'Craftsmanship in Every Stitch',
+      body: 'From fabric selection to the final fitting, our master tailors bring decades of expertise to every garment — ensuring a flawless fit and timeless elegance.',
+      imageFile: 'mosaic-men.png',
+    },
+    {
+      eyebrow: 'Premium Fabrics',
+      title: 'Only the Finest Materials',
+      body: 'We handpick luxurious wool, linen, and cashmere-blend fabrics from renowned mills, offering superior comfort, rich texture, and lasting durability.',
+      imageFile: 'mosaic-customize.png',
+    },
+  ],
+  features: [
+    { title: 'Assured Quality', description: 'Handcrafted with uncompromising attention to detail.', icon: 'quality' },
+    { title: 'Best Fabrics', description: 'Sourced from the world’s finest mills.', icon: 'fabric' },
+    { title: 'Perfect Fit', description: 'Tailored to your exact measurements.', icon: 'fit' },
+    { title: 'Experienced Tailors', description: 'Decades of master craftsmanship.', icon: 'tailor' },
+  ],
+  seoTitle: 'Custom Made Suits in Louisville, KY | Ace Custom Tailors',
+  seoDescription:
+    'Bespoke custom suits tailored to your exact measurements. Premium fabrics, master craftsmanship, and a flawless fit in Louisville, KY.',
+}
+
+export const weddingSuitsPage = {
+  heroImage: 'wedding-banner.png',
+  hero: {
+    eyebrow: 'Wedding Suits',
+    heading: 'Look Flawless on Your Big',
+    highlight: 'Day',
+    subheading:
+      'Custom wedding suits and tuxedos for grooms and groomsmen. Coordinated looks, premium fabrics, and a fit made for the moment.',
+    primaryCtaLabel: 'Book Consultation',
+    primaryCtaHref: '/book-appointment',
+    secondaryCtaLabel: 'Wedding Packages',
+    secondaryCtaHref: '/wedding-packages',
+  },
+  sections: [
+    {
+      eyebrow: 'For the Groom',
+      title: 'A Suit as Perfect as the Moment',
+      body: 'Make your big day even more special with a bespoke suit crafted around you. Choose from classic tuxedos to modern statement looks.',
+      imageFile: 'wedding-banner.png',
+    },
+    {
+      eyebrow: 'For the Party',
+      title: 'Coordinated Groomsmen Looks',
+      body: 'Dress your entire wedding party in coordinated, made-to-measure suits — with group rates and priority fittings.',
+      imageFile: 'mosaic-men.png',
+    },
+  ],
+  features: [
+    { title: 'Group Pricing', description: 'Special rates for the whole party.', icon: 'group' },
+    { title: 'Priority Fittings', description: 'Fast-tracked for your event date.', icon: 'clock' },
+    { title: 'Coordinated Looks', description: 'Matching fabrics and accessories.', icon: 'match' },
+    { title: 'Perfect Fit', description: 'Individually tailored for every member.', icon: 'fit' },
+  ],
+  seoTitle: 'Wedding Suits & Tuxedos in Louisville, KY | Ace Custom Tailors',
+  seoDescription:
+    'Custom wedding suits and tuxedos for grooms and groomsmen. Coordinated looks, premium fabrics, and priority fittings in Louisville, KY.',
+}
+
+export const customDressesPage = {
+  heroImage: 'mosaic-women.png',
+  hero: {
+    eyebrow: 'Custom Dresses',
+    heading: 'Custom Styling to Define Your',
+    highlight: 'Look',
+    subheading:
+      'Sharp, modern tailoring designed to fit and flatter. Women’s custom suits and dresses made to your exact measurements.',
+    primaryCtaLabel: 'Book Consultation',
+    primaryCtaHref: '/book-appointment',
+    secondaryCtaLabel: 'Explore Styles',
+    secondaryCtaHref: '/women/custom-suits',
+  },
+  sections: [
+    {
+      eyebrow: 'Tailored for Her',
+      title: 'Elegance, Made to Measure',
+      body: 'From power suits to occasion dresses, our tailors craft pieces that flatter your figure and reflect your personal style.',
+      imageFile: 'mosaic-women.png',
+    },
+  ],
+  features: [
+    { title: 'Bespoke Fit', description: 'Cut to your exact measurements.', icon: 'fit' },
+    { title: 'Fine Fabrics', description: 'Luxurious materials, beautifully finished.', icon: 'fabric' },
+    { title: 'Expert Tailors', description: 'Skilled in women’s tailoring.', icon: 'tailor' },
+  ],
+  seoTitle: 'Women’s Custom Suits & Dresses in Louisville, KY | Ace Custom Tailors',
+  seoDescription:
+    'Women’s custom suits and dresses tailored to your exact measurements. Modern, flattering styles crafted in Louisville, KY.',
+}
+
+// ---------------------------------------------------------------------------
+// About page + Contact info (site singletons)
+// ---------------------------------------------------------------------------
+export const aboutPage = {
+  heroImage: 'mosaic-men.png',
+  hero: {
+    eyebrow: 'About Us',
+    heading: 'Four Decades of Master',
+    highlight: 'Tailoring',
+    subheading:
+      'Ace Custom Tailors has been crafting bespoke garments in Louisville, KY for over 40 years — combining old-world craftsmanship with modern style.',
+  },
+  story:
+    'Founded over 40 years ago, Ace Custom Tailors specializes in bespoke tailoring, premium alterations, and custom-fit designs. Our master tailors bring decades of expertise, precision, and passion to every garment — ensuring impeccable quality and a perfect fit for every client.',
+  sections: [
+    {
+      eyebrow: 'Our Craft',
+      title: 'Handcrafted, Never Rushed',
+      body: 'Every garment is individually cut and constructed by hand, using time-honored techniques and the finest fabrics available.',
+      imageFile: 'mosaic-customize.png',
+    },
+  ],
+  features: [
+    { title: '40+ Years', description: 'Serving Louisville since the 1980s.', icon: 'calendar' },
+    { title: 'Master Tailors', description: 'Decades of combined expertise.', icon: 'tailor' },
+    { title: 'Premium Fabrics', description: 'Sourced from the finest mills.', icon: 'fabric' },
+    { title: 'Perfect Fit', description: 'Guaranteed on every garment.', icon: 'fit' },
+  ],
+  yearsOfExperience: 40,
+  seoTitle: 'About Ace Custom Tailors | 40+ Years in Louisville, KY',
+  seoDescription:
+    'Learn about Ace Custom Tailors — over 40 years of bespoke tailoring, premium alterations, and custom-fit designs in Louisville, KY.',
+}
+
+export const contactInfo = {
+  businessName: 'Ace Custom Tailors',
+  addressLine: '3042 Bardstown Rd',
+  city: 'Louisville',
+  state: 'KY',
+  postalCode: '40205',
+  phone: '502-432-4366',
+  email: 'acecustomtailors@yahoo.com',
+  hours: 'Mon-Sat: 9AM - 6PM',
+  mapEmbedUrl:
+    'https://www.google.com/maps?q=3042+Bardstown+Rd,+Louisville,+KY+40205&output=embed',
+  instagram: '',
+  facebook: '',
+  twitter: '',
+  linkedin: '',
+}

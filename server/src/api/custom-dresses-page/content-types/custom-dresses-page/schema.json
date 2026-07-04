@@ -1,0 +1,42 @@
+{
+  "kind": "singleType",
+  "collectionName": "custom_dresses_pages",
+  "info": {
+    "singularName": "custom-dresses-page",
+    "pluralName": "custom-dresses-pages",
+    "displayName": "Custom Dresses Page",
+    "description": "Content for the Custom Dresses (Women) landing page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "component": "sections.hero",
+      "repeatable": false
+    },
+    "sections": {
+      "type": "component",
+      "component": "sections.content-block",
+      "repeatable": true
+    },
+    "features": {
+      "type": "component",
+      "component": "sections.feature",
+      "repeatable": true
+    },
+    "faqs": {
+      "type": "component",
+      "component": "sections.faq-item",
+      "repeatable": true
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    }
+  }
+}

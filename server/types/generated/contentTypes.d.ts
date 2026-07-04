@@ -362,6 +362,42 @@ export interface AdminUser extends Schema.CollectionType {
   };
 }
 
+export interface ApiAboutPageAboutPage extends Schema.SingleType {
+  collectionName: 'about_pages';
+  info: {
+    description: 'Content for the About Us page';
+    displayName: 'About Page';
+    pluralName: 'about-pages';
+    singularName: 'about-page';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::about-page.about-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    features: Attribute.Component<'sections.feature', true>;
+    hero: Attribute.Component<'sections.hero'>;
+    sections: Attribute.Component<'sections.content-block', true>;
+    seoDescription: Attribute.Text;
+    seoTitle: Attribute.String;
+    story: Attribute.RichText;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::about-page.about-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    yearsOfExperience: Attribute.Integer & Attribute.DefaultTo<40>;
+  };
+}
+
 export interface ApiAppointmentAppointment extends Schema.CollectionType {
   collectionName: 'appointments';
   info: {
@@ -454,6 +490,141 @@ export interface ApiCategoryCategory extends Schema.CollectionType {
   };
 }
 
+export interface ApiContactInfoContactInfo extends Schema.SingleType {
+  collectionName: 'contact_infos';
+  info: {
+    description: 'Global business contact details';
+    displayName: 'Contact Info';
+    pluralName: 'contact-infos';
+    singularName: 'contact-info';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    addressLine: Attribute.String;
+    businessName: Attribute.String & Attribute.DefaultTo<'Ace Custom Tailors'>;
+    city: Attribute.String;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::contact-info.contact-info',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    email: Attribute.Email;
+    facebook: Attribute.String;
+    hours: Attribute.String;
+    instagram: Attribute.String;
+    linkedin: Attribute.String;
+    mapEmbedUrl: Attribute.Text;
+    phone: Attribute.String;
+    postalCode: Attribute.String;
+    state: Attribute.String;
+    twitter: Attribute.String;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::contact-info.contact-info',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiCustomDressesPageCustomDressesPage
+  extends Schema.SingleType {
+  collectionName: 'custom_dresses_pages';
+  info: {
+    description: 'Content for the Custom Dresses (Women) landing page';
+    displayName: 'Custom Dresses Page';
+    pluralName: 'custom-dresses-pages';
+    singularName: 'custom-dresses-page';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::custom-dresses-page.custom-dresses-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    faqs: Attribute.Component<'sections.faq-item', true>;
+    features: Attribute.Component<'sections.feature', true>;
+    hero: Attribute.Component<'sections.hero'>;
+    sections: Attribute.Component<'sections.content-block', true>;
+    seoDescription: Attribute.Text;
+    seoTitle: Attribute.String;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::custom-dresses-page.custom-dresses-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiCustomSuitsPageCustomSuitsPage extends Schema.SingleType {
+  collectionName: 'custom_suits_pages';
+  info: {
+    description: 'Content for the Custom Made Suits landing page';
+    displayName: 'Custom Suits Page';
+    pluralName: 'custom-suits-pages';
+    singularName: 'custom-suits-page';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::custom-suits-page.custom-suits-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    faqs: Attribute.Component<'sections.faq-item', true>;
+    features: Attribute.Component<'sections.feature', true>;
+    hero: Attribute.Component<'sections.hero'>;
+    sections: Attribute.Component<'sections.content-block', true>;
+    seoDescription: Attribute.Text;
+    seoTitle: Attribute.String;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::custom-suits-page.custom-suits-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiFaqFaq extends Schema.SingleType {
+  collectionName: 'faqs';
+  info: {
+    description: 'Global FAQ list shown across the site';
+    displayName: 'FAQ';
+    pluralName: 'faqs';
+    singularName: 'faq';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<'api::faq.faq', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+    items: Attribute.Component<'sections.faq-item', true>;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<'api::faq.faq', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+  };
+}
+
 export interface ApiLeadInquiryLeadInquiry extends Schema.CollectionType {
   collectionName: 'lead_inquiries';
   info: {
@@ -491,6 +662,63 @@ export interface ApiLeadInquiryLeadInquiry extends Schema.CollectionType {
   };
 }
 
+export interface ApiOrderOrder extends Schema.CollectionType {
+  collectionName: 'orders';
+  info: {
+    description: 'Customer orders (checkout / payment / confirmation)';
+    displayName: 'Order';
+    pluralName: 'orders';
+    singularName: 'order';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    billingAddress: Attribute.JSON;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::order.order',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    customerEmail: Attribute.Email & Attribute.Required;
+    customerName: Attribute.String & Attribute.Required;
+    customerPhone: Attribute.String;
+    items: Attribute.JSON & Attribute.Required;
+    notes: Attribute.Text;
+    orderNumber: Attribute.String & Attribute.Required & Attribute.Unique;
+    orderStatus: Attribute.Enumeration<
+      [
+        'placed',
+        'confirmed',
+        'in-production',
+        'shipped',
+        'delivered',
+        'cancelled'
+      ]
+    > &
+      Attribute.DefaultTo<'placed'>;
+    paymentMethod: Attribute.String;
+    paymentStatus: Attribute.Enumeration<
+      ['pending', 'paid', 'failed', 'refunded']
+    > &
+      Attribute.DefaultTo<'pending'>;
+    shippingAddress: Attribute.JSON;
+    shippingFee: Attribute.Decimal & Attribute.DefaultTo<0>;
+    subtotal: Attribute.Decimal & Attribute.DefaultTo<0>;
+    tax: Attribute.Decimal & Attribute.DefaultTo<0>;
+    total: Attribute.Decimal & Attribute.Required & Attribute.DefaultTo<0>;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::order.order',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiProductProduct extends Schema.CollectionType {
   collectionName: 'products';
   info: {
@@ -508,6 +736,7 @@ export interface ApiProductProduct extends Schema.CollectionType {
       'manyToOne',
       'api::category.category'
     >;
+    colors: Attribute.JSON;
     createdAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::product.product',
@@ -516,17 +745,40 @@ export interface ApiProductProduct extends Schema.CollectionType {
     > &
       Attribute.Private;
     description: Attribute.RichText;
+    descriptionTab: Attribute.RichText;
+    fabricDetail: Attribute.String;
     fabricOptions: Attribute.JSON;
+    fabricTab: Attribute.RichText;
+    fits: Attribute.JSON;
     images: Attribute.Media<'images', true>;
+    instructionTab: Attribute.RichText;
     isActive: Attribute.Boolean & Attribute.DefaultTo<true>;
     isCustomizable: Attribute.Boolean & Attribute.DefaultTo<false>;
     isFeatured: Attribute.Boolean & Attribute.DefaultTo<false>;
     name: Attribute.String & Attribute.Required;
+    pattern: Attribute.String;
     price: Attribute.Decimal & Attribute.Required & Attribute.DefaultTo<0>;
+    productType: Attribute.String & Attribute.DefaultTo<'Formal Suit'>;
     publishedAt: Attribute.DateTime;
+    rating: Attribute.Decimal &
+      Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 0;
+        },
+        number
+      > &
+      Attribute.DefaultTo<5>;
+    relatedProducts: Attribute.Relation<
+      'api::product.product',
+      'oneToMany',
+      'api::product.product'
+    >;
+    reviewCount: Attribute.Integer & Attribute.DefaultTo<0>;
     salePrice: Attribute.Decimal;
     seoDescription: Attribute.Text;
     seoTitle: Attribute.String;
+    shippingTab: Attribute.RichText;
     shortDescription: Attribute.Text;
     sizes: Attribute.JSON;
     slug: Attribute.UID<'api::product.product', 'name'> & Attribute.Required;
@@ -708,6 +960,41 @@ export interface ApiWeddingPackageWeddingPackage extends Schema.CollectionType {
     updatedAt: Attribute.DateTime;
     updatedBy: Attribute.Relation<
       'api::wedding-package.wedding-package',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiWeddingSuitsPageWeddingSuitsPage extends Schema.SingleType {
+  collectionName: 'wedding_suits_pages';
+  info: {
+    description: 'Content for the Wedding Suits landing page';
+    displayName: 'Wedding Suits Page';
+    pluralName: 'wedding-suits-pages';
+    singularName: 'wedding-suits-page';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::wedding-suits-page.wedding-suits-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    faqs: Attribute.Component<'sections.faq-item', true>;
+    features: Attribute.Component<'sections.feature', true>;
+    hero: Attribute.Component<'sections.hero'>;
+    sections: Attribute.Component<'sections.content-block', true>;
+    seoDescription: Attribute.Text;
+    seoTitle: Attribute.String;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::wedding-suits-page.wedding-suits-page',
       'oneToOne',
       'admin::user'
     > &
@@ -1151,14 +1438,21 @@ declare module '@strapi/types' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::about-page.about-page': ApiAboutPageAboutPage;
       'api::appointment.appointment': ApiAppointmentAppointment;
       'api::category.category': ApiCategoryCategory;
+      'api::contact-info.contact-info': ApiContactInfoContactInfo;
+      'api::custom-dresses-page.custom-dresses-page': ApiCustomDressesPageCustomDressesPage;
+      'api::custom-suits-page.custom-suits-page': ApiCustomSuitsPageCustomSuitsPage;
+      'api::faq.faq': ApiFaqFaq;
       'api::lead-inquiry.lead-inquiry': ApiLeadInquiryLeadInquiry;
+      'api::order.order': ApiOrderOrder;
       'api::product.product': ApiProductProduct;
       'api::rental-order.rental-order': ApiRentalOrderRentalOrder;
       'api::suit-build-order.suit-build-order': ApiSuitBuildOrderSuitBuildOrder;
       'api::testimonial.testimonial': ApiTestimonialTestimonial;
       'api::wedding-package.wedding-package': ApiWeddingPackageWeddingPackage;
+      'api::wedding-suits-page.wedding-suits-page': ApiWeddingSuitsPageWeddingSuitsPage;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

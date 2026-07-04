@@ -7,7 +7,7 @@ import WhyChooseUs from '@/components/custom-made-suits/WhyChooseUs/WhyChooseUs'
 import ProcessTimeline from '@/components/custom-made-suits/ProcessTimeline/ProcessTimeline'
 import ConsultationBanner from '@/components/custom-made-suits/ConsultationBanner'
 import Gallery from '@/components/custom-made-suits/Gallery/Gallery'
-import Testimonials from '@/components/custom-made-suits/Testimonials/Testimonials'
+import Testimonials from '@/components/common/Testimonials/Testimonials'
 
 export const metadata: Metadata = {
   title: 'Custom Made Suits | Bespoke Elegance',

@@ -7,8 +7,8 @@ export default function WeddingBanner() {
       <div className="grid items-center gap-0 md:grid-cols-2">
         {/* Image */}
         <div
-          className="h-72 w-full bg-sand bg-cover bg-center md:h-[420px]"
-          style={{ backgroundImage: 'url(/images/home/wedding-banner.png)' }}
+          className="h-85 w-full bg-sand bg-cover bg-center md:h-[550px]"
+          style={{ backgroundImage: 'url(/images/home/wedding-session-banner.png)' }}
           role="img"
           aria-label="Groom in a tailored wedding tuxedo"
         />

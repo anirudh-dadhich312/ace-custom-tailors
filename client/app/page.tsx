@@ -7,7 +7,7 @@ import WhyChooseUs from '@/components/home/WhyChooseUs'
 import CategoryMosaic from '@/components/home/CategoryMosaic'
 import FeaturedProducts from '@/components/home/FeaturedProducts'
 import TestimonialsSection from '@/components/home/TestimonialsSection'
-import FaqAccordion from '@/components/home/FaqAccordion'
+import FaqAccordion from '@/components/common/FaqAccordion'
 import TrustBadges from '@/components/home/TrustBadges'
 import SchemaMarkup from '@/components/seo/SchemaMarkup'
 

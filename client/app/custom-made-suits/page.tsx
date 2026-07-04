@@ -1,6 +1,13 @@
 import type { Metadata } from 'next'
 import Hero from '@/components/custom-made-suits/Hero'
 import AboutSection from '@/components/custom-made-suits/AboutSection'
+import { PageShell } from '@/components/layout/page'
+import FabricCollection from '@/components/custom-made-suits/FabricCollection'
+import WhyChooseUs from '@/components/custom-made-suits/WhyChooseUs/WhyChooseUs'
+import ProcessTimeline from '@/components/custom-made-suits/ProcessTimeline/ProcessTimeline'
+import ConsultationBanner from '@/components/custom-made-suits/ConsultationBanner'
+import Gallery from '@/components/custom-made-suits/Gallery/Gallery'
+import Testimonials from '@/components/custom-made-suits/Testimonials/Testimonials'
 
 export const metadata: Metadata = {
   title: 'Custom Made Suits | Bespoke Elegance',
@@ -19,9 +26,15 @@ export const metadata: Metadata = {
 
 export default function CustomMadeSuitsPage() {
   return (
-    <>
+    <PageShell>
       <Hero />
       <AboutSection />
-    </>
+      <FabricCollection/>
+      <WhyChooseUs/>
+      <ProcessTimeline/>
+      <ConsultationBanner/>
+      {/* <Gallery/> */}
+      <Testimonials/>
+    </PageShell>
   )
 }

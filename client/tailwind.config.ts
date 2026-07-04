@@ -31,11 +31,31 @@ const config: Config = {
         prompt: ['var(--font-prompt)', 'system-ui', 'sans-serif'],
         bebas: ['var(--font-bebas)', 'Impact', 'sans-serif'],
       },
+      
       borderRadius: {
         btn: '5px',
       },
       maxWidth: {
-        site: '1440px',
+        /** Figma desktop frame width */
+        page: '90rem', // 1440px
+        /** Inner content area at 1440px with 80px side gutters */
+        inner: '80rem', // 1280px — named "inner" to avoid conflict with Tailwind content-* utilities
+        /** Figma column widths — Custom Made Suits about section */
+        'col-media': '34.75rem', // 556px
+        'col-text': '43.75rem', // 700px
+      },
+      spacing: {
+        /** Horizontal page gutters (1440px frame → 1280px content) */
+        'page-gutter': '1rem', // 16px — mobile
+        'page-gutter-sm': '1.5rem', // 24px — sm
+        'page-gutter-lg': '5rem', // 80px — lg+ desktop
+        /** Vertical spacing between major sections */
+        'section-y-sm': '4rem', // 64px — mobile
+        'section-y': '5rem', // 80px — md
+        'section-y-lg': '6rem', // 96px — lg+
+      },
+      aspectRatio: {
+        'about-portrait': '556 / 725',
       },
       keyframes: {
         fadeIn: {
@@ -49,5 +69,18 @@ const config: Config = {
     },
   },
   plugins: [],
+  safelist: [
+    'max-w-page',
+    'max-w-inner',
+    'max-w-col-media',
+    'max-w-col-text',
+    'px-page-gutter',
+    'sm:px-page-gutter-sm',
+    'lg:px-page-gutter-lg',
+    'py-section-y-sm',
+    'md:py-section-y',
+    'lg:py-section-y-lg',
+    'aspect-about-portrait',
+  ],
 }
 export default config

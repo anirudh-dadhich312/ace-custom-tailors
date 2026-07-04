@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { Container, Section } from '@/components/layout/page'
 
 interface StatProps {
   number: string
@@ -28,18 +29,16 @@ function StatCard({ number, label }: StatProps) {
 
 export default function AboutSection() {
   return (
-    <section className="py-16 md:py-20 lg:py-24 bg-white" aria-label="About Our Suits">
-      <div className="container-site">
-        <div className="grid items-center gap-8 md:gap-12 lg:grid-cols-12">
-          
+    <Section className="bg-white" aria-label="About Our Suits">
+      <Container>
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Featured Image */}
           <div className="lg:col-span-5 w-full">
-            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg shadow-sm bg-cream">
+            <div className="relative w-full max-w-col-media aspect-about-portrait overflow-hidden">
               <Image
                 src="/images/custom-made/discover-suit.png"
                 alt="Man wearing a custom olive green suit – Ace Custom Tailors"
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 40vw"
                 className="object-cover object-center"
                 quality={90}
               />
@@ -47,8 +46,7 @@ export default function AboutSection() {
           </div>
 
           {/* Right Column: Content & Statistics */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            
+          <div className="lg:col-span-7 max-w-col-text">
             {/* Section Eyebrow */}
             <span
               style={{
@@ -73,22 +71,12 @@ export default function AboutSection() {
             </h2>
 
             {/* Description Paragraphs */}
-            <div className="space-y-4 text-ink/75 font-sans text-sm sm:text-base leading-relaxed">
+            <div className="space-y-4 text-[#787878] font-sans text-sm sm:text-base leading-relaxed">
               <p>
-                At Ace Custom Tailors, we believe that a suit is more than just clothing; 
-                it is an extension of your personality, style, and confidence. Our custom-made 
-                suits are meticulously crafted to your exact measurements, ensuring a flawless 
-                fit that enhances your silhouette. We combine traditional tailoring techniques 
-                with modern styling to create garments that are both timeless and unique.
+              As one of the best online custom tailors, we source our fabrics from the world's most renowned textile mills, ensuring that every piece is crafted using only the finest wool, cashmere, linen, cotton, silk, and premium blended fabrics. Each material is carefully selected for its superior texture, durability, breathability, and refined appearance, allowing you to enjoy unmatched comfort while maintaining a sophisticated look.
               </p>
               <p>
-                Our tailoring process is collaborative and personal. We work closely with you 
-                to select the right fabric, color, and style, ensuring that every detail of 
-                your suit is customized to your preference. From the lapel style to the button 
-                selection, we pay close attention to every detail. Our goal is to create a 
-                custom suit that you&rsquo;ll love to wear and that will be a staple in your 
-                wardrobe for years to come. Book a consultation today to start crafting your 
-                custom suit.
+                Our tailoring process is centered around personalization. Every client has unique preferences, body measurements, and style requirements, which is why we never believe in one-size-fits-all clothing. Whether you prefer a classic fit, modern slim fit, or a completely bespoke design, every garment is custom-made to your exact specifications. From lapel styles and button selections to lining colors, stitching details, and personalized monograms, every element can be customized to create a truly one-of-a-kind masterpiece.Quality is at the heart of everything we do. Our skilled artisans pay close attention to every stitch, seam, and finishing detail to ensure each garment meets the highest standards of tailoring excellence.
               </p>
             </div>
 
@@ -97,11 +85,9 @@ export default function AboutSection() {
               <StatCard number="10K+" label="Happy Customers" />
               <StatCard number="23K+" label="Product Delivered" />
             </div>
-
           </div>
-          
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }

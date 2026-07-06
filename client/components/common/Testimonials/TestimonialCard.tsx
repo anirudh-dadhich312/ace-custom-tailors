@@ -14,7 +14,7 @@ export default function TestimonialCard({
   location,
 }: Props) {
   return (
-    <article className="relative h-full border-r border-dotted border-[#9B8534] px-10">
+    <article className="relative h-full border-r border-dotted border-[#9B8534] px-5">
       <Image
         src="/images/custom-made/icons/quote.svg"
         alt="Quote"

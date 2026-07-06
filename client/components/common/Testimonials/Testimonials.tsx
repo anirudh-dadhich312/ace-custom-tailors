@@ -28,7 +28,7 @@ const Testimonials = () => {
   return (
     <Section className="bg-white">
       <Container>
-        <div className="mx-auto">
+        <div className="mx-auto container-site">
           {/* Heading */}
 
           <div className="text-center">
@@ -53,7 +53,7 @@ const Testimonials = () => {
 
             <button
               onClick={scrollPrev}
-              className="absolute -left-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center bg-white transition rounded-full hover:bg-black hover:text-white"
+              className="absolute -left-[50px] top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center bg-white transition rounded-full hover:bg-black hover:text-white"
               // className="relative flex h-12 w-12 items-center justify-center shrink-0"
             >
               {/* <ChevronLeft size={24} /> */}
@@ -79,15 +79,7 @@ const Testimonials = () => {
                 {testimonials.map((testimonial) => (
                   <div
                     key={testimonial.id}
-                    className="
-                      min-w-0
-                      flex-[0_0_100%]
-                      px-5
-
-                      md:flex-[0_0_50%]
-
-                      xl:flex-[0_0_25%]
-                    "
+                    className=" min-w-0 flex-[0_0_100%]  md:flex-[0_0_50%] xl:flex-[0_0_25%] "
                   >
                     <TestimonialCard {...testimonial} />
                   </div>
@@ -100,7 +92,7 @@ const Testimonials = () => {
             <button
               onClick={scrollNext}
               // className="absolute -right-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-gold bg-white transition hover:bg-gold hover:text-white"
-              className="absolute -right-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center bg-white transition rounded-full hover:bg-black hover:text-white"
+              className="absolute -right-[60px] top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center bg-white transition rounded-full hover:bg-black hover:text-white"
             >
               <Image
                 src="/images/custom-made/icons/Ellipse 640.svg"

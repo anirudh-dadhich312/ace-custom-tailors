@@ -21,7 +21,7 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-slate-300">
       {/* Trust badges strip */}
-      <div className="border-b border-slate-800">
+      {/* <div className="border-b border-slate-800">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 md:grid-cols-4 lg:px-8">
           {TRUST.map((t) => (
             <div key={t.title} className="text-center md:text-left">
@@ -32,7 +32,7 @@ export default function Footer() {
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {/* Brand */}

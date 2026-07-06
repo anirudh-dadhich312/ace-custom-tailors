@@ -38,7 +38,7 @@ export default function Home() {
       <FeaturedProducts />
       <Testimonials />
       <FaqAccordion />
-      <TrustBadges />
+      {/* <TrustBadges /> */}
       <SchemaMarkup type="localBusiness" />
     </>
   )

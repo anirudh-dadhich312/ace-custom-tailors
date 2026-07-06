@@ -25,7 +25,7 @@ interface ContentWithImageProps {
 function StatCard({ number, label }: Stat) {
   return (
     <div className="flex flex-col">
-      <span className="font-bebas text-[48px] leading-none text-gold">
+      <span className="font-bebas text-[48px] leading-none text-gold font-bold">
         {number}
       </span>
 
@@ -87,7 +87,7 @@ export default function ContentWithImage({
           </div>
         )}
 
-        <h2 className="mb-6 font-bebas text-3xl font-medium uppercase sm:text-5xl lg:text-[54px] lg:leading-[45px]">
+        <h2 className="mb-6 font-bebas text-3xl font-medium uppercase sm:text-5xl lg:text-[42px] lg:leading-[45px]">
           {title}
         </h2>
 

@@ -53,7 +53,7 @@ export default function ServicesGrid() {
     <section className="bg-white py-16 lg:py-20">
       <div className="container-site">
         <div className="mb-10 text-center">
-          <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">
+          <h2 className="font-babes text-3xl font-bold text-ink sm:text-4xl">
             Shop By Category
           </h2>
           <p className="mt-2 text-sm uppercase tracking-[0.2em] text-gold-bright">
@@ -74,7 +74,7 @@ export default function ServicesGrid() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
-                <h3 className="font-display text-lg font-bold text-white lg:text-xl">
+                <h3 className="font-babes text-lg font-bold text-white lg:text-xl">
                   {s.title}
                 </h3>
                 <p className="mt-0.5 text-xs text-white/80 opacity-0 transition-opacity duration-300 group-hover:opacity-100">

@@ -70,7 +70,7 @@ export default function HowItWorks() {
       <div className="container-site relative z-10">
         {/* Centered Title and Subtitle */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
-          <h2 className="font-display text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
+          <h2 className="font-babes text-4xl font-bold text-white sm:text-3xl lg:text-4xl">
             How It Works
           </h2>
           <p className="mt-4 text-base text-white/80 sm:text-lg">

@@ -52,7 +52,7 @@ const config: Config = {
         /** Vertical spacing between major sections */
         'section-y-sm': '4rem', // 64px — mobile
         'section-y': '5rem', // 80px — md
-        'section-y-lg': '6rem', // 96px — lg+
+        'section-y-lg': '1rem', // 96px — lg+
       },
       aspectRatio: {
         'about-portrait': '556 / 725',

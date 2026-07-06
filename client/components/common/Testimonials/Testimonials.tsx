@@ -26,22 +26,22 @@ const Testimonials = () => {
   }, [emblaApi]);
 
   return (
-    <Section className="bg-white py-24">
+    <Section className="bg-white">
       <Container>
-        <div className="mx-auto max-w-[1298px]">
+        <div className="mx-auto">
           {/* Heading */}
 
           <div className="text-center">
-            <div className="mb-14 text-center ">
+            <div className="mb-5 text-center ">
               <div className="flex flex-col items-center">
                 <p className="font-roboto text-[20px] font-medium uppercase text-gold">
                   Testimonials
                 </p>
-                <span className="mt-3 h-[4px] w-[90px] bg-gold rounded-full" />
+                <span className="mt-3 h-[2px] w-[90px] bg-gold rounded-full" />
               </div>
             </div>
 
-            <h2 className="mt-4 font-bebas text-[54px] leading-[60px] uppercase text-ink">
+            <h2 className="font-bebas text-3xl lg:text-[36px] lg:leading-[55px] tracking-normal uppercase text-[#191612] font-medium">
               Our Happy Customer&apos;s Lovable Words
             </h2>
           </div>

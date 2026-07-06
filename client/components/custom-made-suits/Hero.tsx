@@ -2,13 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Container } from '@/components/layout/page'
 
-/**
- * Hero section for the Custom Made Suits page.
- *
- * The hero-banner.png already contains the full background and both suit
- * models, so we simply render it full-bleed and layer the centered content
- * on top. No additional background colour is needed.
- */
+
 export default function Hero() {
   return (
     <section
@@ -16,7 +10,7 @@ export default function Hero() {
       aria-label="Custom Made Suits Hero"
     >
       {/* ── Full-bleed background image ───────────────────────────────────── */}
-      <div className="relative w-full" style={{ aspectRatio: '16 / 5.5' }}>
+      <div className="relative w-full" style={{ aspectRatio: '12 / 5.5' }}  >
         <Image
           src="/images/custom-made/hero/hero-banner.png"
           alt="Two elegantly dressed men in bespoke white suits – Ace Custom Tailors hero"
@@ -29,16 +23,16 @@ export default function Hero() {
 
         {/* ── Centered overlay content ────────────────────────────────────── */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="flex flex-col items-center text-center px-4">
+          <div className="flex flex-col items-center text-center px-4 pt-5">
 
             {/* Eyebrow – "EXPERIENCE" — gold variant #88793A */}
             <p
-              style={{ color: '#88793A' }}
+              
               className="
                 font-bebas font-normal text-center text-gold-hero
-                text-[32px] leading-[34px] tracking-normal
-                sm:text-[48px] sm:leading-[52px]
-                md:text-[64px] md:leading-[72px]
+                leading-[34px] tracking-normal
+                sm:text-sm 
+                md:text-xl
                 lg:text-[80px] lg:leading-[85px]
               "
             >
@@ -47,14 +41,15 @@ export default function Hero() {
 
             {/* Primary heading – "BESPOKE ELEGANCE" — #191612 */}
             <h1
-              style={{ color: '#191612' }}
+              
               className="
                 font-bebas font-normal text-center text-brand-secondary
-                text-[32px] leading-[34px] tracking-normal
-                sm:text-[48px] sm:leading-[52px]
-                md:text-[64px] md:leading-[72px]
-                lg:text-[80px] lg:leading-[85px]
+                 tracking-normal
+                sm:text-sm 
+                md:text-xl
+                lg:text-[80px] lg:leading-[85px] 
               "
+            
             >
               BESPOKE ELEGANCE
             </h1>
@@ -96,28 +91,19 @@ export default function Hero() {
 
             {/* Sub-heading / descriptor */}
             <p
-              style={{
-                fontFamily: 'var(--font-roboto), system-ui, sans-serif',
-                fontWeight: 500,
-                fontSize: '20px',
-                lineHeight: '30px',
-                letterSpacing: '0%',
-                textAlign: 'center',
-                maxWidth: '407px',
-                color: '#191612',
-              }}
-              className="mt-3 md:mt-4"
+            
+              className="mt-3 md:mt-4 font-roboto text-sm lg:text-[20px] w-3/4"
             >
               Tailor-Made Suits Crafted from the World&rsquo;s Finest Materials
             </p>
 
             {/* CTAs */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6 md:mt-8 md:gap-4">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6 md:mt-8 md:gap-4 pb-4">
               <Link
                 id="cta-book-consultation"
                 href="/book-appointment"
                 className="
-                  rounded-btn bg-gold px-5 py-2.5
+                  rounded-btn bg-gold px-2 py-1
                   font-sans text-xs font-semibold text-white
                   transition-colors hover:bg-gold-dark
                   sm:px-6 sm:py-3 sm:text-sm
@@ -130,7 +116,7 @@ export default function Hero() {
                 id="cta-explore-collections"
                 href="/shop"
                 className="
-                  rounded-btn border border-ink bg-white/60 px-5 py-2.5 backdrop-blur-sm
+                  rounded-btn border border-ink bg-white/60 px-2 py-1 backdrop-blur-sm
                   font-sans text-xs font-semibold text-ink
                   transition-colors hover:bg-ink hover:text-white
                   sm:px-6 sm:py-3 sm:text-sm

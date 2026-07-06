@@ -29,7 +29,7 @@ export default function ProcessStep({
         />
       </div>
 
-      <h3 className="mt-5 font-roboto text-[18px] font-medium uppercase leading-[20px] text-black tracking-tight">
+      <h3 className="mt-5 font-roboto lg:text-[18px] font-medium uppercase leading-[20px] text-black tracking-tight">
         {title}
       </h3>
 

@@ -75,7 +75,7 @@ export default function FaqAccordion() {
 
             {/* Right Column - FAQ with Middle Border */}
             <div className="relative">
-              <div className="flex flex-row gap-6 lg:gap-12">
+              <div className="md:flex md:flex-row gap-6 lg:gap-12 grid grid-cols-1">
                 {/* Left FAQ Column */}
                 <div className="divide-y divide-black/10 pr-0 lg:pr-6">
                   {leftFaqs.map((faq, i) => {

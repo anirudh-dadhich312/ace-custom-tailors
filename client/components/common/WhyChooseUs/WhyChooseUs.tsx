@@ -5,7 +5,7 @@ import FeatureCard from "./FeatureCard";
 
 const WhyChooseUs = () => {
   return (
-    <Section className="relative">
+    <Section className="relative py-16 lg:py-24">
       <Container>
         <div className="absolute inset-0">
           <Image

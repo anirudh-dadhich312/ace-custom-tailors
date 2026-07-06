@@ -33,7 +33,7 @@ const CTABanner = ({
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center">
             {/* <div className="w-full px-10 py-12 lg:w-3/4 lg:px-24"> */}
             <div className="w-full px-6 py-10 text-center lg:w-3/4 lg:px-24 lg:py-12 lg:text-left">
-              <h2 className="font-bebas text-3xl uppercase text-white lg:text-[80px] lg:leading-[80px]">
+              <h2 className="font-bebas text-3xl uppercase text-white lg:text-[56px] lg:leading-[40px]">
                 {title}
               </h2>
 
@@ -73,7 +73,7 @@ const CTABanner = ({
                 width={390}
                 height={515}
                 priority
-                className="h-[515px] w-[390px] object-contain"
+                className="h-[515px] w-[390px] object-cover"
               />
             </div>
           </div>

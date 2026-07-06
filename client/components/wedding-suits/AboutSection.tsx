@@ -3,16 +3,17 @@ import ContentWithImage from '../common/ContentWithImage'
 
 export default function AboutSection() {
   return (
-    <Section className="bg-white">
+    <Section className="bg-white  py-16 lg:py-24 ">
       <Container>
         <ContentWithImage
-          image="/images/custom-made/discover-suit.png"
-          imageAlt="Custom Suit"
-          eyebrow="CUSTOM MADE SUITS"
-          title="DISCOVER YOUR PERFECT FIT WITH OUR CUSTOM SUITS"
+          image="/images/wedding/Rectangle 2747.png"
+          imageAlt="Wedding Suit"
+          eyebrow="WEDDING SUITS"
+          title="Elevate Your Wedding Day with a Suit Tailored Just for You"
           description={[
-            "As one of the best online custom tailors, we source our fabrics from the world's most renowned textile mills, ensuring that every piece is crafted using only the finest wool, cashmere, linen, cotton, silk, and premium blended fabrics. Each material is carefully selected for its superior texture, durability, breathability, and refined appearance, allowing you to enjoy unmatched comfort while maintaining a sophisticated look.",
-            "Our tailoring process is centered around personalization. Every client has unique preferences, body measurements, and style requirements, which is why we never believe in one-size-fits-all clothing. Whether you prefer a classic fit, modern slim fit, or a completely bespoke design, every garment is custom-made to your exact specifications. From lapel styles and button selections to lining colors, stitching details, and personalized monograms, every element can be customized to create a truly one-of-a-kind masterpiece.Quality is at the heart of everything we do. Our skilled artisans pay close attention to every stitch, seam, and finishing detail to ensure each garment meets the highest standards of tailoring excellence.",
+            "At Ace Custom Tailors, your wedding suit isn’t just clothing—it’s a statement of who you are. Our custom wedding suits are meticulously handcrafted from the world's most luxurious fabrics, ensuring you walk down the aisle with confidence and style. Recognized among the finest tailors in Lexington and Louisville, Ace Custom Tailors brings unmatched craftsmanship to every wedding. Whether you envision a classic black tuxedo, a modern velvet jacket, or a suit that matches the theme of your wedding, we are dedicated to bringing your vision to life.",
+
+            "With every stitch, we ensure that your suit not only fits perfectly but also enhances the significance of your special day. Because at Ace, we believe that every groom deserves to feel as exceptional as he looks — from your perfectly tailored suit to your custom made shoes, every detail of your wedding look is crafted just for you.",
           ]}
           stats={[
             {

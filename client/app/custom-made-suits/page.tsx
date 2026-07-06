@@ -10,6 +10,7 @@ import Gallery from '@/components/common/Gallery/Gallery'
 import Testimonials from '@/components/common/Testimonials/Testimonials'
 import CTASection from '@/components/common/CTASection'
 import FaqAccordion from '@/components/common/FaqAccordion'
+import ImageSection from '@/components/common/ImageSection'
 
 export const metadata: Metadata = {
   title: 'Custom Made Suits | Bespoke Elegance',
@@ -35,7 +36,14 @@ export default function CustomMadeSuitsPage() {
       <WhyChooseUs/>
       <ProcessTimeline/>
       <ConsultationBanner/>
-      <Gallery/>
+      {/* <Gallery/> */}
+      <ImageSection
+      image="/images/gallery/image 284.png "
+      alt="Ace Custom Tailors Gallery"
+      width={1120}
+      // height={520}
+      priority
+    />
       <Testimonials/>
       <CTASection/>
       <FaqAccordion/>

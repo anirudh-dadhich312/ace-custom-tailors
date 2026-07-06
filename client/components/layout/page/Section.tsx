@@ -25,7 +25,7 @@ const spacingClasses: Record<SectionSpacing, string> = {
  */
 export default function Section<T extends ElementType = 'section'>({
   as,
-  spacing = 'default',
+  spacing = 'none',
   contained = false,
   containerClassName,
   className,

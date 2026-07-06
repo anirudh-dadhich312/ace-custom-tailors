@@ -3,7 +3,8 @@ import ContentWithImage from '../common/ContentWithImage'
 
 export default function AboutSection() {
   return (
-    <Section className="bg-white">
+    <Section className="bg-white  py-16 lg:py-24">
+    {/* <section className="relative overflow-visible  py-16 lg:py-24 md:mb-auto"> */}
       <Container>
         <ContentWithImage
           image="/images/custom-made/discover-suit.png"

@@ -1,25 +1,25 @@
-'use client'
+"use client";
 
-import Image from 'next/image'
-import { ReactNode } from 'react'
+import Image from "next/image";
+import { ReactNode } from "react";
 
 interface Stat {
-  number: string
-  label: string
+  number: string;
+  label: string;
 }
 
 interface ContentWithImageProps {
-  image: string
-  imageAlt: string
+  image: string;
+  imageAlt: string;
 
-  eyebrow?: string
-  title: ReactNode
-  description: string[]
+  eyebrow?: string;
+  title: ReactNode;
+  description: string[];
 
-  stats?: Stat[]
+  stats?: Stat[];
 
-  imagePosition?: 'left' | 'right'
-  className?: string
+  imagePosition?: "left" | "right";
+  className?: string;
 }
 
 function StatCard({ number, label }: Stat) {
@@ -33,7 +33,7 @@ function StatCard({ number, label }: Stat) {
         {label}
       </span>
     </div>
-  )
+  );
 }
 
 export default function ContentWithImage({
@@ -43,8 +43,8 @@ export default function ContentWithImage({
   title,
   description,
   stats,
-  imagePosition = 'left',
-  className = '',
+  imagePosition = "left",
+  className = "",
 }: ContentWithImageProps) {
   return (
     <div
@@ -53,9 +53,9 @@ export default function ContentWithImage({
       {/* Image */}
       <div
         className={`w-full ${
-          imagePosition === 'left'
-            ? 'lg:col-span-5'
-            : 'order-2 lg:order-1 lg:col-span-5'
+          imagePosition === "left"
+            ? "lg:col-span-5"
+            : "order-2 lg:order-1 lg:col-span-5"
         }`}
       >
         <div className="relative aspect-about-portrait w-full max-w-col-media overflow-hidden">
@@ -72,9 +72,9 @@ export default function ContentWithImage({
       {/* Content */}
       <div
         className={`max-w-col-text ${
-          imagePosition === 'left'
-            ? 'lg:col-span-7'
-            : 'order-1 lg:order-2 lg:col-span-7'
+          imagePosition === "left"
+            ? "lg:col-span-7"
+            : "order-1 lg:order-2 lg:col-span-7"
         }`}
       >
         {eyebrow && (
@@ -106,5 +106,5 @@ export default function ContentWithImage({
         )}
       </div>
     </div>
-  )
+  );
 }

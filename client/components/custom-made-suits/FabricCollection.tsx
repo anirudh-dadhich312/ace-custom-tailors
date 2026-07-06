@@ -4,7 +4,7 @@ import { Container, Section } from "@/components/layout/page";
 
 const FabricCollection = () => {
   return (
-    <Section className="bg-white">
+    <Section className="bg-white mb-24">
       <Container>
         <div className="mb-14 text-center ">
           <div className="flex flex-col items-center">

@@ -14,6 +14,7 @@ export type SectionProps<T extends ElementType = 'section'> = {
 } & HTMLAttributes<HTMLElement>
 
 const spacingClasses: Record<SectionSpacing, string> = {
+  // default: 'py-20 lg:py-24',
   default: 'py-section-y-sm md:py-section-y lg:py-section-y-lg',
   sm: 'py-section-y-sm md:py-section-y',
   none: '',

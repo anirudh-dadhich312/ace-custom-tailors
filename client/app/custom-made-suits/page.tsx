@@ -3,11 +3,13 @@ import Hero from '@/components/custom-made-suits/Hero'
 import AboutSection from '@/components/custom-made-suits/AboutSection'
 import { PageShell } from '@/components/layout/page'
 import FabricCollection from '@/components/custom-made-suits/FabricCollection'
-import WhyChooseUs from '@/components/custom-made-suits/WhyChooseUs/WhyChooseUs'
-import ProcessTimeline from '@/components/custom-made-suits/ProcessTimeline/ProcessTimeline'
+import WhyChooseUs from '@/components/common/WhyChooseUs/WhyChooseUs'
+import ProcessTimeline from '@/components/common/ProcessTimeline/ProcessTimeline'
 import ConsultationBanner from '@/components/custom-made-suits/ConsultationBanner'
-import Gallery from '@/components/custom-made-suits/Gallery/Gallery'
+import Gallery from '@/components/common/Gallery/Gallery'
 import Testimonials from '@/components/common/Testimonials/Testimonials'
+import CTASection from '@/components/common/CTASection'
+import FaqAccordion from '@/components/common/FaqAccordion'
 
 export const metadata: Metadata = {
   title: 'Custom Made Suits | Bespoke Elegance',
@@ -33,8 +35,10 @@ export default function CustomMadeSuitsPage() {
       <WhyChooseUs/>
       <ProcessTimeline/>
       <ConsultationBanner/>
-      {/* <Gallery/> */}
+      <Gallery/>
       <Testimonials/>
+      <CTASection/>
+      <FaqAccordion/>
     </PageShell>
   )
 }

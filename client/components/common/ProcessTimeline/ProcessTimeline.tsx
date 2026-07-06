@@ -4,7 +4,7 @@ import ProcessStep from "./ProcessStep";
 
 const ProcessTimeline = () => {
   return (
-    <Section className="bg-white py-20 lg:py-24">
+    <Section className="bg-white">
       <Container>
 
         <div className="mx-auto">
@@ -12,7 +12,7 @@ const ProcessTimeline = () => {
           {/* Header */}
           <div className="mb-16 text-center">
 
-            <h2 className="font-bebas text-[48px] uppercase leading-none text-[#191612]">
+            <h2 className="font-bebas font-medium text-3xl lg:text-[48px] uppercase leading-none text-[#191612]">
               From Fabric To Fit
             </h2>
 

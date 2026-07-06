@@ -17,10 +17,7 @@ const WhyChooseUs = () => {
             className=" object-center"
             quality={90}
           />
-          {/* <div className="absolute inset-0 bg-black/3" /> */}
         </div>
-
-        {/* <div className="absolute inset-0 bg-black/45 -z-10" /> */}
 
         <div className="relative mx-auto ">
           <div className="mb-16 text-center">
@@ -33,7 +30,7 @@ const WhyChooseUs = () => {
             </div>
             {/* <div className="mx-auto mt-3 h-[2px] w-24 bg-primary" /> */}
 
-            <h2 className="font-bebas mt-6 text-white font-normal text-[36px]">
+            <h2 className="font-bebas mt-6 text-white font-normal text-3xl lg:text-[36px]">
               Craftsmanship That Defines True Luxury
             </h2>
           </div>

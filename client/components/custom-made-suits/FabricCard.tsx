@@ -24,11 +24,11 @@ export default function FabricCard({
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
         <div className="absolute bottom-5 left-5 text-white">
-          <h3 className="font-medium uppercase text-[18px] leading-none">
+          <h3 className="font-medium uppercase lg:text-[18px] leading-none">
             {title}
           </h3>
 
-          <p className="mt-1 text-[14px] italic opacity-95">
+          <p className="mt-1 lg:text-[14px] italic opacity-95">
             {subtitle}
           </p>
         </div>

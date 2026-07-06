@@ -107,37 +107,37 @@ export const consultationBanner = {
 export const galleryImages = [
   {
     id: 1,
-    src: "/images/custom-made/gallery/gallery-1.png",
+    src: "/images/custom-made/no_image.jpg",
     alt: "Customer wearing custom suit",
     className: "left",
   },
   {
     id: 2,
-    src: "/images/custom-made/gallery/gallery-2.png",
+    src: "/images/custom-made/no_image.jpg",
     alt: "Tailor working",
     className: "top",
   },
   {
     id: 3,
-    src: "/images/custom-made/gallery/gallery-3.png",
+    src: "/images/custom-made/no_image.jpg",
     alt: "Senior tailor",
     className: "small",
   },
   {
     id: 4,
-    src: "/images/custom-made/gallery/gallery-4.png",
+    src: "/images/custom-made/no_image.jpg",
     alt: "Suit collar",
     className: "bottomLeft",
   },
   {
     id: 5,
-    src: "/images/custom-made/gallery/gallery-5.png",
+    src: "/images/custom-made/no_image.jpg",
     alt: "Tailor fitting",
     className: "bottom",
   },
   {
     id: 6,
-    src: "/images/custom-made/gallery/gallery-6.png",
+    src: "/images/custom-made/no_image.jpg",
     alt: "Suit display",
     className: "right",
   },

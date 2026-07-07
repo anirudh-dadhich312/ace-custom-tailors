@@ -21,7 +21,7 @@ export default function Container<T extends ElementType = 'div'>({
     <Component
       className={cn(
         'mx-auto w-full',
-        'px-page-gutter sm:px-page-gutter-sm ',
+        'px-page-gutter sm:px-page-gutter-sm  ',
         className,
       )}
       {...props}

@@ -23,10 +23,16 @@ export default function Hero({
   secondaryButton,
 }: HeroProps) {
   return (
-    <section className="relative w-full overflow-hidden" aria-label={title}>
+    <section className="relative  overflow-hidden max-w-none" aria-label={title} >
       {/* <div className="relative w-full" style={{ aspectRatio: "12 / 5.5" }}> */}
-      <div className="relative h-[260px] sm:h-[380px] lg:h-[540px] w-full">
-        <Image
+      <div className="relative h-[360px] sm:h-[360px] lg:h-[612px] w-full">
+      <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${backgroundImage})` }}
+            role="img"
+            // aria-label={`${slide.titleStart} ${slide.titleAccent}`}
+          />
+        {/* <Image
           src={backgroundImage}
           alt={title}
           fill
@@ -34,25 +40,25 @@ export default function Hero({
           sizes="100vw"
           className="object-cover object-center"
           quality={90}
-        />
+        /> */}
 
         {/* Overlay */}
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 pb-2">
           {/* Left Gradient */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent" />
 
           {/* Content */}
           <div className="relative flex h-full items-center">
-            <div className="w-full max-w-[1298px] mx-auto px-6 lg:px-16">
-              <div className="max-w-[520px]">
+            <div className="w-full  mx-auto px-6 lg:px-16">
+              <div className="lg:max-w-[549px] w-3/5 ">
                 {/* Heading */}
                 {/* <h1 className="font-bebas text-white uppercase text-[42px] leading-[48px] lg:text-[64px] lg:leading-[68px]">
                   {title}
                 </h1> */}
-                <h1 className="font-bebas ... whitespace-pre-line text-white text-[54px] leading-[54px]">{title}</h1>
+                <h1 className="font-bebas ... whitespace-pre-line text-white text-2xl sm:text-5xl lg:text-6xl leading-tight  uppercase ">{title}</h1>
 
                 {/* Subtitle */}
-                <p className="mt-6 font-roboto text-sm lg:text-[20px] text-white">
+                <p className="mt-6 font-roboto text-white max-w-md text-base sm:text-lg">
                   {subtitle}
                 </p>
 

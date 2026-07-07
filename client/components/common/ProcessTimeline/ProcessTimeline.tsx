@@ -4,7 +4,7 @@ import ProcessStep from "./ProcessStep";
 
 const ProcessTimeline = () => {
   return (
-    <Section className="bg-white py-1 lg:py-24">
+    <Section className="bg-white py-20 lg:py-24">
       <Container>
 
         <div className="mx-auto">

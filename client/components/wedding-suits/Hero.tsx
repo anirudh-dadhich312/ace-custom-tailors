@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Section } from "../layout/page";
 
 interface HeroProps {
   backgroundImage: string;
@@ -23,36 +24,34 @@ export default function Hero({
   secondaryButton,
 }: HeroProps) {
   return (
-    <section className="relative w-full overflow-hidden" aria-label={title}>
+    <Section
+      className="relative  overflow-hidden"
+      aria-label={title}
+    >
       {/* <div className="relative w-full" style={{ aspectRatio: "12 / 5.5" }}> */}
-      <div className="relative h-[260px] sm:h-[380px] lg:h-[540px] w-full">
-        <Image
-          src={backgroundImage}
-          alt={title}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-          quality={90}
-        />
-
+      <div
+        className="relative h-[360px] sm:h-[360px] lg:h-[70vh] w-full inset-0 bg-cover bg-top"
+        style={{ backgroundImage: `url(${backgroundImage})` }}
+      >
         {/* Overlay */}
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 pb-2 ">
           {/* Left Gradient */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent" />
 
           {/* Content */}
-          <div className="relative flex h-full items-center">
-            <div className="w-full max-w-[1298px] mx-auto px-6 lg:px-16">
-              <div className="max-w-[520px]">
+          <div className="relative flex h-full items-center container-site">
+            <div className="w-full  mx-auto ">
+              <div className="w-3/5  lg:w-1/2">
                 {/* Heading */}
                 {/* <h1 className="font-bebas text-white uppercase text-[42px] leading-[48px] lg:text-[64px] lg:leading-[68px]">
                   {title}
                 </h1> */}
-                <h1 className="font-bebas ... whitespace-pre-line text-white text-[54px] leading-[54px]">{title}</h1>
+                <h1 className="font-bebas ... whitespace-pre-line text-white text-2xl sm:text-5xl lg:text-6xl leading-tight  uppercase ">
+                  {title}
+                </h1>
 
                 {/* Subtitle */}
-                <p className="mt-6 font-roboto text-sm lg:text-[20px] text-white">
+                <p className="mt-6 font-roboto text-white max-w-md text-base sm:text-lg">
                   {subtitle}
                 </p>
 
@@ -68,6 +67,6 @@ export default function Hero({
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

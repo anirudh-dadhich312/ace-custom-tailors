@@ -24,7 +24,7 @@ const CTABanner = ({
   className = "",
 }: CTABannerProps) => {
   return (
-    <Section className={`bg-white ${className}`}>
+    <Section className={`bg-white ${className} py-20 lg:py-24`}>
       <Container>
         {/* <div className="relative mx-auto h-[403px] w-full overflow-visible rounded-[2px] bg-gradient"> */}
         <div className="relative mx-auto w-full  rounded-[2px] bg-gradient lg:h-[403px]">

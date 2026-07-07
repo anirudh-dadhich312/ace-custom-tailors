@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 interface FeatureCardProps {
-  id: string;
+  id: number | string;
   title: string;
   description: string;
   image: string;

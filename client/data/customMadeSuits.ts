@@ -54,6 +54,15 @@ export const whyChooseFeatures = [
     image: "/images/custom-made/Rectangle 2786.png",
   },
 ];
+export const customMadeWhyChooseUs = {
+  backgroundImage: "/images/custom-made/Rectangle 2764.png",
+
+  eyebrow: "WHY CHOOSE US?",
+
+  title: "CRAFTSMANSHIP THAT DEFINES TRUE LUXURY",
+
+  features: whyChooseFeatures,
+};
 export const processSteps = [
   {
     id: 1,

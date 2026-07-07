@@ -22,8 +22,7 @@ const ImageSection = ({
 }: ImageSectionProps) => {
   return (
     <Section className={sectionClassName}>
-      <Container>
-        <div className="mx-auto">
+        <div className="mx-auto  max-w-5xl">
           <Image
             src={image}
             alt={alt}
@@ -33,7 +32,6 @@ const ImageSection = ({
             className={`h-auto w-full object-cover ${imageClassName}`}
           />
         </div>
-      </Container>
     </Section>
   );
 };

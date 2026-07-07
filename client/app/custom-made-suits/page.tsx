@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageShell } from "@/components/layout/page";
+import { PageShell, Section } from "@/components/layout/page";
 import FabricCollection from "@/components/custom-made-suits/FabricCollection";
 import WhyChooseUs from "@/components/common/WhyChooseUs/WhyChooseUs";
 import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
@@ -11,7 +11,10 @@ import ImageSection from "@/components/common/ImageSection";
 import Image from "next/image";
 import Link from "next/link";
 import CTABanner from "@/components/common/CTABanner";
-import { consultationBanner, customMadeWhyChooseUs } from "@/data/customMadeSuits";
+import {
+  consultationBanner,
+  customMadeWhyChooseUs,
+} from "@/data/customMadeSuits";
 import ContentWithImage from "@/components/common/ContentWithImage";
 
 export const metadata: Metadata = {
@@ -33,23 +36,19 @@ export const metadata: Metadata = {
 
 export default function CustomMadeSuitsPage() {
   return (
-    <PageShell>
-      <section
+    <>
+      <Section
         className="relative w-full overflow-hidden"
         aria-label="Custom Made Suits Hero"
       >
         {/* ── Full-bleed background image ───────────────────────────────────── */}
-        <div className="relative w-full" style={{ aspectRatio: "12 / 5.5" }}>
-          <Image
-            src="/images/custom-made/hero/hero-banner.png"
-            alt="Two elegantly dressed men in bespoke white suits – Ace Custom Tailors hero"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-            quality={90}
-          />
-
+        {/* <div className="relative w-full" > */}
+        <div
+          className="relative h-[360px] sm:h-[360px] lg:h-[70vh] w-full inset-0 bg-cover bg-top"
+          style={{
+            backgroundImage: `url("/images/custom-made/hero/hero-banner.png")`,
+          }}
+        >
           {/* ── Centered overlay content ────────────────────────────────────── */}
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="flex flex-col items-center text-center px-4 pt-5">
@@ -57,11 +56,7 @@ export default function CustomMadeSuitsPage() {
               <p
                 className="
                 font-bebas font-normal text-center text-gold-hero
-                leading-[34px] tracking-normal
-                sm:text-sm 
-                md:text-xl
-                lg:text-[80px] lg:leading-[85px]
-              "
+               text-2xl sm:text-5xl lg:text-6xl tracking-normal"
               >
                 EXPERIENCE
               </p>
@@ -70,11 +65,7 @@ export default function CustomMadeSuitsPage() {
               <h1
                 className="
                 font-bebas font-normal text-center text-brand-secondary
-                 tracking-normal
-                sm:text-sm 
-                md:text-xl
-                lg:text-[80px] lg:leading-[85px] 
-              "
+                 tracking-normal text-4xl sm:text-5xl lg:text-6xl"
               >
                 BESPOKE ELEGANCE
               </h1>
@@ -151,51 +142,53 @@ export default function CustomMadeSuitsPage() {
             </div>
           </div>
         </div>
-      </section>
-      {/* <AboutSection /> */}
-      <ContentWithImage
-        image="/images/custom-made/discover-suit.png"
-        imageAlt="Custom Suit"
-        eyebrow="CUSTOM MADE SUITS"
-        title="DISCOVER YOUR PERFECT FIT WITH OUR CUSTOM SUITS"
-        description={[
-          "As one of the best online custom tailors, we source our fabrics from the world's most renowned textile mills, ensuring that every piece is crafted using only the finest wool, cashmere, linen, cotton, silk, and premium blended fabrics. Each material is carefully selected for its superior texture, durability, breathability, and refined appearance, allowing you to enjoy unmatched comfort while maintaining a sophisticated look.",
-          "Our tailoring process is centered around personalization. Every client has unique preferences, body measurements, and style requirements, which is why we never believe in one-size-fits-all clothing. Whether you prefer a classic fit, modern slim fit, or a completely bespoke design, every garment is custom-made to your exact specifications. From lapel styles and button selections to lining colors, stitching details, and personalized monograms, every element can be customized to create a truly one-of-a-kind masterpiece.Quality is at the heart of everything we do. Our skilled artisans pay close attention to every stitch, seam, and finishing detail to ensure each garment meets the highest standards of tailoring excellence.",
-        ]}
-        stats={[
-          {
-            number: "10K+",
-            label: "Happy Customers",
-          },
-          {
-            number: "23K+",
-            label: "Product Delivered",
-          },
-        ]}
-      />
-      <FabricCollection />
-      {/* <WhyChooseUs /> */}
-      <WhyChooseUs {...customMadeWhyChooseUs} />
-      <ProcessTimeline />
-      {/* <ConsultationBanner /> */}
-      <CTABanner
-        title={consultationBanner.title}
-        subtitle={consultationBanner.subtitle}
-        description={consultationBanner.description}
-        buttonText={consultationBanner.buttonText}
-        image={consultationBanner.image}
-      />
-      {/* <Gallery/> */}
-      <ImageSection
-        image="/images/gallery/image 284.png "
-        alt="Ace Custom Tailors Gallery"
-        width={1120}
-        // height={520}
-        priority
-      />
-      <Testimonials />
-      <CTASection />
-      <FaqAccordion />
-    </PageShell>
+      </Section>
+      <PageShell>
+        {/* <AboutSection /> */}
+        <ContentWithImage
+          image="/images/custom-made/discover-suit.png"
+          imageAlt="Custom Suit"
+          eyebrow="CUSTOM MADE SUITS"
+          title="DISCOVER YOUR PERFECT FIT WITH OUR CUSTOM SUITS"
+          description={[
+            "As one of the best online custom tailors, we source our fabrics from the world's most renowned textile mills, ensuring that every piece is crafted using only the finest wool, cashmere, linen, cotton, silk, and premium blended fabrics. Each material is carefully selected for its superior texture, durability, breathability, and refined appearance, allowing you to enjoy unmatched comfort while maintaining a sophisticated look.",
+            "Our tailoring process is centered around personalization. Every client has unique preferences, body measurements, and style requirements, which is why we never believe in one-size-fits-all clothing. Whether you prefer a classic fit, modern slim fit, or a completely bespoke design, every garment is custom-made to your exact specifications. From lapel styles and button selections to lining colors, stitching details, and personalized monograms, every element can be customized to create a truly one-of-a-kind masterpiece.Quality is at the heart of everything we do. Our skilled artisans pay close attention to every stitch, seam, and finishing detail to ensure each garment meets the highest standards of tailoring excellence.",
+          ]}
+          stats={[
+            {
+              number: "10K+",
+              label: "Happy Customers",
+            },
+            {
+              number: "23K+",
+              label: "Product Delivered",
+            },
+          ]}
+        />
+        <FabricCollection />
+        {/* <WhyChooseUs /> */}
+        <WhyChooseUs {...customMadeWhyChooseUs} />
+        <ProcessTimeline />
+        {/* <ConsultationBanner /> */}
+        <CTABanner
+          title={consultationBanner.title}
+          subtitle={consultationBanner.subtitle}
+          description={consultationBanner.description}
+          buttonText={consultationBanner.buttonText}
+          image={consultationBanner.image}
+        />
+        {/* <Gallery/> */}
+        <ImageSection
+          image="/images/gallery/image 284.png "
+          alt="Ace Custom Tailors Gallery"
+          width={1120}
+          // height={520}
+          priority
+        />
+        <Testimonials />
+        <CTASection />
+        <FaqAccordion />
+      </PageShell>
+    </>
   );
 }

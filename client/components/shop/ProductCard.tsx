@@ -1,0 +1,86 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { Heart, Plus } from "lucide-react";
+import { Product } from "@/types/shop";
+
+interface ProductCardProps {
+  product: Product;
+  onQuickAdd?: (product: Product) => void;
+  onToggleFavorite?: (product: Product) => void;
+}
+
+export default function ProductCard({
+  product,
+  onQuickAdd,
+  onToggleFavorite,
+}: ProductCardProps) {
+  const [isFavorite, setIsFavorite] = useState(product.isFavorite ?? false);
+
+  const handleFavorite = () => {
+    setIsFavorite((prev) => !prev);
+    onToggleFavorite?.(product);
+  };
+
+  return (
+    <div className="group overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-shadow hover:shadow-lg">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-100">
+        <Image
+          src={product.image || "/images/no_image.jpg"}
+          alt={product.name}
+          fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+
+        <button
+          type="button"
+          aria-label="Toggle favorite"
+          onClick={handleFavorite}
+          className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow-sm transition-colors hover:bg-white"
+        >
+          <Heart
+            className={`h-4 w-4 ${
+              isFavorite ? "fill-[#7C6B29] text-[#7C6B29]" : "text-neutral-600"
+            }`}
+          />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Quick add"
+          onClick={() => onQuickAdd?.(product)}
+          className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#7C6B29] text-white shadow-sm transition-transform hover:scale-105"
+        >
+          <Plus className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div className="p-4">
+        <p className="text-xs font-medium uppercase tracking-wide text-neutral-400">
+          {product.category}
+        </p>
+        <h3 className="mt-1 text-sm font-semibold text-neutral-900">
+          {product.name}
+        </h3>
+
+        <div className="mt-2 flex items-center gap-2">
+          <span className="text-sm text-red-400 line-through">
+            ${product.originalPrice.toFixed(2)}
+          </span>
+          <span className="text-sm font-semibold text-neutral-900">
+            ${product.salePrice.toFixed(2)}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          className="mt-4 w-full rounded-lg bg-[#7C6B29] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#665824]"
+        >
+          View Details
+        </button>
+      </div>
+    </div>
+  );
+}

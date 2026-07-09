@@ -85,7 +85,29 @@ export const PRODUCTS: Product[] = [
         { type: "slim", label: "Slim Fit" },
         { type: "modern", label: "Modern Fit" },
       ],
-      sections: [],
+      sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   
     {
@@ -111,7 +133,29 @@ export const PRODUCTS: Product[] = [
         { type: "slim", label: "Slim Fit" },
         { type: "classic", label: "Classic Fit" },
       ],
-      sections: [],
+      sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   
     {
@@ -136,7 +180,29 @@ export const PRODUCTS: Product[] = [
       fits: [
         { type: "modern", label: "Modern Fit" },
       ],
-      sections: [],
+       sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   
     {
@@ -159,7 +225,29 @@ export const PRODUCTS: Product[] = [
       ],
       sizes: ["38","40","42","44","46","48","50","52"].map(label=>({label,available:true})),
       fits: [{ type: "modern", label: "Modern Fit" }],
-      sections: [],
+       sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   
     {
@@ -182,7 +270,29 @@ export const PRODUCTS: Product[] = [
       ],
       sizes: ["38","40","42","44","46","48","50","52"].map(label=>({label,available:true})),
       fits: [{ type: "classic", label: "Classic Fit" }],
-      sections: [],
+       sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   
     {
@@ -205,7 +315,29 @@ export const PRODUCTS: Product[] = [
       ],
       sizes: ["38","40","42","44","46","48","50","52"].map(label=>({label,available:true})),
       fits: [{ type: "slim", label: "Slim Fit" }],
-      sections: [],
+       sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   
     {
@@ -228,7 +360,29 @@ export const PRODUCTS: Product[] = [
       ],
       sizes: ["38","40","42","44","46","48","50","52"].map(label=>({label,available:true})),
       fits: [{ type: "modern", label: "Modern Fit" }],
-      sections: [],
+       sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   
     {
@@ -251,7 +405,29 @@ export const PRODUCTS: Product[] = [
       ],
       sizes: ["38","40","42","44","46","48","50","52"].map(label=>({label,available:true})),
       fits: [{ type: "slim", label: "Slim Fit" }],
-      sections: [],
+       sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   
     {
@@ -274,7 +450,29 @@ export const PRODUCTS: Product[] = [
       ],
       sizes: ["38","40","42","44","46","48","50","52"].map(label=>({label,available:true})),
       fits: [{ type: "classic", label: "Classic Fit" }],
-      sections: [],
+       sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   
     {
@@ -297,7 +495,29 @@ export const PRODUCTS: Product[] = [
       ],
       sizes: ["38","40","42","44","46","48","50","52"].map(label=>({label,available:true})),
       fits: [{ type: "modern", label: "Modern Fit" }],
-      sections: [],
+       sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   
     {
@@ -320,7 +540,29 @@ export const PRODUCTS: Product[] = [
       ],
       sizes: ["38","40","42","44","46","48","50","52"].map(label=>({label,available:true})),
       fits: [{ type: "modern", label: "Modern Fit" }],
-      sections: [],
+       sections: [
+        {
+          id: "description",
+          title: "Description",
+          content:
+            "Crafted with premium Italian wool, featuring a modern two-button closure and notch lapel.",
+        },
+        {
+          id: "fabric",
+          title: "Fabric",
+          content: "Italian Wool Blend with breathable four-season construction.",
+        },
+        {
+          id: "instruction",
+          title: "Instruction",
+          content: "Dry clean only. Store on a broad wooden hanger.",
+        },
+        {
+          id: "shipping",
+          title: "Shipping",
+          content: "Ships within 7–10 business days worldwide.",
+        },
+      ],
     },
   ];
 export const RELATED: RelatedProduct[] = [

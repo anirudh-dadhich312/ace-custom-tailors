@@ -42,7 +42,7 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
         {product.name}
       </h1>
 
-      <div className="mt-2 flex items-center gap-3 text-sm">
+      <div className="mt-2 flex items-center gap-3 text-lg">
         <span className="text-amber-500" aria-hidden="true">
           {"★".repeat(Math.round(product.rating))}
           {"☆".repeat(5 - Math.round(product.rating))}
@@ -117,7 +117,7 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
       {/* Size */}
       <fieldset className="mt-6">
         <div className="flex items-center justify-between">
-          <legend className="text-sm font-semibold uppercase tracking-wide text-neutral-900">
+          <legend className="text-lg font-semibold uppercase tracking-wide text-neutral-900">
             Size
           </legend>
           <a
@@ -153,7 +153,7 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
 
       {/* Fit */}
       <fieldset className="mt-6">
-        <legend className="text-sm font-semibold uppercase tracking-wide text-neutral-900">
+        <legend className="text-lg font-semibold uppercase tracking-wide text-neutral-900">
           Fit
         </legend>
         <div className="mt-3 grid grid-cols-3 gap-2">

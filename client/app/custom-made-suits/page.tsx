@@ -42,7 +42,6 @@ export default function CustomMadeSuitsPage() {
         aria-label="Custom Made Suits Hero"
       >
         {/* ── Full-bleed background image ───────────────────────────────────── */}
-        {/* <div className="relative w-full" > */}
         <div
           className="relative h-[360px] sm:h-[360px] lg:h-[70vh] w-full inset-0 bg-cover bg-top"
           style={{

@@ -126,7 +126,7 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/book-appointment"
+                href="/sign-in"
                 className="ml-1 hidden rounded-btn bg-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gold-dark md:inline-flex"
               >
                 Sign In 

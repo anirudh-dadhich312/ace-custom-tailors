@@ -1,11 +1,13 @@
-"use client"
+"use client";
+import FaqAccordion from "@/components/common/FaqAccordion";
 import { Section } from "@/components/layout/page";
 import Pagination from "@/components/shop/Pagination";
+import ProductCard from "@/components/shop/ProductCard";
 import ProductFilters from "@/components/shop/ProductFilters";
-import ProductGrid from "@/components/shop/ProductGrid";
 import SearchBar from "@/components/shop/SearchBar";
 import { products as allProducts } from "@/data/shop";
 import { FilterState, Product } from "@/types/shop";
+import { SlidersHorizontal, X } from "lucide-react";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 
@@ -16,6 +18,8 @@ const PAGE_SIZE = 12;
 const ShopPage = () => {
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  // const [openFilters, setOpenFilters] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [filters, setFilters] = useState<FilterState>({
     category: "all",
     priceMin: MIN_PRICE,
@@ -136,29 +140,97 @@ const ShopPage = () => {
       <section className="mx-auto container-site px-4 py-12 sm:px-6 lg:px-8">
         <SearchBar value={search} onChange={setSearch} />
 
-        <div className="mt-10 flex flex-col gap-8 lg:flex-row">
-          <ProductFilters
-            filters={filters}
-            onChange={handleFilterChange}
-            minPrice={MIN_PRICE}
-            maxPrice={MAX_PRICE}
-          />
+        <div className="mt-10">
+          {/* Mobile Filter Button */}
+          <div className="mb-6 flex items-center justify-between lg:hidden">
+            <button
+              onClick={() => setIsFilterOpen(true)}
+              className="flex items-center gap-2 rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium"
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+              Filters
+            </button>
 
-          <div className="flex-1">
-            <ProductGrid
-              products={paginatedProducts}
-              onQuickAdd={handleQuickAdd}
-              onToggleFavorite={handleToggleFavorite}
-            />
+            <span className="text-sm text-neutral-500">
+              {paginatedProducts.length} Products
+            </span>
+          </div>
 
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={setCurrentPage}
-            />
+          {/* Mobile Drawer */}
+          {isFilterOpen && (
+            <>
+              {/* Overlay */}
+              <div
+                className="fixed inset-0 z-40 bg-black/40"
+                onClick={() => setIsFilterOpen(false)}
+              />
+
+              {/* Drawer */}
+              <div className="fixed left-0 top-0 z-50 h-full w-[90%] max-w-sm overflow-y-auto bg-white shadow-xl">
+                <div className="sticky top-0 flex items-center justify-between border-b bg-white p-4">
+                  <h2 className="text-lg font-semibold">Filters</h2>
+
+                  <button onClick={() => setIsFilterOpen(false)}>
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+
+                <div className="p-5">
+                  <ProductFilters
+                    filters={filters}
+                    onChange={handleFilterChange}
+                    minPrice={MIN_PRICE}
+                    maxPrice={MAX_PRICE}
+                  />
+                </div>
+
+                <div className="sticky bottom-0 border-t bg-white p-4">
+                  <button
+                    onClick={() => setIsFilterOpen(false)}
+                    className="w-full rounded-lg bg-[#7C6B29] py-3 font-medium text-white"
+                  >
+                    Apply Filters
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Desktop Layout */}
+          <div className="flex flex-col gap-8 lg:flex-row">
+            {/* Desktop Sidebar */}
+            <aside className="hidden w-[300px] shrink-0 lg:block">
+              <ProductFilters
+                filters={filters}
+                onChange={handleFilterChange}
+                minPrice={MIN_PRICE}
+                maxPrice={MAX_PRICE}
+              />
+            </aside>
+
+            {/* Products */}
+            <div className="flex-1">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {paginatedProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onQuickAdd={handleQuickAdd}
+                    onToggleFavorite={handleToggleFavorite}
+                  />
+                ))}
+              </div>
+
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={setCurrentPage}
+              />
+            </div>
           </div>
         </div>
       </section>
+      <FaqAccordion/>
     </main>
   );
 };

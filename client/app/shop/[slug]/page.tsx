@@ -29,20 +29,24 @@ export async function generateMetadata({
 
 const TRUST_BADGES = [
   {
-    title: "Free Shipping",
+    title: "FREE SHIPPING",
     body: "Free shipping on all US order or order above $200.",
+    icon: "/images/custom-made/icons/Shopicon.svg",
   },
   {
-    title: "30 Days Return",
+    title: "30 DAYS RETURN",
     body: "Simply return it within 30 days for an exchange.",
+    icon: "/images/custom-made/icons/Group 1590.svg",
   },
   {
-    title: "100% Payment Secure",
-    body: "We ensure secure payment with PEV.",
+    title: "100% PAYMENT SECURE",
+    body: "We ensure secure payment with PEV",
+    icon: "/images/custom-made/icons/Group 1596.svg",
   },
   {
-    title: "24/7 Customer Support",
+    title: "24/7 CUSTOMER SUPPORT",
     body: "Always here to answer your questions.",
+    icon: "/images/custom-made/icons/Group 1590.svg",
   },
 ] as const;
 
@@ -75,31 +79,58 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
         </Section>
 
         {/* Trust badges — static, page-specific, not worth extracting */}
-        <Section className="bg-neutral-900 text-white">
-          <Container className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-4">
-            {TRUST_BADGES.map((badge) => (
-              <div key={badge.title} className="text-center">
-                <h3 className="text-sm font-semibold uppercase tracking-wide">
-                  {badge.title}
-                </h3>
-                <p className="mt-2 text-xs text-neutral-400">{badge.body}</p>
+        <Section className="py-10">
+          <Container>
+            <div className="rounded-[4px] bg-[#24211E] px-4 py-8 lg:px-0">
+              <div className="grid grid-cols-2 lg:grid-cols-4">
+                {TRUST_BADGES.map((badge, index) => (
+                  <div
+                    key={badge.title}
+                    className={`relative flex flex-col items-center px-6 text-center lg:px-10 ${
+                      index !== TRUST_BADGES.length - 1
+                        ? "lg:after:absolute lg:after:right-0 lg:after:top-1/2 lg:after:h-[110px] lg:after:-translate-y-1/2 lg:after:border-r lg:after:border-dashed lg:after:border-[#B6A772]"
+                        : ""
+                    }`}
+                  >
+                    <Image
+                      src={badge.icon}
+                      alt={badge.title}
+                      width={42}
+                      height={42}
+                      className="mb-5 h-[42px] w-[42px]"
+                    />
+
+                    <h3 className="font-roboto text-[16px] font-semibold uppercase leading-none text-white">
+                      {badge.title}
+                    </h3>
+
+                    <p className="mt-3 max-w-[180px] font-roboto text-[14px] leading-[22px] text-[#D4D4D4]">
+                      {badge.body}
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </Container>
         </Section>
 
         {/* Accordion detail sections */}
+        {product.sections.length > 0 && (
+
         <Section>
           <Container className="py-14">
-            <ProductAccordion sections={product.sections} />
+            <div className="mx-auto w-full max-w-[939px]">
+              <ProductAccordion sections={product.sections} />
+            </div>
           </Container>
         </Section>
+        )}
 
         {/* Related products — reuses existing ProductCard, no new component */}
         {relatedProducts.length > 0 && (
           <Section>
             <Container className="py-14">
-              <h2 className="mb-6 text-sm font-semibold uppercase tracking-wide text-neutral-500">
+              <h2 className="mb-6 text-lg font-semibold uppercase tracking-wide text-black">
                 You May Also Like
               </h2>
               <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">

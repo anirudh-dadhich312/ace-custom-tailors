@@ -81,7 +81,7 @@ export default function CategoryMosaic() {
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-gold-bright">
             E-Commerce Categories
           </p>
-          <h2 className="mt-1 font-display text-3xl font-bold text-ink sm:text-4xl lg:text-5xl">
+          <h2 className="mt-1 font-babes text-3xl font-bold text-ink sm:text-3xl lg:text-4xl ">
             Explore Our Collections
           </h2>
         </div>
@@ -126,7 +126,7 @@ export default function CategoryMosaic() {
                   </p>
                   
                   {/* Title */}
-                  <h3 className="mt-1 font-display text-lg font-bold leading-tight text-white lg:text-xl">
+                  <h3 className="mt-1 font-babes text-lg font-bold leading-tight text-white lg:text-xl">
                     {tile.title}
                   </h3>
                   

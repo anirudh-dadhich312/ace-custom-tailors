@@ -56,7 +56,7 @@ export default function WhyChooseUs() {
       <div className="container-site relative z-10">
         {/* Top Heading */}
         <div className="mb-12 text-center">
-          <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+          <h2 className="font-bebas text-3xl font-medium text-white sm:text-3xl lg:text-4xl">
             Why Choose Us?
           </h2>
           <div className="mx-auto mt-2 h-1 w-20 rounded-full bg-gold-bright" />
@@ -85,7 +85,7 @@ export default function WhyChooseUs() {
               
               {/* Title and Description - right side */}
               <div className="flex-1">
-                <h3 className="font-display text-base font-bold text-white lg:text-lg mb-3">
+                <h3 className="font-babes text-base font-bold text-white lg:text-lg mb-3">
                   {reason.title}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-white/70 lg:text-sm ">

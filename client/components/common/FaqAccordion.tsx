@@ -63,7 +63,7 @@ export default function FaqAccordion() {
               <p className="text-sm font-medium uppercase tracking-[0.25em] text-gold-bright">
                 FAQ
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl lg:text-3xl">
+              <h2 className="mt-2 font-babes text-3xl font-bold text-ink sm:text-4xl lg:text-3xl">
                 FREQUENTLY ASKED QUESTIONS
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-ink/60">

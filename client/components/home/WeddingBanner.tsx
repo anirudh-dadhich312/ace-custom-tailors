@@ -14,7 +14,7 @@ export default function WeddingBanner() {
         />
         {/* Copy */}
         <div className="px-6 py-12 md:px-12">
-          <h2 className="font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
+          <h2 className="font-babes text-3xl font-bold leading-tight text-ink sm:text-4xl">
             Wedding Season
             <br />
             Starts Here

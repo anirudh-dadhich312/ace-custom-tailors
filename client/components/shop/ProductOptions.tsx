@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Product, ProductSelection } from "@/app/shop/[slug]/types";
+import { useRouter } from "next/navigation";
 // import type { Product, ProductSelection } from "../types";
 
 interface ProductOptionsProps {
@@ -17,6 +18,7 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
     quantity: 1,
   });
   const [isAdding, setIsAdding] = useState(false);
+  const router = useRouter();
 
   const discountPct = product.compareAtPrice
     ? Math.round(
@@ -190,6 +192,7 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
         </button>
         <button
           type="button"
+          onClick={() => router.push("/checkout")}
           className="rounded-md bg-gold hover:bg-[#665824] py-3 text-sm lg:text-xl font-semibold text-white transition"
         >
           Buy Now

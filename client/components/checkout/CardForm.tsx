@@ -1,9 +1,14 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import { CreditCard, User, Calendar, Lock } from "lucide-react";
-
-type CardData = {
+import {
+  calculateTotals,
+  formatCardNumber,
+  formatCvv,
+  formatExpiryDate,
+} from "@/utils/utils";
+export type CardData = {
   cardNumber: string;
   cardHolderName: string;
   expiryDate: string;
@@ -12,41 +17,60 @@ type CardData = {
 };
 
 export default function CardForm() {
-  const { register, handleSubmit } = useForm<CardData>();
-
-  const onSubmit = (data: CardData) => {
-    console.log(data);
-  };
-
+  const {
+    register,
+    formState: { errors },
+    setValue,
+    watch,
+  } = useFormContext<CardData>();
+  const cardNumber = watch("cardNumber");
+  const expiryDate = watch("expiryDate");
+  const cvv = watch("cvv");
   return (
     <section className="w-full">
       <h2 className="mb-4 text-lg font-bold tracking-wide text-[#1A1A1A]">
         CARD DETAILS
       </h2>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-        {/* Card Number */}
-
+      <div className="space-y-6">
         <div>
           <label className="font-medium text-[#2C2C2C]">Card Number</label>
 
           <div className="relative mt-2">
             <input
-              {...register("cardNumber")}
+              {...register("cardNumber", {
+                required: "Card number is required",
+                validate: (value) =>
+                  value.replace(/\s/g, "").length === 16 ||
+                  "Card number must be 16 digits",
+              })}
+              value={cardNumber}
+              onChange={(e) =>
+                setValue("cardNumber", formatCardNumber(e.target.value), {
+                  shouldValidate: true,
+                })
+              }
               placeholder="1234 5678 9012 3456"
-              className="w-full border rounded-md h-12 px-4 pr-10 outline-none focus:border-black"
+              // className={`w-full h-12 rounded-md border px-4 pr-10 ${
+              //   errors.cardNumber ? "border-red-500" : "focus:border-black"
+              // }`}
+               className="w-full rounded-md border border-[#E7E2D5] bg-white px-4 py-3 pr-10 text-sm text-[#1A1A1A] placeholder:text-[#B3AD9C] focus:border-[#B79A5D] focus:outline-none focus:ring-1 focus:ring-[#B79A5D]"
             />
 
+            {errors.cardNumber && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.cardNumber.message}
+              </p>
+            )}
+
             <CreditCard
-              className="absolute right-3 top-3 text-gray-400"
               size={18}
+              className="absolute right-3 top-3 text-gray-400"
             />
           </div>
         </div>
 
-        {/* Card Holder Name + Expiry Date */}
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div>
             <label className="font-medium text-[#2C2C2C]">
               Card Holder Name
@@ -54,14 +78,31 @@ export default function CardForm() {
 
             <div className="relative mt-2">
               <input
-                {...register("cardHolderName")}
+                {...register("cardHolderName", {
+                  required: "Card holder name is required",
+                  minLength: {
+                    value: 3,
+                    message: "Enter a valid name",
+                  },
+                })}
                 placeholder="Name on card"
-                className="w-full border rounded-md h-12 px-4 pr-10 outline-none focus:border-black"
+                // className={`w-full h-12 rounded-md border px-4 pr-10 ${
+                //   errors.cardHolderName
+                //     ? "border-red-500"
+                //     : "focus:border-black"
+                // }`}
+                className="w-full rounded-md border border-[#E7E2D5] bg-white px-4 py-3 text-sm text-[#1A1A1A] placeholder:text-[#B3AD9C] focus:border-[#B79A5D] focus:outline-none focus:ring-1 focus:ring-[#B79A5D]"
               />
 
+              {errors.cardHolderName && (
+                <p className="mt-1 text-sm text-red-500">
+                  {errors.cardHolderName.message}
+                </p>
+              )}
+
               <User
-                className="absolute right-3 top-3 text-gray-400"
                 size={18}
+                className="absolute right-3 top-3 text-gray-400"
               />
             </div>
           </div>
@@ -71,42 +112,91 @@ export default function CardForm() {
 
             <div className="relative mt-2">
               <input
-                {...register("expiryDate")}
+                {...register("expiryDate", {
+                  required: "Expiry date is required",
+                  pattern: {
+                    value: /^(0[1-9]|1[0-2]) \/ \d{2}$/,
+                    message: "Use MM / YY",
+                  },
+                })}
+                value={expiryDate}
+                onChange={(e) =>
+                  setValue("expiryDate", formatExpiryDate(e.target.value), {
+                    shouldValidate: true,
+                  })
+                }
                 placeholder="MM / YY"
-                className="w-full border rounded-md h-12 px-4 pr-10 outline-none focus:border-black"
+                // className={`w-full h-12 rounded-md border px-4 pr-10 ${
+                //   errors.cardHolderName
+                //     ? "border-red-500"
+                //     : "focus:border-black"
+                // }`}
+                className="w-full rounded-md border border-[#E7E2D5] bg-white px-4 py-3 text-sm text-[#1A1A1A] placeholder:text-[#B3AD9C] focus:border-[#B79A5D] focus:outline-none focus:ring-1 focus:ring-[#B79A5D]"
               />
 
+              {errors.expiryDate && (
+                <p className="mt-1 text-sm text-red-500">
+                  {errors.expiryDate.message}
+                </p>
+              )}
+
               <Calendar
-                className="absolute right-3 top-3 text-gray-400"
                 size={18}
+                className="absolute right-3 top-3 text-gray-400"
               />
             </div>
           </div>
         </div>
-
-        {/* CVV */}
 
         <div className="max-w-[240px]">
           <label className="font-medium text-[#2C2C2C]">CVV</label>
 
           <div className="relative mt-2">
             <input
-              {...register("cvv")}
+              {...register("cvv", {
+                required: "CVV is required",
+                minLength: {
+                  value: 3,
+                  message: "Minimum 3 digits",
+                },
+                maxLength: {
+                  value: 4,
+                  message: "Maximum 4 digits",
+                },
+              })}
+              value={cvv}
+              onChange={(e) =>
+                setValue("cvv", formatCvv(e.target.value), {
+                  shouldValidate: true,
+                })
+              }
               placeholder="123"
-              className="w-full border rounded-md h-12 px-4 pr-10 outline-none focus:border-black"
+              // className={`w-full h-12 rounded-md border px-4 pr-10 ${
+              //   errors.cvv
+              //     ? "border-red-500"
+              //     : "focus:border-black"
+              // }`}
+              className="w-full rounded-md border border-[#E7E2D5] bg-white px-4 py-3 pr-10 text-sm text-[#1A1A1A] placeholder:text-[#B3AD9C] focus:border-[#B79A5D] focus:outline-none focus:ring-1 focus:ring-[#B79A5D]"
             />
 
-            <Lock className="absolute right-3 top-3 text-gray-400" size={18} />
+            {errors.cvv && (
+              <p className="mt-1 text-sm text-red-500">{errors.cvv.message}</p>
+            )}
+
+            <Lock size={18} className="absolute right-3 top-3 text-gray-400" />
           </div>
         </div>
 
-        {/* Save Card */}
-
         <label className="flex items-center gap-2 text-sm text-[#2C2C2C]">
-          <input type="checkbox" {...register("saveCard")} />
+          <input 
+          type="checkbox" 
+          {...register("saveCard")} 
+          className="h-4 w-4 rounded border-[#C9C2AE] text-[#B79A5D] focus:ring-[#B79A5D]"
+
+          />
           Save this card for faster checkout
         </label>
-      </form>
+      </div>
     </section>
   );
 }

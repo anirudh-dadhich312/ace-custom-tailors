@@ -1,43 +1,51 @@
 "use client";
 import OrderSummary from "@/components/checkout/OrderSummary";
 import PaymentMethodList from "@/components/checkout/PaymentMethodList";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { ORDER_ITEMS, ORDER_TOTALS } from "./data/orderSummary";
 import CardForm from "@/components/checkout/CardForm";
 import SecurePaymentCard from "@/components/checkout/SecurePaymentCard";
 import CheckoutTrustBadges from "@/components/checkout/CheckoutTrustBadges";
-import Image from "next/image";
-// const {
-//   selectedMethod,
-//   setSelectedMethod,
-// } = useCheckout();
+import { useRouter } from "next/navigation";
+import {calculateTotals} from "@/utils/utils";
+import { FormProvider, useForm } from "react-hook-form";
+
 type CouponStatus = "idle" | "applied" | "invalid";
-const TRUST_BADGES = [
-  {
-    title: "FREE SHIPPING",
-    body: "Free shipping on all US order or order above $200.",
-    icon: "/images/custom-made/icons/Shopicon.svg",
-  },
-  {
-    title: "30 DAYS RETURN",
-    body: "Simply return it within 30 days for an exchange.",
-    icon: "/images/custom-made/icons/Group 1590.svg",
-  },
-  {
-    title: "100% PAYMENT SECURE",
-    body: "We ensure secure payment with PEV",
-    icon: "/images/custom-made/icons/Group 1596.svg",
-  },
-  {
-    title: "24/7 CUSTOMER SUPPORT",
-    body: "Always here to answer your questions.",
-    icon: "/images/custom-made/icons/Group 1590.svg",
-  },
-] as const;
+
+export type CardData = {
+  cardNumber: string;
+  cardHolderName: string;
+  expiryDate: string;
+  cvv: string;
+  saveCard: boolean;
+};
+
 const CheckoutPage = () => {
   const [couponCode, setCouponCode] = useState("");
   const [couponStatus, setCouponStatus] = useState<CouponStatus>("idle");
   const [discount, setDiscount] = useState(89);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const methods = useForm<CardData>({
+    mode: "onChange",
+    defaultValues: {
+      cardNumber: "",
+      cardHolderName: "",
+      expiryDate: "",
+      cvv: "",
+      saveCard: false,
+    },
+  });
+  const router = useRouter();
+  const totals = useMemo(
+    () =>
+      calculateTotals({
+        items: ORDER_ITEMS,
+        discount,
+        shipping: 0,
+        taxRate: 0.08,
+      }),
+    [discount],
+  );
   const applyCoupon = () => {
     if (!couponCode.trim()) return;
 
@@ -49,6 +57,21 @@ const CheckoutPage = () => {
       setCouponStatus("invalid");
     }
   };
+
+  const submitPayment = methods.handleSubmit(async (data) => {
+    console.log("Payment Data:", data);
+  
+    setIsSubmitting(true);
+  
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+  
+      router.push("/shop/order-confirmed");
+    } finally {
+      setIsSubmitting(false);
+    }
+  });
+
   return (
     <div className="min-h-screen bg-white">
       {/* <CheckoutStepper currentStep="payment" /> */}
@@ -73,25 +96,33 @@ const CheckoutPage = () => {
             // selected={selectedMethod}
             // onChange={setSelectedMethod}
             />
-
             {/* {selectedMethod === "card" && ( */}
-            <CardForm
-            // values={cardForm}
-            // onFieldChange={updateCardField}
+            {/* <CardForm 
+            values={cardForm} 
+            onFieldChange={updateCardField}
             />
-            {/* )} */}
+    
             <SecurePaymentCard
               total={ORDER_TOTALS.total}
-              // isSubmitting={isSubmitting}
-              // onPay={submitPayment}
-            />
+              isSubmitting={isSubmitting}
+              onPay={submitPayment}
+            /> */}
+            <FormProvider {...methods}>
+              <CardForm />
+
+              <SecurePaymentCard
+                total={ORDER_TOTALS.total}
+                isSubmitting={isSubmitting}
+                onPay={submitPayment}
+              />
+            </FormProvider>
           </div>
 
           {/* Right column */}
           <div>
             <OrderSummary
               items={ORDER_ITEMS}
-              totals={ORDER_TOTALS}
+              totals={totals}
               couponCode={couponCode}
               onCouponChange={setCouponCode}
               onApplyCoupon={applyCoupon}

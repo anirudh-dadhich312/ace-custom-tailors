@@ -10,11 +10,15 @@
   },
   "dependencies": {
     "@meilisearch/instant-meilisearch": "^0.31.2",
+    "embla-carousel": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
     "instantsearch.js": "^4.103.0",
+    "lucide-react": "^1.23.0",
     "meilisearch": "^0.58.0",
     "next": "14.2.35",
     "react": "^18",
     "react-dom": "^18",
+    "react-hook-form": "^7.81.0",
     "resend": "^6.16.0",
     "twilio": "^6.0.2"
   },

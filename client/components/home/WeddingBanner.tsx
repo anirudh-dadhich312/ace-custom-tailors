@@ -7,14 +7,14 @@ export default function WeddingBanner() {
       <div className="grid items-center gap-0 md:grid-cols-2">
         {/* Image */}
         <div
-          className="h-72 w-full bg-sand bg-cover bg-center md:h-[420px]"
-          style={{ backgroundImage: 'url(/images/home/wedding-banner.png)' }}
+          className="h-85 w-full bg-sand bg-cover bg-center md:h-[550px]"
+          style={{ backgroundImage: 'url(/images/home/wedding-session-banner.png)' }}
           role="img"
           aria-label="Groom in a tailored wedding tuxedo"
         />
         {/* Copy */}
         <div className="px-6 py-12 md:px-12">
-          <h2 className="font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
+          <h2 className="font-babes text-3xl font-bold leading-tight text-ink sm:text-4xl">
             Wedding Season
             <br />
             Starts Here

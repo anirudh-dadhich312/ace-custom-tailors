@@ -12,6 +12,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const a = product.attributes
   const img = a.images?.data?.[0]?.attributes
   const imgUrl = strapiMediaUrl(img?.url)
+  const title =  product.attributes.name
   const onSale =
     typeof a.salePrice === 'number' && a.salePrice > 0 && a.salePrice < a.price
 

@@ -1,0 +1,161 @@
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import type { Metadata } from "next";
+
+import { Container, PageShell, Section } from "@/components/layout/page";
+import ProductGallery from "@/components/shop/ProductGallery";
+import ProductOptions from "@/components/shop/ProductOptions";
+import ProductAccordion from "@/components/shop/ProductAccordion";
+import ProductCard from "@/components/shop/ProductCard";
+import { products } from "@/data/shop";
+import { Product } from "@/types/shop";
+import { getProduct, getRelatedProducts } from "./data";
+import FaqAccordion from "@/components/common/FaqAccordion";
+
+interface ProductPageProps {
+  params: { slug: string };
+}
+
+export async function generateMetadata({
+  params,
+}: ProductPageProps): Promise<Metadata> {
+  const product = await getProduct(params.slug);
+  if (!product) return {};
+  return {
+    title: `${product.name} | Ace Custom Tailors`,
+    description: product.description,
+  };
+}
+
+const TRUST_BADGES = [
+  {
+    title: "FREE SHIPPING",
+    body: "Free shipping on all US order or order above $200.",
+    icon: "/images/custom-made/icons/Shopicon.svg",
+  },
+  {
+    title: "30 DAYS RETURN",
+    body: "Simply return it within 30 days for an exchange.",
+    icon: "/images/custom-made/icons/Group 1590.svg",
+  },
+  {
+    title: "100% PAYMENT SECURE",
+    body: "We ensure secure payment with PEV",
+    icon: "/images/custom-made/icons/Group 1596.svg",
+  },
+  {
+    title: "24/7 CUSTOMER SUPPORT",
+    body: "Always here to answer your questions.",
+    icon: "/images/custom-made/icons/Group 1590.svg",
+  },
+] as const;
+
+export default async function ProductDetailsPage({ params }: ProductPageProps) {
+  const product = await getProduct(params.slug);
+  if (!product) notFound();
+
+  const relatedProducts = await getRelatedProducts(
+    product.category,
+    product.slug,
+  );
+  const handleToggleFavorite = (product: Product) => {
+    console.log("toggled favorite:", product.id);
+  };
+
+  const handleQuickAdd = (product: Product) => {
+    console.log("quick added:", product.id);
+  };
+  return (
+    <>
+      <PageShell>
+        <Section>
+          <Container className="grid gap-10 py-10 lg:grid-cols-2 lg:gap-16">
+            <ProductGallery
+              images={product.images}
+              productName={product.name}
+            />
+            <ProductOptions product={product} />
+          </Container>
+        </Section>
+
+        {/* Trust badges — static, page-specific, not worth extracting */}
+        <Section className="py-10">
+          <Container>
+            <div className="rounded-[4px] bg-[#24211E] px-4 py-8 lg:px-0">
+              <div className="grid grid-cols-2 lg:grid-cols-4">
+                {TRUST_BADGES.map((badge, index) => (
+                  <div
+                    key={badge.title}
+                    className={`relative flex flex-col items-center px-6 text-center lg:px-10 ${
+                      index !== TRUST_BADGES.length - 1
+                        ? "lg:after:absolute lg:after:right-0 lg:after:top-1/2 lg:after:h-[110px] lg:after:-translate-y-1/2 lg:after:border-r lg:after:border-dashed lg:after:border-[#B6A772]"
+                        : ""
+                    }`}
+                  >
+                    <Image
+                      src={badge.icon}
+                      alt={badge.title}
+                      width={42}
+                      height={42}
+                      className="mb-5 h-[42px] w-[42px]"
+                    />
+
+                    <h3 className="font-roboto text-[16px] font-semibold uppercase leading-none text-white">
+                      {badge.title}
+                    </h3>
+
+                    <p className="mt-3 max-w-[180px] font-roboto text-[14px] leading-[22px] text-[#D4D4D4]">
+                      {badge.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </Section>
+
+        {/* Accordion detail sections */}
+        {product.sections.length > 0 && (
+
+        <Section>
+          <Container className="py-14">
+            <div className="mx-auto w-full max-w-[939px]">
+              <ProductAccordion sections={product.sections} />
+            </div>
+          </Container>
+        </Section>
+        )}
+
+        {/* Related products — reuses existing ProductCard, no new component */}
+        {relatedProducts.length > 0 && (
+          <Section>
+            <Container className="py-14">
+              <h2 className="mb-6 text-lg font-semibold uppercase tracking-wide text-black">
+                You May Also Like
+              </h2>
+              <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+                {products.map((product) => (
+                  // <ProductCard
+                  //   key={related.id}
+                  //   title={related.name}
+                  //   category="Formal Suit"
+                  //   price={related.price}
+                  //   imageUrl={related.imageUrl}
+                  //   href={`/products/${related.slug}`}
+                  // />
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    // onQuickAdd={handleQuickAdd}
+                    // onToggleFavorite={handleToggleFavorite}
+                  />
+                ))}
+              </div>
+            </Container>
+          </Section>
+        )}
+      </PageShell>
+      <FaqAccordion />
+    </>
+  );
+}

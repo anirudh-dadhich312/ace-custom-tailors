@@ -1,0 +1,200 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { Product, ProductSelection } from "@/app/shop/[slug]/types";
+// import type { Product, ProductSelection } from "../types";
+
+interface ProductOptionsProps {
+  product: Product;
+}
+
+export default function ProductOptions({ product }: ProductOptionsProps) {
+  const [selection, setSelection] = useState<ProductSelection>({
+    fabricId: product.fabrics[0]?.id ?? "",
+    size: product.sizes.find((s) => s.available)?.label ?? "",
+    fit: product.fits[1]?.type ?? product.fits[0]?.type ?? "modern",
+    quantity: 1,
+  });
+  const [isAdding, setIsAdding] = useState(false);
+
+  const discountPct = product.compareAtPrice
+    ? Math.round(
+        ((product.compareAtPrice - product.price) / product.compareAtPrice) *
+          100,
+      )
+    : null;
+
+  async function handleAddToCart() {
+    setIsAdding(true);
+    try {
+      // Replace with real cart mutation (server action / store call).
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      console.log("Added to cart", { productId: product.id, ...selection });
+    } finally {
+      setIsAdding(false);
+    }
+  }
+
+  return (
+    <div>
+      <h1 className="font-bebas font-medium text-2xl lg:text-5xl text-black">
+        {product.name}
+      </h1>
+
+      <div className="mt-2 flex items-center gap-3 text-lg">
+        <span className="text-amber-500" aria-hidden="true">
+          {"★".repeat(Math.round(product.rating))}
+          {"☆".repeat(5 - Math.round(product.rating))}
+        </span>
+        <span className="text-neutral-500">
+          {product.rating} ({product.reviewCount} Reviews)
+        </span>
+        <a
+          href="#ask"
+          className="text-neutral-500 underline underline-offset-2"
+        >
+          Ask a Question
+        </a>
+      </div>
+
+      <div className="mt-4 flex items-center gap-3">
+        <span className="text-2xl font-semibold text-neutral-900">
+          ${product.price.toFixed(2)}
+        </span>
+        {discountPct !== null && (
+          <span className="rounded-sm bg-[#DDA905E5] px-3 py-1 text-sm font-semibold text-white">
+            You Saved ${(product.compareAtPrice! - product.price).toFixed(0)} (
+            {discountPct}%)
+          </span>
+        )}
+      </div>
+      {product.compareAtPrice && (
+        <p className="text-sm text-neutral-400 line-through">
+          ${product.compareAtPrice.toFixed(2)}
+        </p>
+      )}
+
+      <p className="mt-4 max-w-prose text-sm leading-relaxed text-neutral-600">
+        {product.description}
+      </p>
+
+      {/* Fabric */}
+      <fieldset className="mt-6">
+        <legend className="text-lg font-semibold uppercase tracking-wide text-black">
+          Fabric
+        </legend>
+        <p className="mt-1 text-sm text-neutral-500">{product.fabricLabel}</p>
+        <div className="mt-3 flex gap-2">
+          {product.fabrics.map((fabric) => (
+            <button
+              key={fabric.id}
+              type="button"
+              aria-label={fabric.name}
+              aria-pressed={selection.fabricId === fabric.id}
+              onClick={() =>
+                setSelection((prev) => ({ ...prev, fabricId: fabric.id }))
+              }
+              className={`relative h-20 w-20 overflow-hidden rounded-md border-2 transition
+                ${
+                  selection.fabricId === fabric.id
+                    ? "border-neutral-900"
+                    : "border-transparent hover:border-neutral-300"
+                }`}
+            >
+              <Image
+                src={fabric.swatchUrl}
+                alt={fabric.name}
+                fill
+                sizes="40px"
+                className="object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      {/* Size */}
+      <fieldset className="mt-6">
+        <div className="flex items-center justify-between">
+          <legend className="text-lg font-semibold uppercase tracking-wide text-neutral-900">
+            Size
+          </legend>
+          <a
+            href="#size-guide"
+            className="text-sm underline underline-offset-2"
+          >
+            Size Guide
+          </a>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {product.sizes.map((size) => (
+            <button
+              key={size.label}
+              type="button"
+              disabled={!size.available}
+              aria-pressed={selection.size === size.label}
+              onClick={() =>
+                setSelection((prev) => ({ ...prev, size: size.label }))
+              }
+              className={`h-10 w-12 rounded-md border text-sm font-medium transition
+                ${
+                  selection.size === size.label
+                    ? "border-neutral-900 bg-neutral-900 text-white"
+                    : "border-neutral-300 text-neutral-700 hover:border-neutral-500"
+                }
+                ${!size.available ? "cursor-not-allowed opacity-40" : ""}`}
+            >
+              {size.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      {/* Fit */}
+      <fieldset className="mt-6">
+        <legend className="text-lg font-semibold uppercase tracking-wide text-neutral-900">
+          Fit
+        </legend>
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          {product.fits.map((fit) => (
+            <button
+              key={fit.type}
+              type="button"
+              aria-pressed={selection.fit === fit.type}
+              onClick={() =>
+                setSelection((prev) => ({ ...prev, fit: fit.type }))
+              }
+              className={`rounded-md border px-3 py-2 text-sm font-medium transition
+                ${
+                  selection.fit === fit.type
+                    ? "border-neutral-900 bg-neutral-900 text-white"
+                    : "border-neutral-300 text-neutral-700 hover:border-neutral-500"
+                }`}
+            >
+              {fit.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      {/* Actions */}
+      <div className="mt-8 flex flex-col gap-3">
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          disabled={isAdding}
+          className="rounded-md border border-neutral-300 py-3 text-sm  lg:text-xl font-semibold text-neutral-900 transition hover:border-neutral-500 disabled:opacity-50"
+        >
+          {isAdding ? "Adding..." : "Add to Cart"}
+        </button>
+        <button
+          type="button"
+          className="rounded-md bg-gold hover:bg-[#665824] py-3 text-sm lg:text-xl font-semibold text-white transition"
+        >
+          Buy Now
+        </button>
+      </div>
+    </div>
+  );
+}

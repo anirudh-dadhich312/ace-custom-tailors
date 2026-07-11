@@ -1,0 +1,124 @@
+import type { Metadata } from "next";
+
+import { Container, PageShell, Section } from "@/components/layout/page";
+import WhyChooseUs from "@/components/common/WhyChooseUs/WhyChooseUs";
+import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
+import Gallery from "@/components/common/Gallery/Gallery";
+import Testimonials from "@/components/common/Testimonials/Testimonials";
+import CTASection from "@/components/common/CTASection";
+import FaqAccordion from "@/components/common/FaqAccordion";
+import Hero from "@/components/wedding-suits/Hero";
+import {
+  consultationBanner,
+  weddingHero,
+  weddingWhyChooseUs,
+} from "@/data/weddingSuits";
+import Image from "next/image";
+import { Allison } from "next/font/google";
+import ImageSection from "@/components/common/ImageSection";
+import CTABanner from "@/components/common/CTABanner";
+import ContentWithImage from "@/components/common/ContentWithImage";
+const allison = Allison({
+  subsets: ["latin"],
+  weight: "400",
+});
+export const metadata: Metadata = {
+  title: "Custom Made Suits | Bespoke Elegance",
+  description:
+    "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+  alternates: {
+    canonical: "https://www.acecustomtailors.com/custom-made-suits",
+  },
+  openGraph: {
+    title: "Custom Made Suits | Bespoke Elegance | Ace Custom Tailors",
+    description:
+      "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    url: "https://www.acecustomtailors.com/custom-made-suits",
+    siteName: "Ace Custom Tailors",
+    type: "website",
+  },
+};
+
+export default function WeddingSuits() {
+  return (
+    <>
+      <Hero {...weddingHero} />
+      <PageShell>
+        <ContentWithImage
+          image="/images/wedding/Rectangle 2747.png"
+          imageAlt="Wedding Suit"
+          eyebrow="WEDDING SUITS"
+          title="Elevate Your Wedding Day with a Suit Tailored Just for You"
+          description={[
+            "At Ace Custom Tailors, your wedding suit isn’t just clothing—it’s a statement of who you are. Our custom wedding suits are meticulously handcrafted from the world's most luxurious fabrics, ensuring you walk down the aisle with confidence and style. Recognized among the finest tailors in Lexington and Louisville, Ace Custom Tailors brings unmatched craftsmanship to every wedding. Whether you envision a classic black tuxedo, a modern velvet jacket, or a suit that matches the theme of your wedding, we are dedicated to bringing your vision to life.",
+
+            "With every stitch, we ensure that your suit not only fits perfectly but also enhances the significance of your special day. Because at Ace, we believe that every groom deserves to feel as exceptional as he looks — from your perfectly tailored suit to your custom made shoes, every detail of your wedding look is crafted just for you.",
+          ]}
+          stats={[
+            {
+              number: "10K+",
+              label: "Happy Customers",
+            },
+            {
+              number: "23K+",
+              label: "Product Delivered",
+            },
+          ]}
+        />
+        <WhyChooseUs {...weddingWhyChooseUs} />
+        <ProcessTimeline />
+        {/* promise */}
+        <Section className="bg-white py-20 lg:py-24">
+          <Container>
+            <div className="mx-auto text-center">
+              {/* Heading */}
+
+              <div className="relative mx-auto flex w-fit items-center justify-center overflow-hidden">
+                <h2 className="font-bebas text-3xl  font-normal uppercase text-gold">
+                  OUR PROMISE
+                </h2>
+
+                <Image
+                  src="/images/wedding/promise-heart.png"
+                  alt=""
+                  width={187}
+                  height={72}
+                  className="absolute pointer-events-none select-none left-56 -top-16"
+                />
+              </div>
+
+              {/* Quote */}
+              <p
+                className={`${allison.className} mx-auto mt-10 max-w-[1008px] text-center text-3xl lg:text-4xl text-black`}
+              >
+                “At Ace Custom Tailors, we promise to deliver a wedding suit
+                that not only fits perfectly but also complements your wedding
+                theme and personality, ensuring you look and feel your best on
+                your special day.”
+              </p>
+            </div>
+          </Container>
+        </Section>
+        {/* <ConsultationBanner /> */}
+        <CTABanner
+          title={consultationBanner.title}
+          subtitle={consultationBanner.subtitle}
+          description={consultationBanner.description}
+          buttonText={consultationBanner.buttonText}
+          image={consultationBanner.image}
+        />
+        {/* <Gallery  /> */}
+        <ImageSection
+          image="/images/gallery/Group 1605.png "
+          alt="Ace Custom Tailors Gallery"
+          width={1120}
+          // height={520}
+          priority
+        />
+        <Testimonials />
+        <CTASection />
+        <FaqAccordion />
+      </PageShell>
+    </>
+  );
+}

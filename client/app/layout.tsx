@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Roboto, Inter, Prompt, Playfair_Display } from 'next/font/google'
+import { Roboto, Inter, Prompt, Playfair_Display, Open_Sans, Bebas_Neue } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
@@ -23,6 +23,14 @@ const inter = Inter({
   display: 'swap',
 })
 
+// Open Sans font for navigation
+const openSans = Open_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-open-sans',
+  display: 'swap',
+})
+
 // Promo bar font (Figma: Prompt 400)
 const prompt = Prompt({
   subsets: ['latin'],
@@ -37,6 +45,14 @@ const playfair = Playfair_Display({
   subsets: ['latin'],
   weight: ['600', '700', '800'],
   variable: '--font-display',
+  display: 'swap',
+})
+
+// Bebas Neue – condensed display typeface used for the Custom Made Suits hero.
+const bebasNeue = Bebas_Neue({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-bebas',
   display: 'swap',
 })
 

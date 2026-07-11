@@ -1,0 +1,193 @@
+import type { Metadata } from "next";
+import { PageShell, Section } from "@/components/layout/page";
+import FabricCollection from "@/components/custom-made-suits/FabricCollection";
+import WhyChooseUs from "@/components/common/WhyChooseUs/WhyChooseUs";
+import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
+import Gallery from "@/components/common/Gallery/Gallery";
+import Testimonials from "@/components/common/Testimonials/Testimonials";
+import CTASection from "@/components/common/CTASection";
+import FaqAccordion from "@/components/common/FaqAccordion";
+import ImageSection from "@/components/common/ImageSection";
+import Image from "next/image";
+import Link from "next/link";
+import CTABanner from "@/components/common/CTABanner";
+import {
+  consultationBanner,
+  customMadeWhyChooseUs,
+} from "@/data/customMadeSuits";
+import ContentWithImage from "@/components/common/ContentWithImage";
+
+export const metadata: Metadata = {
+  title: "Custom Made Suits | Bespoke Elegance",
+  description:
+    "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+  alternates: {
+    canonical: "https://www.acecustomtailors.com/custom-made-suits",
+  },
+  openGraph: {
+    title: "Custom Made Suits | Bespoke Elegance | Ace Custom Tailors",
+    description:
+      "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    url: "https://www.acecustomtailors.com/custom-made-suits",
+    siteName: "Ace Custom Tailors",
+    type: "website",
+  },
+};
+
+export default function CustomMadeSuitsPage() {
+  return (
+    <>
+      <Section
+        className="relative w-full overflow-hidden"
+        aria-label="Custom Made Suits Hero"
+      >
+        {/* ── Full-bleed background image ───────────────────────────────────── */}
+        <div
+          className="relative h-[360px] sm:h-[360px] lg:h-[70vh] w-full inset-0 bg-cover bg-top"
+          style={{
+            backgroundImage: `url("/images/custom-made/hero/hero-banner.png")`,
+          }}
+        >
+          {/* ── Centered overlay content ────────────────────────────────────── */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="flex flex-col items-center text-center px-4 pt-5">
+              {/* Eyebrow – "EXPERIENCE" — gold variant #88793A */}
+              <p
+                className="
+                font-bebas font-normal text-center text-gold-hero
+               text-2xl sm:text-5xl lg:text-6xl tracking-normal"
+              >
+                EXPERIENCE
+              </p>
+
+              {/* Primary heading – "BESPOKE ELEGANCE" — #191612 */}
+              <h1
+                className="
+                font-bebas font-normal text-center text-brand-secondary
+                 tracking-normal text-4xl sm:text-5xl lg:text-6xl"
+              >
+                BESPOKE ELEGANCE
+              </h1>
+
+              {/* ── Decorative divider — 190 px rule with centre diamond ─────── */}
+              <div
+                aria-hidden="true"
+                className="mt-1 flex items-center justify-center gap-0"
+                style={{ width: 190 }}
+              >
+                {/* Left arm */}
+                <div
+                  style={{
+                    flex: 1,
+                    height: 0,
+                    borderTop: "3px solid #87783A",
+                  }}
+                />
+                {/* Centre diamond */}
+                <div
+                  style={{
+                    width: 8,
+                    height: 8,
+                    border: "2px solid #87783A",
+                    transform: "rotate(45deg)",
+                    flexShrink: 0,
+                    margin: "0 4px",
+                  }}
+                />
+                {/* Right arm */}
+                <div
+                  style={{
+                    flex: 1,
+                    height: 0,
+                    borderTop: "3px solid #87783A",
+                  }}
+                />
+              </div>
+
+              {/* Sub-heading / descriptor */}
+              <p className="mt-3 md:mt-4 font-roboto text-sm lg:text-[20px] w-3/4">
+                Tailor-Made Suits Crafted from the World&rsquo;s Finest
+                Materials
+              </p>
+
+              {/* CTAs */}
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6 md:mt-8 md:gap-4 pb-4">
+                <Link
+                  id="cta-book-consultation"
+                  href="/book-appointment"
+                  className="
+                  rounded-btn bg-gold px-2 py-1
+                  font-sans text-xs font-semibold text-white
+                  transition-colors hover:bg-gold-dark
+                  sm:px-6 sm:py-3 sm:text-sm
+                "
+                >
+                  Book Consultation
+                </Link>
+
+                <Link
+                  id="cta-explore-collections"
+                  href="/shop"
+                  className="
+                  rounded-btn border border-ink bg-white/60 px-2 py-1 backdrop-blur-sm
+                  font-sans text-xs font-semibold text-ink
+                  transition-colors hover:bg-ink hover:text-white
+                  sm:px-6 sm:py-3 sm:text-sm
+                "
+                >
+                  Explore Collections
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>
+      <PageShell>
+        {/* <AboutSection /> */}
+        <ContentWithImage
+          image="/images/custom-made/discover-suit.png"
+          imageAlt="Custom Suit"
+          eyebrow="CUSTOM MADE SUITS"
+          title="DISCOVER YOUR PERFECT FIT WITH OUR CUSTOM SUITS"
+          description={[
+            "As one of the best online custom tailors, we source our fabrics from the world's most renowned textile mills, ensuring that every piece is crafted using only the finest wool, cashmere, linen, cotton, silk, and premium blended fabrics. Each material is carefully selected for its superior texture, durability, breathability, and refined appearance, allowing you to enjoy unmatched comfort while maintaining a sophisticated look.",
+            "Our tailoring process is centered around personalization. Every client has unique preferences, body measurements, and style requirements, which is why we never believe in one-size-fits-all clothing. Whether you prefer a classic fit, modern slim fit, or a completely bespoke design, every garment is custom-made to your exact specifications. From lapel styles and button selections to lining colors, stitching details, and personalized monograms, every element can be customized to create a truly one-of-a-kind masterpiece.Quality is at the heart of everything we do. Our skilled artisans pay close attention to every stitch, seam, and finishing detail to ensure each garment meets the highest standards of tailoring excellence.",
+          ]}
+          stats={[
+            {
+              number: "10K+",
+              label: "Happy Customers",
+            },
+            {
+              number: "23K+",
+              label: "Product Delivered",
+            },
+          ]}
+        />
+        <FabricCollection />
+        {/* <WhyChooseUs /> */}
+        <WhyChooseUs {...customMadeWhyChooseUs} />
+        <ProcessTimeline />
+        {/* <ConsultationBanner /> */}
+        <CTABanner
+          title={consultationBanner.title}
+          subtitle={consultationBanner.subtitle}
+          description={consultationBanner.description}
+          buttonText={consultationBanner.buttonText}
+          image={consultationBanner.image}
+        />
+        {/* <Gallery/> */}
+        <ImageSection
+          image="/images/gallery/image 284.png "
+          alt="Ace Custom Tailors Gallery"
+          width={1120}
+          // height={520}
+          priority
+        />
+        <Testimonials />
+        <CTASection />
+        <FaqAccordion />
+      </PageShell>
+    </>
+  );
+}

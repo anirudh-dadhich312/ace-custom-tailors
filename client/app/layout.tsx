@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Roboto, Inter, Prompt, Playfair_Display, Open_Sans, Bebas_Neue } from 'next/font/google'
+import { Roboto, Inter, Prompt, Playfair_Display, Open_Sans, Bebas_Neue, Bellefair } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
@@ -12,8 +12,14 @@ const roboto = Roboto({
   subsets: ['latin'],
   weight: ['400', '500', '700'],
   variable: '--font-roboto',
-  display: 'swap',
 })
+
+
+const bellefair = Bellefair({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bellefair",
+});
 
 // Navigation font (Figma: Inter 500)
 const inter = Inter({
@@ -74,7 +80,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${roboto.variable} ${inter.variable} ${prompt.variable} ${playfair.variable} font-sans text-ink antialiased`}
+        className={`${roboto.variable} ${inter.variable} ${prompt.variable} ${playfair.variable} ${bellefair.variable} font-sans text-ink antialiased`}
       >
         <PromoBanner />
         <Header />

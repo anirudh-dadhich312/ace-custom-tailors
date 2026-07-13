@@ -26,11 +26,11 @@ interface ContentWithImageProps {
 function StatCard({ number, label }: Stat) {
   return (
     <div className="flex flex-col">
-      <span className="font-bebas text-[48px] leading-none text-gold font-bold">
+      <span className="font-bebas text-[32px] sm:text-[40px] md:text-[48px] leading-none text-gold font-bold">
         {number}
       </span>
 
-      <span className="mt-2 font-roboto text-sm font-semibold uppercase text-[#7D702B]">
+      <span className="mt-1 sm:mt-2 font-roboto text-xs sm:text-sm font-semibold uppercase text-[#7D702B]">
         {label}
       </span>
     </div>

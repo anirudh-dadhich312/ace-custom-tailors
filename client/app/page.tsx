@@ -37,10 +37,7 @@ const categories = [
     src: "/images/categories/home (4).png",
     label: "Alteration",
   },
-  {
-    src: "/images/categories/home (4).png",
-    label: "Alteration",
-  },
+ { src: "/images/categories/home (1).png ", label: "Made to Measure" },
 
 ];
 export default function Home() {

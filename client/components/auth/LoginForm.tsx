@@ -70,7 +70,7 @@ export default function LoginForm() {
             New to Ace Custom?
 
             <Link
-              href="/signup"
+              href="/sign-up"
               className="ml-2 text-[#867739] font-semibold"
             >
               CREATE ACCOUNT

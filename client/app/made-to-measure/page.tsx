@@ -35,15 +35,12 @@ const categories = [
     src: "/images/categories/measure (2).png",
     label: "Dresses",
   },
-  { src: "/images/categories/measure (3).png", label: "Wedding Suits" },
-  {
-    src: "/images/categories/measure (4).png",
-    label: "Shirts",
-  },
+  { src: "/images/categories/measure (3).png", label: "Shirts" },
   {
     src: "/images/categories/measure (4).png",
     label: "Pants",
   },
+ { src: "/images/categories/measure (1).png ", label: "Suits" },
 
 ];
 export default function MadeToMeasure() {

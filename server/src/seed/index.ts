@@ -17,7 +17,18 @@ import { uploadImage, assetPath } from './upload'
 // Seeds sample content on boot IF the catalog is empty. Idempotent: once
 // products exist, it does nothing. Runs inside Strapi so no API permissions
 // are required.
+//
+// Production gate: seeding only runs when SEED_ENABLED is truthy. Locally it
+// defaults ON (SEED_ENABLED unset => seed). In production, set SEED_ENABLED=false
+// after the first deploy so redeploys never touch content.
 export async function seed(strapi: any) {
+  const flag = process.env.SEED_ENABLED
+  const seedingEnabled = flag === undefined || flag === 'true' || flag === '1'
+  if (!seedingEnabled) {
+    strapi.log.info('[seed] SEED_ENABLED is false — skipping seed')
+    return
+  }
+
   const existing = await strapi.entityService.count('api::product.product')
   if (existing > 0) {
     await seedSingletons(strapi) // ensure page singletons exist even on re-run

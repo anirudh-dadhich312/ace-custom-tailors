@@ -68,7 +68,7 @@ const Testimonials = () => {
                 alt="Previous"
                 width={12}
                 height={20}
-                className="h-5 w-auto rotate-180"
+                className="h-4 w-5 rotate-180"
               />
             </button>
 
@@ -104,9 +104,9 @@ const Testimonials = () => {
               <Image
                 src="/images/custom-made/icons/Vector.svg"
                 alt="Next"
-                width={12}
+                width={5}
                 height={20}
-                className="h-5 w-auto"
+                className="h-4 w-4"
               />
             </button>
           </div>

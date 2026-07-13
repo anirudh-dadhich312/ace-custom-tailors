@@ -18,6 +18,7 @@ import { Allison } from "next/font/google";
 import ImageSection from "@/components/common/ImageSection";
 import CTABanner from "@/components/common/CTABanner";
 import ContentWithImage from "@/components/common/ContentWithImage";
+import ShopByCategory from "@/components/common/ShopByCateg";
 const allison = Allison({
   subsets: ["latin"],
   weight: "400",
@@ -38,7 +39,21 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
+const categories = [
+  { src: "/images/categories/Rectangle 2747.png", label: "Formal weddings" },
+  {
+    src: "/images/categories/Rectangle 2752.png",
+    label: "Destination wedding",
+  },
+  { src: "/images/categories/Rectangle 2754.png", label: "Informal wedding" },
+  {
+    src: "/images/categories/Rectangle 2756.png",
+    label: "Traditional wedding",
+  },
+  // NOTE: this reuses "Rectangle 2747.png" from above (as given in the
+  // asset list) — swap in a distinct 5th image/label when you have one.
+  { src: "/images/categories/Rectangle 2747.png", label: "Formal weddings" },
+];
 export default function WeddingSuits() {
   return (
     <>
@@ -65,6 +80,7 @@ export default function WeddingSuits() {
             },
           ]}
         />
+        <ShopByCategory title="Shop by Category" categories={categories} />
         <WhyChooseUs {...weddingWhyChooseUs} />
         <ProcessTimeline />
         {/* promise */}

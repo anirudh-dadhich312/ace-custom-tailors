@@ -7,7 +7,7 @@ import CardForm from "@/components/checkout/CardForm";
 import SecurePaymentCard from "@/components/checkout/SecurePaymentCard";
 import CheckoutTrustBadges from "@/components/checkout/CheckoutTrustBadges";
 import { useRouter } from "next/navigation";
-import {calculateTotals} from "@/utils/utils";
+import { calculateTotals } from "@/utils/utils";
 import { FormProvider, useForm } from "react-hook-form";
 
 type CouponStatus = "idle" | "applied" | "invalid";
@@ -60,12 +60,12 @@ const CheckoutPage = () => {
 
   const submitPayment = methods.handleSubmit(async (data) => {
     console.log("Payment Data:", data);
-  
+
     setIsSubmitting(true);
-  
+
     try {
       await new Promise((resolve) => setTimeout(resolve, 1200));
-  
+
       router.push("/shop/order-confirmed");
     } finally {
       setIsSubmitting(false);

@@ -1,3 +1,4 @@
+
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
@@ -30,6 +31,9 @@ const config: Config = {
         display: ['var(--font-display)', 'Georgia', 'serif'],
         prompt: ['var(--font-prompt)', 'system-ui', 'sans-serif'],
         bebas: ['var(--font-bebas)', 'Impact', 'sans-serif'],
+          bellefair: ["Bellefair", "serif"],
+          roboto: ["var(--font-roboto)", "sans-serif"],
+
       },
       
       borderRadius: {

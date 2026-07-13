@@ -16,6 +16,7 @@ import {
   customMadeWhyChooseUs,
 } from "@/data/customMadeSuits";
 import ContentWithImage from "@/components/common/ContentWithImage";
+import GalleryGrid from "@/components/common/GalleryGrid";
 
 export const metadata: Metadata = {
   title: "Custom Made Suits | Bespoke Elegance",
@@ -33,6 +34,36 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export const galleryImages = {
+  title: "/images/gallery/imagesm.png",
+  images: [
+    {
+      src: "/images/gallery/Rectangle 2905.png",
+      alt: "Gallery Image 1",
+    },
+    {
+      src: "/images/gallery/Rectangle 2906.png",
+      alt: "Gallery Image 3",
+    },
+    {
+      src: "/images/gallery/Rectangle 2909.png",
+      alt: "Gallery Image 2",
+    },
+    {
+      src: "/images/gallery/Rectangle 2907.png",
+      alt: "Gallery Image 4",
+    },
+    {
+      src: "/images/gallery/Rectangle 2908.png",
+      alt: "Gallery Image 5",
+    },
+    {
+      src: "/images/gallery/Rectangle 2910.png",
+      alt: "Gallery Image 6",
+    },
+  ],
+} as const;
 
 export default function CustomMadeSuitsPage() {
   return (
@@ -176,7 +207,7 @@ export default function CustomMadeSuitsPage() {
           buttonText={consultationBanner.buttonText}
           image={consultationBanner.image}
         />
-        {/* <Gallery/> */}
+        {/* <Gallery title={galleryImages.title} images={galleryImages.images} /> */}
         <ImageSection
           image="/images/gallery/image 284.png "
           alt="Ace Custom Tailors Gallery"
@@ -184,6 +215,7 @@ export default function CustomMadeSuitsPage() {
           // height={520}
           priority
         />
+        
         <Testimonials />
         <CTASection />
         <FaqAccordion />

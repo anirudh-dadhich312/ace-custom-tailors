@@ -1,36 +1,55 @@
-import type { Metadata } from 'next'
-import HeroSlider from '@/components/home/HeroSlider'
-import ServicesGrid from '@/components/home/ServicesGrid'
-import WeddingBanner from '@/components/home/WeddingBanner'
-import HowItWorks from '@/components/home/HowItWorks'
-import WhyChooseUs from '@/components/home/WhyChooseUs'
-import CategoryMosaic from '@/components/home/CategoryMosaic'
-import FeaturedProducts from '@/components/home/FeaturedProducts'
-import Testimonials from '@/components/common/Testimonials/Testimonials'
-import FaqAccordion from '@/components/common/FaqAccordion'
-import TrustBadges from '@/components/home/TrustBadges'
-import SchemaMarkup from '@/components/seo/SchemaMarkup'
+import type { Metadata } from "next";
+import HeroSlider from "@/components/home/HeroSlider";
+import ServicesGrid from "@/components/home/ServicesGrid";
+import WeddingBanner from "@/components/home/WeddingBanner";
+import HowItWorks from "@/components/home/HowItWorks";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
+import CategoryMosaic from "@/components/home/CategoryMosaic";
+import FeaturedProducts from "@/components/home/FeaturedProducts";
+import Testimonials from "@/components/common/Testimonials/Testimonials";
+import FaqAccordion from "@/components/common/FaqAccordion";
+import TrustBadges from "@/components/home/TrustBadges";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import ShopByCategory from "@/components/common/ShopByCateg";
 
 export const metadata: Metadata = {
-  title: 'Custom Ace Tailor Services for Perfect Fit | Ace Custom Tailors',
+  title: "Custom Ace Tailor Services for Perfect Fit | Ace Custom Tailors",
   description:
-    'Expert tailoring for suits, shirts, and pants with perfect fits. Custom services designed to match your measurements and style with precision and care.',
-  alternates: { canonical: 'https://www.acecustomtailors.com/' },
+    "Expert tailoring for suits, shirts, and pants with perfect fits. Custom services designed to match your measurements and style with precision and care.",
+  alternates: { canonical: "https://www.acecustomtailors.com/" },
   openGraph: {
-    title: 'Custom Ace Tailor Services for Perfect Fit | Ace Custom Tailors',
+    title: "Custom Ace Tailor Services for Perfect Fit | Ace Custom Tailors",
     description:
-      'Expert tailoring for suits, shirts, and pants with perfect fits. Custom services designed to match your measurements and style with precision and care.',
-    url: 'https://www.acecustomtailors.com/',
-    siteName: 'Ace Custom Tailors',
-    type: 'website',
+      "Expert tailoring for suits, shirts, and pants with perfect fits. Custom services designed to match your measurements and style with precision and care.",
+    url: "https://www.acecustomtailors.com/",
+    siteName: "Ace Custom Tailors",
+    type: "website",
   },
-}
+};
+const categories = [
+  { src: "/images/categories/home (1).png ", label: "Made to Measure" },
+  {
+    src: "/images/categories/home (2).png",
+    label: "Custom Made Suits",
+  },
+  { src: "/images/categories/home (3).png", label: "Wedding Suits" },
+  {
+    src: "/images/categories/home (4).png",
+    label: "Alteration",
+  },
+  {
+    src: "/images/categories/home (4).png",
+    label: "Alteration",
+  },
 
+];
 export default function Home() {
   return (
     <>
       <HeroSlider />
-      <ServicesGrid />
+      {/* <ServicesGrid /> */}
+      <ShopByCategory title="Shop by Category" categories={categories} />
+
       <WeddingBanner />
       <HowItWorks />
       <WhyChooseUs />
@@ -41,5 +60,5 @@ export default function Home() {
       {/* <TrustBadges /> */}
       <SchemaMarkup type="localBusiness" />
     </>
-  )
+  );
 }

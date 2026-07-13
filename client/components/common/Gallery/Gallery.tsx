@@ -1,95 +1,100 @@
-// import Image from "next/image";
-// import { Container, Section } from "@/components/layout/page";
+import Image from "next/image";
+import { Container, Section } from "@/components/layout/page";
 // import GalleryItem from "./GalleryItem";
-// import { galleryImages } from "@/data/customMadeSuits";
 
-import ImageSection from "../ImageSection";
+interface GalleryImage {
+  src: string;
+  alt: string;
+}
 
-// const Gallery = () => {
-//   return (
-//     <Section className="bg-white ">
-//       <Container>
-
-//         <div className="mx-auto">
-
-//           <div
-//             className="
-//               mx-auto
-//               grid
-//               h-[520px]
-//               max-w-[1120px]
-//               grid-cols-[150px_232px_232px_90px_232px]
-//               grid-rows-[165px_65px_165px]
-//               gap-[14px]
-//             "
-//           >
-//             {/* Left Image */}
-//             <GalleryItem
-//               {...galleryImages[0]}
-//               className="col-[1] row-[2/4]"
-//             />
-
-//             {/* Large Top */}
-//             <GalleryItem
-//               {...galleryImages[1]}
-//               className="col-[2/4] row-[1/3]"
-//             />
-
-//             {/* Small Right */}
-//             <GalleryItem
-//               {...galleryImages[2]}
-//               className="col-[4] row-[2]"
-//             />
-
-//             {/* Small Bottom */}
-//             <GalleryItem
-//               {...galleryImages[3]}
-//               className="col-[2] row-[3]"
-//             />
-
-//             {/* Large Bottom */}
-//             <GalleryItem
-//               {...galleryImages[4]}
-//               className="col-[3/5] row-[3]"
-//             />
-
-//             {/* Right Image */}
-//             <GalleryItem
-//               {...galleryImages[5]}
-//               className="col-[5] row-[2/4]"
-//             />
-
-//             {/* Logo */}
-//             <div className="col-[4/6] row-[1] flex items-center justify-center">
-//               <Image
-//                 src="/images/custom-made/gallery/smiley-shelf.png"
-//                 alt="Our Smiley Shelf"
-//                 width={220}
-//                 height={120}
-//                 className="object-contain"
-//               />
-//             </div>
-
-//           </div>
-
-//         </div>
-
-//       </Container>
-//     </Section>
-//   );
-// };
-
-// export default Gallery;
-
-const Gallery = () => {
+interface GalleryProps {
+  title: string;
+  images: GalleryImage[] | any;
+}
+interface GalleryItemProps {
+  src: string;
+  alt: string;
+  className?: string;
+}
+function GalleryItem({ src, alt, className = "" }: GalleryItemProps) {
   return (
-    <ImageSection
-      image="/images/gallery/image 284.png "
-      alt="Ace Custom Tailors Gallery"
-      width={1120}
-      // height={520}
-      priority
-    />
+    <div className={`relative overflow-hidden ${className}`}>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        className="object-cover object-top transition duration-300 hover:scale-105 "
+      />
+    </div>
+  );
+}
+
+const Gallery = ({ title, images }: GalleryProps) => {
+  return (
+    <Section className="bg-white py-20 lg:py-24 hidden lg:block">
+      <Container>
+        {/* <div
+          className="
+            mx-auto
+            grid
+           
+            max-w-[1096px]
+            grid-cols-[200px_200px_232px_140px_232px]
+            grid-rows-[200px_90px_200px]
+            gap-[14px]
+          "
+        >
+          <GalleryItem {...images[0]} className="col-[1] row-[2/4] h-56" />
+
+          <GalleryItem {...images[1]} className="col-[2/4] row-[1/3]" />
+
+          <GalleryItem {...images[2]} className="col-[4] row-[2]" />
+
+          <GalleryItem {...images[3]} className="col-[2] row-[3] h-36" />
+
+          <GalleryItem {...images[4]} className="col-[3/5] row-[3/4] h-56" />
+
+          <GalleryItem {...images[5]} className="col-[5] row-[2/4] h-56" />
+
+          <div className="col-[4/6] row-[1] flex items-center justify-center">
+            <Image
+              src={title}
+              alt="Our Smiley Shelf"
+              width={300}
+              height={120}
+              className="object-cover"
+            />
+          </div>
+        </div> */}
+        <div
+          className="
+    mx-auto
+    w-full
+    justify-center
+    grid
+    grid-cols-[190px_120px_170px_122px_225px]
+    grid-rows-[80px_120px_210px]
+    gap-[12px]
+  "
+        >
+          <GalleryItem {...images[0]} className="col-[1] row-[2/4] h-[190px]" />
+          <GalleryItem {...images[1]} className="col-[2/4] row-[1/3]" />
+          <GalleryItem {...images[2]} className="col-[4] row-[2]" />
+          <GalleryItem {...images[3]} className="col-[2] row-[3] h-[120px]" />
+          <GalleryItem {...images[4]} className="col-[3/5] row-[3]" />
+          <GalleryItem {...images[5]} className="col-[5] row-[2/4] h-[228px]" />
+          <div className="col-[4/6] row-[1] flex items-center justify-center">
+            <Image
+              src={title}
+              alt="Our Smiley Shelf"
+              width={300}
+              height={120}
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </Container>
+    </Section>
   );
 };
 

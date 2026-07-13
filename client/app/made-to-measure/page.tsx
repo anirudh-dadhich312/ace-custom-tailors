@@ -11,6 +11,7 @@ import Hero from "@/components/wedding-suits/Hero";
 import ImageSection from "@/components/common/ImageSection";
 import { measureHero, measureWhyChooseUs } from "@/data/madeToMeasure";
 import ContentWithImage from "@/components/common/ContentWithImage";
+import ShopByCategory from "@/components/common/ShopByCateg";
 
 export const metadata: Metadata = {
   title: "Custom Made Suits | Bespoke Elegance",
@@ -28,7 +29,23 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+const categories = [
+  { src: "/images/categories/measure (1).png ", label: "Suits" },
+  {
+    src: "/images/categories/measure (2).png",
+    label: "Dresses",
+  },
+  { src: "/images/categories/measure (3).png", label: "Wedding Suits" },
+  {
+    src: "/images/categories/measure (4).png",
+    label: "Shirts",
+  },
+  {
+    src: "/images/categories/measure (4).png",
+    label: "Pants",
+  },
 
+];
 export default function MadeToMeasure() {
   return (
     <>
@@ -55,6 +72,8 @@ export default function MadeToMeasure() {
             },
           ]}
         />
+        <ShopByCategory title="Shop by Category" categories={categories} />
+
         <WhyChooseUs {...measureWhyChooseUs} />
         <ProcessTimeline />
       </PageShell>

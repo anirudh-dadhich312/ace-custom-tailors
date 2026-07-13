@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Container, Section } from "@/components/layout/page";
+import { Section } from "@/components/layout/page";
 
 interface ImageSectionProps {
   image: string;

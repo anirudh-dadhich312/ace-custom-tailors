@@ -23,7 +23,7 @@ export const whyChooseUs = {
   eyebrow: "ALTERATIONS",
   heading: "WHY CHOOSE ACE FOR YOUR ALTERATIONS?",
   paragraph:
-    "At Ace Custom Tailors, we specialize in men and women alterations that others shy away from. Whether it's resizing, reshaping, or repairing, our experienced tailors ensure every stitch is perfect.",
+    `At Ace Custom Tailors, we specialize in men and women alterations that others shy away from. Whether it's resizing, reshaping, or repairing, our experienced tailors ensure every stitch is perfect.`,
  image: "/images/alterations/Rectangle 2747.png",
   stats: [
     { value: "10K+", label: "Happy Customers" },

@@ -1,0 +1,787 @@
+{
+  "info": {
+    "name": "Ace Custom Tailors — Strapi API",
+    "_postman_id": "ace-custom-tailors-api",
+    "description": "Public REST API for the Ace Custom Tailors Strapi v4 backend.\n\nBase URL is set via the {{baseUrl}} collection variable (default http://localhost:1337).\nAll content endpoints are under /api. Reads are public; writes (create) are public for form/order submissions.\n\nPopulate note: pass ?populate=* (or nested populate) to include relations/media. Media URLs are relative (e.g. /uploads/x.png) — prefix with the Strapi host.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:1337",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Catalog",
+      "item": [
+        {
+          "name": "List products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?populate=*&pagination[pageSize]=12",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                },
+                {
+                  "key": "pagination[pageSize]",
+                  "value": "12"
+                }
+              ]
+            },
+            "description": "All products. Filter e.g. filters[isFeatured][$eq]=true, filters[category][slug][$eq]=custom-made-suits."
+          },
+          "response": []
+        },
+        {
+          "name": "Get product by slug",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?filters[slug][$eq]=classic-navy-wool-suit&populate=*",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "filters[slug][$eq]",
+                  "value": "classic-navy-wool-suit"
+                },
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            },
+            "description": "Single product detail (includes images, fabric/fit/tabs, relatedProducts)."
+          },
+          "response": []
+        },
+        {
+          "name": "Featured products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?filters[isFeatured][$eq]=true&populate=*",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "filters[isFeatured][$eq]",
+                  "value": "true"
+                },
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories?sort=displayOrder:asc&populate=*",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "displayOrder:asc"
+                },
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List testimonials",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/testimonials?filters[isApproved][$eq]=true&sort=displayOrder:asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "testimonials"
+              ],
+              "query": [
+                {
+                  "key": "filters[isApproved][$eq]",
+                  "value": "true"
+                },
+                {
+                  "key": "sort",
+                  "value": "displayOrder:asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List wedding packages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/wedding-packages?filters[isActive][$eq]=true&populate=*",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "wedding-packages"
+              ],
+              "query": [
+                {
+                  "key": "filters[isActive][$eq]",
+                  "value": "true"
+                },
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pages (CMS content)",
+      "item": [
+        {
+          "name": "Custom Suits page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/custom-suits-page?populate=deep",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "custom-suits-page"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "deep"
+                }
+              ]
+            },
+            "description": "Single-type. Use nested populate for hero/sections/features/faqs images, e.g. populate[hero][populate]=*."
+          },
+          "response": []
+        },
+        {
+          "name": "Wedding Suits page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/wedding-suits-page?populate=deep",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "wedding-suits-page"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "deep"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Custom Dresses page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/custom-dresses-page?populate=deep",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "custom-dresses-page"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "deep"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "About page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/about-page?populate=deep",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "about-page"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "deep"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contact info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contact-info",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contact-info"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAQ",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/faq?populate=*",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "faq"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Submissions (POST)",
+      "item": [
+        {
+          "name": "Create appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "appointments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"firstName\": \"John\",\n    \"lastName\": \"Smith\",\n    \"email\": \"john@example.com\",\n    \"phone\": \"502-555-0123\",\n    \"serviceType\": \"consultation\",\n    \"preferredDate\": \"2026-08-01\",\n    \"preferredTime\": \"10:00 AM\",\n    \"notes\": \"Looking for a navy wedding suit.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Booking form. serviceType enum: consultation | fitting | alteration | rental | measurement | wedding-consultation."
+          },
+          "response": []
+        },
+        {
+          "name": "Create suit build order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/suit-build-orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suit-build-orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"customerName\": \"John Smith\",\n    \"customerEmail\": \"john@example.com\",\n    \"customerPhone\": \"502-555-0123\",\n    \"fabric\": \"wool\",\n    \"style\": \"single-breasted\",\n    \"lapel\": \"notch\",\n    \"buttons\": \"two-button\",\n    \"lining\": \"full\",\n    \"fit\": \"slim\",\n    \"measurements\": {\n      \"chest\": \"40\",\n      \"waist\": \"34\",\n      \"height\": \"70\"\n    },\n    \"additionalNotes\": \"Prefer a modern slim cut.\",\n    \"totalPrice\": 899\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Custom suit builder submission."
+          },
+          "response": []
+        },
+        {
+          "name": "Create rental order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/rental-orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rental-orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"customerName\": \"John Smith\",\n    \"customerEmail\": \"john@example.com\",\n    \"customerPhone\": \"502-555-0123\",\n    \"eventDate\": \"2026-09-15\",\n    \"eventType\": \"wedding\",\n    \"tuxedoStyle\": \"Classic Black Tuxedo\",\n    \"shirtStyle\": \"Classic Wing Collar\",\n    \"measurements\": {\n      \"chest\": \"40\",\n      \"waist\": \"34\"\n    },\n    \"accessories\": [\n      \"Bow Tie\",\n      \"Cufflinks\"\n    ],\n    \"rentalStartDate\": \"2026-09-13\",\n    \"rentalEndDate\": \"2026-09-17\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Tuxedo rental enquiry. eventType enum: wedding | prom | gala | corporate | other."
+          },
+          "response": []
+        },
+        {
+          "name": "Create lead inquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lead-inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lead-inquiries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"name\": \"John Smith\",\n    \"email\": \"john@example.com\",\n    \"phone\": \"502-555-0123\",\n    \"serviceInterest\": \"Wedding Suits\",\n    \"message\": \"I would like a quote for a groom + 4 groomsmen.\",\n    \"source\": \"contact-form\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Contact form submission."
+          },
+          "response": []
+        },
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"orderNumber\": \"ACE-2026-0001\",\n    \"customerName\": \"John Smith\",\n    \"customerEmail\": \"john@example.com\",\n    \"customerPhone\": \"502-555-0123\",\n    \"shippingAddress\": {\n      \"line1\": \"123 Main St\",\n      \"city\": \"Louisville\",\n      \"state\": \"KY\",\n      \"zip\": \"40205\"\n    },\n    \"items\": [\n      {\n        \"productId\": 1,\n        \"name\": \"Classic Navy Wool Suit\",\n        \"qty\": 1,\n        \"price\": 749\n      }\n    ],\n    \"subtotal\": 749,\n    \"shippingFee\": 0,\n    \"tax\": 0,\n    \"total\": 749,\n    \"paymentMethod\": \"card\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Checkout order. paymentStatus: pending|paid|failed|refunded. orderStatus: placed|confirmed|in-production|shipped|delivered|cancelled."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Orders (read)",
+      "item": [
+        {
+          "name": "List orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders?populate=*",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get order by number",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders?filters[orderNumber][$eq]=ACE-2026-0001",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "filters[orderNumber][$eq]",
+                  "value": "ACE-2026-0001"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Next.js API routes (frontend BFF)",
+      "item": [
+        {
+          "name": "POST appointment (Next route)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "appointments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"firstName\": \"John\",\n    \"lastName\": \"Smith\",\n    \"email\": \"john@example.com\",\n    \"phone\": \"502-555-0123\",\n    \"serviceType\": \"consultation\",\n    \"preferredDate\": \"2026-08-01\",\n    \"preferredTime\": \"10:00 AM\",\n    \"notes\": \"Looking for a navy wedding suit.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Frontend route at {{siteUrl}}/api/appointments — validates, saves to Strapi, sends emails. Set host to the Next app (localhost:3000)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST suit-builder (Next route)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/suit-builder",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suit-builder"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"customerName\": \"John Smith\",\n    \"customerEmail\": \"john@example.com\",\n    \"customerPhone\": \"502-555-0123\",\n    \"fabric\": \"wool\",\n    \"style\": \"single-breasted\",\n    \"lapel\": \"notch\",\n    \"buttons\": \"two-button\",\n    \"lining\": \"full\",\n    \"fit\": \"slim\",\n    \"measurements\": {\n      \"chest\": \"40\",\n      \"waist\": \"34\",\n      \"height\": \"70\"\n    },\n    \"additionalNotes\": \"Prefer a modern slim cut.\",\n    \"totalPrice\": 899\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST rental (Next route)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/rental",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rental"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"customerName\": \"John Smith\",\n    \"customerEmail\": \"john@example.com\",\n    \"customerPhone\": \"502-555-0123\",\n    \"eventDate\": \"2026-09-15\",\n    \"eventType\": \"wedding\",\n    \"tuxedoStyle\": \"Classic Black Tuxedo\",\n    \"shirtStyle\": \"Classic Wing Collar\",\n    \"measurements\": {\n      \"chest\": \"40\",\n      \"waist\": \"34\"\n    },\n    \"accessories\": [\n      \"Bow Tie\",\n      \"Cufflinks\"\n    ],\n    \"rentalStartDate\": \"2026-09-13\",\n    \"rentalEndDate\": \"2026-09-17\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST contact (Next route)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contact",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contact"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"name\": \"John Smith\",\n    \"email\": \"john@example.com\",\n    \"phone\": \"502-555-0123\",\n    \"serviceInterest\": \"Wedding Suits\",\n    \"message\": \"Quote request.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET sms-reminder (cron)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sms-reminder",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sms-reminder"
+              ]
+            },
+            "description": "Vercel cron endpoint. Protect with Authorization: Bearer {{cronSecret}}."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

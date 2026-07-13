@@ -30,7 +30,7 @@ export default function Hero({
     >
       {/* <div className="relative w-full" style={{ aspectRatio: "12 / 5.5" }}> */}
       <div
-        className="relative h-[360px] sm:h-[360px] lg:h-[70vh] w-full inset-0 bg-cover bg-top"
+        className="relative h-[280px] sm:h-[360px] md:h-[480px] lg:h-[70vh] w-full inset-0 bg-cover bg-top"
         style={{ backgroundImage: `url(${backgroundImage})` }}
       >
         {/* Overlay */}
@@ -40,18 +40,18 @@ export default function Hero({
 
           {/* Content */}
           <div className="relative flex h-full items-center container-site">
-            <div className="w-full  mx-auto ">
-              <div className="w-3/5  lg:w-1/2">
+            <div className="w-full mx-auto ">
+              <div className="w-full sm:w-3/5 lg:w-1/2">
                 {/* Heading */}
                 {/* <h1 className="font-bebas text-white uppercase text-[42px] leading-[48px] lg:text-[64px] lg:leading-[68px]">
                   {title}
                 </h1> */}
-                <h1 className="font-bebas ... whitespace-pre-line text-white text-2xl sm:text-5xl lg:text-6xl leading-tight  uppercase ">
+                <h1 className="font-bebas whitespace-pre-line text-white text-xl sm:text-3xl md:text-5xl lg:text-6xl leading-tight uppercase ">
                   {title}
                 </h1>
 
                 {/* Subtitle */}
-                <p className="mt-6 font-roboto text-white max-w-md text-base sm:text-lg">
+                <p className="mt-3 sm:mt-4 md:mt-6 font-roboto text-white max-w-md text-sm sm:text-base md:text-lg">
                   {subtitle}
                 </p>
 

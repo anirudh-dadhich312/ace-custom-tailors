@@ -1,0 +1,109 @@
+# ===========================================================================
+# PRODUCTION stack for Ace Custom Tailors.
+#   postgres  -> database (internal only, not exposed to the internet)
+#   strapi    -> backend/CMS/API  (internal; reverse-proxy exposes it)
+#   client    -> Next.js frontend (internal; reverse-proxy exposes it)
+#
+# Usage on the server:
+#   1) cp .env.production.example .env        (then fill in real secrets)
+#   2) docker compose -f docker-compose.prod.yml up -d --build
+#
+# A reverse proxy (nginx / Caddy / Traefik) terminates HTTPS and routes:
+#   acecustomtailors.com        -> client:3000
+#   api.acecustomtailors.com    -> strapi:1337   (or /admin + /api paths)
+# ===========================================================================
+
+services:
+  # ---------------------------------------------------------------- database
+  postgres:
+    image: postgres:16-alpine
+    container_name: ace-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME}
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - ace_pgdata:/var/lib/postgresql/data
+    # No `ports:` — the DB is reachable only by other containers, never the
+    # public internet. This is a key security practice.
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DATABASE_USERNAME} -d ${DATABASE_NAME}']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [ace_net]
+
+  # ---------------------------------------------------------------- backend
+  strapi:
+    build:
+      context: ./server
+    container_name: ace-strapi
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy # wait until Postgres is truly ready
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 1337
+      # Database (points at the 'postgres' service by name via the shared network)
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_USERNAME: ${DATABASE_USERNAME}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      DATABASE_SSL: 'false'
+      # Strapi secrets (generate fresh for production — see .env.production.example)
+      APP_KEYS: ${APP_KEYS}
+      API_TOKEN_SALT: ${API_TOKEN_SALT}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT}
+      JWT_SECRET: ${JWT_SECRET}
+      # Seed control: 'true' for the FIRST deploy to load starter content,
+      # then set to 'false' and redeploy so it never re-seeds.
+      SEED_ENABLED: ${SEED_ENABLED:-false}
+    volumes:
+      # Persist uploaded media across container rebuilds.
+      - ace_uploads:/app/public/uploads
+    networks: [ace_net]
+    # Uncomment to expose directly (usually the reverse proxy handles this):
+    # ports: ['1337:1337']
+
+  # ---------------------------------------------------------------- frontend
+  client:
+    build:
+      context: ./client
+      args:
+        # NEXT_PUBLIC_* are baked in at BUILD time — must be set here.
+        NEXT_PUBLIC_STRAPI_URL: ${NEXT_PUBLIC_STRAPI_URL}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        NEXT_PUBLIC_MEILISEARCH_URL: ${NEXT_PUBLIC_MEILISEARCH_URL:-}
+        NEXT_PUBLIC_MEILISEARCH_KEY: ${NEXT_PUBLIC_MEILISEARCH_KEY:-}
+        NEXT_PUBLIC_TAWK_PROPERTY_ID: ${NEXT_PUBLIC_TAWK_PROPERTY_ID:-}
+        NEXT_PUBLIC_TAWK_WIDGET_ID: ${NEXT_PUBLIC_TAWK_WIDGET_ID:-}
+        NEXT_PUBLIC_GOOGLE_PLACES_API_KEY: ${NEXT_PUBLIC_GOOGLE_PLACES_API_KEY:-}
+    container_name: ace-client
+    restart: unless-stopped
+    depends_on: [strapi]
+    environment:
+      NODE_ENV: production
+      # Server-side runtime secrets for the Next API routes (email/SMS).
+      STRAPI_API_TOKEN: ${STRAPI_API_TOKEN:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_PHONE_NUMBER: ${TWILIO_PHONE_NUMBER:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      CRON_SECRET: ${CRON_SECRET:-}
+    networks: [ace_net]
+    # ports: ['3000:3000']   # reverse proxy usually handles this
+
+volumes:
+  ace_pgdata: # database files
+  ace_uploads: # Strapi uploaded media
+
+networks:
+  ace_net:
+    driver: bridge

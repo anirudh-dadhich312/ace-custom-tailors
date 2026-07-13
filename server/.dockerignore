@@ -1,0 +1,15 @@
+node_modules
+build
+dist
+.git
+.env
+.env.*
+.tmp
+.cache
+.strapi
+data
+exports
+scripts
+Dockerfile
+.dockerignore
+npm-debug.log

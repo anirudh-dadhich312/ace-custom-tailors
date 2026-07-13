@@ -70,6 +70,49 @@
     },
     "seoDescription": {
       "type": "text"
+    },
+    "productType": {
+      "type": "string",
+      "default": "Formal Suit"
+    },
+    "rating": {
+      "type": "decimal",
+      "min": 0,
+      "max": 5,
+      "default": 5
+    },
+    "reviewCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "fabricDetail": {
+      "type": "string"
+    },
+    "fits": {
+      "type": "json"
+    },
+    "pattern": {
+      "type": "string"
+    },
+    "colors": {
+      "type": "json"
+    },
+    "descriptionTab": {
+      "type": "richtext"
+    },
+    "fabricTab": {
+      "type": "richtext"
+    },
+    "instructionTab": {
+      "type": "richtext"
+    },
+    "shippingTab": {
+      "type": "richtext"
+    },
+    "relatedProducts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
     }
   }
 }

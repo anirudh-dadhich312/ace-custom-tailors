@@ -4,14 +4,24 @@ import { seed } from './seed'
 // Read-only for catalog content; create for form submissions; update for the
 // SMS-reminder flow that marks appointments as reminded.
 const PUBLIC_PERMISSIONS: Record<string, string[]> = {
+  // Catalog — read only
   product: ['find', 'findOne'],
   category: ['find', 'findOne'],
   testimonial: ['find', 'findOne'],
   'wedding-package': ['find', 'findOne'],
+  // Landing / page content — read only (single types)
+  'custom-suits-page': ['find'],
+  'wedding-suits-page': ['find'],
+  'custom-dresses-page': ['find'],
+  'about-page': ['find'],
+  'contact-info': ['find'],
+  faq: ['find'],
+  // Submissions — create (+ appointment update for SMS reminder)
   appointment: ['create', 'find', 'findOne', 'update'],
   'suit-build-order': ['create'],
   'rental-order': ['create'],
   'lead-inquiry': ['create'],
+  order: ['create', 'find', 'findOne'],
 }
 
 async function grantPublicPermissions(strapi: any) {

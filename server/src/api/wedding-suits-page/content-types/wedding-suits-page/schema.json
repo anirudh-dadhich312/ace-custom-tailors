@@ -1,0 +1,42 @@
+{
+  "kind": "singleType",
+  "collectionName": "wedding_suits_pages",
+  "info": {
+    "singularName": "wedding-suits-page",
+    "pluralName": "wedding-suits-pages",
+    "displayName": "Wedding Suits Page",
+    "description": "Content for the Wedding Suits landing page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "component": "sections.hero",
+      "repeatable": false
+    },
+    "sections": {
+      "type": "component",
+      "component": "sections.content-block",
+      "repeatable": true
+    },
+    "features": {
+      "type": "component",
+      "component": "sections.feature",
+      "repeatable": true
+    },
+    "faqs": {
+      "type": "component",
+      "component": "sections.faq-item",
+      "repeatable": true
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    }
+  }
+}

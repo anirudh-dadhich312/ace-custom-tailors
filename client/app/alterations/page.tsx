@@ -8,6 +8,7 @@ import {
   SmileyShelf,
   Testimonials,
 } from "@/components/alterations";
+import FAQ from "@/components/alterations/FAQ";
 
 export const metadata = {
   title: "Alterations | Ace Custom Tailors",
@@ -26,6 +27,7 @@ export default function AlterationsPage() {
       <FitCta />
       <SmileyShelf />
       <Testimonials />
+      <FAQ />
     </main>
   );
 }

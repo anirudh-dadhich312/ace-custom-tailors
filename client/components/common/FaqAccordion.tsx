@@ -8,6 +8,10 @@ interface Faq {
   a: string
 }
 
+interface FaqAccordionProps {
+  faqs: Faq[];
+}
+
 const FAQS: Faq[] = [
   {
     q: 'When should you make an appointment?',
@@ -35,12 +39,12 @@ const FAQS: Faq[] = [
   },
 ]
 
-export default function FaqAccordion() {
+export default function FaqAccordion({ faqs = FAQS }: FaqAccordionProps) {
   const [openLeft, setOpenLeft] = useState<number | null>(0)
   const [openRight, setOpenRight] = useState<number | null>(0)
 
-  const leftFaqs = FAQS.slice(0, 3)
-  const rightFaqs = FAQS.slice(3)
+  const leftFaqs = faqs.slice(0, 3)
+  const rightFaqs = faqs.slice(3)
 
   const RotatedSquare = ({ className }: { className?: string }) => (
     <div className={cn("bg-white px-4", className)}>

@@ -166,3 +166,32 @@ export const testimonialsContent = {
     },
   ] satisfies Testimonial[],
 };
+
+
+
+export const alterationFaqs = [
+  {
+    q: "Who provides the best clothing alterations in Louisville, KY, USA?",
+    a: "Ace Custom Tailors is known for expert clothing alterations in Louisville, offering precise tailoring for men's, women's, and formal garments with exceptional craftsmanship and personalized service.",
+  },
+  {
+    q: "Where can I get tailoring alterations in Louisville, KY, USA?",
+    a: "You can visit Ace Custom Tailors for professional tailoring alterations, including suit adjustments, dress alterations, hemming, resizing, repairs, and custom garment modifications.",
+  },
+  {
+    q: "Are there affordable alteration services in Louisville, KY, USA?",
+    a: "Yes. Ace Custom Tailors provides high-quality alteration services at competitive prices while maintaining exceptional attention to detail and customer satisfaction.",
+  },
+  {
+    q: "Who offers top-rated tailor alterations in Louisville, KY, USA?",
+    a: "Ace Custom Tailors is a top-rated tailoring shop trusted for expert alterations, quick turnaround times, and decades of experience serving customers throughout Louisville.",
+  },
+  {
+    q: "Where can I find affordable garment alterations?",
+    a: "Ace Custom Tailors offers affordable garment alterations for suits, dresses, jackets, pants, shirts, wedding gowns, and other clothing without compromising on quality.",
+  },
+  {
+    q: "Do you offer same-day or rush alteration services?",
+    a: "Yes. Same-day and rush alteration services are available for select garments based on the type of alteration and our current workload. Contact us to check availability.",
+  },
+];

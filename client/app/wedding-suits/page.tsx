@@ -50,8 +50,7 @@ const categories = [
     src: "/images/categories/wedding (4).png",
     label: "Traditional wedding",
   },
-  // NOTE: this reuses "wedding (1) 2747.png" from above (as given in the
-  // asset list) — swap in a distinct 5th image/label when you have one.
+  
   { src: "/images/categories/wedding (3).png", label: "Formal weddings" },
 ];
 export default function WeddingSuits() {

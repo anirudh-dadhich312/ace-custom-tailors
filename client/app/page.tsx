@@ -54,7 +54,7 @@ export default function Home() {
       <HowItWorks />
       <WhyChooseUs />
       <CategoryMosaic />
-      <FeaturedProducts />
+      {/* <FeaturedProducts /> */}
       <Testimonials />
       <FaqAccordion />
       {/* <TrustBadges /> */}

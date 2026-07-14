@@ -1,6 +1,15 @@
-import { Resend } from 'resend'
+﻿import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// Lazy singleton: instantiating Resend at module load throws if the key is
+// missing, which breaks `next build` (page-data collection imports this file).
+// Create it only when an email is actually sent.
+let _resend: Resend | null = null
+function getResend(): Resend {
+  if (!_resend) {
+    _resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder')
+  }
+  return _resend
+}
 
 const FROM = 'Ace Custom Tailors <no-reply@acecustomtailors.com>'
 
@@ -11,10 +20,10 @@ export async function sendAppointmentConfirmation(data: {
   date: string
   time: string
 }) {
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: data.customerEmail,
-    subject: 'Appointment Confirmed — Ace Custom Tailors',
+    subject: 'Appointment Confirmed â€” Ace Custom Tailors',
     html: `
       <h2>Your appointment is confirmed!</h2>
       <p>Hi ${data.customerName},</p>
@@ -25,7 +34,7 @@ export async function sendAppointmentConfirmation(data: {
         <li><strong>Time:</strong> ${data.time}</li>
       </ul>
       <p>We will confirm your slot within 24 hours.</p>
-      <p>— Ace Custom Tailors, Louisville KY</p>
+      <p>â€” Ace Custom Tailors, Louisville KY</p>
     `,
   })
 }
@@ -40,10 +49,10 @@ export async function sendAppointmentAdminNotification(data: {
   preferredTime: string
   notes?: string
 }) {
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: process.env.ADMIN_EMAIL!,
-    subject: `New Appointment — ${data.serviceType} — ${data.preferredDate}`,
+    subject: `New Appointment â€” ${data.serviceType} â€” ${data.preferredDate}`,
     html: `
       <h2>New Appointment Booking</h2>
       <p><strong>Name:</strong> ${data.firstName} ${data.lastName}</p>
@@ -67,10 +76,10 @@ export async function sendSuitOrderConfirmation(data: {
   lining: string
   fit: string
 }) {
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: data.customerEmail,
-    subject: 'Your Custom Suit Order — Ace Custom Tailors',
+    subject: 'Your Custom Suit Order â€” Ace Custom Tailors',
     html: `
       <h2>Thank you for your custom suit order!</h2>
       <p>Hi ${data.customerName},</p>
@@ -85,7 +94,7 @@ export async function sendSuitOrderConfirmation(data: {
         <li><strong>Lining:</strong> ${data.lining}</li>
         <li><strong>Fit:</strong> ${data.fit}</li>
       </ul>
-      <p>— Ace Custom Tailors, Louisville KY</p>
+      <p>â€” Ace Custom Tailors, Louisville KY</p>
     `,
   })
 }
@@ -103,10 +112,10 @@ export async function sendSuitOrderAdminNotification(data: {
   totalPrice: number
   additionalNotes?: string
 }) {
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: process.env.ADMIN_EMAIL!,
-    subject: `New Custom Suit Order — ${data.customerName}`,
+    subject: `New Custom Suit Order â€” ${data.customerName}`,
     html: `
       <h2>New Custom Suit Order</h2>
       <p><strong>Name:</strong> ${data.customerName}</p>
@@ -131,10 +140,10 @@ export async function sendAbandonedSuitFollowUp(data: {
   customerEmail: string
   customerName: string
 }) {
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: data.customerEmail,
-    subject: 'You left something behind — your custom suit',
+    subject: 'You left something behind â€” your custom suit',
     html: `
       <h2>Your custom suit is waiting</h2>
       <p>Hi ${data.customerName},</p>
@@ -146,7 +155,7 @@ export async function sendAbandonedSuitFollowUp(data: {
         </a>
       </p>
       <p>Questions? Call us or reply to this email.</p>
-      <p>— Ace Custom Tailors, Louisville KY</p>
+      <p>â€” Ace Custom Tailors, Louisville KY</p>
     `,
   })
 }
@@ -163,10 +172,10 @@ export async function sendRentalAdminNotification(data: {
   rentalStartDate: string
   rentalEndDate: string
 }) {
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: process.env.ADMIN_EMAIL!,
-    subject: `New Rental Enquiry — ${data.eventType} — ${data.eventDate}`,
+    subject: `New Rental Enquiry â€” ${data.eventType} â€” ${data.eventDate}`,
     html: `
       <h2>New Tuxedo Rental Enquiry</h2>
       <p><strong>Name:</strong> ${data.customerName}</p>
@@ -178,7 +187,7 @@ export async function sendRentalAdminNotification(data: {
       <p><strong>Accessories:</strong> ${
         data.accessories.length ? data.accessories.join(', ') : 'None'
       }</p>
-      <p><strong>Rental Period:</strong> ${data.rentalStartDate} → ${
+      <p><strong>Rental Period:</strong> ${data.rentalStartDate} â†’ ${
         data.rentalEndDate
       }</p>
     `,
@@ -192,11 +201,11 @@ export async function sendContactAdminNotification(data: {
   serviceInterest?: string
   message: string
 }) {
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: process.env.ADMIN_EMAIL!,
     replyTo: data.email,
-    subject: `New Contact Message — ${data.name}`,
+    subject: `New Contact Message â€” ${data.name}`,
     html: `
       <h2>New Contact Form Submission</h2>
       <p><strong>Name:</strong> ${data.name}</p>
@@ -215,15 +224,15 @@ export async function sendContactAutoReply(data: {
   name: string
   email: string
 }) {
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: data.email,
-    subject: 'We received your message — Ace Custom Tailors',
+    subject: 'We received your message â€” Ace Custom Tailors',
     html: `
       <h2>Thank you for reaching out!</h2>
       <p>Hi ${data.name},</p>
       <p>We have received your message and will respond within 24 hours.</p>
-      <p>— Ace Custom Tailors, Louisville KY</p>
+      <p>â€” Ace Custom Tailors, Louisville KY</p>
     `,
   })
 }

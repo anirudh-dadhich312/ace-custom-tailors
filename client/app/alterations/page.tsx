@@ -20,7 +20,6 @@ export default function AlterationsPage() {
   return (
     <main className="bg-ink">
       <AlterationsHero />
-      {/* <WhyChooseUs /> */}
       <ContentWithImage
           image="/images/alterations/Rectangle 2747.png"
           imageAlt="measureabout"

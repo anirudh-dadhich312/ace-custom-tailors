@@ -44,7 +44,7 @@ export default function OrderSummary({
   couponStatus,
 }: OrderSummaryProps) {
   return (
-    <aside className="w-full rounded-md bg-[#7D702B1F] p-6">
+    <aside className="w-full rounded-md bg-[#7D702B1F] p-6 min-h-full">
       <div className="mb-5 flex items-center justify-between">
         <h2 className="text-lg font-bold tracking-wide text-[#1A1A1A]">
           ORDERS SUMMARY

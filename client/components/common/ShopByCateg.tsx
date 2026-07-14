@@ -59,9 +59,9 @@ const ShopByCategory = ({
   const showArrows = canScrollPrev || canScrollNext;
 
   return (
-    <Section className="bg-white py-16 lg:py-24">
+    <Section className="bg-white pb-20">
       <Container>
-        <div className="mx-auto container-site">
+        <div className="container-site">
           {/* Heading */}
           <div className="relative mb-8 flex items-center justify-center lg:mb-10">
             <h2 className="font-bebas font-medium text-3xl lg:text-4xl uppercase leading-none text-[#191612]">

@@ -24,7 +24,7 @@ export default function AlterationsPage() {
       <ContentWithImage
           image="/images/alterations/Rectangle 2747.png"
           imageAlt="measureabout"
-          eyebrow="CUSTOM SUITS"
+          eyebrow="ALTERATIONS"
           title="Why Choose Ace for Your Alterations?"
           description={[
           `At Ace Custom Tailors, we specialize in men and women alterations that others shy away from. Whether it’s resizing, reshaping, or repairing, our experienced tailors ensure every stitch is perfect." Visual: Icons or images representing different types of alterations (e.g., resizing a jacket, tapering pants, relining a coat).`,

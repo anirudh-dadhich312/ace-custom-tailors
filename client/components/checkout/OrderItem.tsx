@@ -10,12 +10,12 @@ interface OrderItemProps {
 export default function OrderItem({ item }: OrderItemProps) {
   return (
     <div className="flex items-start gap-4">
-      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-[#E7E2D5]">
+      <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-md bg-[#E7E2D5]">
         <Image
           src={item.image}
           alt={item.name}
-          fill
-          sizes="64px"
+          width={100}
+          height={500}
           className="object-cover"
         />
       </div>

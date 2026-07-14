@@ -22,7 +22,7 @@ const ImageSection = ({
 }: ImageSectionProps) => {
   return (
     <Section className={sectionClassName}>
-        <div className="mx-auto  max-w-5xl">
+        <div className="mx-auto  max-w-5xl px-4">
           <Image
             src={image}
             alt={alt}

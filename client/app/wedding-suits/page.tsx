@@ -40,19 +40,19 @@ export const metadata: Metadata = {
   },
 };
 const categories = [
-  { src: "/images/categories/Rectangle 2747.png", label: "Formal weddings" },
+  { src: "/images/categories/wedding (3).png", label: "Formal weddings" },
   {
-    src: "/images/categories/Rectangle 2752.png",
+    src: "/images/categories/wedding (2).png",
     label: "Destination wedding",
   },
-  { src: "/images/categories/Rectangle 2754.png", label: "Informal wedding" },
+  { src: "/images/categories/wedding (1).png", label: "Informal wedding" },
   {
-    src: "/images/categories/Rectangle 2756.png",
+    src: "/images/categories/wedding (4).png",
     label: "Traditional wedding",
   },
-  // NOTE: this reuses "Rectangle 2747.png" from above (as given in the
+  // NOTE: this reuses "wedding (1) 2747.png" from above (as given in the
   // asset list) — swap in a distinct 5th image/label when you have one.
-  { src: "/images/categories/Rectangle 2747.png", label: "Formal weddings" },
+  { src: "/images/categories/wedding (3).png", label: "Formal weddings" },
 ];
 export default function WeddingSuits() {
   return (
@@ -89,23 +89,23 @@ export default function WeddingSuits() {
             <div className="mx-auto text-center">
               {/* Heading */}
 
-              <div className="relative mx-auto flex w-fit items-center justify-center overflow-hidden">
+              <div className="relative mx-auto flex w-fit items-center justify-center ">
                 <h2 className="font-bebas text-3xl  font-normal uppercase text-gold">
                   OUR PROMISE
                 </h2>
 
                 <Image
                   src="/images/wedding/promise-heart.png"
-                  alt=""
+                  alt="promise heart"
                   width={187}
                   height={72}
-                  className="absolute pointer-events-none select-none left-56 -top-16"
+                  className="absolute pointer-events-none select-none left-40 -top-20"
                 />
               </div>
 
               {/* Quote */}
               <p
-                className={`${allison.className} mx-auto mt-10 max-w-[1008px] text-center text-3xl lg:text-4xl text-black`}
+                className={`${allison.className} mx-auto mt-10 max-w-[1008px] text-center text-3xl lg:text-5xl text-black`}
               >
                 “At Ace Custom Tailors, we promise to deliver a wedding suit
                 that not only fits perfectly but also complements your wedding

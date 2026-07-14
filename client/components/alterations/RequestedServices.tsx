@@ -36,7 +36,7 @@ export default function RequestedServices() {
 
               <div className="mt-4 sm:mt-5 md:mt-6 lg:mt-8 h-[2px] w-[80px] sm:w-[100px] md:w-[120px] lg:w-[150px] bg-[#A58A36]" />
                 
-                <p className="mt-3 sm:mt-4 font-bebas text-base sm:text-lg md:text-xl lg:text-xl leading-[18px] sm:leading-[20px] md:leading-[24px] lg:leading-[28px] tracking-[0.3px] text-[#8A8A8A]">
+                <p className="mt-3 sm:mt-4 font-bebas text-sm  leading-[18px] sm:leading-[20px] md:leading-[24px] lg:leading-[28px] tracking-[0.3px] text-[#8A8A8A]">
                   {group.description}
                 </p>
 
@@ -48,7 +48,7 @@ export default function RequestedServices() {
                         <span className="h-[7px] w-[7px] sm:h-[8px] sm:w-[8px] md:h-[9px] md:w-[9px] lg:h-[10px] lg:w-[10px] rounded-full bg-[#A58A36]" />
                       </span>
 
-                      <span className="font-bebas text-sm sm:text-base md:text-lg lg:text-2xl text-[#4F4F4F] leading-snug">
+                      <span className="font-bebas text-sm sm:text-base  lg:text-lg text-[#4F4F4F] leading-snug">
                         {item}
                       </span>
                     </li>

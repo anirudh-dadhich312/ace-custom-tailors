@@ -26,9 +26,9 @@ const Testimonials = () => {
   }, [emblaApi]);
 
   return (
-    <Section className="bg-white  py-16 lg:py-24">
+    <Section className="bg-white  py-20 lg:py-24">
       <Container>
-        <div className="mx-auto container-site">
+        <div className="container-site">
           {/* Heading */}
 
           <div className="text-center">
@@ -48,28 +48,29 @@ const Testimonials = () => {
 
           {/* Carousel */}
 
-          <div className="relative mt-20">
+          <div className="relative mt-20 pr-4 pl-4">
             {/* Previous */}
 
             <button
               onClick={scrollPrev}
-              className="absolute -left-[50px] top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center bg-white transition rounded-full hover:bg-black hover:text-white"
+              className="absolute -left-[10px] top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center border border-gold bg-white transition rounded-full text-gold hover:bg-gold hover:text-white"
               // className="relative flex h-12 w-12 items-center justify-center shrink-0"
             >
-              {/* <ChevronLeft size={24} /> */}
-              <Image
+              
+              {/* <Image
                 src="/images/custom-made/icons/Ellipse 640.svg"
                 alt=""
                 fill
                 className="pointer-events-none "
-              />
-              <Image
+              /> */}
+              <ChevronLeft className="h-6 w-6" />
+              {/* <Image
                 src="/images/custom-made/icons/Vector.svg"
                 alt="Previous"
                 width={12}
                 height={20}
-                className="h-4 w-5 rotate-180"
-              />
+                className="h-3 w-3 rotate-180"
+              /> */}
             </button>
 
             {/* Embla */}
@@ -92,22 +93,22 @@ const Testimonials = () => {
             <button
               onClick={scrollNext}
               // className="absolute -right-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-gold bg-white transition hover:bg-gold hover:text-white"
-              className="absolute -right-[60px] top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center bg-white transition rounded-full hover:bg-black hover:text-white"
+              className="absolute -right-[10px] top-1/2 z-20 flex h-8 w-8  -translate-y-1/2 items-center justify-center border border-gold bg-white transition rounded-full text-gold hover:bg-gold hover:text-white"
             >
-              <Image
+              {/* <Image
                 src="/images/custom-made/icons/Ellipse 640.svg"
                 alt=""
                 fill
                 className="pointer-events-none"
-              />
-              {/* <ChevronRight size={24} /> */}
-              <Image
+              /> */}
+              <ChevronRight className="h-6 w-6" />
+              {/* <Image
                 src="/images/custom-made/icons/Vector.svg"
                 alt="Next"
                 width={5}
                 height={20}
-                className="h-4 w-4"
-              />
+                className="h-3 w-3"
+              /> */}
             </button>
           </div>
         </div>

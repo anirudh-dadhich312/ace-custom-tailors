@@ -46,7 +46,7 @@ const TRUST_BADGES = [
   {
     title: "24/7 CUSTOMER SUPPORT",
     body: "Always here to answer your questions.",
-    icon: "/images/custom-made/icons/Group 1590.svg",
+    icon: "/images/custom-made/icons/Group.svg",
   },
 ] as const;
 

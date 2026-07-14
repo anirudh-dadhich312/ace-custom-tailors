@@ -48,10 +48,10 @@ export default function ContentWithImage({
   className = "",
 }: ContentWithImageProps) {
   return (
-    <Section className="bg-white  py-16 lg:py-24 w-full">
+    <Section className="bg-white py-16 lg:py-24 w-full">
       <Container className="max-w-page">
         <div
-          className={`grid items-start gap-10 lg:grid-cols-12 lg:gap-14 ${className}`}
+          className={`grid items-stretch gap-10 lg:grid-cols-12 lg:gap-14 ${className}`}
         >
           {/* Image */}
           <div
@@ -61,7 +61,7 @@ export default function ContentWithImage({
                 : "order-2 lg:order-1 lg:col-span-5"
             }`}
           >
-            <div className="relative aspect-about-portrait w-full max-w-col-media overflow-hidden">
+            <div className="relative aspect-about-portrait w-full  overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[400px]">
               <Image
                 src={image}
                 alt={imageAlt}
@@ -101,7 +101,7 @@ export default function ContentWithImage({
             </div>
 
             {stats && stats.length > 0 && (
-              <div className="mt-8 flex flex-wrap gap-x-12 gap-y-6 border-t border-sand/40 lg:pt-28 lg:mt-10">
+              <div className="mt-8 flex flex-wrap gap-x-12 gap-y-6 border-t border-sand/40 lg:pt-20 pt-10">
                 {stats.map((stat) => (
                   <StatCard key={stat.label} {...stat} />
                 ))}

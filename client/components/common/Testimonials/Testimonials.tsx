@@ -53,17 +53,17 @@ const Testimonials = () => {
 
             <button
               onClick={scrollPrev}
-              className="absolute -left-[10px] top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center bg-white transition rounded-full text-gold hover:bg-gold hover:text-white"
+              className="absolute -left-[10px] top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center border border-gold bg-white transition rounded-full text-gold hover:bg-gold hover:text-white"
               // className="relative flex h-12 w-12 items-center justify-center shrink-0"
             >
               
-              <Image
+              {/* <Image
                 src="/images/custom-made/icons/Ellipse 640.svg"
                 alt=""
                 fill
                 className="pointer-events-none "
-              />
-              <ChevronLeft size={24} />
+              /> */}
+              <ChevronLeft className="h-6 w-6" />
               {/* <Image
                 src="/images/custom-made/icons/Vector.svg"
                 alt="Previous"
@@ -93,15 +93,15 @@ const Testimonials = () => {
             <button
               onClick={scrollNext}
               // className="absolute -right-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-gold bg-white transition hover:bg-gold hover:text-white"
-              className="absolute -right-[10px] top-1/2 z-20 flex h-8 w-8  -translate-y-1/2 items-center justify-center bg-white transition rounded-full text-gold hover:bg-gold hover:text-white"
+              className="absolute -right-[10px] top-1/2 z-20 flex h-8 w-8  -translate-y-1/2 items-center justify-center border border-gold bg-white transition rounded-full text-gold hover:bg-gold hover:text-white"
             >
-              <Image
+              {/* <Image
                 src="/images/custom-made/icons/Ellipse 640.svg"
                 alt=""
                 fill
                 className="pointer-events-none"
-              />
-              <ChevronRight size={24} />
+              /> */}
+              <ChevronRight className="h-6 w-6" />
               {/* <Image
                 src="/images/custom-made/icons/Vector.svg"
                 alt="Next"

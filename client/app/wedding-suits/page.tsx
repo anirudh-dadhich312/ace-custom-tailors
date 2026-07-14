@@ -89,23 +89,23 @@ export default function WeddingSuits() {
             <div className="mx-auto text-center">
               {/* Heading */}
 
-              <div className="relative mx-auto flex w-fit items-center justify-center overflow-hidden">
+              <div className="relative mx-auto flex w-fit items-center justify-center ">
                 <h2 className="font-bebas text-3xl  font-normal uppercase text-gold">
                   OUR PROMISE
                 </h2>
 
                 <Image
                   src="/images/wedding/promise-heart.png"
-                  alt=""
+                  alt="promise heart"
                   width={187}
                   height={72}
-                  className="absolute pointer-events-none select-none left-56 -top-16"
+                  className="absolute pointer-events-none select-none left-40 -top-20"
                 />
               </div>
 
               {/* Quote */}
               <p
-                className={`${allison.className} mx-auto mt-10 max-w-[1008px] text-center text-3xl lg:text-4xl text-black`}
+                className={`${allison.className} mx-auto mt-10 max-w-[1008px] text-center text-3xl lg:text-5xl text-black`}
               >
                 “At Ace Custom Tailors, we promise to deliver a wedding suit
                 that not only fits perfectly but also complements your wedding

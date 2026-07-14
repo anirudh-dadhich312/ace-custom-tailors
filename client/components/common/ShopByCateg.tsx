@@ -59,7 +59,7 @@ const ShopByCategory = ({
   const showArrows = canScrollPrev || canScrollNext;
 
   return (
-    <Section className="bg-white py-20 lg:py-24">
+    <Section className="bg-white py-16 lg:py-24">
       <Container>
         <div className="mx-auto container-site">
           {/* Heading */}

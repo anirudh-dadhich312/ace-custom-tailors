@@ -63,7 +63,7 @@ export default function HeroSlider() {
   }, [current, go])
 
   return (
-    <section className="relative overflow-hidden bg-cream" aria-label="Hero">
+    <section className="relative overflow-hidden bg-cream mb-16" aria-label="Hero">
       {SLIDES.map((slide, i) => (
         <div
           key={i}

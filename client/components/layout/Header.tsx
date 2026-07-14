@@ -1,9 +1,9 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
-import { MAIN_NAV } from '@/lib/navigation'
-import MobileMenu from './MobileMenu'
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { MAIN_NAV } from "@/lib/navigation";
+import MobileMenu from "./MobileMenu";
 import {
   UserIcon,
   HeartIcon,
@@ -11,14 +11,10 @@ import {
   MenuIcon,
   ChevronDownIcon,
   SearchIcon,
-} from '@/components/ui/icons'
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaTwitter,
-  FaYoutube,
-} from "react-icons/fa";
-import { cn } from '@/lib/utils'
+} from "@/components/ui/icons";
+import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
+import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 // Add CSS keyframes for marquee
 const marqueeStyles = `
@@ -39,36 +35,35 @@ const marqueeStyles = `
   .marquee-track:hover {
     animation-play-state: paused;
   }
-`
+`;
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
       {/* Inject CSS styles */}
       <style>{marqueeStyles}</style>
-      
+
       <header
         className={cn(
-          'sticky top-0 z-40 w-full bg-white transition-shadow',
-          scrolled ? 'shadow-md' : 'shadow-sm'
+          "sticky top-0 z-40 w-full bg-white transition-shadow",
+          scrolled ? "shadow-md" : "shadow-sm",
         )}
       >
-
         {/* MIDDLE HEADER - Logo + Search + Sign In */}
         <div className="border-b border-gray-100">
           <div className="mx-auto flex h-16 container-site items-center justify-between gap-4 px-4 lg:h-20 lg:px-8">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
+            {/* <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-bright text-gold">
                 <span className="font-display text-lg font-bold leading-none">
                   A
@@ -82,8 +77,19 @@ export default function Header() {
                   Louisville, KY
                 </span>
               </span>
-            </Link>
+            </Link> */}
 
+            <Link href="/" className="flex shrink-0 items-center">
+              <Image
+                src="/images/logo.png"
+                alt="Ace Custom Tailors"
+                width={200}
+                height={70}
+                priority
+                className="h-12 w-auto lg:h-20"
+                // className="w-auto  h-auto"
+              />
+            </Link>
             {/* Search Bar */}
             <div className="hidden flex-1 max-w-xl md:block">
               <div className="relative">
@@ -129,7 +135,7 @@ export default function Header() {
                 href="/sign-in"
                 className="ml-1 hidden rounded-btn bg-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gold-dark md:inline-flex"
               >
-                Sign In 
+                Sign In
               </Link>
 
               {/* Mobile hamburger */}
@@ -147,13 +153,16 @@ export default function Header() {
         {/* BOTTOM HEADER - Navigation Menu */}
         <div className="hidden border-b border-gray-100 bg-white xl:block">
           <div className="mx-auto container-site px-4 lg:px-8">
-            <nav className="flex items-center justify-center gap-0.5 py-0.5" aria-label="Main">
+            <nav
+              className="flex items-center justify-center gap-0.5 py-0.5"
+              aria-label="Main"
+            >
               {MAIN_NAV.map((item) => (
                 <div key={item.label} className="group relative">
                   <Link
                     href={item.href}
                     className="flex items-center gap-1 px-4 py-3 font-nav text-[18px] font-medium text-ink/80 transition-colors hover:text-gold"
-                    style={{ fontFamily: 'var(--font-open-sans)' }}
+                    style={{ fontFamily: "var(--font-open-sans)" }}
                   >
                     {item.label}
                     {item.children && <ChevronDownIcon className="h-3 w-3" />}
@@ -165,7 +174,7 @@ export default function Header() {
                           key={child.href}
                           href={child.href}
                           className="block px-4 py-2 font-nav text-sm text-ink/70 transition-colors hover:bg-cream hover:text-gold"
-                          style={{ fontFamily: 'var(--font-open-sans)' }}
+                          style={{ fontFamily: "var(--font-open-sans)" }}
                         >
                           {child.label}
                         </Link>
@@ -181,5 +190,5 @@ export default function Header() {
 
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
-  )
+  );
 }

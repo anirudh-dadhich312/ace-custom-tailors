@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
 };
 const categories = [
-  { src: "/images/categories/home (1).png ", label: "Made to Measure" },
+  { src: "/images/categories/home (1).png", label: "Made to Measure" },
   {
     src: "/images/categories/home (2).png",
     label: "Custom Made Suits",
@@ -37,7 +37,7 @@ const categories = [
     src: "/images/categories/home (4).png",
     label: "Alteration",
   },
- { src: "/images/categories/home (1).png ", label: "Made to Measure" },
+ { src: "/images/categories/home (1).png", label: "Made to Measure" },
 
 ];
 export default function Home() {
@@ -51,7 +51,7 @@ export default function Home() {
       <HowItWorks />
       <WhyChooseUs />
       <CategoryMosaic />
-      <FeaturedProducts />
+      {/* <FeaturedProducts /> */}
       <Testimonials />
       <FaqAccordion />
       {/* <TrustBadges /> */}

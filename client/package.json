@@ -14,7 +14,7 @@
     "embla-carousel-react": "^8.6.0",
     "instantsearch.js": "^4.103.0",
     "lucide-react": "^1.23.0",
-    "meilisearch": "^0.58.0",
+    "meilisearch": "^0.57.0",
     "next": "14.2.35",
     "react": "^18",
     "react-dom": "^18",

@@ -1,10 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lint is enforced in CI, not as a deploy gate — don't fail production
+  // builds on ESLint warnings (unused vars, unescaped quotes, etc.).
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   images: {
     remotePatterns: [
       { protocol: 'http', hostname: 'localhost', port: '1337' },
       { protocol: 'https', hostname: 'your-strapi-domain.com' },
       { protocol: 'https', hostname: 'www.acecustomtailors.com' },
+      // Strapi backend hosted on Render (any *.onrender.com subdomain).
+      { protocol: 'https', hostname: '*.onrender.com' },
     ],
   },
   async redirects() {

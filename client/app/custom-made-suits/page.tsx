@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const galleryImages = {
+const galleryImages = {
   title: "/images/gallery/imagesm.png",
   images: [
     {

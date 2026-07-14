@@ -4,11 +4,11 @@ import {
   ProcessSteps,
   RequestedServices,
   FitCta,
-  Testimonials,
 } from "@/components/alterations";
 import FAQ from "@/components/alterations/FAQ";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ImageSection from "@/components/common/ImageSection";
+import Testimonials from "@/components/common/Testimonials/Testimonials";
 
 export const metadata = {
   title: "Alterations | Ace Custom Tailors",
@@ -52,7 +52,9 @@ export default function AlterationsPage() {
           // height={520}
           priority
         />
-      <Testimonials />
+      {/* <Testimonials /> */}
+      <Testimonials/>
+
       <FAQ />
     </main>
   );

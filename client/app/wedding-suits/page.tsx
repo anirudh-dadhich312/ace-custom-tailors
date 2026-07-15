@@ -124,7 +124,7 @@ export default function WeddingSuits() {
         />
         {/* <Gallery  /> */}
         <ImageSection
-          image="/images/gallery/Group 1605.png "
+          image="/images/wedding/Group 1605.png"
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}

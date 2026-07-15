@@ -9,7 +9,7 @@ import FaqAccordion from "@/components/common/FaqAccordion";
 import Hero from "@/components/wedding-suits/Hero";
 // import AboutSection from "@/components/wedding-suits/AboutSection";
 import ImageSection from "@/components/common/ImageSection";
-import { measureHero, measureWhyChooseUs } from "@/data/madeToMeasure";
+import { measureHero, measureWhyChooseUs } from "@/data/womenCustom";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ShopByCategory from "@/components/common/ShopByCateg";
 
@@ -43,7 +43,7 @@ const categories = [
  { src: "/images/categories/measure (1).png", label: "Suits" },
 
 ];
-export default function MadeToMeasure() {
+export default function CustomSuits() {
   return (
     <>
       <Hero {...measureHero} />
@@ -82,7 +82,7 @@ export default function MadeToMeasure() {
           <div
             className="h-[260px] bg-cover bg-center"
             style={{
-              backgroundImage: "url('/images/measure/measureBanner.png')",
+              backgroundImage: "url('/images/womencustom/measureBanner.png')",
             }}
           />
 
@@ -111,7 +111,7 @@ export default function MadeToMeasure() {
         <div
           className="relative hidden h-[500px]  overflow-hidden rounded-[2px] bg-cover bg-top bg-no-repeat lg:block"
           style={{
-            backgroundImage: "url('/images/measure/measureBanner.png')",
+            backgroundImage: "url('/images/womencustom/measureBanner.png')",
           }}
         >
           {/* Right aligned content */}

@@ -1,36 +1,41 @@
-import Link from 'next/link'
+import Link from "next/link";
 
-// Figma "Wedding Season Start Here" banner — cream bg, image left, copy + gold CTA right.
 export default function WeddingBanner() {
   return (
-    <section className="bg-cream">
-      <div className="grid items-center gap-0 md:grid-cols-2">
-        {/* Image */}
-        <div
-          className="h-85 w-full bg-sand bg-cover bg-center md:h-[550px]"
-          style={{ backgroundImage: 'url(/images/home/wedding-session-banner.png)' }}
-          role="img"
-          aria-label="Groom in a tailored wedding tuxedo"
-        />
-        {/* Copy */}
-        <div className="px-6 py-12 md:px-12">
-          <h2 className="font-babes text-3xl font-bold leading-tight text-ink sm:text-4xl">
-            Wedding Season
-            <br />
-            Starts Here
-          </h2>
-          <p className="mt-4 max-w-md text-ink/70">
-            Make your big day even more special with a suit as perfect as the
-            moment. Custom wedding tailoring for grooms and groomsmen.
-          </p>
-          <Link
-            href="/wedding-suits"
-            className="mt-6 inline-flex rounded-btn bg-gold px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold-dark"
-          >
-            Check Now
-          </Link>
+    <section
+      className="relative overflow-hidden bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: "url('/images/home/wedding-banner.png')" }}
+    >
+      {/* Optional overlay for readability */}
+      {/* <div className="absolute inset-0 bg-black/10" /> */}
+
+      <div className="relative mx-auto grid min-h-[320px] items-center md:min-h-[500px] md:grid-cols-2 lg:min-h-[550px]">
+        {/* Empty column for desktop */}
+        <div className="hidden md:block" />
+
+        {/* Content */}
+        <div className="flex justify-start px-6 py-10 sm:px-10 lg:px-16">
+          <div className="max-w-lg ">
+            <h2 className="font-bebas font-medium text-4xl leading-none text-black sm:text-5xl lg:text-6xl">
+              Wedding Season
+              <br />
+              Starts Here
+            </h2>
+
+            <p className="mt-4 text-sm leading-7 text-black/80 sm:text-base">
+              Make your big day even more special with a suit as perfect as the
+              moment. Custom wedding tailoring for grooms and groomsmen.
+            </p>
+
+            <Link
+              href="/wedding-suits"
+              className="mt-8 inline-flex rounded-btn bg-gold px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold-dark"
+            >
+              Check Now
+            </Link>
+          </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

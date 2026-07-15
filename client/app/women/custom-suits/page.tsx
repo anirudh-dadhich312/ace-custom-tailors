@@ -6,12 +6,12 @@ import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline
 import Testimonials from "@/components/common/Testimonials/Testimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
-import Hero from "@/components/wedding-suits/Hero";
-// import AboutSection from "@/components/wedding-suits/AboutSection";
+import Hero from "@/components/common/Hero";
 import ImageSection from "@/components/common/ImageSection";
 import { measureHero, measureWhyChooseUs } from "@/data/womenCustom";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ShopByCategory from "@/components/common/ShopByCateg";
+import SplitBanner from "@/components/common/SplitBanner";
 
 export const metadata: Metadata = {
   title: "Custom Made Suits | Bespoke Elegance",
@@ -40,18 +40,16 @@ const categories = [
     src: "/images/categories/measure (4).png",
     label: "Pants",
   },
- { src: "/images/categories/measure (1).png", label: "Suits" },
-
+  { src: "/images/categories/measure (1).png", label: "Suits" },
 ];
 export default function CustomSuits() {
   return (
     <>
       <Hero {...measureHero} />
       <PageShell>
-        {/* <AboutSection /> */}
         <ContentWithImage
           image="/images/measure/measureabout.png"
-          imageAlt="measureabout"
+          imageAlt="measureAbout"
           eyebrow="CUSTOM SUITS"
           title="Perfect fit, powerful style, made just for you."
           description={[
@@ -75,76 +73,33 @@ export default function CustomSuits() {
         <ProcessTimeline />
       </PageShell>
 
-      {/* banner */}
+      {/* CTA banner */}
       <Section className="bg-white py-20 lg:py-24">
-        {/* Mobile */}
-        <div className="overflow-hidden rounded-[2px] lg:hidden">
-          <div
-            className="h-[260px] bg-cover bg-center"
-            style={{
-              backgroundImage: "url('/images/womencustom/measureBanner.png')",
-            }}
-          />
-
-          <div className="bg-white px-6 py-8">
+        <SplitBanner
+          backgroundImage="/images/womencustom/measureBanner.png"
+          contentPosition="right"
+          title={
             <h2 className="font-bebas uppercase leading-none">
-              <span className="text-[34px] text-black">Bring Your </span>
-              <span className="text-[34px] text-gold">Vision To Life!</span>
+              <span className="text-[34px] lg:text-[52px] font-medium text-black">
+                Bring Your{" "}
+              </span>
+
+              <span className="text-[34px] lg:text-[52px] font-medium text-gold">
+                Vision To Life!
+              </span>
             </h2>
-
-            <div className="mt-6 space-y-6">
-              <p className="font-roboto text-lg font-medium leading-8 text-black">
-                Have a specific dress design in mind but don't have a pattern?
-                No Problem.
-              </p>
-
-              <p className="font-roboto text-lg font-medium leading-8 text-black">
-                Simply send us a picture of your dream custom made dresses and
-                suits. Our expert tailors will review it and let you know if it
-                can be custom-made for you.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Desktop */}
-        <div
-          className="relative hidden h-[500px]  overflow-hidden rounded-[2px] bg-cover bg-top bg-no-repeat lg:block"
-          style={{
-            backgroundImage: "url('/images/womencustom/measureBanner.png')",
-          }}
-        >
-          {/* Right aligned content */}
-          <div className="ml-auto flex h-full w-[52%] items-center px-20">
-            <div>
-              <h2 className="font-bebas uppercase leading-none">
-                <span className="text-[52px] font-medium tracking-tight text-black">
-                  Bring Your{" "}
-                </span>
-                <span className="text-[52px] font-medium tracking-tight text-gold">
-                  Vision To Life!
-                </span>
-              </h2>
-
-              <div className="mt-12 space-y-10">
-                <p className="max-w-[620px] font-roboto text-[20px] font-medium leading-[40px] text-black">
-                  Have a specific dress design in mind but don't have a pattern?
-                  No Problem.
-                </p>
-
-                <p className="max-w-[640px] font-roboto text-[20px] font-medium leading-[40px] text-black">
-                  Simply send us a picture of your dream custom made dresses and
-                  suits. Our expert tailors will review it and let you know if
-                  it can be custom-made for you.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+          }
+          paragraphs={[
+            "Have a specific dress design in mind but don't have a pattern? No Problem.",
+            "Simply send us a picture of your dream custom made dresses and suits. Our expert tailors will review it and let you know if it can be custom-made for you.",
+          ]}
+          // buttonLabel="Get Started"
+          // buttonHref="/contact"
+        />
       </Section>
       <PageShell>
         <ImageSection
-          image="/images/gallery/measureGallery.png "
+          image="/images/gallery/measureGallery.png"
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}

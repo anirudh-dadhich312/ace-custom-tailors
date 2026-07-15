@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
@@ -17,19 +18,42 @@ interface ShopByCategoryProps {
   categories: Category[];
 }
 
+const MIN_SLIDES_FOR_LOOP = 8;
+
 const ShopByCategory = ({
   title = "Shop by Category",
   categories,
 }: ShopByCategoryProps) => {
-  const shouldLoop = categories.length > 5;
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: shouldLoop,
-    align: "start",
-    dragFree: false,
-    containScroll: "trimSnaps",
-  });
+  // Agar categories kam hain to duplicate karke loop ke layak count bana do
+  const displayCategories =
+    categories?.length > 0 && categories.length < MIN_SLIDES_FOR_LOOP
+      ? Array.from(
+          { length: Math.ceil(MIN_SLIDES_FOR_LOOP / categories.length) },
+          () => categories,
+        ).flat()
+      : categories;
+
+  const autoplay = useRef(
+    Autoplay({
+      delay: 2500,
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+    }),
+  );
+
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      loop: true,
+      align: "start",
+      dragFree: false,
+      containScroll: "trimSnaps",
+    },
+    [autoplay.current],
+  );
+
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
+
   const updateScrollState = useCallback((api: NonNullable<typeof emblaApi>) => {
     setCanScrollPrev(api.canScrollPrev());
     setCanScrollNext(api.canScrollNext());
@@ -47,15 +71,19 @@ const ShopByCategory = ({
       emblaApi.off("reInit", updateScrollState);
     };
   }, [emblaApi, updateScrollState]);
+
   const scrollPrev = useCallback(() => {
     emblaApi?.scrollPrev();
+    autoplay.current.reset();
   }, [emblaApi]);
 
   const scrollNext = useCallback(() => {
     emblaApi?.scrollNext();
+    autoplay.current.reset();
   }, [emblaApi]);
 
   if (!categories?.length) return null;
+
   const showArrows = canScrollPrev || canScrollNext;
 
   return (
@@ -67,32 +95,24 @@ const ShopByCategory = ({
             <h2 className="font-bebas font-medium text-3xl lg:text-4xl uppercase leading-none text-[#191612]">
               {title}
             </h2>
-
-            {/* <div className="absolute right-0 hidden items-center gap-2 sm:flex">
-              <button
-                type="button"
-                onClick={scrollPrev}
-                aria-label="Previous category"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-300 text-neutral-700 transition hover:border-neutral-900 hover:text-neutral-900"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={scrollNext}
-                aria-label="Next category"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-300 text-neutral-700 transition hover:border-neutral-900 hover:text-neutral-900"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div> */}
           </div>
 
           {/* Carousel */}
-          <div className="relative">
-            <div className="overflow-hidden" ref={emblaRef}>
+          <div className="relative pr-4 pl-4">
+            {/* Previous */}
+            <button
+              type="button"
+              onClick={scrollPrev}
+              aria-label="Previous category"
+              className="absolute -left-[10px] top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-gold bg-white text-gold transition hover:bg-gold hover:text-white"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+
+            {/* Embla */}
+            <div ref={emblaRef} className="overflow-hidden">
               <div className="-ml-4 flex sm:-ml-6">
-                {categories?.map((category, index) => (
+                {displayCategories.map((category, index) => (
                   <div
                     key={`${category.src}-${index}`}
                     className="min-w-0 flex-[0_0_78%] pl-4 xs:flex-[0_0_58%] sm:flex-[0_0_42%] sm:pl-6 md:flex-[0_0_32%] lg:flex-[0_0_23.5%]"
@@ -105,7 +125,7 @@ const ShopByCategory = ({
                         sizes="(max-width: 768px) 60vw, 23vw"
                         className="object-cover"
                       />
-                      <span className="absolute bottom-1 right-0 rounded-md bg-black/40 px-3 py-2 text-end  lg:text-lg font-semibold uppercase tracking-wide text-white backdrop-blur-[1px] text-sm">
+                      <span className="absolute bottom-1 right-0 rounded-md bg-black/40 px-3 py-2 text-end text-sm font-semibold uppercase tracking-wide text-white backdrop-blur-[1px] lg:text-lg">
                         {category.label}
                       </span>
                     </div>
@@ -113,26 +133,16 @@ const ShopByCategory = ({
                 ))}
               </div>
             </div>
-            {showArrows && (
-              <>
-                <button
-                  type="button"
-                  onClick={scrollPrev}
-                  aria-label="Previous category"
-                  className="absolute left-0 top-1/2 z-10 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-gold-light bg-white text-gold shadow-sm transition hover:border-gold hover:text-gold"
-                >
-                  <ChevronLeft className="h-6 w-6" />
-                </button>
-                <button
-                  type="button"
-                  onClick={scrollNext}
-                  aria-label="Next category"
-                  className="absolute right-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-gold-light bg-white text-gold shadow-sm transition hover:border-gold hover:text-gold"
-                >
-                  <ChevronRight className="h-6 w-6" />
-                </button>
-              </>
-            )}
+
+            {/* Next */}
+            <button
+              type="button"
+              onClick={scrollNext}
+              aria-label="Next category"
+              className="absolute -right-[10px] top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-gold bg-white text-gold transition hover:bg-gold hover:text-white"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
           </div>
         </div>
       </Container>

@@ -22,16 +22,16 @@ const ImageSection = ({
 }: ImageSectionProps) => {
   return (
     <Section className={sectionClassName}>
-        <div className="mx-auto container-site" >
-          <Image
-            src={image}
-            alt={alt}
-            width={width}
-            height={height}
-            priority={priority}
-            className={`h-auto w-full object-cover ${imageClassName}`}
-          />
-        </div>
+      <div className="mx-auto container-site">
+        <Image
+          src={image}
+          alt={alt}
+          width={width}
+          height={height}
+          priority={priority}
+          className={`h-auto w-full object-cover ${imageClassName}`}
+        />
+      </div>
     </Section>
   );
 };

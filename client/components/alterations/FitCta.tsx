@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { fitCta } from "@/lib/alterations-data";
+// import { fitCta } from "@/lib/alterations-data";
 
-export default function FitCta() {
+export default function FitCta({fitCta}:any) {
   return (
-    <section className="bg-white py-8 sm:py-12 md:py-16 lg:py-20">
-      <div className="relative mx-auto h-[240px] sm:h-[260px] md:h-[300px] lg:h-[330px] w-[80%] max-w-full overflow-visible bg-[#151311] rounded-lg sm:rounded-none mt-10">
+    <section className="bg-white py-16 lg:py-24">
+      <div className="relative mx-auto h-[240px] sm:h-[260px] md:h-[300px] lg:h-[403px] overflow-visible bg-[#151311] rounded-lg sm:rounded-none mt-10">
 
         <div className="absolute right-[6%] bottom-0 z-10 hidden h-[100%] w-[34%] lg:block">
           <Image
@@ -19,11 +19,11 @@ export default function FitCta() {
           <div className="max-w-[320px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[420px]">
 
             <h2 className="font-bebas uppercase">
-              <span className="block text-[28px] sm:text-[36px] md:text-[48px] lg:text-[58px] leading-[28px] sm:leading-[36px] md:leading-[48px] lg:leading-[62px] text-white">
+              <span className="block text-[28px] sm:text-[36px] md:text-[48px] lg:text-[58px] leading-[28px] sm:leading-[36px] md:leading-[48px] lg:leading-[62px] text-white font-medium">
                 {fitCta.heading1}
               </span>
 
-              <span className="block text-[20px] sm:text-[28px] md:text-[40px] lg:text-[54px] leading-[22px] sm:leading-[30px] md:leading-[42px] lg:leading-[50px] text-[#C4AD4B] mt-1 sm:mt-2 md:mt-3">
+              <span className="block text-[20px] sm:text-[28px] md:text-[40px] lg:text-2xl leading-[22px] sm:leading-[30px] md:leading-[42px] lg:leading-[50px] text-[#C4AD4B] mt-1 sm:mt-2 md:mt-3">
                 {fitCta.heading2}
               </span>
             </h2>

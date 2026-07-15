@@ -7,8 +7,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Section, Container } from "@/components/layout/page";
 import TestimonialCard from "./TestimonialCard";
 import { testimonials } from "@/data/customMadeSuits";
-import Image from "next/image";
-
 const Testimonials = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,

@@ -9,6 +9,8 @@ import FAQ from "@/components/alterations/FAQ";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ImageSection from "@/components/common/ImageSection";
 import Testimonials from "@/components/common/Testimonials/Testimonials";
+import { PageShell } from "@/components/layout/page";
+import { fitCta } from "@/lib/alterations-data";
 
 export const metadata = {
   title: "Alterations | Ace Custom Tailors",
@@ -18,8 +20,9 @@ export const metadata = {
 
 export default function AlterationsPage() {
   return (
-    <main className="bg-ink">
+    <main>
       <AlterationsHero />
+      <PageShell>
       <ContentWithImage
           image="/images/alterations/Rectangle 2747.png"
           imageAlt="measureabout"
@@ -42,7 +45,9 @@ export default function AlterationsPage() {
       <ServiceHighlights />
       <ProcessSteps />
       <RequestedServices />
-      <FitCta />
+      <FitCta 
+      fitCta = {fitCta}
+      />
       {/* <SmileyShelf /> */}
       <ImageSection
           image="/images/alterations/Group 1799.png"
@@ -54,6 +59,7 @@ export default function AlterationsPage() {
       <Testimonials/>
 
       <FAQ />
+      </PageShell>
     </main>
   );
 }

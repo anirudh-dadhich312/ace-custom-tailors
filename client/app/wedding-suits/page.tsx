@@ -7,7 +7,7 @@ import Gallery from "@/components/common/Gallery/Gallery";
 import Testimonials from "@/components/common/Testimonials/Testimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
-import Hero from "@/components/wedding-suits/Hero";
+import Hero from "@/components/common/Hero";
 import {
   consultationBanner,
   weddingHero,

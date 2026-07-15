@@ -18,7 +18,14 @@ export const measureHero = {
     buttonText: "Book Free Consultation",
     image: "/images/alterations/image 328.png",
   };
-  
+  export const fitCta = {
+    heading1: "Ready to find",
+    heading2: "Your perfect fit?",
+    paragraph:
+      "Book a consultation with us and discover the difference of Made to Measure.",
+    ctaLabel: "Schedule Your Fitting Today",
+     image: "/images/alterations/image 328.png",
+  };
   export const measureFeatures = [
     {
       id: "01",

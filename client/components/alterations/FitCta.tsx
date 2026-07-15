@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { fitCta } from "@/lib/alterations-data";
+// import { fitCta } from "@/lib/alterations-data";
 
-export default function FitCta() {
+export default function FitCta({fitCta}:any) {
   return (
-    <section className="bg-white py-8 sm:py-12 md:py-16 lg:py-20">
-      <div className="relative mx-auto h-[240px] sm:h-[260px] md:h-[300px] lg:h-[330px] w-[80%] max-w-full overflow-visible bg-[#151311] rounded-lg sm:rounded-none mt-10">
+    <section className="bg-white py-16 lg:py-24">
+      <div className="relative mx-auto h-[240px] sm:h-[260px] md:h-[300px] lg:h-[403px] overflow-visible bg-[#151311] rounded-lg sm:rounded-none mt-10">
 
         <div className="absolute right-[6%] bottom-0 z-10 hidden h-[100%] w-[34%] lg:block">
           <Image

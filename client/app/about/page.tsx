@@ -101,73 +101,73 @@ export default function AboutHero() {
           <div className="relative z-30 mt-2 px-3 sm:absolute sm:bottom-0 sm:left-1/2 sm:mt-0 sm:w-full sm:-translate-x-1/2 sm:px-5">
             <div
               className="
-              relative
-              mx-auto
-              max-w-[860px]
-              overflow-hidden
-              rounded-[24px]
-              border
-              border-white/10
-              bg-[rgba(33,33,33,0.72)]
-              shadow-[0_20px_45px_rgba(0,0,0,0.28)]
-              backdrop-blur-[12px]
-              sm:mb-[-70px]
-              sm:rounded-full
-            "
+      relative
+      mx-auto
+      max-w-[860px]
+      overflow-hidden
+      rounded-[24px]
+      border
+      border-white/10
+      bg-[rgba(33,33,33,0.72)]
+      shadow-[0_20px_45px_rgba(0,0,0,0.28)]
+      backdrop-blur-[12px]
+      sm:mb-[-70px]
+      sm:rounded-full
+    "
             >
-              {/* subtle glass highlight */}
+              {/* Subtle glass highlight */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/8 via-transparent to-transparent" />
 
-              <div className="relative grid grid-cols-1 gap-4 py-6 sm:grid-cols-3 sm:items-center sm:gap-0 sm:py-7 sm:pb-20">
-                {/* divider */}
-                <span className="absolute left-1/3 top-1/2 hidden h-12 -translate-y-1/2 border-l border-white/20 sm:block" />
+              <div className="relative grid grid-cols-3 items-center gap-2 py-4 px-2 sm:gap-0 sm:px-0 sm:py-7 sm:pb-20">
+                {/* Divider */}
+                <span className="absolute left-1/3 top-1/2 h-10 -translate-y-1/2 border-l border-white/20 sm:h-12" />
 
-                {/* divider */}
-                <span className="absolute left-2/3 top-1/2 hidden h-12 -translate-y-1/2 border-l border-white/20 sm:block" />
+                {/* Divider */}
+                <span className="absolute left-2/3 top-1/2 h-10 -translate-y-1/2 border-l border-white/20 sm:h-12" />
 
-                {/* Item */}
-                <div className="flex flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-4 sm:text-left">
-                  <h3 className="font-bebas text-[40px] leading-none text-white sm:text-[52px]">
+                {/* Item 1 */}
+                <div className="flex flex-col items-center justify-center gap-1 text-center sm:flex-row sm:gap-4 sm:text-left">
+                  <h3 className="font-bebas text-[28px] leading-none text-white sm:text-[52px]">
                     12+
                   </h3>
 
                   <div className="leading-tight">
-                    <p className="font-roboto text-[13px] font-semibold text-white">
+                    <p className="font-roboto text-[12px] font-semibold text-white sm:text-[16px]">
                       Years of
                     </p>
-                    <p className="font-roboto text-[13px] text-white/95">
+                    <p className="font-roboto text-[12px] text-white/95 sm:text-[16px]">
                       Experience
                     </p>
                   </div>
                 </div>
 
-                {/* Item */}
-                <div className="flex flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-4 sm:text-left">
-                  <h3 className="font-bebas text-[40px] leading-none text-white sm:text-[52px]">
+                {/* Item 2 */}
+                <div className="flex flex-col items-center justify-center gap-1 text-center sm:flex-row sm:gap-4 sm:text-left">
+                  <h3 className="font-bebas text-[28px] leading-none text-white sm:text-[52px]">
                     23+
                   </h3>
 
                   <div className="leading-tight">
-                    <p className="font-roboto text-[13px] font-semibold text-white">
+                    <p className="font-roboto text-[12px] font-semibold text-white sm:text-[16px]">
                       Product
                     </p>
-                    <p className="font-roboto text-[13px] text-white/95">
+                    <p className="font-roboto text-[12px] text-white/95 sm:text-[16px]">
                       Delivered
                     </p>
                   </div>
                 </div>
 
-                {/* Item */}
-                <div className="flex flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-4 sm:text-left">
-                  <h3 className="font-bebas text-[40px] leading-none text-white sm:text-[52px]">
+                {/* Item 3 */}
+                <div className="flex flex-col items-center justify-center gap-1 text-center sm:flex-row sm:gap-4 sm:text-left">
+                  <h3 className="font-bebas text-[28px] leading-none text-white sm:text-[52px]">
                     10K+
                   </h3>
 
                   <div className="leading-tight">
-                    <p className="font-roboto text-[13px] font-semibold text-white">
+                    <p className="font-roboto text-[12px] font-semibold text-white sm:text-[16px]">
                       Happy
                     </p>
-                    <p className="font-roboto text-[13px] text-white/95">
+                    <p className="font-roboto text-[12px] text-white/95 sm:text-[16px]">
                       Customer
                     </p>
                   </div>
@@ -178,14 +178,14 @@ export default function AboutHero() {
         </section>
 
         <OurStory />
-<section className="mt-12 py-8 sm:mt-16 sm:py-10 lg:mt-20">
-  <div className="mx-auto w-[92%] max-w-[1280px]">
-    <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0">
-      <div className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:gap-y-0">
-        {TRUST_BADGES.map((badge, index) => (
-          <div
-            key={badge.title}
-            className={`
+        <section className="mt-12 py-8 sm:mt-16 sm:py-10 lg:mt-20">
+          <div className="mx-auto w-[92%] max-w-[1280px]">
+            <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0">
+              <div className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:gap-y-0">
+                {TRUST_BADGES.map((badge, index) => (
+                  <div
+                    key={badge.title}
+                    className={`
               relative flex flex-col items-center text-center
               px-3 sm:px-5 lg:px-10
               ${
@@ -194,28 +194,28 @@ export default function AboutHero() {
                   : ""
               }
             `}
-          >
-            <Image
-              src={badge.icon}
-              alt={badge.title}
-              width={42}
-              height={42}
-              className="mb-4 h-8 w-8 sm:h-10 sm:w-10 lg:mb-5 lg:h-[42px] lg:w-[42px]"
-            />
+                  >
+                    <Image
+                      src={badge.icon}
+                      alt={badge.title}
+                      width={42}
+                      height={42}
+                      className="mb-4 h-8 w-8 sm:h-10 sm:w-10 lg:mb-5 lg:h-[42px] lg:w-[42px]"
+                    />
 
-            <h3 className="font-roboto text-[13px] font-semibold uppercase leading-tight text-white sm:text-[15px] lg:text-[16px]">
-              {badge.title}
-            </h3>
+                    <h3 className="font-roboto text-[13px] font-semibold uppercase leading-tight text-white sm:text-[15px] lg:text-[16px]">
+                      {badge.title}
+                    </h3>
 
-            <p className="mt-2 max-w-[180px] font-roboto text-[12px] leading-5 text-[#D4D4D4] sm:mt-3 sm:text-[13px] sm:leading-6 lg:text-[14px] lg:leading-[22px]">
-              {badge.body}
-            </p>
+                    <p className="mt-2 max-w-[180px] font-roboto text-[12px] leading-5 text-[#D4D4D4] sm:mt-3 sm:text-[13px] sm:leading-6 lg:text-[14px] lg:leading-[22px]">
+                      {badge.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-        ))}
-      </div>
-    </div>
-  </div>
-</section>
+        </section>
 
         <MissionSection />
         <WhatWeDo />

@@ -19,7 +19,7 @@ export default function FitCta({fitCta}:any) {
           <div className="max-w-[320px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[420px]">
 
             <h2 className="font-bebas uppercase">
-              <span className="block text-[28px] sm:text-[36px] md:text-[48px] lg:text-[58px] leading-[28px] sm:leading-[36px] md:leading-[48px] lg:leading-[62px] text-white">
+              <span className="block text-[28px] sm:text-[36px] md:text-[48px] lg:text-[58px] leading-[28px] sm:leading-[36px] md:leading-[48px] lg:leading-[62px] text-white font-medium">
                 {fitCta.heading1}
               </span>
 

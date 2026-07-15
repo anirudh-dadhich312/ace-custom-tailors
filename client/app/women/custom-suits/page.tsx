@@ -48,7 +48,7 @@ export default function CustomSuits() {
       <Hero {...measureHero} />
       <PageShell>
         <ContentWithImage
-          image="/images/measure/measureabout.png"
+          image="/images/womencustom/measureabout.png"
           imageAlt="measureAbout"
           eyebrow="CUSTOM SUITS"
           title="Perfect fit, powerful style, made just for you."

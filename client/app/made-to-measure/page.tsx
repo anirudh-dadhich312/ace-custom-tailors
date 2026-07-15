@@ -19,7 +19,12 @@ import FabricCollection from "@/components/custom-made-suits/FabricCollection";
 import Hero from "@/components/madeMeasure/Hero";
 import ServiceHighlights from "@/components/madeMeasure/ServiceHighlights";
 import CTABanner from "@/components/common/CTABanner";
-
+import Image from "next/image";
+import { Allison } from "next/font/google";
+const allison = Allison({
+  subsets: ["latin"],
+  weight: "400",
+});
 export const metadata: Metadata = {
   title: "Custom Made Suits | Bespoke Elegance",
   description:
@@ -86,11 +91,53 @@ export default function MadeToMeasure() {
           buttonText={consultationBanner.buttonText}
           image={consultationBanner.image}
         />
-      </PageShell>
 
-      {/* banner */}
+       <Section className="bg-white py-12 sm:py-16 lg:py-24">
+  <Container>
+    <div className="mx-auto max-w-6xl text-center">
+      {/* Heading */}
+      <div className="relative mx-auto inline-flex items-center justify-center">
+        <h2 className="font-bebas text-3xl uppercase text-gold sm:text-4xl lg:text-4xl">
+          The Ace Advantage
+        </h2>
 
-      <PageShell>
+        <Image
+          src="/images/measure/image 338.png"
+          alt="Promise Heart"
+          width={150}
+          height={72}
+          className="
+            absolute
+            -top-6
+            right-[-45px]
+            w-12
+            sm:-top-8
+            sm:right-[-60px]
+            sm:w-16
+            lg:-top-12
+            lg:right-[-90px]
+            lg:w-20
+            pointer-events-none
+            select-none
+          "
+        />
+      </div>
+
+      {/* Quote */}
+      <p
+        className={`${allison.className} mx-auto mt-8 max-w-5xl text-center text-xl leading-relaxed text-[#6F6F6F] sm:text-3xl lg:mt-10 lg:text-5xl`}
+      >
+        Unlike other online made-to-measure options, we offer free alterations
+        once your suit is delivered, ensuring the perfect fit. Our suits are
+        designed to last, with durable fabrics that maintain their sharpness
+        over time.
+      </p>
+    </div>
+  </Container>
+</Section>
+
+        {/* banner */}
+
         <ImageSection
           image="/images/measure/measureGallery.png"
           alt="Ace Custom Tailors Gallery"

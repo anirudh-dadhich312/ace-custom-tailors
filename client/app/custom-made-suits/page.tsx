@@ -211,9 +211,9 @@ export default function CustomMadeSuitsPage() {
         />
         {/* <Gallery title={galleryImages.title} images={galleryImages.images} /> */}
         <ImageSection
-          image="/images/gallery/image 284.png "
+          image="/images/gallery/image 284.png"
           alt="Ace Custom Tailors Gallery"
-          width={1120}
+          width={1096}
           // height={520}
           priority
         />

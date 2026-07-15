@@ -63,7 +63,7 @@ export default function HeroSlider() {
   }, [current, go])
 
   return (
-    <section className="relative overflow-hidden bg-cream" aria-label="Hero">
+    <section className="relative overflow-hidden bg-cream mb-16" aria-label="Hero">
       {SLIDES.map((slide, i) => (
         <div
           key={i}
@@ -85,8 +85,14 @@ export default function HeroSlider() {
           {/* Cream gradient on the left so the text reads (matches Figma) */}
           <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/85 to-transparent md:via-cream/70 md:to-cream/0" />
 
-          <div className="container-site relative flex min-h-[440px] items-center md:min-h-[520px]">
-            <div className="max-w-xl py-12">
+          <div className={cn(
+            "container-site relative flex min-h-[440px] items-center md:min-h-[520px]",
+            i === 1 ? "justify-end" : ""
+          )}>
+            <div className={cn(
+              "max-w-xl py-12",
+              i === 1 ? "text-left" : ""
+            )}>
               {slide.eyebrow && (
                 <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-gold-bright">
                   {slide.eyebrow}

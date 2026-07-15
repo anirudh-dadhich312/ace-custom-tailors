@@ -74,7 +74,7 @@ const TILES: Tile[] = [
 
 export default function CategoryMosaic() {
   return (
-    <section className="bg-white py-12 lg:py-16">
+    <section className="bg-white py-16 lg:py-12">
       <div className="container-site">
         {/* Section Header */}
         <div className="mb-8 text-center">

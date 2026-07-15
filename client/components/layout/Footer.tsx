@@ -1,22 +1,23 @@
-import Link from 'next/link'
-import { QUICK_LINKS, SERVICE_LINKS } from '@/lib/navigation'
-import { BUSINESS_INFO } from '@/lib/constants'
+import Link from "next/link";
+import { QUICK_LINKS, SERVICE_LINKS } from "@/lib/navigation";
+import { BUSINESS_INFO } from "@/lib/constants";
 import {
   MapPinIcon,
   PhoneIcon,
   MailIcon,
   ClockIcon,
-} from '@/components/ui/icons'
+} from "@/components/ui/icons";
+import Image from "next/image";
 
 const TRUST = [
-  { title: 'Free Shipping', sub: 'On US orders over $200' },
-  { title: '30 Days Return', sub: 'Easy exchanges' },
-  { title: 'Secure Payment', sub: '100% protected' },
-  { title: '24/7 Support', sub: "We're here to help" },
-]
+  { title: "Free Shipping", sub: "On US orders over $200" },
+  { title: "30 Days Return", sub: "Easy exchanges" },
+  { title: "Secure Payment", sub: "100% protected" },
+  { title: "24/7 Support", sub: "We're here to help" },
+];
 
 export default function Footer() {
-  const year = new Date().getFullYear()
+  const year = new Date().getFullYear();
 
   return (
     <footer className="bg-ink text-slate-300">
@@ -37,15 +38,19 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {/* Brand */}
         <div>
-          <Link href="/" className="flex flex-col leading-tight">
-            <span className="font-display text-2xl font-bold text-white">
-              Ace Custom Tailors
-            </span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-bright">
-              Louisville, KY
-            </span>
-          </Link>
-          <p className="mt-4 text-sm leading-relaxed text-slate-400">
+          <div className="flex justify-center sm:justify-start">
+            <Link href="/">
+              <Image
+                src="/images/logo.png"
+                alt="Ace Custom Tailors"
+                width={180}
+                height={60}
+                // className="h-14 w-auto"
+                className="w-28 lg:w-32 h-auto"
+              />
+            </Link>
+          </div>
+          <p className="mt-5 text-sm leading-relaxed text-slate-400">
             {BUSINESS_INFO.tagline}
           </p>
         </div>
@@ -143,5 +148,5 @@ export default function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }

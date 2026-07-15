@@ -23,7 +23,7 @@ export default function FitCta({fitCta}:any) {
                 {fitCta.heading1}
               </span>
 
-              <span className="block text-[20px] sm:text-[28px] md:text-[40px] lg:text-[54px] leading-[22px] sm:leading-[30px] md:leading-[42px] lg:leading-[50px] text-[#C4AD4B] mt-1 sm:mt-2 md:mt-3">
+              <span className="block text-[20px] sm:text-[28px] md:text-[40px] lg:text-2xl leading-[22px] sm:leading-[30px] md:leading-[42px] lg:leading-[50px] text-[#C4AD4B] mt-1 sm:mt-2 md:mt-3">
                 {fitCta.heading2}
               </span>
             </h2>

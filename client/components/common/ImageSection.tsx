@@ -16,13 +16,13 @@ const ImageSection = ({
   alt,
   width = 1096,
   height = 520,
-  sectionClassName = "bg-white",
+  sectionClassName = "bg-white py-16 lg:py-12",
   imageClassName = "",
   priority = false,
 }: ImageSectionProps) => {
   return (
     <Section className={sectionClassName}>
-        <div className="mx-auto  max-w-5xl px-4">
+        <div className="mx-auto  max-w-5xl px-4 lg:px-0" >
           <Image
             src={image}
             alt={alt}

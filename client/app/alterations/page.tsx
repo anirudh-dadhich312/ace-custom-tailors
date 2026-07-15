@@ -20,7 +20,7 @@ export default function AlterationsPage() {
   return (
     <main className="bg-ink">
       <AlterationsHero />
-      {/* <ContentWithImage
+      <ContentWithImage
           image="/images/alterations/Rectangle 2747.png"
           imageAlt="measureabout"
           eyebrow="ALTERATIONS"

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   MapPin,
   Clock3,
@@ -8,119 +7,124 @@ import {
 export default function FindUsSection() {
   return (
     <section className="bg-white py-8 sm:py-12 md:py-16 lg:py-20">
-      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-8 xl:gap-12">
-        {/* LEFT */}
-        <div className="flex flex-col justify-between">
-          <h2 className="font-roboto text-[36px] sm:text-[20px] md:text-[26px] lg:text-[36px] font-bold leading-none tracking-[-0.02em] text-[#222]">
-            You can Find Us
-          </h2>
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-0">
+        <div className="grid items-start gap-10 lg:grid-cols-[420px_773px] lg:gap-[87px]">
+          {/* LEFT */}
+          <div className="w-full lg:w-[420px]">
+            <h2 className="font-roboto text-[30px] font-bold leading-tight tracking-[-0.02em] text-[#222] sm:text-[34px] lg:text-[36px]">
+              You can Find Us
+            </h2>
 
-          <p className="mt-3 font-roboto text-[18px] leading-relaxed sm:leading-7 md:leading-8 text-[#606060]">
-            Ace Custom Tailors serves as your dedicated destination for
-            premium tailoring. Whether you&apos;re visiting for a custom
-            consultation, fitting, or alteration, our team is ready to
-            provide personalized service with unmatched expertise.
-          </p>
+            <p className="mt-1 font-roboto text-[16px] lg:leading-[20px] text-[#606060] sm:text-[17px] sm:leading-8     ">
+              Ace Custom Tailors serves as your dedicated destination for
+              premium tailoring. Whether you&apos;re visiting for a custom
+              consultation, fitting, or alteration, our team is ready to
+              provide personalized service with unmatched expertise.
+            </p>
 
-          {/* Available */}
-          <div className="mt-8 sm:mt-10 md:mt-12">
-            <h3 className="inline-block border-b border-[#9B8538] font-roboto text-[24px] font-medium text-[#9B8538]">
-              Available On
-            </h3>
+            {/* Available */}
+            <div className="mt-2 lg:mt-7">
+              <h3 className="inline-block border-b border-[#9B8538] pb-1 font-roboto text-[24px] font-medium text-[#9B8538] lg:text-[24px]">
+                Available On
+              </h3>
 
-            <div className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
-              {/* Monday */}
-              <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                <div className="flex h-10 w-10 sm:h-12 sm:w-12 flex-shrink-0 items-center justify-center rounded-full border border-[#9B8538]">
-                  <CalendarDays
-                    size={16}
-                    className="text-[#9B8538] sm:size-5"
-                  />
+              <div className="mt-8 space-y-2">
+                {/* Monday */}
+                <div className="flex items-start gap-4">
+                  <div className="flex h-[24px] w-[24px] shrink-0 items-center justify-center">
+                   <Clock3
+                      size={20}
+                      className="text-[#9B8538]"
+                    />
+                  </div>
+
+                  <div>
+                    <h4 className="font-roboto text-[16px] font-semibold text-[#2B2B2B]">
+                      Monday - Friday
+                    </h4>
+
+                    <p className="mt-1 font-roboto text-[15px] text-[#707070]">
+                      10am - 6pm
+                    </p>
+                  </div>
                 </div>
 
-                <div>
-                  <h4 className="font-roboto text-[16px] font-semibold text-[#2B2B2B]">
-                    Monday - Friday
-                  </h4>
+                {/* Saturday */}
+                <div className="flex items-start gap-4">
+                  <div className="flex h-[24px] w-[24px] shrink-0 items-center justify-center">
+                    <Clock3
+                      size={20}
+                      className="text-[#9B8538]"
+                    />
+                  </div>
 
-                  <p className="mt-0.5 sm:mt-1 text-[16px] text-[#707070]">
-                    10am - 6pm
-                  </p>
-                </div>
-              </div>
+                  <div>
+                    <h4 className="font-roboto text-[16px] font-semibold text-[#2B2B2B]">
+                      Saturday
+                    </h4>
 
-              {/* Saturday */}
-              <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                <div className="flex h-10 w-10 sm:h-12 sm:w-12 flex-shrink-0 items-center justify-center rounded-full border border-[#9B8538]">
-                  <Clock3
-                    size={16}
-                    className="text-[#9B8538] sm:size-5"
-                  />
-                </div>
-
-                <div>
-                  <h4 className="font-roboto text-[16px] font-semibold text-[#2B2B2B]">
-                    Saturday
-                  </h4>
-
-                  <p className="mt-0.5 sm:mt-1 text-[16px] text-[#707070]">
-                    10am - 5pm
-                  </p>
-                </div>
-              </div>
-
-              {/* Sunday */}
-              <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                <div className="flex h-10 w-10 sm:h-12 sm:w-12 flex-shrink-0 items-center justify-center rounded-full border border-[#9B8538]">
-                  <Clock3
-                    size={16}
-                    className="text-[#9B8538] sm:size-5"
-                  />
+                    <p className="mt-1 font-roboto text-[15px] text-[#707070]">
+                      10am - 5pm
+                    </p>
+                  </div>
                 </div>
 
-                <div>
-                  <h4 className="font-robototext-[16px] font-semibold text-[#2B2B2B]">
-                    Sunday
-                  </h4>
+                {/* Sunday */}
+                <div className="flex items-start gap-4">
+                  <div className="flex h-[24px] w-[24px] shrink-0 items-center justify-center">
+                    <Clock3
+                      size={20}
+                      className="text-[#9B8538]"
+                    />
+                  </div>
 
-                  <p className="mt-0.5 sm:mt-1 text-[16px] text-[#707070]">
-                    Will be closed
-                  </p>
+                  <div>
+                    <h4 className="font-roboto text-[16px] font-semibold text-[#2B2B2B]">
+                      Sunday
+                    </h4>
+
+                    <p className="mt-1 font-roboto text-[15px] text-[#707070]">
+                      Will be closed
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              {/* Address */}
-              <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                <div className="flex h-10 w-10 sm:h-12 sm:w-12 flex-shrink-0 items-center justify-center rounded-full border border-[#9B8538]">
-                  <MapPin
-                    size={16}
-                    className="text-[#9B8538] sm:size-5"
-                  />
-                </div>
+                {/* Address */}
+                <div className="flex items-start gap-4">
+                  <div className="flex h-[24px] w-[24px] shrink-0 items-center justify-center">
+                    <MapPin
+                      size={20}
+                      className="text-[#9B8538]"
+                    />
+                  </div>
 
-                <div>
-                  <h4 className="font-roboto text-[16px] font-semibold text-[#2B2B2B]">
-                    Location
-                  </h4>
+                  <div>
+                    <h4 className="font-roboto text-[16px] font-semibold text-[#2B2B2B]">
+                      Location
+                    </h4>
 
-                  <p className="mt-0.5 text-[16px] text-[#707070]">
-                    3042 Bardstown Rd, Louisville, KY 40205
-                  </p>
+                    <p className="mt-1 font-roboto text-[15px] leading-6 text-[#707070]">
+                      3042 Bardstown Rd,
+                      <br />
+                      Louisville, KY 40205
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* RIGHT */}
-        <div className="w-full">
-          <div className="overflow-hidden border border-[#E5E5E5]">
-            <div className="relative w-full pt-[100%] sm:pt-[90%]">
-              <Image
-                src="/images/contact/map.png"
-                alt="Google Map"
-                fill
-                className="object-cover"
+          {/* RIGHT */}
+          <div className="w-full lg:w-[773px]">
+            <div className="overflow-hidden rounded-[4px] border border-[#E5E5E5]">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3134.8572523424154!2d-85.67656022343796!3d38.213210686782524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88690b6886d5367d%3A0x178aefde698e38aa!2s3042%20Bardstown%20Rd%2C%20Louisville%2C%20KY%2040205%2C%20USA!5e0!3m2!1sen!2sin!4v1784194338970!5m2!1sen!2sin"
+                className="h-[300px] w-full sm:h-[400px] lg:h-[501px]"
+                style={{ border: 0 }}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                title="Ace Custom Tailors Location"
               />
             </div>
           </div>

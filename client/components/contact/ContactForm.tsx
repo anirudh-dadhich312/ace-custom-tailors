@@ -1,7 +1,35 @@
 "use client";
 
+import { useForm } from "react-hook-form";
 import { Mail, ChevronDown, Phone } from "lucide-react";
+
+type ContactFormData = {
+  fullName: string;
+  zipCode: string;
+  giftCode: string;
+  mobile: string;
+  email: string;
+  service: string;
+  message: string;
+  agree: boolean;
+};
+
 export default function ContactForm() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<ContactFormData>();
+
+  const onSubmit = (data: ContactFormData) => {
+    console.log(data);
+
+    // API Call Here
+
+    reset();
+  };
+
   return (
     <div className="relative w-full max-w-[601px]">
       {/* Divider */}
@@ -9,7 +37,10 @@ export default function ContactForm() {
         <span className="absolute -left-[5px] top-0 h-[8px] w-[8px] rotate-45 bg-[#9A843A]" />
       </div>
 
-      <form className="space-y-5">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-5"
+      >
         {/* Row 1 */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-x-[61px] md:gap-y-6">
           <div>
@@ -18,10 +49,18 @@ export default function ContactForm() {
             </label>
 
             <input
-              type="text"
+              {...register("fullName", {
+                required: "Full Name is required",
+              })}
               placeholder="Enter Your First Name"
               className="h-[52px] w-full rounded-[3px] border border-[#D8D8D8] px-4 text-[14px] outline-none placeholder:text-[#B5B5B5] focus:border-[#9A843A] md:w-[270px]"
             />
+
+            {errors.fullName && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.fullName.message}
+              </p>
+            )}
           </div>
 
           <div>
@@ -30,7 +69,7 @@ export default function ContactForm() {
             </label>
 
             <input
-              type="text"
+              {...register("zipCode")}
               placeholder="Zip Code"
               className="h-[52px] w-full rounded-[3px] border border-[#D8D8D8] px-4 text-[14px] outline-none placeholder:text-[#B5B5B5] focus:border-[#9A843A] md:w-[270px]"
             />
@@ -45,10 +84,18 @@ export default function ContactForm() {
             </label>
 
             <input
-              type="text"
-              placeholder="Enter Your First Name"
+              {...register("giftCode", {
+                required: "Gift Code is required",
+              })}
+              placeholder="Enter Gift Code"
               className="h-[52px] w-full rounded-[3px] border border-[#D8D8D8] px-4 text-[14px] outline-none placeholder:text-[#B5B5B5] focus:border-[#9A843A] md:w-[270px]"
             />
+
+            {errors.giftCode && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.giftCode.message}
+              </p>
+            )}
           </div>
 
           <div>
@@ -58,7 +105,13 @@ export default function ContactForm() {
 
             <div className="relative">
               <input
-                type="text"
+                {...register("mobile", {
+                  required: "Mobile Number is required",
+                  pattern: {
+                    value: /^[0-9]{10,15}$/,
+                    message: "Enter a valid mobile number",
+                  },
+                })}
                 placeholder="Mobile No."
                 className="h-[52px] w-full rounded-[3px] border border-[#D8D8D8] px-4 pr-12 text-[14px] outline-none placeholder:text-[#B5B5B5] focus:border-[#9A843A] md:w-[270px]"
               />
@@ -68,6 +121,12 @@ export default function ContactForm() {
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-[#B5B5B5]"
               />
             </div>
+
+            {errors.mobile && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.mobile.message}
+              </p>
+            )}
           </div>
         </div>
 
@@ -80,6 +139,14 @@ export default function ContactForm() {
           <div className="relative">
             <input
               type="email"
+              {...register("email", {
+                required: "Email is required",
+                pattern: {
+                  value:
+                    /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                  message: "Enter a valid email",
+                },
+              })}
               placeholder="Enter Your Email Address"
               className="h-[52px] w-full rounded-[3px] border border-[#D8D8D8] px-4 pr-12 text-[14px] outline-none placeholder:text-[#B5B5B5] focus:border-[#9A843A] lg:w-[601px]"
             />
@@ -89,6 +156,12 @@ export default function ContactForm() {
               className="absolute right-4 top-1/2 -translate-y-1/2 text-[#B5B5B5]"
             />
           </div>
+
+          {errors.email && (
+            <p className="mt-1 text-sm text-red-500">
+              {errors.email.message}
+            </p>
+          )}
         </div>
 
         {/* Service */}
@@ -99,26 +172,14 @@ export default function ContactForm() {
 
           <div className="relative">
             <select
-              className="
-                h-[52px]
-                w-full
-                appearance-none
-                rounded-[3px]
-                border
-                border-[#D8D8D8]
-                bg-white
-                px-4
-                text-[14px]
-                text-[#777]
-                outline-none
-                focus:border-[#9A843A]
-                lg:w-[601px]
-              "
+              {...register("service")}
+              className="h-[52px] w-full appearance-none rounded-[3px] border border-[#D8D8D8] bg-white px-4 text-[14px] text-[#777] outline-none focus:border-[#9A843A] lg:w-[601px]"
             >
-              <option>Made to Measure</option>
-              <option>Custom Suit</option>
-              <option>Wedding Suit</option>
-              <option>Alterations</option>
+              <option value="">Select Service</option>
+              <option value="Made to Measure">Made to Measure</option>
+              <option value="Custom Suit">Custom Suit</option>
+              <option value="Wedding Suit">Wedding Suit</option>
+              <option value="Alterations">Alterations</option>
             </select>
 
             <ChevronDown
@@ -132,6 +193,7 @@ export default function ContactForm() {
         <div>
           <textarea
             rows={5}
+            {...register("message")}
             placeholder="Message"
             className="w-full rounded-[3px] border border-[#D8D8D8] p-4 text-[14px] outline-none placeholder:text-[#B5B5B5] focus:border-[#9A843A] lg:w-[601px]"
           />
@@ -139,32 +201,37 @@ export default function ContactForm() {
 
         {/* Checkbox */}
         <label className="flex items-start gap-2 text-[13px] leading-6 text-[#7A7A7A]">
-          <input type="checkbox" className="mt-1 shrink-0 accent-[#9A843A]" />
+          <input
+            type="checkbox"
+            {...register("agree", {
+              required: "Please accept Terms & Conditions",
+            })}
+            className="mt-1 shrink-0 accent-[#9A843A]"
+          />
 
           <span>
             I agree to the{" "}
-            <span className="text-[#9A843A]">Terms & Conditions</span> and{" "}
-            <span className="text-[#9A843A]">Privacy Policy.</span>
+            <span className="text-[#9A843A]">
+              Terms & Conditions
+            </span>{" "}
+            and{" "}
+            <span className="text-[#9A843A]">
+              Privacy Policy
+            </span>
+            .
           </span>
         </label>
 
+        {errors.agree && (
+          <p className="text-sm text-red-500">
+            {errors.agree.message}
+          </p>
+        )}
+
         {/* Button */}
         <button
-          className="
-            h-[52px]
-            w-full
-            rounded-[3px]
-            bg-[#9A843A]
-            font-roboto
-            text-[14px]
-            font-semibold
-            uppercase
-            tracking-wide
-            text-white
-            transition
-            hover:bg-[#8B7634]
-            lg:w-[601px]
-          "
+          type="submit"
+          className="h-[52px] w-full rounded-[3px] bg-[#9A843A] font-roboto text-[14px] font-semibold uppercase tracking-wide text-white transition hover:bg-[#8B7634] lg:w-[601px]"
         >
           Submit
         </button>

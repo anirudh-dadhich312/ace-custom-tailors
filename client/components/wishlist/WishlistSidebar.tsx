@@ -13,17 +13,14 @@ interface WishlistSidebarProps {
   categories: WishlistCategory[];
 }
 
-const WishlistSidebar = ({
-  totalItems,
-  categories,
-}: WishlistSidebarProps) => {
+const WishlistSidebar = ({ totalItems, categories }: WishlistSidebarProps) => {
   return (
     <aside className="w-full border border-[#EBEBEB] bg-[#FDFCFC] p-6 lg:max-w-[378px]">
       {/* Header */}
       <div>
         <div className="flex items-center gap-2">
           <FiHeart className="text-[22px] text-[#9A8534]" />
-          <h2 className="font-roboto text-[34px] font-semibold text-[#1C1811]">
+          <h2 className="font-roboto text-2xl font-semibold text-[#1C1811]">
             My Wishlist
           </h2>
         </div>
@@ -45,10 +42,7 @@ const WishlistSidebar = ({
       {/* Categories */}
       <div className="space-y-6">
         {categories.map((item) => (
-          <div
-            key={item.label}
-            className="flex items-center justify-between"
-          >
+          <div key={item.label} className="flex items-center justify-between">
             <span className="font-roboto text-[18px] font-medium text-[#1C1811]">
               {item.label}
             </span>
@@ -65,7 +59,6 @@ const WishlistSidebar = ({
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#9A8534]">
           {/* <LuPackageCheck className="text-[28px] text-[#9A8534]" /> */}
           <FiHeart className="text-[22px] text-[#9A8534]" />
-
         </div>
 
         <h3 className="mt-5 font-roboto text-[24px] font-semibold text-[#1C1811]">

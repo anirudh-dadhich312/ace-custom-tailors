@@ -12,7 +12,7 @@ const WishlistCTA = () => {
           alt="Book Consultation"
           width={1440}
           height={420}
-          className="h-[240px] w-full object-cover lg:h-[420px]"
+          className="h-[340px] w-full object-cover lg:h-[420px]"
           priority
         />
 
@@ -21,12 +21,12 @@ const WishlistCTA = () => {
 
         {/* Content */}
         <div className="absolute inset-0 flex items-center justify-end">
-          <div className="max-w-[470px] px-8 text-white lg:mr-16">
+          <div className="max-w-3xl px-8 text-white lg:mr-4 ">
             <h2 className="font-bebas text-3xl uppercase leading-none lg:text-5xl font-medium">
               Found Your Perfect Suit?
             </h2>
 
-            <p className="mt-5 font-roboto text-lg leading-7 text-[#D5D5D5]">
+            <p className="mt-5 font-roboto text-lg leading-7 text-[#D5D5D5] max-w-lg">
               Book your free consultation today and let our expert tailors
               craft the perfect fit for you.
             </p>

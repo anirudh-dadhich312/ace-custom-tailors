@@ -113,11 +113,11 @@ export default function CardForm() {
             <div className="relative mt-2">
               <input
                 {...register("expiryDate", {
-                  required: "Expiry date is required",
-                  pattern: {
-                    value: /^(0[1-9]|1[0-2]) \/ \d{2}$/,
-                    message: "Use MM / YY",
-                  },
+                  // required: "Expiry date is required",
+                  // pattern: {
+                  // //   value: /^(0[1-9]|1[0-2]) \/ \d{2}$/,
+                  //   message: "Use MM / YY",
+                  // },
                 })}
                 value={expiryDate}
                 onChange={(e) =>

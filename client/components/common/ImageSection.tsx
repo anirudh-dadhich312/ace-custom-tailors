@@ -16,7 +16,7 @@ const ImageSection = ({
   alt,
   width = 1096,
   height = 520,
-  sectionClassName = "bg-white py-16 lg:py-12",
+  sectionClassName = "py-16 lg:py-12",
   imageClassName = "",
   priority = false,
 }: ImageSectionProps) => {

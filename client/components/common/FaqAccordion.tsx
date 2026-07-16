@@ -55,10 +55,10 @@ export default function FaqAccordion({ faqs = FAQS }: FaqAccordionProps) {
   )
 
   return (
-    <section className="bg-white py-16 lg:py-12">
+    <section className="py-16 lg:py-12">
       <div className="container-site">
         {/* Main Container with Border */}
-        <div className="relative bg-white p-8 lg:p-12">
+        <div className="relative p-8 lg:p-12">
           {/* Rotated Square Boxes on Top and Bottom Border */}
 
           <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">

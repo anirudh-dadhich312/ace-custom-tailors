@@ -84,12 +84,12 @@ const ShopByCategory = ({
 
   if (!categories?.length) return null;
 
-  const showArrows = canScrollPrev || canScrollNext;
+  // const showArrows = canScrollPrev || canScrollNext;
 
   return (
     <Section className="bg-white pb-20">
       <Container>
-        <div className="container-site">
+        <div className="">
           {/* Heading */}
           <div className="relative mb-8 flex items-center justify-center lg:mb-10">
             <h2 className="font-bebas font-medium text-3xl lg:text-4xl uppercase leading-none text-[#191612]">
@@ -98,7 +98,7 @@ const ShopByCategory = ({
           </div>
 
           {/* Carousel */}
-          <div className="relative pr-4 pl-4">
+          <div className="relative">
             {/* Previous */}
             <button
               type="button"

@@ -56,7 +56,18 @@ const categories = [
 export default function WeddingSuits() {
   return (
     <>
-      <Hero {...weddingHero} />
+      {/* <Hero {...weddingHero} /> */}
+      <Hero 
+       backgroundImage= "/images/wedding/wedingSuitHero.png"
+       title= "MAKE A STATEMENT\nON YOUR WEDDING DAY"
+       subtitle= "Tailored to Perfection, Crafted for Memories"
+       primaryButton= {{
+         text: "Schedule Your Fitting Today",
+         href: "/book-appointment",
+       }}
+       textColor="text-white"
+       subtitleColor="text-white"
+       />
       <PageShell>
         <ContentWithImage
           image="/images/wedding/Rectangle 2747.png"
@@ -124,7 +135,7 @@ export default function WeddingSuits() {
         />
         {/* <Gallery  /> */}
         <ImageSection
-          image="/images/wedding/Group 1605.png"
+          image="/images/gallery/Group 1605.png"
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}

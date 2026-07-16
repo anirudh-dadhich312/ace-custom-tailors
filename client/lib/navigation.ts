@@ -17,7 +17,7 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'Made to Measure', href: '/made-to-measure' },
   {
     label: 'Women',
-    href: '/women',
+    href: '',
     children: [
       { label: 'Custom Suits', href: '/women/custom-suits' },
       { label: 'Alterations', href: '/women/alterations' },

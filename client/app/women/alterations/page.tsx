@@ -1,0 +1,150 @@
+import type { Metadata } from "next";
+
+import { PageShell, Section } from "@/components/layout/page";
+import Testimonials from "@/components/common/Testimonials/Testimonials";
+import FaqAccordion from "@/components/common/FaqAccordion";
+import ImageSection from "@/components/common/ImageSection";
+import ContentWithImage from "@/components/common/ContentWithImage";
+import {
+  alterationHighlights,
+  womensAlterationServices,
+} from "@/data/womenAlterations";
+import Hero from "@/components/common/Hero";
+import ServiceHighlights from "@/components/common/ServiceHighlights";
+import SplitBanner from "@/components/common/SplitBanner";
+import WomensAlterationServices from "@/components/womenAlterations/WomensAlterationServices";
+import AlterationServiceCard from "@/components/womenAlterations/AlterationServiceCard";
+export const metadata: Metadata = {
+  title: "Custom Made Suits | Bespoke Elegance",
+  description:
+    "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+  alternates: {
+    canonical: "https://www.acecustomtailors.com/custom-made-suits",
+  },
+  openGraph: {
+    title: "Custom Made Suits | Bespoke Elegance | Ace Custom Tailors",
+    description:
+      "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    url: "https://www.acecustomtailors.com/custom-made-suits",
+    siteName: "Ace Custom Tailors",
+    type: "website",
+  },
+};
+const categories = [
+  { src: "/images/categories/measure (1).png", label: "Suits" },
+  {
+    src: "/images/categories/measure (2).png",
+    label: "Dresses",
+  },
+  { src: "/images/categories/measure (3).png", label: "Shirts" },
+  {
+    src: "/images/categories/measure (4).png",
+    label: "Pants",
+  },
+  { src: "/images/categories/measure (1).png", label: "Suits" },
+];
+export default function WomentAlterations() {
+  return (
+    <main className="bg-[#F9F9F9]">
+      {/* <Hero {...AlterationsHero} /> */}
+
+      <Hero
+        backgroundImage="/images/womenAlterations/AlterationsHero.png"
+        title="Love Your Clothes Again with Our Tailored Women's Alterations"
+        subtitle="Masterful tailoring to enhance your style and ensure the perfect fit for every garment."
+        primaryButton={{
+          text: "Schedule Your Fitting Today",
+          href: "/book-appointment",
+        }}
+        textColor="text-[#FEEAD8]"
+        subtitleColor="text-black"
+      />
+      <PageShell>
+        <ContentWithImage
+          image="/images/womenAlterations/AlterationsAbout.png"
+          imageAlt="altertaionsabout"
+          eyebrow="ALTERATIONS"
+          title="Why Choose Us for Your Women's Alterations?"
+          description={[
+            "Our skilled tailors provide expert bridesmaid and prom dress alterations for a wide variety of women's garments, ensuring a perfect fit and flawless look for every occasion. We understand the unique construction and fabrics of different clothing types and offer meticulous adjustments to help you look and feel your best.",
+            "Every garment deserves a perfect fit. Our experienced tailors specialize in refining women's clothing with expert craftsmanship, delivering elegant alterations that enhance silhouette, comfort, and confidence for weddings, formal events, and everyday wear with exceptional attention to detail.",
+          ]}
+          stats={[
+            {
+              number: "10K+",
+              label: "Happy Customers",
+            },
+            {
+              number: "23K+",
+              label: "Product Delivered",
+            },
+          ]}
+        />
+
+        {/* <ServiceHighlights serviceHighlights={serviceHighlights} /> */}
+        <ServiceHighlights
+          heading="Our Women's Alteration Services"
+          serviceHighlights={alterationHighlights}
+        />
+        <Section className="py-16 lg:py-24">
+        <div className="mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="font-bebas scale-y-110 text-2xl font-semibold uppercase leading-none tracking-normal text-[#151311] sm:text-3xl lg:text-4xl">
+            OUR MOST REQUESTED SERVICES FOR WOMEN
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-black font-medium">
+              Masterful tailoring to enhance your style and ensure the perfect
+              fit for every garment.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 w-full">
+            {womensAlterationServices.map((service) => (
+              <AlterationServiceCard key={service.id} service={service} />
+            ))}
+          </div>
+        </div>
+      </Section>
+      </PageShell>
+
+      {/* Our Women's Alteration Services */}
+      
+      {/* CTA banner */}
+      <Section className="">
+        <SplitBanner
+          backgroundImage="/images/womencustom/measureBanner.png"
+          contentPosition="right"
+          title={
+            <h2 className="font-bebas uppercase leading-none">
+              <span className="text-4xl lg:text-7xl font-medium text-black">
+                Redefine the Way
+              </span>
+            </h2>
+          }
+          subtitle={
+            <h3 className="mt-3 font-roboto text-2xl font-semibold text-[#C4AD4A] ">
+              You Wear!
+            </h3>
+          }
+          paragraphs={[
+            "Transform your favorite garments. contact us for a flawless fit today.",
+          ]}
+          // buttonLabel="Get Started"
+          // buttonHref="/contact"
+        />
+      </Section>
+      <PageShell>
+        <ImageSection
+          image="/images/gallery/Group 1904.png"
+          alt="Ace Custom Tailors Gallery"
+          width={1120}
+          height={520}
+          sectionClassName="py-16 lg:py-24"
+        />
+        <Testimonials />
+        {/* <CTASection /> */}
+        <FaqAccordion />
+      </PageShell>
+    </main>
+  );
+}

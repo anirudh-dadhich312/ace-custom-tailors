@@ -45,7 +45,17 @@ const categories = [
 export default function CustomSuits() {
   return (
     <>
-      <Hero {...measureHero} />
+      {/* <Hero {...measureHero} /> */}
+      <Hero
+        backgroundImage="/images/womencustom/measureHero.png"
+        title="Custom Dresses TO DEFINE YOUR STYLE"
+        subtitle="Step into timeless elegance with suits tailored to express your confidence, grace, and individuality."
+        primaryButton={{
+          text: "Schedule Your Fitting Today",
+          href: "/book-appointment",
+        }}
+        subtitleColor="text-white"
+      />
       <PageShell>
         <ContentWithImage
           image="/images/womencustom/measureabout.png"
@@ -99,7 +109,7 @@ export default function CustomSuits() {
       </Section>
       <PageShell>
         <ImageSection
-          image="/images/gallery/measureGallery.png"
+          image="/images/gallery/altGallery.png"
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}

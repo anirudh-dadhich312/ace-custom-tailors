@@ -48,7 +48,7 @@ export default function ContentWithImage({
   className = "",
 }: ContentWithImageProps) {
   return (
-    <Section className="bg-white py-16 lg:py-24 w-full">
+    <Section className="py-16 lg:py-24 w-full">
       <Container className="max-w-page">
         <div
           className={`grid items-stretch gap-10 lg:grid-cols-12 lg:gap-14 ${className}`}

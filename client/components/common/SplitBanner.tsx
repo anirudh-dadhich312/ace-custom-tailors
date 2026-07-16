@@ -6,6 +6,7 @@ interface SplitBannerProps {
   desktopHeight?: string;
 
   title: React.ReactNode;
+  subtitle?: React.ReactNode;
   paragraphs: string[];
 
   buttonLabel?: string;
@@ -16,9 +17,10 @@ interface SplitBannerProps {
 
 export default function SplitBanner({
   backgroundImage,
-  mobileHeight = "h-[260px]",
+  mobileHeight = "h-[300px]",
   desktopHeight = "h-[500px]",
   title,
+  subtitle,
   paragraphs,
   buttonLabel,
   buttonHref,
@@ -29,14 +31,15 @@ export default function SplitBanner({
       {/* Mobile */}
       <div className="lg:hidden overflow-hidden">
         <div
-          className={`${mobileHeight} bg-cover bg-center`}
+          className={`${mobileHeight} bg-cover bg-left`}
           style={{
             backgroundImage: `url(${backgroundImage})`,
           }}
         />
 
-        <div className="bg-white px-6 py-8">
+        <div className="bg-[#F4EDE8] px-6 py-8">
           <div>{title}</div>
+          <div>{subtitle}</div>
 
           <div className="mt-6 space-y-6">
             {paragraphs.map((text, index) => (
@@ -74,7 +77,7 @@ export default function SplitBanner({
         >
           <div>
             {title}
-
+            {subtitle && <div className="mt-4">{subtitle}</div>}
             <div className="mt-12 space-y-10">
               {paragraphs.map((text, index) => (
                 <p

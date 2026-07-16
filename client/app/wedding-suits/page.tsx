@@ -139,7 +139,7 @@ export default function WeddingSuits() {
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}
-          priority
+          // priority 
         />
         <Testimonials />
         <CTASection />

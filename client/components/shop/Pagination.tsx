@@ -25,7 +25,7 @@ export default function Pagination({
         aria-label="Previous page"
         disabled={currentPage === 1}
         onClick={() => onPageChange(currentPage - 1)}
-        className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 disabled:opacity-30"
+        className="flex h-9 w-9 items-center justify-center rounded-full text-gold transition-colors hover:bg-neutral-100 disabled:opacity-30"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -40,7 +40,7 @@ export default function Pagination({
             aria-current={active ? "page" : undefined}
             className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium transition-colors ${
               active
-                ? "bg-neutral-900 text-white"
+                ? "bg-gold text-white"
                 : "text-neutral-500 hover:bg-neutral-100"
             }`}
           >
@@ -54,7 +54,7 @@ export default function Pagination({
         aria-label="Next page"
         disabled={currentPage === totalPages}
         onClick={() => onPageChange(currentPage + 1)}
-        className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 disabled:opacity-30"
+        className="flex h-9 w-9 items-center justify-center rounded-full text-gold transition-colors hover:bg-neutral-100 disabled:opacity-30"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

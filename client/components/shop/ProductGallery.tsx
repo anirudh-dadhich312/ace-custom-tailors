@@ -15,54 +15,67 @@ export default function ProductGallery({
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <div className="flex flex-col-reverse gap-4 sm:flex-row">
-      {/* Thumbnail rail */}
-      <div className="flex shrink-0 gap-3 overflow-x-auto sm:flex-col sm:overflow-visible">
-        {images?.map((src, index) => (
-          <button
-            key={src}
-            type="button"
-            onClick={() => setActiveIndex(index)}
-            aria-label={`Show image ${index + 1} of ${productName}`}
-            aria-current={activeIndex === index}
-            className={`relative h-36 w-28 shrink-0 overflow-hidden rounded-md border transition
-              ${
-                activeIndex === index
-                  ? "border-neutral-900 ring-1 ring-neutral-900"
-                  : "border-neutral-200 hover:border-neutral-400"
-              }`}
-          >
-            <Image
-              src={src}
-              alt={`${productName} thumbnail ${index + 1}`}
-              fill
-              // width={100}
-              // height={100}
-              className="object-cover"
-            />
-          </button>
-        ))}
-      </div>
+    <div className="grid gap-4 lg:grid-cols-[120px_1fr]">
+    {/* Thumbnails */}
+    <div
+  className="
+    order-2
+    flex
+    gap-3
+    overflow-x-auto
+    scrollbar-hide
+    sm:order-1
+    sm:w-[120px]
+    sm:flex-col
+    sm:overflow-x-hidden
+    sm:overflow-y-auto
+    sm:max-h-[650px]
+  "
+>
+  {/* thumbnails */}
 
-      {/* Main image */}
-      <div
-        className="relative  h-[380px]
-      sm:h-[500px]
-      lg:h-[650px] 
-      w-full 
-      overflow-hidden 
-      rounded-lg 
-      bg-neutral-100"
-      >
-        <Image
-          src={images[activeIndex]}
-          alt={`${productName} — view ${activeIndex + 1}`}
-          fill
-          priority
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover object-top"
-        />
-      </div>
+      {images.map((src, index) => (
+        <button
+          key={`${src}-${index}`}
+          onClick={() => setActiveIndex(index)}
+          className={`relative h-36 w-28 shrink-0 overflow-hidden rounded-md border ${
+            activeIndex === index
+              ? "border-black ring-1 ring-black"
+              : "border-neutral-300"
+          }`}
+        >
+          <Image
+            src={src}
+            alt=""
+            fill
+            className="object-cover"
+          />
+        </button>
+      ))}
     </div>
+  
+    {/* Main Image */}
+    <div
+  className="
+    order-1
+    relative
+    h-[380px]
+    w-full
+    overflow-hidden
+    rounded-lg
+    bg-neutral-100
+    sm:order-2
+    sm:h-[500px]
+    lg:h-[650px]
+  "
+>
+      <Image
+        src={images[activeIndex]}
+        alt={productName}
+        fill
+        className="object-cover object-top"
+      />
+    </div>
+  </div>
   );
 }

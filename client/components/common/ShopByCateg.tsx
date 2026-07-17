@@ -89,7 +89,7 @@ const ShopByCategory = ({
   return (
     <Section className="bg-white pb-20">
       <Container>
-        <div className="">
+        <div className="container-site mx-auto">
           {/* Heading */}
           <div className="relative mb-8 flex items-center justify-center lg:mb-10">
             <h2 className="font-bebas font-medium text-3xl lg:text-4xl uppercase leading-none text-[#191612]">

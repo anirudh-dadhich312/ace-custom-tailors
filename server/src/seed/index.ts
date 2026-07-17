@@ -4,6 +4,8 @@ import {
   testimonials,
   weddingPackages,
   productImageFiles,
+  shopImageFiles,
+  shopProducts,
   productEnrichment,
   faqItems,
   customSuitsPage,
@@ -11,6 +13,8 @@ import {
   customDressesPage,
   aboutPage,
   contactInfo,
+  madeToMeasurePage,
+  alterationsPage,
 } from './data'
 import { uploadImage, assetPath } from './upload'
 
@@ -31,7 +35,10 @@ export async function seed(strapi: any) {
 
   const existing = await strapi.entityService.count('api::product.product')
   if (existing > 0) {
-    await seedSingletons(strapi) // ensure page singletons exist even on re-run
+    // Catalog already seeded — fill any gaps (new shop products / new pages)
+    // without wiping existing content.
+    await seedShopProductsIfMissing(strapi)
+    await seedSingletons(strapi)
     return
   }
 
@@ -39,7 +46,7 @@ export async function seed(strapi: any) {
 
   // --- Upload the shared image pool once, map filename -> media id ----------
   const imageIdByFile: Record<string, number | null> = {}
-  for (const file of productImageFiles) {
+  for (const file of [...productImageFiles, ...shopImageFiles]) {
     imageIdByFile[file] = await uploadImage(strapi, assetPath(file))
   }
   strapi.log.info(
@@ -99,6 +106,9 @@ export async function seed(strapi: any) {
   }
   strapi.log.info(`[seed] created ${products.length} products (enriched)`)
 
+  // --- Shop products (mirror client/data/shop.ts: 12 items, real images) ----
+  await seedShopProductsIfMissing(strapi)
+
   // --- Testimonials ---------------------------------------------------------
   for (const t of testimonials) {
     await strapi.entityService.create('api::testimonial.testimonial', {
@@ -120,6 +130,61 @@ export async function seed(strapi: any) {
 
   await seedSingletons(strapi, imageIdByFile)
   strapi.log.info('[seed] done')
+}
+
+// Adds the 12 shop products if they are missing (matched by slug). Safe to run
+// on an already-seeded catalog — only creates products that don't exist yet.
+async function seedShopProductsIfMissing(strapi: any) {
+  // Resolve category ids by slug.
+  const cats = await strapi.entityService.findMany('api::category.category', {
+    fields: ['slug'],
+    limit: 100,
+  })
+  const categoryIdBySlug: Record<string, number> = {}
+  for (const c of cats ?? []) categoryIdBySlug[c.slug] = c.id
+
+  const created: number[] = []
+  for (const sp of shopProducts) {
+    const found = await strapi.entityService.findMany('api::product.product', {
+      filters: { slug: sp.slug },
+      limit: 1,
+    })
+    if (found && found.length) continue // already exists
+
+    const image = await uploadImage(strapi, assetPath(sp.img))
+    const entity = await strapi.entityService.create('api::product.product', {
+      data: {
+        name: sp.name,
+        slug: sp.slug,
+        productType: sp.productType,
+        price: sp.price,
+        salePrice: sp.salePrice,
+        compareAtPrice: sp.price,
+        shortDescription: `${sp.name} — expertly tailored for a flawless fit.`,
+        description: `${sp.name} crafted from premium fabric with hand-finished detailing.`,
+        ...productEnrichment,
+        sizes: productEnrichment.suitSizes,
+        rating: 4.5,
+        reviewCount: 24,
+        category: categoryIdBySlug[sp.categorySlug] ?? null,
+        images: image ? [image] : undefined,
+        isActive: true,
+        isFeatured: false,
+        publishedAt: new Date(),
+      },
+    })
+    created.push(entity.id)
+  }
+  // Ring of related products among the newly created shop items.
+  for (let i = 0; i < created.length; i++) {
+    const related = [1, 2, 3, 4].map((k) => created[(i + k) % created.length])
+    await strapi.entityService.update('api::product.product', created[i], {
+      data: { relatedProducts: related },
+    })
+  }
+  if (created.length) {
+    strapi.log.info(`[seed] added ${created.length} missing shop products`)
+  }
 }
 
 // Seeds single-type page content (idempotent — only when empty).
@@ -210,5 +275,90 @@ async function seedSingletons(
       },
     })
     strapi.log.info('[seed] created about page')
+  }
+
+  // Helpers for the richer new-page components.
+  const buildContentWithImage = async (c: any) =>
+    c
+      ? {
+          eyebrow: c.eyebrow,
+          title: c.title,
+          paragraphs: c.paragraphs,
+          stats: c.stats,
+          image: await imgId(c.imageFile),
+        }
+      : undefined
+  const buildCtaBanner = async (c: any) =>
+    c ? { ...c, image: await imgId(c.imageFile) } : undefined
+  const buildFabrics = async (arr: any[] = []) =>
+    Promise.all(
+      arr.map(async (f) => ({
+        name: f.name,
+        subtitle: f.subtitle,
+        image: await imgId(f.imageFile),
+      }))
+    )
+  const buildRequested = async (arr: any[] = []) =>
+    Promise.all(
+      arr.map(async (r) => ({
+        title: r.title,
+        description: r.description,
+        items: r.items,
+        image: await imgId(r.imageFile),
+      }))
+    )
+
+  // Made to Measure page
+  const mtmExisting = await strapi.entityService.findMany(
+    'api::made-to-measure-page.made-to-measure-page'
+  )
+  if (!mtmExisting) {
+    const p = madeToMeasurePage
+    await strapi.entityService.create(
+      'api::made-to-measure-page.made-to-measure-page',
+      {
+        data: {
+          hero: await buildHero(p.hero, p.heroImage),
+          intro: await buildContentWithImage(p.intro),
+          fabrics: await buildFabrics(p.fabrics),
+          whyChooseEyebrow: p.whyChooseEyebrow,
+          whyChooseTitle: p.whyChooseTitle,
+          features: p.features,
+          processSteps: p.processSteps,
+          consultationBanner: await buildCtaBanner(p.consultationBanner),
+          faqs: faqItems.slice(0, 4),
+          seoTitle: p.seoTitle,
+          seoDescription: p.seoDescription,
+        },
+      }
+    )
+    strapi.log.info('[seed] created made-to-measure page')
+  }
+
+  // Alterations page
+  const altExisting = await strapi.entityService.findMany(
+    'api::alterations-page.alterations-page'
+  )
+  if (!altExisting) {
+    const p = alterationsPage
+    await strapi.entityService.create(
+      'api::alterations-page.alterations-page',
+      {
+        data: {
+          hero: await buildHero(p.hero, p.heroImage),
+          whyChooseUs: await buildContentWithImage(p.whyChooseUs),
+          serviceHighlights: p.serviceHighlights,
+          processIntroHeading: p.processIntroHeading,
+          processIntroText: p.processIntroText,
+          processSteps: p.processSteps,
+          requestedServices: await buildRequested(p.requestedServices),
+          fitCta: await buildCtaBanner(p.fitCta),
+          faqs: faqItems.slice(0, 4),
+          seoTitle: p.seoTitle,
+          seoDescription: p.seoDescription,
+        },
+      }
+    )
+    strapi.log.info('[seed] created alterations page')
   }
 }

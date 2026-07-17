@@ -50,7 +50,7 @@ const TILES: Tile[] = [
     href: '/women/custom-suits',
     image: '/images/home/home-Collections-1.png',
     className: '',
-    size: 'medium',
+    size: 'small',
   },
   {
     eyebrow: 'Find Your',
@@ -94,7 +94,7 @@ export default function CategoryMosaic() {
             if (tile.size === 'large') {
               heightClass = 'h-80 lg:h-full'
             } else if (tile.size === 'medium') {
-              heightClass = 'h-64 lg:h-[220px]'
+              heightClass = 'h-64 lg:h-[440px]'
             } else {
               heightClass = 'h-48 lg:h-[220px]'
             }

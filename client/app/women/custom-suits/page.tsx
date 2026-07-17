@@ -84,7 +84,7 @@ export default function CustomSuits() {
       </PageShell>
 
       {/* CTA banner */}
-      <Section className="bg-white py-20 lg:py-24">
+      <Section className="">
         <SplitBanner
           backgroundImage="/images/womencustom/measureBanner.png"
           contentPosition="right"
@@ -113,9 +113,10 @@ export default function CustomSuits() {
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}
-          priority
+          // priority
+          sectionClassName="py-16 lg:py-20"
         />
-        <Testimonials />
+        <Testimonials sectionClassName="pb-16" />
         <CTASection />
         <FaqAccordion />
       </PageShell>

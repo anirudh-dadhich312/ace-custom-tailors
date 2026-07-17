@@ -3,7 +3,7 @@ import { Container, Section } from "../layout/page";
 
 const CTASection = () => {
   return (
-    <Section className="bg-white py-12 md:py-16 lg:py-24">
+    <Section className="bg-white">
       <Container>
         <div className="mx-auto flex flex-col rounded-[2px] bg-[#1C1811] px-6 py-8 lg:flex-row lg:items-center lg:px-16 lg:py-10">
           {/* Left Content */}

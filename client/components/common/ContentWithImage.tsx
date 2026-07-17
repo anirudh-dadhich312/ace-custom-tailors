@@ -81,7 +81,7 @@ export default function ContentWithImage({
             }`}
           >
             {eyebrow && (
-              <div className="mb-3 flex flex-col">
+              <div className="mb-6 flex flex-col">
                 <p className="font-roboto text-[20px] font-medium uppercase text-gold">
                   {eyebrow}
                 </p>
@@ -101,7 +101,7 @@ export default function ContentWithImage({
             </div>
 
             {stats && stats.length > 0 && (
-              <div className="mt-8 flex flex-wrap gap-x-12 gap-y-6 border-t border-sand/40 lg:pt-20 pt-10">
+              <div className=" flex flex-wrap gap-x-12 gap-y-6  border-sand/40 lg:pt-20 pt-10">
                 {stats.map((stat) => (
                   <StatCard key={stat.label} {...stat} />
                 ))}

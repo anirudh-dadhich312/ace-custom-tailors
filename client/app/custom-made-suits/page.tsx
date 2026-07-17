@@ -208,6 +208,7 @@ export default function CustomMadeSuitsPage() {
           description={consultationBanner.description}
           buttonText={consultationBanner.buttonText}
           image={consultationBanner.image}
+          imageposition="right-[92px]"
         />
         {/* <Gallery title={galleryImages.title} images={galleryImages.images} /> */}
         <ImageSection
@@ -218,7 +219,9 @@ export default function CustomMadeSuitsPage() {
           priority
         />
         
-        <Testimonials />
+        <Testimonials 
+         sectionClassName = "py-16"
+        />
         <CTASection />
         <FaqAccordion />
       </PageShell>

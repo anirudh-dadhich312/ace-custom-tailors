@@ -16,7 +16,6 @@ import {
 import FabricCollection from "@/components/custom-made-suits/FabricCollection";
 import Hero from "@/components/madeMeasure/Hero";
 // import ServiceHighlights from "@/components/madeMeasure/ServiceHighlights";
-import CTABanner from "@/components/common/CTABanner";
 import Image from "next/image";
 import { Allison } from "next/font/google";
 import { FitCta } from "@/components/alterations";
@@ -88,16 +87,8 @@ export default function MadeToMeasure() {
         />
         <ProcessTimeline />
         <FabricCollection />
-        {/* <CTABanner
-          title={consultationBanner.title}
-          subtitle={consultationBanner.subtitle}
-          description={consultationBanner.description}
-          buttonText={consultationBanner.buttonText}
-          image={consultationBanner.image}
-        /> */}
         <FitCta fitCta={fitCta} />
-
-        <Section className="bg-white py-12 sm:py-16 lg:py-24">
+        <Section className="bg-white py-12">
           <Container>
             <div className="mx-auto max-w-6xl text-center">
               {/* Heading */}
@@ -149,8 +140,11 @@ export default function MadeToMeasure() {
           width={1120}
           // height={520}
           priority
+          sectionClassName="py-12"
         />
-        <Testimonials />
+        <Testimonials 
+          sectionClassName="py-0"
+        />
         {/* <CTASection /> */}
         <FaqAccordion />
       </PageShell>

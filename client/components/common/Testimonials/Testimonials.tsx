@@ -7,7 +7,14 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Section, Container } from "@/components/layout/page";
 import TestimonialCard from "./TestimonialCard";
 import { testimonials } from "@/data/customMadeSuits";
-const Testimonials = () => {
+interface TestimonialsnProps {
+  sectionClassName?: string;
+}
+const Testimonials = (
+  {
+    sectionClassName = "",
+  }
+) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -24,7 +31,7 @@ const Testimonials = () => {
   }, [emblaApi]);
 
   return (
-    <Section className="py-20 lg:py-8">
+    <Section className={sectionClassName}>
       <Container>
         <div className="container-site">
           {/* Heading */}

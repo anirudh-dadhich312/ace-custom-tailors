@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function FitCta({fitCta}:any) {
   return (
-    <section className="bg-white py-16 lg:py-24">
+    <section className="bg-white py-16">
       <div className="relative mx-auto h-[240px] sm:h-[260px] md:h-[300px] lg:h-[403px] overflow-visible bg-[#151311] rounded-lg sm:rounded-none mt-10">
 
         <div className="absolute right-[6%] bottom-0 z-10 hidden h-[100%] w-[34%] lg:block">

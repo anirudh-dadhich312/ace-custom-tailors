@@ -56,10 +56,12 @@ export default function AlterationsPage() {
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}
-          priority
+          // priority
+          // sectionClassName="py-16"
         />
-        <Testimonials />
-
+        <Testimonials 
+         sectionClassName = "py-16"
+         />
         <FAQ />
       </PageShell>
     </main>

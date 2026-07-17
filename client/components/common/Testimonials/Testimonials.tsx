@@ -24,7 +24,7 @@ const Testimonials = () => {
   }, [emblaApi]);
 
   return (
-    <Section className="bg-white py-20 lg:py-8">
+    <Section className="py-20 lg:py-8">
       <Container>
         <div className="container-site">
           {/* Heading */}

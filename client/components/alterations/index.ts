@@ -1,5 +1,4 @@
 export { default as AlterationsHero } from "./AlterationsHero";
-export { default as ServiceHighlights } from "./ServiceHighlights";
 export { default as ProcessSteps } from "./ProcessSteps";
 export { default as RequestedServices } from "./RequestedServices";
 export { default as FitCta } from "./FitCta";

@@ -1,0 +1,126 @@
+"use client";
+
+import {
+  Mail,
+  Phone,
+  MapPin,
+  MessageCircle,
+
+} from "lucide-react";
+
+import {
+  FaLinkedinIn,
+  FaTwitter,
+  FaYoutube,
+  FaInstagram,
+  FaWhatsapp,
+} from "react-icons/fa";
+
+import { CONTACT_INFO, SOCIALS } from "./contact-data";
+
+const iconMap = {
+  mail: Mail,
+  phone: Phone,
+  map: MapPin,
+};
+
+const socialMap = {
+  linkedin: FaLinkedinIn,
+  twitter: FaTwitter,
+  youtube: FaYoutube,
+  instagram: FaInstagram,
+  whatsapp: FaWhatsapp,
+};
+export default function ContactInfo() {
+  return (
+    <div className="w-full max-w-[500px] pt-2 sm:pt-4 lg:pt-5">
+      {/* Heading */}
+      <h2 className="font-roboto text-[24px] font-bold leading-[30px] text-[#171412] sm:text-[26px] sm:leading-[32px] lg:text-[28px] lg:leading-[34px]">
+        Need more information ?
+      </h2>
+
+      <h3 className="font-roboto text-[24px] font-bold leading-[30px] text-[#171412] sm:text-[26px] sm:leading-[32px] lg:text-[28px] lg:leading-[34px]">
+        Get in touch with us
+      </h3>
+
+      <p className="mt-3 max-w-full font-roboto text-[15px] leading-7 text-[#5E5E5E] sm:text-[16px] lg:mt-4 lg:text-[18px] lg:leading-[26px]">
+        A connected set of services designed to turn strategy into scale
+      </p>
+
+      {/* Contact */}
+      <div className="mt-10 space-y-6 sm:mt-12 sm:space-y-8 lg:mt-14 lg:space-y-9">
+        {CONTACT_INFO.map((item) => {
+          const Icon = iconMap[item.icon as keyof typeof iconMap];
+
+          return (
+            <div
+              key={item.title}
+              className="flex items-center gap-3 sm:gap-4"
+            >
+              {/* Icon */}
+              <div className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-[#F5F2E9] sm:h-[58px] sm:w-[58px] lg:h-[62px] lg:w-[62px]">
+                <Icon
+                  size={22}
+                  strokeWidth={1.8}
+                  className="text-[#9A843A] sm:h-6 sm:w-6 lg:h-7 lg:w-7"
+                />
+              </div>
+
+              {/* Text */}
+              <div>
+                <h4 className="font-roboto text-[20px] font-semibold leading-none text-[#2C2C2C] sm:text-[22px] lg:text-[24px]">
+                  {item.title}
+                </h4>
+
+                <p className="mt-1 font-roboto text-[15px] leading-6 text-[#8D8D8D] sm:text-[16px] lg:mt-[6px] lg:text-[18px] lg:leading-[22px]">
+                  {item.value}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Social */}
+      <div className="mt-10 sm:mt-12 lg:mt-16">
+        <h4 className="font-roboto text-[20px] font-semibold text-[#2C2C2C] sm:text-[22px] lg:text-[24px]">
+          Follow Us On:
+        </h4>
+
+        <div className="mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
+          {SOCIALS.map((social) => {
+            const Icon =
+              socialMap[social as keyof typeof socialMap] ?? MessageCircle;
+
+            return (
+              <button
+                key={social}
+                className="
+                  flex
+                  h-[44px]
+                  w-[44px]
+                  items-center
+                  justify-center
+                  rounded-full
+                  border
+                  border-[#9A843A]
+                  text-[#9A843A]
+                  transition-all
+                  duration-300
+                  hover:bg-[#9A843A]
+                  hover:text-white
+                  sm:h-[48px]
+                  sm:w-[48px]
+                  lg:h-[50px]
+                  lg:w-[50px]
+                "
+              >
+                <Icon className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

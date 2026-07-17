@@ -117,7 +117,7 @@ export default function Header() {
                 <UserIcon className="h-5 w-5" />
               </Link>
               <Link
-                href="/account"
+                href="/wishlist"
                 aria-label="Wishlist"
                 className="hidden rounded-full p-2 text-ink/70 transition-colors hover:bg-cream hover:text-gold sm:inline-flex"
               >

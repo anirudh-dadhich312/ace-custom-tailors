@@ -15,11 +15,12 @@ import {
 } from "@/data/madeToMeasure";
 import FabricCollection from "@/components/custom-made-suits/FabricCollection";
 import Hero from "@/components/madeMeasure/Hero";
-import ServiceHighlights from "@/components/madeMeasure/ServiceHighlights";
+// import ServiceHighlights from "@/components/madeMeasure/ServiceHighlights";
 import CTABanner from "@/components/common/CTABanner";
 import Image from "next/image";
 import { Allison } from "next/font/google";
 import { FitCta } from "@/components/alterations";
+import ServiceHighlights from "@/components/common/ServiceHighlights";
 const allison = Allison({
   subsets: ["latin"],
   weight: "400",
@@ -80,7 +81,11 @@ export default function MadeToMeasure() {
           ]}
         />
 
-        <ServiceHighlights serviceHighlights={serviceHighlights} />
+        {/* <ServiceHighlights serviceHighlights={serviceHighlights} /> */}
+        <ServiceHighlights
+          heading="Why Made to Measure?"
+          serviceHighlights={serviceHighlights}
+        />
         <ProcessTimeline />
         <FabricCollection />
         {/* <CTABanner
@@ -91,7 +96,7 @@ export default function MadeToMeasure() {
           image={consultationBanner.image}
         /> */}
         <FitCta fitCta={fitCta} />
-      
+
         <Section className="bg-white py-12 sm:py-16 lg:py-24">
           <Container>
             <div className="mx-auto max-w-6xl text-center">

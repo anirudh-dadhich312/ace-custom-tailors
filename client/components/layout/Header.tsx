@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { MAIN_NAV } from "@/lib/navigation";
 import MobileMenu from "./MobileMenu";
 import {
@@ -40,6 +41,14 @@ const marqueeStyles = `
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    if (q) router.push(`/search?q=${encodeURIComponent(q)}`);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -92,19 +101,22 @@ export default function Header() {
             </Link>
             {/* Search Bar */}
             <div className="hidden flex-1 max-w-xl md:block">
-              <div className="relative">
+              <form onSubmit={handleSearch} className="relative">
                 <input
                   type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="What are you looking for?"
                   className="w-full rounded-full border border-gray-200 bg-gray-50 px-5 py-2.5 pr-12 text-sm outline-none transition-colors placeholder:text-ink/40 focus:border-gold focus:bg-white focus:shadow-sm"
                 />
                 <button
+                  type="submit"
                   className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-ink/50 transition-colors hover:text-gold"
                   aria-label="Search"
                 >
                   <SearchIcon className="h-4 w-4" />
                 </button>
-              </div>
+              </form>
             </div>
 
             {/* Right Actions */}

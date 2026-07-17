@@ -5,17 +5,31 @@ import Pagination from "@/components/shop/Pagination";
 import ProductCard from "@/components/shop/ProductCard";
 import ProductFilters from "@/components/shop/ProductFilters";
 import SearchBar from "@/components/shop/SearchBar";
-import { products as allProducts } from "@/data/shop";
+import { products as staticProducts } from "@/data/shop";
+import { getShopProducts } from "@/lib/strapi";
 import { FilterState, Product } from "@/types/shop";
 import { SlidersHorizontal, X } from "lucide-react";
 import Image from "next/image";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 const MIN_PRICE = 29;
 const MAX_PRICE = 1000;
 const PAGE_SIZE = 12;
 
 const ShopPage = () => {
+  // Live products from Strapi; fall back to the bundled static list so the page
+  // always renders (empty API, offline backend, etc.).
+  const [allProducts, setAllProducts] = useState<Product[]>(staticProducts);
+  useEffect(() => {
+    let active = true;
+    getShopProducts().then((live) => {
+      if (active && live.length) setAllProducts(live as Product[]);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   // const [openFilters, setOpenFilters] = useState(false);
@@ -38,7 +52,7 @@ const ShopPage = () => {
         product.salePrice <= filters.priceMax;
       return matchesSearch && matchesPrice;
     });
-  }, [search, filters]);
+  }, [search, filters, allProducts]);
 
   const totalPages = Math.max(
     1,

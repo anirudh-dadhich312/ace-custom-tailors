@@ -70,3 +70,70 @@ export const getTestimonials = () =>
 
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')
+
+// ---------------------------------------------------------------------------
+// Shop: map a Strapi product entity -> the frontend's `Product` shape
+// (client/types/shop.ts). Lets the shop page consume the API with no UI change.
+// ---------------------------------------------------------------------------
+export interface ShopProduct {
+  id: string
+  slug: string
+  category: string
+  name: string
+  image: string
+  originalPrice: number
+  salePrice: number
+  isFavorite?: boolean
+}
+
+export function mapStrapiProduct(entity: any): ShopProduct {
+  const a = entity?.attributes ?? entity ?? {}
+  const imgUrl =
+    a.images?.data?.[0]?.attributes?.url ??
+    a.images?.[0]?.url ??
+    ''
+  const original = Number(a.compareAtPrice ?? a.price ?? 0)
+  const sale = Number(a.salePrice ?? a.price ?? 0)
+  return {
+    id: String(entity?.id ?? a.slug),
+    slug: a.slug,
+    category: a.productType ?? a.category?.data?.attributes?.name ?? 'Suit',
+    name: a.name,
+    image: strapiMediaUrl(imgUrl),
+    originalPrice: original || sale,
+    salePrice: sale,
+    isFavorite: false,
+  }
+}
+
+// Fetch all active shop products, mapped to the frontend shape.
+export async function getShopProducts(): Promise<ShopProduct[]> {
+  try {
+    const res = await strapiGet(
+      'products?filters[isActive][$eq]=true&populate=*&pagination[pageSize]=100',
+      { revalidate: 60 }
+    )
+    return (res?.data ?? []).map(mapStrapiProduct)
+  } catch {
+    return []
+  }
+}
+
+// Global product search — matches name / productType (server-side, case-insensitive).
+export async function searchProducts(query: string): Promise<ShopProduct[]> {
+  const q = query.trim()
+  if (!q) return []
+  try {
+    const enc = encodeURIComponent(q)
+    const res = await strapiGet(
+      `products?filters[$or][0][name][$containsi]=${enc}` +
+        `&filters[$or][1][productType][$containsi]=${enc}` +
+        `&filters[$or][2][shortDescription][$containsi]=${enc}` +
+        `&populate=*&pagination[pageSize]=50`,
+      { revalidate: 0 }
+    )
+    return (res?.data ?? []).map(mapStrapiProduct)
+  } catch {
+    return []
+  }
+}

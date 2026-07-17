@@ -262,6 +262,32 @@ export const productImageFiles = [
   'mosaic-accessories.png',
 ]
 
+// The 4 real shop product images (from client/public/images/shop), cycled
+// across products so the backend serves the exact images the frontend uses.
+export const shopImageFiles = [
+  'shop-2843.png',
+  'shop-2849.png',
+  'shop-2855.png',
+  'shop-2864.png',
+]
+
+// Mirrors client/data/shop.ts exactly (slugs, categories, prices, image cycle)
+// so the shop page can switch from static data to the live API with no UI change.
+export const shopProducts = [
+  { name: 'Modern Burgundy Suit', slug: 'modern-burgundy-suit', productType: 'Formal Suit', categorySlug: 'custom-made-suits', price: 399, salePrice: 299, img: 'shop-2843.png' },
+  { name: 'Classic Navy Suit', slug: 'classic-navy-suit', productType: 'Business Suit', categorySlug: 'custom-made-suits', price: 429, salePrice: 329, img: 'shop-2849.png' },
+  { name: 'Elegant White Tuxedo', slug: 'elegant-white-tuxedo', productType: 'Wedding Suit', categorySlug: 'wedding-suits', price: 499, salePrice: 379, img: 'shop-2855.png' },
+  { name: 'Premium Brown Blazer', slug: 'premium-brown-blazer', productType: 'Blazer', categorySlug: 'custom-made-suits', price: 349, salePrice: 269, img: 'shop-2864.png' },
+  { name: 'Royal Blue Suit', slug: 'royal-blue-suit', productType: 'Formal Suit', categorySlug: 'custom-made-suits', price: 419, salePrice: 309, img: 'shop-2843.png' },
+  { name: 'Executive Charcoal Suit', slug: 'executive-charcoal-suit', productType: 'Business Suit', categorySlug: 'custom-made-suits', price: 439, salePrice: 329, img: 'shop-2849.png' },
+  { name: 'Ivory Wedding Tuxedo', slug: 'ivory-wedding-tuxedo-shop', productType: 'Wedding Suit', categorySlug: 'wedding-suits', price: 529, salePrice: 399, img: 'shop-2855.png' },
+  { name: 'Slim Fit Camel Blazer', slug: 'slim-fit-camel-blazer', productType: 'Blazer', categorySlug: 'custom-made-suits', price: 359, salePrice: 279, img: 'shop-2864.png' },
+  { name: 'Midnight Black Suit', slug: 'midnight-black-suit', productType: 'Formal Suit', categorySlug: 'custom-made-suits', price: 449, salePrice: 339, img: 'shop-2843.png' },
+  { name: 'Slate Grey Business Suit', slug: 'slate-grey-business-suit', productType: 'Business Suit', categorySlug: 'custom-made-suits', price: 409, salePrice: 319, img: 'shop-2849.png' },
+  { name: 'Champagne Wedding Suit', slug: 'champagne-wedding-suit', productType: 'Wedding Suit', categorySlug: 'wedding-suits', price: 549, salePrice: 419, img: 'shop-2855.png' },
+  { name: 'Tailored Green Blazer', slug: 'tailored-green-blazer', productType: 'Blazer', categorySlug: 'custom-made-suits', price: 369, salePrice: 289, img: 'shop-2864.png' },
+]
+
 // Enrichment applied to every product at seed time (Figma detail-page fields).
 export const productEnrichment = {
   productType: 'Formal Suit',
@@ -476,4 +502,129 @@ export const contactInfo = {
   facebook: '',
   twitter: '',
   linkedin: '',
+}
+
+// ---------------------------------------------------------------------------
+// Made to Measure page (new)
+// ---------------------------------------------------------------------------
+export const madeToMeasurePage = {
+  heroImage: 'hero-suit.png',
+  hero: {
+    eyebrow: 'Made to Measure',
+    heading: 'The Perfect Fit, Made for',
+    highlight: 'You',
+    subheading:
+      'Precision-fitted garments refined from a base pattern to your exact measurements — the ideal balance of speed, value, and a flawless fit.',
+    primaryCtaLabel: 'Book Consultation',
+    primaryCtaHref: '/book-appointment',
+    secondaryCtaLabel: 'Explore Fabrics',
+    secondaryCtaHref: '/shop',
+  },
+  intro: {
+    eyebrow: 'MADE TO MEASURE',
+    title: 'Refined Tailoring, Perfected for Your Measurements',
+    paragraphs: [
+      'Made to measure bridges off-the-rack convenience and full bespoke luxury. We refine a proven base pattern to your unique measurements, delivering an exceptional fit in less time and at a more accessible price.',
+      'Choose your fabric, lapel, lining, and finishing details — every garment is cut and finished to reflect your personal style.',
+    ],
+    stats: [
+      { number: '10K+', label: 'Happy Customers' },
+      { number: '23K+', label: 'Products Delivered' },
+    ],
+    imageFile: 'mosaic-customize.png',
+  },
+  fabrics: [
+    { name: 'Italian Wool', subtitle: 'Luxurious & Durable', imageFile: 'shop-2843.png' },
+    { name: "Super 120's Wool", subtitle: 'Soft & Versatile', imageFile: 'shop-2849.png' },
+    { name: 'Cashmere', subtitle: 'Softness & Warmth', imageFile: 'shop-2855.png' },
+    { name: 'Linen', subtitle: 'Lightweight & Breathable', imageFile: 'shop-2864.png' },
+  ],
+  whyChooseEyebrow: 'WHY CHOOSE US?',
+  whyChooseTitle: 'CRAFTSMANSHIP THAT DEFINES TRUE LUXURY',
+  features: [
+    { title: 'Expert Craftsmanship', description: 'Each garment is finished in-house by skilled artisans.', icon: 'craft' },
+    { title: 'Luxurious Fabrics', description: 'Premium wools, cashmere, and cotton from top mills.', icon: 'fabric' },
+    { title: 'Customization Options', description: 'From linings and buttons to trim — full control.', icon: 'fit' },
+  ],
+  processSteps: [
+    { stepNumber: '01', title: 'Schedule Consultation', description: 'Meet our experts and get measured.' },
+    { stepNumber: '02', title: 'Select Fabric & Design', description: 'Choose materials, styles, and details.' },
+    { stepNumber: '03', title: 'Tailoring & Fitting', description: 'Your garment is crafted and fitted.' },
+    { stepNumber: '04', title: 'Final Delivery', description: 'Collect your perfectly fitted garment.' },
+  ],
+  consultationBanner: {
+    title: 'Ready to experience',
+    subtitle: 'Your Perfect Fit?',
+    description: 'Schedule a consultation with our experts today.',
+    buttonText: 'Book Free Consultation',
+    buttonHref: '/book-appointment',
+    imageFile: 'mosaic-men.png',
+  },
+  seoTitle: 'Made to Measure Suits in Louisville, KY | Ace Custom Tailors',
+  seoDescription:
+    'Made to measure suits refined to your exact measurements. Premium fabrics, expert tailoring, and a flawless fit in Louisville, KY.',
+}
+
+// ---------------------------------------------------------------------------
+// Alterations page (new)
+// ---------------------------------------------------------------------------
+export const alterationsPage = {
+  heroImage: 'mosaic-men.png',
+  hero: {
+    eyebrow: 'FROM ORDINARY',
+    heading: 'TO EXTRAORDINARY',
+    subheading: 'Masterful Alterations for a Flawless Fit',
+    primaryCtaLabel: 'Schedule Your Fitting Today',
+    primaryCtaHref: '/book-appointment',
+  },
+  whyChooseUs: {
+    eyebrow: 'ALTERATIONS',
+    title: 'WHY CHOOSE ACE FOR YOUR ALTERATIONS?',
+    paragraphs: [
+      "At Ace Custom Tailors, we specialize in men and women alterations that others shy away from. Whether it's resizing, reshaping, or repairing, our experienced tailors ensure every stitch is perfect.",
+    ],
+    stats: [
+      { number: '10K+', label: 'Happy Customers' },
+      { number: '23K+', label: 'Products Delivered' },
+    ],
+    imageFile: 'mosaic-customize.png',
+  },
+  serviceHighlights: [
+    { title: 'Specialty Alterations', description: 'From zipper replacement to full garment reconstruction — handled with precision.', icon: 'specialty' },
+    { title: 'Tailored for Men & Women', description: 'Wedding dresses, prom gowns, leather jackets, suits, and shirts.', icon: 'tailored' },
+    { title: 'Quick & Reliable Service', description: 'Most alterations completed within two weeks.', icon: 'quick' },
+  ],
+  processIntroHeading: 'OUR EXPERT ALTERATION PROCESS IN ACTION',
+  processIntroText:
+    'Watch our skilled tailors meticulously transform your garment, step by step — from initial consultation to the final stitch.',
+  processSteps: [
+    { stepNumber: '01', title: 'Consultation', description: 'We assess your garment and needs.' },
+    { stepNumber: '02', title: 'Tailoring', description: 'Our experts make precise adjustments.' },
+    { stepNumber: '03', title: 'Fitting', description: 'Final fitting ensures a flawless result.' },
+  ],
+  requestedServices: [
+    {
+      title: 'Our Most Requested Services for Men',
+      description: 'Popular tailoring services designed to meet the needs of every gentleman.',
+      imageFile: 'mosaic-men.png',
+      items: ['Jacket Tailoring', 'Pants Tapering', 'Waistband Adjustment', 'Shirt Resizing', 'Cuff & Hem Alterations', 'Tuxedo Alterations'],
+    },
+    {
+      title: 'Our Most Requested Services for Women',
+      description: 'Top-requested services tailored specifically for women.',
+      imageFile: 'mosaic-women.png',
+      items: ['Wedding Dresses', 'Prom Formals', 'Skirts & Blouses', 'Bridesmaid Dresses', 'Evening Gowns', 'Knit Garments'],
+    },
+  ],
+  fitCta: {
+    title: "LET'S PERFECT",
+    subtitle: 'YOUR FIT!',
+    description: 'Transform your favorite garments — contact us for a flawless fit today.',
+    buttonText: 'Schedule Your Fitting Today',
+    buttonHref: '/book-appointment',
+    imageFile: 'mosaic-accessories.png',
+  },
+  seoTitle: 'Clothing Alterations in Louisville, KY | Ace Custom Tailors',
+  seoDescription:
+    "Expert clothing alterations in Louisville, KY — suits, dresses, formalwear, and repairs. Precise tailoring with quick turnaround.",
 }

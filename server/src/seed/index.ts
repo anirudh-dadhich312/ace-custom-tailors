@@ -35,7 +35,10 @@ export async function seed(strapi: any) {
 
   const existing = await strapi.entityService.count('api::product.product')
   if (existing > 0) {
-    await seedSingletons(strapi) // ensure page singletons exist even on re-run
+    // Catalog already seeded — fill any gaps (new shop products / new pages)
+    // without wiping existing content.
+    await seedShopProductsIfMissing(strapi)
+    await seedSingletons(strapi)
     return
   }
 
@@ -104,44 +107,7 @@ export async function seed(strapi: any) {
   strapi.log.info(`[seed] created ${products.length} products (enriched)`)
 
   // --- Shop products (mirror client/data/shop.ts: 12 items, real images) ----
-  const shopProductIds: number[] = []
-  for (const sp of shopProducts) {
-    const image = imgId(sp.img)
-    const created = await strapi.entityService.create('api::product.product', {
-      data: {
-        name: sp.name,
-        slug: sp.slug,
-        productType: sp.productType,
-        price: sp.price,
-        salePrice: sp.salePrice,
-        compareAtPrice: sp.price,
-        shortDescription: `${sp.name} — expertly tailored for a flawless fit.`,
-        description: `${sp.name} crafted from premium fabric with hand-finished detailing.`,
-        ...productEnrichment,
-        sizes: productEnrichment.suitSizes,
-        rating: 4.5,
-        reviewCount: 24,
-        category: categoryIdBySlug[sp.categorySlug] ?? null,
-        images: image ? [image] : undefined,
-        isActive: true,
-        isFeatured: false,
-        publishedAt: new Date(),
-      },
-    })
-    shopProductIds.push(created.id)
-  }
-  // Related products for the shop items (ring of next 4).
-  for (let i = 0; i < shopProductIds.length; i++) {
-    const related = [1, 2, 3, 4].map(
-      (k) => shopProductIds[(i + k) % shopProductIds.length]
-    )
-    await strapi.entityService.update(
-      'api::product.product',
-      shopProductIds[i],
-      { data: { relatedProducts: related } }
-    )
-  }
-  strapi.log.info(`[seed] created ${shopProducts.length} shop products`)
+  await seedShopProductsIfMissing(strapi)
 
   // --- Testimonials ---------------------------------------------------------
   for (const t of testimonials) {
@@ -164,6 +130,61 @@ export async function seed(strapi: any) {
 
   await seedSingletons(strapi, imageIdByFile)
   strapi.log.info('[seed] done')
+}
+
+// Adds the 12 shop products if they are missing (matched by slug). Safe to run
+// on an already-seeded catalog — only creates products that don't exist yet.
+async function seedShopProductsIfMissing(strapi: any) {
+  // Resolve category ids by slug.
+  const cats = await strapi.entityService.findMany('api::category.category', {
+    fields: ['slug'],
+    limit: 100,
+  })
+  const categoryIdBySlug: Record<string, number> = {}
+  for (const c of cats ?? []) categoryIdBySlug[c.slug] = c.id
+
+  const created: number[] = []
+  for (const sp of shopProducts) {
+    const found = await strapi.entityService.findMany('api::product.product', {
+      filters: { slug: sp.slug },
+      limit: 1,
+    })
+    if (found && found.length) continue // already exists
+
+    const image = await uploadImage(strapi, assetPath(sp.img))
+    const entity = await strapi.entityService.create('api::product.product', {
+      data: {
+        name: sp.name,
+        slug: sp.slug,
+        productType: sp.productType,
+        price: sp.price,
+        salePrice: sp.salePrice,
+        compareAtPrice: sp.price,
+        shortDescription: `${sp.name} — expertly tailored for a flawless fit.`,
+        description: `${sp.name} crafted from premium fabric with hand-finished detailing.`,
+        ...productEnrichment,
+        sizes: productEnrichment.suitSizes,
+        rating: 4.5,
+        reviewCount: 24,
+        category: categoryIdBySlug[sp.categorySlug] ?? null,
+        images: image ? [image] : undefined,
+        isActive: true,
+        isFeatured: false,
+        publishedAt: new Date(),
+      },
+    })
+    created.push(entity.id)
+  }
+  // Ring of related products among the newly created shop items.
+  for (let i = 0; i < created.length; i++) {
+    const related = [1, 2, 3, 4].map((k) => created[(i + k) % created.length])
+    await strapi.entityService.update('api::product.product', created[i], {
+      data: { relatedProducts: related },
+    })
+  }
+  if (created.length) {
+    strapi.log.info(`[seed] added ${created.length} missing shop products`)
+  }
 }
 
 // Seeds single-type page content (idempotent — only when empty).

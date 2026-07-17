@@ -398,6 +398,47 @@ export interface ApiAboutPageAboutPage extends Schema.SingleType {
   };
 }
 
+export interface ApiAlterationsPageAlterationsPage extends Schema.SingleType {
+  collectionName: 'alterations_pages';
+  info: {
+    description: 'Content for the Alterations landing page';
+    displayName: 'Alterations Page';
+    pluralName: 'alterations-pages';
+    singularName: 'alterations-page';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::alterations-page.alterations-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    faqs: Attribute.Component<'sections.faq-item', true>;
+    fitCta: Attribute.Component<'sections.cta-banner'>;
+    galleryImage: Attribute.Component<'sections.image-block'>;
+    hero: Attribute.Component<'sections.hero'>;
+    processIntroHeading: Attribute.String;
+    processIntroText: Attribute.Text;
+    processSteps: Attribute.Component<'sections.process-step', true>;
+    requestedServices: Attribute.Component<'sections.requested-service', true>;
+    seoDescription: Attribute.Text;
+    seoTitle: Attribute.String;
+    serviceHighlights: Attribute.Component<'sections.feature', true>;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::alterations-page.alterations-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    whyChooseUs: Attribute.Component<'sections.content-with-image'>;
+  };
+}
+
 export interface ApiAppointmentAppointment extends Schema.CollectionType {
   collectionName: 'appointments';
   info: {
@@ -545,6 +586,7 @@ export interface ApiCustomDressesPageCustomDressesPage
     draftAndPublish: false;
   };
   attributes: {
+    consultationBanner: Attribute.Component<'sections.cta-banner'>;
     createdAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::custom-dresses-page.custom-dresses-page',
@@ -552,9 +594,13 @@ export interface ApiCustomDressesPageCustomDressesPage
       'admin::user'
     > &
       Attribute.Private;
+    fabrics: Attribute.Component<'sections.fabric', true>;
     faqs: Attribute.Component<'sections.faq-item', true>;
     features: Attribute.Component<'sections.feature', true>;
+    galleryImage: Attribute.Component<'sections.image-block'>;
     hero: Attribute.Component<'sections.hero'>;
+    intro: Attribute.Component<'sections.content-with-image'>;
+    processSteps: Attribute.Component<'sections.process-step', true>;
     sections: Attribute.Component<'sections.content-block', true>;
     seoDescription: Attribute.Text;
     seoTitle: Attribute.String;
@@ -565,6 +611,9 @@ export interface ApiCustomDressesPageCustomDressesPage
       'admin::user'
     > &
       Attribute.Private;
+    whyChooseBackground: Attribute.Media<'images'>;
+    whyChooseEyebrow: Attribute.String;
+    whyChooseTitle: Attribute.String;
   };
 }
 
@@ -580,6 +629,7 @@ export interface ApiCustomSuitsPageCustomSuitsPage extends Schema.SingleType {
     draftAndPublish: false;
   };
   attributes: {
+    consultationBanner: Attribute.Component<'sections.cta-banner'>;
     createdAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::custom-suits-page.custom-suits-page',
@@ -587,9 +637,13 @@ export interface ApiCustomSuitsPageCustomSuitsPage extends Schema.SingleType {
       'admin::user'
     > &
       Attribute.Private;
+    fabrics: Attribute.Component<'sections.fabric', true>;
     faqs: Attribute.Component<'sections.faq-item', true>;
     features: Attribute.Component<'sections.feature', true>;
+    galleryImage: Attribute.Component<'sections.image-block'>;
     hero: Attribute.Component<'sections.hero'>;
+    intro: Attribute.Component<'sections.content-with-image'>;
+    processSteps: Attribute.Component<'sections.process-step', true>;
     sections: Attribute.Component<'sections.content-block', true>;
     seoDescription: Attribute.Text;
     seoTitle: Attribute.String;
@@ -600,6 +654,9 @@ export interface ApiCustomSuitsPageCustomSuitsPage extends Schema.SingleType {
       'admin::user'
     > &
       Attribute.Private;
+    whyChooseBackground: Attribute.Media<'images'>;
+    whyChooseEyebrow: Attribute.String;
+    whyChooseTitle: Attribute.String;
   };
 }
 
@@ -659,6 +716,50 @@ export interface ApiLeadInquiryLeadInquiry extends Schema.CollectionType {
       'admin::user'
     > &
       Attribute.Private;
+  };
+}
+
+export interface ApiMadeToMeasurePageMadeToMeasurePage
+  extends Schema.SingleType {
+  collectionName: 'made_to_measure_pages';
+  info: {
+    description: 'Content for the Made to Measure landing page';
+    displayName: 'Made To Measure Page';
+    pluralName: 'made-to-measure-pages';
+    singularName: 'made-to-measure-page';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    consultationBanner: Attribute.Component<'sections.cta-banner'>;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::made-to-measure-page.made-to-measure-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    fabrics: Attribute.Component<'sections.fabric', true>;
+    faqs: Attribute.Component<'sections.faq-item', true>;
+    features: Attribute.Component<'sections.feature', true>;
+    galleryImage: Attribute.Component<'sections.image-block'>;
+    hero: Attribute.Component<'sections.hero'>;
+    intro: Attribute.Component<'sections.content-with-image'>;
+    processSteps: Attribute.Component<'sections.process-step', true>;
+    sections: Attribute.Component<'sections.content-block', true>;
+    seoDescription: Attribute.Text;
+    seoTitle: Attribute.String;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::made-to-measure-page.made-to-measure-page',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    whyChooseBackground: Attribute.Media<'images'>;
+    whyChooseEyebrow: Attribute.String;
+    whyChooseTitle: Attribute.String;
   };
 }
 
@@ -737,6 +838,7 @@ export interface ApiProductProduct extends Schema.CollectionType {
       'api::category.category'
     >;
     colors: Attribute.JSON;
+    compareAtPrice: Attribute.Decimal;
     createdAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::product.product',
@@ -748,6 +850,7 @@ export interface ApiProductProduct extends Schema.CollectionType {
     descriptionTab: Attribute.RichText;
     fabricDetail: Attribute.String;
     fabricOptions: Attribute.JSON;
+    fabricSwatches: Attribute.Component<'sections.fabric', true>;
     fabricTab: Attribute.RichText;
     fits: Attribute.JSON;
     images: Attribute.Media<'images', true>;
@@ -979,6 +1082,7 @@ export interface ApiWeddingSuitsPageWeddingSuitsPage extends Schema.SingleType {
     draftAndPublish: false;
   };
   attributes: {
+    consultationBanner: Attribute.Component<'sections.cta-banner'>;
     createdAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::wedding-suits-page.wedding-suits-page',
@@ -988,10 +1092,16 @@ export interface ApiWeddingSuitsPageWeddingSuitsPage extends Schema.SingleType {
       Attribute.Private;
     faqs: Attribute.Component<'sections.faq-item', true>;
     features: Attribute.Component<'sections.feature', true>;
+    galleryImage: Attribute.Component<'sections.image-block'>;
     hero: Attribute.Component<'sections.hero'>;
+    intro: Attribute.Component<'sections.content-with-image'>;
+    processSteps: Attribute.Component<'sections.process-step', true>;
+    promise: Attribute.Component<'sections.quote'>;
     sections: Attribute.Component<'sections.content-block', true>;
     seoDescription: Attribute.Text;
     seoTitle: Attribute.String;
+    shopByCategoryTitle: Attribute.String;
+    shopCategories: Attribute.Component<'sections.category-tile', true>;
     updatedAt: Attribute.DateTime;
     updatedBy: Attribute.Relation<
       'api::wedding-suits-page.wedding-suits-page',
@@ -999,6 +1109,9 @@ export interface ApiWeddingSuitsPageWeddingSuitsPage extends Schema.SingleType {
       'admin::user'
     > &
       Attribute.Private;
+    whyChooseBackground: Attribute.Media<'images'>;
+    whyChooseEyebrow: Attribute.String;
+    whyChooseTitle: Attribute.String;
   };
 }
 
@@ -1439,6 +1552,7 @@ declare module '@strapi/types' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::about-page.about-page': ApiAboutPageAboutPage;
+      'api::alterations-page.alterations-page': ApiAlterationsPageAlterationsPage;
       'api::appointment.appointment': ApiAppointmentAppointment;
       'api::category.category': ApiCategoryCategory;
       'api::contact-info.contact-info': ApiContactInfoContactInfo;
@@ -1446,6 +1560,7 @@ declare module '@strapi/types' {
       'api::custom-suits-page.custom-suits-page': ApiCustomSuitsPageCustomSuitsPage;
       'api::faq.faq': ApiFaqFaq;
       'api::lead-inquiry.lead-inquiry': ApiLeadInquiryLeadInquiry;
+      'api::made-to-measure-page.made-to-measure-page': ApiMadeToMeasurePageMadeToMeasurePage;
       'api::order.order': ApiOrderOrder;
       'api::product.product': ApiProductProduct;
       'api::rental-order.rental-order': ApiRentalOrderRentalOrder;

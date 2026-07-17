@@ -1,0 +1,78 @@
+{
+  "kind": "singleType",
+  "collectionName": "made_to_measure_pages",
+  "info": {
+    "singularName": "made-to-measure-page",
+    "pluralName": "made-to-measure-pages",
+    "displayName": "Made To Measure Page",
+    "description": "Content for the Made to Measure landing page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "component": "sections.hero",
+      "repeatable": false
+    },
+    "intro": {
+      "type": "component",
+      "component": "sections.content-with-image",
+      "repeatable": false
+    },
+    "fabrics": {
+      "type": "component",
+      "component": "sections.fabric",
+      "repeatable": true
+    },
+    "whyChooseEyebrow": {
+      "type": "string"
+    },
+    "whyChooseTitle": {
+      "type": "string"
+    },
+    "whyChooseBackground": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "features": {
+      "type": "component",
+      "component": "sections.feature",
+      "repeatable": true
+    },
+    "processSteps": {
+      "type": "component",
+      "component": "sections.process-step",
+      "repeatable": true
+    },
+    "consultationBanner": {
+      "type": "component",
+      "component": "sections.cta-banner",
+      "repeatable": false
+    },
+    "galleryImage": {
+      "type": "component",
+      "component": "sections.image-block",
+      "repeatable": false
+    },
+    "sections": {
+      "type": "component",
+      "component": "sections.content-block",
+      "repeatable": true
+    },
+    "faqs": {
+      "type": "component",
+      "component": "sections.faq-item",
+      "repeatable": true
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    }
+  }
+}

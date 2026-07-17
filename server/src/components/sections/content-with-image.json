@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_sections_content_with_images",
+  "info": {
+    "displayName": "Content With Image",
+    "description": "Text block (eyebrow, title, paragraphs, stats) beside an image"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "paragraphs": {
+      "type": "json"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imagePosition": {
+      "type": "enumeration",
+      "enum": ["left", "right"],
+      "default": "right"
+    },
+    "stats": {
+      "type": "component",
+      "component": "sections.stat",
+      "repeatable": true
+    }
+  }
+}

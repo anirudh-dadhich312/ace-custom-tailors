@@ -113,6 +113,14 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::product.product"
+    },
+    "fabricSwatches": {
+      "type": "component",
+      "component": "sections.fabric",
+      "repeatable": true
+    },
+    "compareAtPrice": {
+      "type": "decimal"
     }
   }
 }

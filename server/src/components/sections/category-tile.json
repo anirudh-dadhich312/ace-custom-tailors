@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_category_tiles",
+  "info": {
+    "displayName": "Category Tile",
+    "description": "Shop-by-category tile: label + image + optional link"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "href": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_sections_requested_services",
+  "info": {
+    "displayName": "Requested Service Group",
+    "description": "A titled service group with an image and a list of service items"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "items": {
+      "type": "json"
+    }
+  }
+}

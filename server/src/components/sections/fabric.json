@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_fabrics",
+  "info": {
+    "displayName": "Fabric",
+    "description": "A fabric swatch: name, subtitle, image"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

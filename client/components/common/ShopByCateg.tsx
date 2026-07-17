@@ -88,8 +88,8 @@ const ShopByCategory = ({
 
   return (
     <Section className="bg-white pb-20">
-      <Container>
-        <div className="container-site mx-auto">
+      <Container className ="container-site">
+        {/* <div className="container-site"> */}
           {/* Heading */}
           <div className="relative mb-8 flex items-center justify-center lg:mb-10">
             <h2 className="font-bebas font-medium text-3xl lg:text-4xl uppercase leading-none text-[#191612]">
@@ -144,7 +144,7 @@ const ShopByCategory = ({
               <ChevronRight className="h-6 w-6" />
             </button>
           </div>
-        </div>
+        {/* </div> */}
       </Container>
     </Section>
   );

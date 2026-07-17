@@ -11,6 +11,7 @@ import FaqAccordion from "@/components/common/FaqAccordion";
 import TrustBadges from "@/components/home/TrustBadges";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import ShopByCategory from "@/components/common/ShopByCateg";
+import { PageShell } from "@/components/layout/page";
 
 export const metadata: Metadata = {
   title: "Custom Ace Tailor Services for Perfect Fit | Ace Custom Tailors",
@@ -46,7 +47,6 @@ export default function Home() {
       <HeroSlider />
       {/* <ServicesGrid /> */}
       <ShopByCategory title="Shop by Category" categories={categories} />
-
       <WeddingBanner />
       <HowItWorks />
       <WhyChooseUs />

@@ -8,7 +8,7 @@ const FabricCollection = () => {
       <Container>
         <div className="mb-14 text-center ">
           <div className="flex flex-col items-center">
-            <h2 className="font-bebas text-3xl lg:text-[36px] font-medium uppercase">
+            <h2 className="font-bebas text-3xl lg:text-[36px] uppercase">
               Premium Fabric Collection
             </h2>
 

@@ -22,7 +22,6 @@ export default function ContactHero() {
               <p
                 className="
             font-roboto
-            font-medium
             text-white
             scale-y-110
             tracking-[1px]
@@ -124,7 +123,7 @@ export default function ContactHero() {
           >
             {/* Left */}
             <div className="w-full text-center lg:w-[460px] lg:shrink-0 lg:text-left">
-              <h2 className="font-roboto text-[26px] font-medium leading-[34px] text-[#9A873B] sm:text-[30px] sm:leading-[38px] lg:text-[35px] lg:leading-[42px]">
+              <h2 className="font-roboto text-[26px]  leading-[34px] text-[#9A873B] sm:text-[30px] sm:leading-[38px] lg:text-[35px] lg:leading-[42px]">
                 Subscribe for New Update
               </h2>
 

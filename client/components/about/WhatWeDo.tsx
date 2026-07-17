@@ -7,7 +7,7 @@ export default function WhatWeDo() {
     <section className="bg-white py-12 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0">
         {/* Heading */}
-        <h2 className="text-center font-bebas text-[30px] uppercase tracking-tighter scale-y-110 font-semibold text-[#2B241D] sm:text-[36px] md:text-[44px]">
+        <h2 className="text-center font-bebas text-[30px] uppercase tracking-tighter scale-y-110  text-[#2B241D] sm:text-[36px] md:text-[44px]">
           WHAT WE DO
         </h2>
 

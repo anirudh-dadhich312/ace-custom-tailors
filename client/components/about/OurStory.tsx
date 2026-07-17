@@ -6,7 +6,7 @@ export default function OurStory() {
       <div className="mx-auto flex max-w-[1220px] flex-col items-start justify-between gap-10 px-4 sm:px-6 lg:flex-row lg:gap-8 xl:px-0">
         {/* Left Content */}
         <div className="w-full pt-0 lg:w-full lg:pt-14">
-          <h2 className="font-bebas text-[34px] uppercase leading-none tracking-tighter scale-y-110 text-[#171412] font-semibold sm:text-[38px] lg:text-[42px]">
+          <h2 className="font-bebas text-[34px] uppercase leading-none tracking-tighter scale-y-110 text-[#171412]  sm:text-[38px] lg:text-[42px]">
             OUR STORY
           </h2>
 

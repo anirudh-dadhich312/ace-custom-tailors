@@ -59,7 +59,7 @@ export default function WeddingSuits() {
       {/* <Hero {...weddingHero} /> */}
       <Hero
         backgroundImage="/images/wedding/wedingSuitHero.png"
-        title="MAKE A STATEMENT\nON YOUR WEDDING DAY"
+        title={"MAKE A STATEMENT\nON YOUR WEDDING DAY"}
         subtitle="Tailored to Perfection, Crafted for Memories"
         primaryButton={{
           text: "Schedule Your Fitting Today",

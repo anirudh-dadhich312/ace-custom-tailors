@@ -90,11 +90,11 @@ export default function CustomSuits() {
           contentPosition="right"
           title={
             <h2 className="font-bebas uppercase leading-none">
-              <span className="text-[34px] lg:text-[52px] font-medium text-black">
+              <span className="text-[34px] lg:text-[52px]  text-black">
                 Bring Your{" "}
               </span>
 
-              <span className="text-[34px] lg:text-[52px] font-medium text-gold">
+              <span className="text-[34px] lg:text-[52px]  text-gold">
                 Vision To Life!
               </span>
             </h2>

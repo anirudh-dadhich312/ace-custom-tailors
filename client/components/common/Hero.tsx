@@ -37,7 +37,7 @@ export default function Hero({
             <div className="w-full mx-auto ">
               <div className="w-4/5 sm:w-3/5 lg:w-1/2">
                 <h1
-                  className={`font-bebas whitespace-pre-line text-xl leading-tight uppercase sm:text-3xl md:text-5xl lg:text-6xl ${textColor} lg:flex-nowrap`}
+                  className={`font-bebas font-medium whitespace-pre-line text-xl leading-tight uppercase sm:text-3xl md:text-5xl lg:text-6xl ${textColor} lg:flex-nowrap`}
                 >
                   {title}
                 </h1>

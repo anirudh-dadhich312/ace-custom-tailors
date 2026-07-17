@@ -8,7 +8,7 @@ export default function ProcessSteps() {
 
    
         <div className="text-center">
-          <h2 className="font-bebas text-2xl sm:text-3xl md:text-4xl font-semibold leading-none text-[#151311] uppercase scale-y-110">
+          <h2 className="font-bebas text-2xl sm:text-3xl md:text-4xl  leading-none text-[#151311] uppercase scale-y-110">
             {processIntro.heading}
           </h2>
 

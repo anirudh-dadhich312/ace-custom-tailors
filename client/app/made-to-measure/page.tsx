@@ -10,13 +10,14 @@ import ContentWithImage from "@/components/common/ContentWithImage";
 import {
   consultationBanner,
   fitCta,
-  measureHero,
+  // measureHero,
   serviceHighlights,
 } from "@/data/madeToMeasure";
 import FabricCollection from "@/components/custom-made-suits/FabricCollection";
-import Hero from "@/components/madeMeasure/Hero";
+// import Hero from "@/components/madeMeasure/Hero";
 // import ServiceHighlights from "@/components/madeMeasure/ServiceHighlights";
 import Image from "next/image";
+import Hero from "@/components/common/Hero";
 import { Allison } from "next/font/google";
 import { FitCta } from "@/components/alterations";
 import ServiceHighlights from "@/components/common/ServiceHighlights";
@@ -53,10 +54,33 @@ const categories = [
   },
   { src: "/images/categories/measure (1).png", label: "Suits" },
 ];
+const measureHero = {
+    backgroundImage: "/images/measure/measureHero.png",
+  
+    title: "Tailored Precision Without the Wait",
+  
+    subtitle: "Perfectly Measured, Perfectly Priced, and Ready in Two Weeks",
+  
+    primaryButton: {
+      text: "Schedule Your Fitting Today",
+      href: "/book-appointment",
+    },
+  };
 export default function MadeToMeasure() {
   return (
     <>
-      <Hero {...measureHero} />
+      {/* <Hero {...measureHero} /> */}
+      <Hero
+        backgroundImage="/images/measure/measureHero.png"
+        title={"Tailored Precision\nON Without the Wait"}
+        subtitle="Tailored to Perfection, Crafted for Memories" 
+        primaryButton={{
+          text: "Schedule Your Fitting Today",
+          href: "/book-appointment",
+        }}
+        textColor="text-black"
+        subtitleColor="text-black"
+      />
       <PageShell>
         {/* <AboutSection /> */}
         <ContentWithImage
@@ -142,9 +166,7 @@ export default function MadeToMeasure() {
           priority
           sectionClassName="py-12"
         />
-        <Testimonials 
-          sectionClassName="py-0"
-        />
+        <Testimonials sectionClassName="py-0" />
         {/* <CTASection /> */}
         <FaqAccordion />
       </PageShell>

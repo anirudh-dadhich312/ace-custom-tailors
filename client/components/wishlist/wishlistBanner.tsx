@@ -21,7 +21,7 @@ const WishlistBanner = () => {
           {/* Content */}
           <div className="relative z-10 flex h-full items-center px-6 sm:px-10 lg:px-16">
             <div className="max-w-[500px]">
-              <h1 className="font-bebas lg:text-5xl text-3xl uppercase leading-none text-black font-medium ">
+              <h1 className="font-bebas lg:text-5xl text-3xl uppercase leading-none text-black ">
                 My Wish List
               </h1>
 

@@ -40,7 +40,7 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
 
   return (
     <div>
-      <h1 className="font-bebas font-medium text-2xl lg:text-5xl text-black">
+      <h1 className="font-bebas text-2xl lg:text-5xl text-black">
         {product.name}
       </h1>
 

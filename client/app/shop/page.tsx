@@ -145,7 +145,7 @@ const ShopPage = () => {
           <div className="mb-6 flex items-center justify-between lg:hidden">
             <button
               onClick={() => setIsFilterOpen(true)}
-              className="flex items-center gap-2 rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium"
+              className="flex items-center gap-2 rounded-lg border border-neutral-300 px-4 py-2 text-sm"
             >
               <SlidersHorizontal className="h-4 w-4" />
               Filters
@@ -187,7 +187,7 @@ const ShopPage = () => {
                 <div className="sticky bottom-0 border-t bg-white p-4">
                   <button
                     onClick={() => setIsFilterOpen(false)}
-                    className="w-full rounded-lg bg-[#7C6B29] py-3 font-medium text-white"
+                    className="w-full rounded-lg bg-[#7C6B29] py-3 text-white"
                   >
                     Apply Filters
                   </button>

@@ -59,7 +59,6 @@ export default function AboutHero() {
             select-none
             z-10
             text-[46px]
-            font-bold
             scale-y-125
             sm:text-[80px]
             sm:tracking-[6px]

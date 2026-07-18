@@ -64,10 +64,10 @@ export default function FaqAccordion({ faqs = FAQS }: FaqAccordionProps) {
           <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
             {/* Left Column - Heading */}
             <div className="flex flex-col justify-center">
-              <p className="text-sm font-medium uppercase tracking-[0.25em] text-gold-bright">
+              <p className="text-xl font-medium uppercase tracking-[0.25em] text-gold-bright">
                 FAQ
               </p>
-              <h2 className="mt-2 font-babes text-3xl font-bold text-ink sm:text-4xl lg:text-3xl">
+              <h2 className="mt-2 font-babes text-3xl font-bold text-ink sm:text-4xl">
                 FREQUENTLY ASKED QUESTIONS
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-ink/60">

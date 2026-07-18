@@ -49,7 +49,7 @@ const WhyChooseUs = ({
               <span className="mt-3 h-[2px] w-[90px] rounded-full bg-gold" />
             </div>
 
-            <h2 className="mt-6 font-bebas text-3xl font-normal uppercase text-white lg:text-[36px]">
+            <h2 className="mt-6 font-bebas text-2xl sm:text-3xl md:text-4xl font-normal uppercase text-white">
               {title}
             </h2>
           </div>

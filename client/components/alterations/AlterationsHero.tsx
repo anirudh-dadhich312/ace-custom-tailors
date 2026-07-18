@@ -29,7 +29,7 @@ export default function AlterationsHero() {
 
         <div className="hidden sm:block absolute inset-y-0 left-0 w-full sm:w-[60%] md:w-[55%] lg:w-[52%] bg-gradient-to-r from-[#151311]/70 via-[#151311]/45 to-transparent" />
 
-        <div className="absolute left-[20px] sm:left-[30px] md:left-[50px] lg:left-[112px] top-1/2 z-20 -translate-y-1/2 font-bebas w-[calc(100%-40px)] sm:w-auto">
+        <div className="absolute left-[20px] sm:left-[30px] md:left-[50px] lg:left-[265px] top-1/2 z-20 -translate-y-1/2 font-bebas w-[calc(100%-40px)] sm:w-auto">
           <h1 className="font-bebas uppercase  scale-y-110">
             <span className="block text-[28px] sm:text-[40px] md:text-[52px] lg:text-[80px] leading-6 sm:leading-8 md:leading-9 lg:leading-[85px]  text-[#C4AD4B]">
               {heroContent.eyebrowLine}

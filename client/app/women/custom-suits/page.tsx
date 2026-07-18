@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Container, PageShell, Section } from "@/components/layout/page";
+import {PageShell, Section } from "@/components/layout/page";
 import WhyChooseUs from "@/components/common/WhyChooseUs/WhyChooseUs";
 import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
 import Testimonials from "@/components/common/Testimonials/Testimonials";
@@ -8,7 +8,7 @@ import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import Hero from "@/components/common/Hero";
 import ImageSection from "@/components/common/ImageSection";
-import { measureHero, measureWhyChooseUs } from "@/data/womenCustom";
+import { measureWhyChooseUs } from "@/data/womenCustom";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ShopByCategory from "@/components/common/ShopByCateg";
 import SplitBanner from "@/components/common/SplitBanner";
@@ -48,7 +48,7 @@ export default function CustomSuits() {
       {/* <Hero {...measureHero} /> */}
       <Hero
         backgroundImage="/images/womencustom/measureHero.png"
-        title="Custom Dresses TO DEFINE YOUR STYLE"
+        title={"Custom Dresses TO DEFINE\nYOUR STYLE"}
         subtitle="Step into timeless elegance with suits tailored to express your confidence, grace, and individuality."
         primaryButton={{
           text: "Schedule Your Fitting Today",

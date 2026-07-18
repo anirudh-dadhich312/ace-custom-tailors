@@ -100,7 +100,7 @@ export default function WeddingSuits() {
               {/* Heading */}
 
               <div className="relative mx-auto flex w-fit items-center justify-center ">
-                <h2 className="font-bebas text-3xl  font-normal uppercase text-gold">
+                <h2 className="font-bebas text-2xl sm:text-3xl md:text-4xl font-normal uppercase text-gold">
                   OUR PROMISE
                 </h2>
 

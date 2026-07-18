@@ -58,34 +58,31 @@ export default function ProductCard({
       </div>
 
       <div className="">
-      <div className="p-4">
-        <p className="text-xs font-normal uppercase tracking-wide text-black">
-          {product.category}
-        </p>
-        <h3 className="mt-1 text-sm font-semibold text-black">
-          {product.name}
-        </h3>
+        <div className="p-4">
+          <p className="text-xs font-normal uppercase tracking-wide text-black">
+            {product.category}
+          </p>
+          <h3 className="mt-1 text-sm font-semibold text-black">
+            {product.name}
+          </h3>
 
-        <div className="mt-2 flex items-center gap-2">
-          <span className="text-sm text-red-400 line-through">
-            ${product.originalPrice.toFixed(2)}
-          </span>
-          <span className="text-sm font-semibold text-gold">
-            ${product.salePrice.toFixed(2)}
-          </span>
-        </div>
+          <div className="mt-2 flex items-center gap-2">
+            <span className="text-sm text-red-400 line-through">
+              ${product.originalPrice.toFixed(2)}
+            </span>
+            <span className="text-sm font-semibold text-gold">
+              ${product.salePrice.toFixed(2)}
+            </span>
+          </div>
         </div>
 
         <button
           type="button"
-          onClick={() => 
-          {
-              // console.log(product?.slug)
-              router.push(`/shop/${product?.slug}`)
-          }
-          }
-
-          className="mt-4 w-full rounded-lg bg-[#7C6B29] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#665824]"
+          onClick={() => {
+            // console.log(product?.slug)
+            router.push(`/shop/${product?.slug}`);
+          }}
+          className="mt-4 w-full rounded-t-none bg-[#7C6B29] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#665824]"
         >
           View Details
         </button>

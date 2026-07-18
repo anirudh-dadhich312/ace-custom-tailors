@@ -78,11 +78,11 @@ export default function CategoryMosaic() {
       <div className="container-site">
         {/* Section Header */}
         <div className="mb-8 text-center">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-gold-bright">
+          {/* <p className="text-sm font-medium uppercase tracking-[0.2em] text-gold-bright">
             E-Commerce Categories
-          </p>
+          </p> */}
           <h2 className="mt-1 font-babes text-3xl font-bold text-ink sm:text-3xl lg:text-4xl ">
-            Explore Our Collections
+            E-Commerce Categories
           </h2>
         </div>
 

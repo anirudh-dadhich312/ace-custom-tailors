@@ -82,7 +82,7 @@ const ShopPage = () => {
     // hero section
     <main className="">
       <Section
-        className="relative h-[340px] overflow-hidden sm:h-[420px] lg:h-[620px]"
+        className="relative h-[400px] overflow-hidden sm:h-[420px] lg:h-[620px]"
         aria-label="Shop Hero"
       >
         {/* Background */}
@@ -128,13 +128,13 @@ const ShopPage = () => {
 
           {/* Text */}
           <div className="relative z-20 flex max-w-[520px] flex-col items-center text-center text-white">
-            <h1 className="font-bebas text-[82px] leading-[0.9]">
+            <h1 className="font-bebas sm:text-[82px] text-5xl  leading-[0.9]">
               GET UP TO
               <br />
               <span className="text-[#2F170E]">50%</span> OFF
             </h1>
 
-            <h2 className="mt-7 font-bebas text-[34px] uppercase tracking-tight">
+            <h2 className="mt-7 font-bebas sm:text-4xl text-3xl uppercase tracking-tight">
               ON YOUR FIRST <span className="text-[#2F170E]">SALE</span>
             </h2>
 

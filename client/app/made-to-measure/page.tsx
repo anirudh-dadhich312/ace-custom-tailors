@@ -117,7 +117,7 @@ export default function MadeToMeasure() {
             <div className="mx-auto max-w-6xl text-center">
               {/* Heading */}
               <div className="relative mx-auto inline-flex items-center justify-center">
-                <h2 className="font-bebas text-3xl uppercase text-gold sm:text-4xl lg:text-4xl">
+                <h2 className="font-bebas text-2xl sm:text-3xl md:text-4xl uppercase text-gold">
                   The Ace Advantage
                 </h2>
 

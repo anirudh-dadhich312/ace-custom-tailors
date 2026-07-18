@@ -92,7 +92,7 @@ const ShopByCategory = ({
         {/* <div className="container-site"> */}
           {/* Heading */}
           <div className="relative mb-8 flex items-center justify-center lg:mb-10">
-            <h2 className="font-bebas  text-3xl lg:text-4xl uppercase leading-none text-[#191612]">
+            <h2 className="font-bebas  text-2xl sm:text-3xl md:text-4xl uppercase leading-none text-[#191612]">
               {title}
             </h2>
           </div>

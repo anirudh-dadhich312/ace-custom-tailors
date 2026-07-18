@@ -38,7 +38,7 @@ const REASONS: Reason[] = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden bg-white py-16 lg:py-24">
+    <section className="relative overflow-hidden bg-white py-16 lg:py-24 container-site">
       {/* Full width background image */}
       <div
         className="absolute  inset-0 z-0"

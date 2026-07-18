@@ -43,7 +43,7 @@ const STEPS: Step[] = [
 
 export default function HowItWorks() {
   return (
-    <section className="relative overflow-visible bg-ink py-16 lg:py-24 lg:h-[500px] md:height-auto lg:mb-[250px] md:mb-auto ">
+    <section className="relative overflow-visible bg-ink py-16 lg:py-24 lg:h-[500px] md:height-auto lg:mb-[250px] md:mb-auto mt-20">
       {/* Full width background image */}
       <div
         className="absolute inset-0 z-0"
@@ -89,31 +89,28 @@ export default function HowItWorks() {
               <div className="flex h-full flex-col rounded-2xl bg-white shadow-xl transition-shadow duration-300 group-hover:shadow-2xl">
                 {/* Image with curved bottom border */}
                 <div className="relative overflow-hidden rounded-t-2xl">
-                  <div className="relative aspect-[4/3] w-full">
+                  <div className="relative aspect-[4/3]  w-full">
                     <Image
                       src={step.image}
                       alt={step.title}
+                      // width={400}
+                      // height={400}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  {/* Curved bottom border overlay */}
-                  <div 
-                    className="absolute bottom-0 left-0 right-0 h-7"
-                    style={{
-                      background: 'linear-gradient(to bottom, transparent, white)',
-                    }}
-                  />
                 </div>
                 
                 {/* Content - flex-grow to equal heights */}
                 <div className="flex flex-1 flex-col p-5 pt-4">
+                  <div className="flex gap-3">
                   <span className="font-display text-3xl font-bold text-gold-bright">
                     {step.num}
                   </span>
-                  <h3 className="mt-2 font-display text-lg font-bold text-ink">
+                  <h3 className="mt-2 font-roboto text-lg font-bold text-ink">
                     {step.title}
                   </h3>
+                  </div>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/60">
                     {step.description}
                   </p>

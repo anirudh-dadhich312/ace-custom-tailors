@@ -34,11 +34,11 @@ const TRUST_BADGES = [
   },
 ] as const;
 
-export default function AboutHero() {
+export default function Aboutus() {
   return (
     <>
       <div className="overflow-hidden ">
-        <section className="relative overflow-hidden bg-[#E9DED1] pb-24 sm:pb-0 ">
+        <section className="relative overflow-hidden bg-[#E9DED1]  sm:pb-0 ">
           {/* Hero */}
           <div className="relative mx-auto flex h-[280px] items-center justify-center overflow-hidden sm:h-[400px] md:h-[450px] lg:h-[650px]">
             {/* Background Text */}
@@ -58,7 +58,7 @@ export default function AboutHero() {
             pointer-events-none
             select-none
             z-10
-            text-[46px]
+            text-[120px]
             scale-y-125
             sm:text-[80px]
             sm:tracking-[6px]
@@ -97,7 +97,7 @@ export default function AboutHero() {
           </div>
 
           {/* Floating Stats */}
-          <div className="relative z-30 mt-2 px-3 sm:absolute sm:bottom-0 sm:left-1/2 sm:mt-0 sm:w-full sm:-translate-x-1/2 sm:px-5">
+          <div className="relative z-30 mt-2 px-3 sm:absolute bottom-0 sm:left-1/2 sm:mt-0 sm:w-full sm:-translate-x-1/2 sm:px-5">
             <div
               className="
       relative
@@ -177,7 +177,7 @@ export default function AboutHero() {
         </section>
 
         <OurStory />
-        <section className="mt-12 py-8 sm:mt-16 sm:py-10 lg:mt-20">
+        <section className="py-8">
           <div className="mx-auto w-[92%] max-w-[1280px]">
             <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0">
               <div className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:gap-y-0">
@@ -219,12 +219,12 @@ export default function AboutHero() {
         <MissionSection />
         <WhatWeDo />
 
-        <Section className="bg-white py-16 sm:py-20 lg:py-24 ">
+        <Section className="bg-white py-16 lg:py-24">
           <Container>
             <div className="mx-auto px-4 text-center sm:px-6">
               {/* Heading */}
               <div className="relative mx-auto flex w-fit items-center justify-center">
-                <h2 className="font-bebas text-[2rem] tracking-tighter font-semibold uppercase text-gold scale-y-125 sm:text-[2.5rem] lg:text-4xl">
+                <h2 className="font-bebas text-[2rem] tracking-tighter uppercase text-gold scale-y-125 sm:text-[2.5rem] lg:text-4xl">
                   WHY WE STAND OUT
                 </h2>
 
@@ -236,7 +236,7 @@ export default function AboutHero() {
                   className="absolute pointer-events-none select-none
                   right-[-13%] -top-10 h-[56px] w-[52px]
                   sm:right-[-30%] sm:-top-12 sm:h-[72px] sm:w-[66px]
-                  lg:right-[-30%] lg:-top-12 lg:h-[90px] lg:w-[83px]"
+                  lg:right-[-55%] lg:-top-12 lg:h-[90px] lg:w-[83px]"
                 />
               </div>
 

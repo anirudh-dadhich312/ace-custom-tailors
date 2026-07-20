@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Mail, ChevronDown, Phone } from "lucide-react";
 
@@ -14,6 +15,8 @@ type ContactFormData = {
   agree: boolean;
 };
 
+type Status = "idle" | "submitting" | "success" | "error";
+
 export default function ContactForm() {
   const {
     register,
@@ -22,12 +25,46 @@ export default function ContactForm() {
     reset,
   } = useForm<ContactFormData>();
 
-  const onSubmit = (data: ContactFormData) => {
-    console.log(data);
+  const [status, setStatus] = useState<Status>("idle");
+  const [statusMsg, setStatusMsg] = useState("");
 
-    // API Call Here
-
-    reset();
+  const onSubmit = async (data: ContactFormData) => {
+    setStatus("submitting");
+    setStatusMsg("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.fullName,
+          email: data.email,
+          phone: data.mobile,
+          serviceInterest: data.service,
+          message: [
+            data.message,
+            data.zipCode ? `ZIP: ${data.zipCode}` : "",
+            data.giftCode ? `Gift Code: ${data.giftCode}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n"),
+          source: "contact-page",
+        }),
+      });
+      const result = await res.json();
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || "Could not send your message.");
+      }
+      setStatus("success");
+      setStatusMsg(
+        result.message || "Message sent! We'll get back to you within 24 hours.",
+      );
+      reset();
+    } catch (err) {
+      setStatus("error");
+      setStatusMsg(
+        err instanceof Error ? err.message : "Something went wrong. Please try again.",
+      );
+    }
   };
 
   return (
@@ -228,12 +265,25 @@ export default function ContactForm() {
           </p>
         )}
 
+        {/* Status message */}
+        {status === "success" && (
+          <p className="rounded-[3px] bg-green-50 px-4 py-3 text-sm text-green-700 lg:w-[601px]">
+            {statusMsg}
+          </p>
+        )}
+        {status === "error" && (
+          <p className="rounded-[3px] bg-red-50 px-4 py-3 text-sm text-red-600 lg:w-[601px]">
+            {statusMsg}
+          </p>
+        )}
+
         {/* Button */}
         <button
           type="submit"
-          className="h-[52px] w-full rounded-[3px] bg-[#9A843A] font-roboto text-[14px] font-semibold uppercase tracking-wide text-white transition hover:bg-[#8B7634] lg:w-[601px]"
+          disabled={status === "submitting"}
+          className="h-[52px] w-full rounded-[3px] bg-[#9A843A] font-roboto text-[14px] font-semibold uppercase tracking-wide text-white transition hover:bg-[#8B7634] disabled:opacity-60 lg:w-[601px]"
         >
-          Submit
+          {status === "submitting" ? "Sending…" : "Submit"}
         </button>
       </form>
     </div>

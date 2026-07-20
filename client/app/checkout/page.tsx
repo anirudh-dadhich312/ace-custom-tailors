@@ -59,14 +59,39 @@ const CheckoutPage = () => {
   };
 
   const submitPayment = methods.handleSubmit(async (data) => {
-    console.log("Payment Data:", data);
-
     setIsSubmitting(true);
 
+    const orderNumber = `ACE-${Date.now().toString().slice(-8)}`;
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1200));
+      // Persist the order to Strapi (non-fatal: still confirm on failure so the
+      // demo flow never dead-ends).
+      const strapiUrl =
+        process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
+      await fetch(`${strapiUrl}/api/orders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          data: {
+            orderNumber,
+            customerName:
+              (data as any).fullName || (data as any).cardName || "Guest",
+            customerEmail: (data as any).email || "guest@acecustomtailors.com",
+            customerPhone: (data as any).phone || undefined,
+            items: ORDER_ITEMS,
+            subtotal: totals.subtotal,
+            shippingFee: 0,
+            tax: totals.tax,
+            total: totals.total,
+            paymentMethod: (data as any).paymentMethod || "card",
+            paymentStatus: "paid",
+            orderStatus: "placed",
+          },
+        }),
+      }).catch(() => {
+        /* non-fatal — proceed to confirmation regardless */
+      });
 
-      router.push("/shop/order-confirmed");
+      router.push(`/shop/order-confirmed?order=${orderNumber}`);
     } finally {
       setIsSubmitting(false);
     }

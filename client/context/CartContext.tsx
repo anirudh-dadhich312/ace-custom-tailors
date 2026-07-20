@@ -1,0 +1,121 @@
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useCallback,
+  useMemo,
+  type ReactNode,
+} from "react";
+import type { Product } from "@/types/shop";
+
+const STORAGE_KEY = "ace_cart_v1";
+
+export interface CartLine {
+  product: Product;
+  quantity: number;
+  size?: string;
+}
+
+interface CartContextValue {
+  lines: CartLine[];
+  count: number; // total quantity
+  subtotal: number;
+  add: (product: Product, opts?: { size?: string; quantity?: number }) => void;
+  remove: (id: string) => void;
+  setQuantity: (id: string, quantity: number) => void;
+  clear: () => void;
+}
+
+const CartContext = createContext<CartContextValue | null>(null);
+
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [lines, setLines] = useState<CartLine[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) setLines(JSON.parse(raw));
+    } catch {
+      /* ignore */
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+    } catch {
+      /* ignore */
+    }
+  }, [lines, hydrated]);
+
+  const add = useCallback(
+    (product: Product, opts?: { size?: string; quantity?: number }) => {
+      const qty = opts?.quantity ?? 1;
+      setLines((prev) => {
+        const idx = prev.findIndex(
+          (l) => l.product.id === product.id && l.size === opts?.size,
+        );
+        if (idx >= 0) {
+          const next = [...prev];
+          next[idx] = { ...next[idx], quantity: next[idx].quantity + qty };
+          return next;
+        }
+        return [...prev, { product, quantity: qty, size: opts?.size }];
+      });
+    },
+    [],
+  );
+
+  const remove = useCallback((id: string) => {
+    setLines((prev) => prev.filter((l) => l.product.id !== id));
+  }, []);
+
+  const setQuantity = useCallback((id: string, quantity: number) => {
+    setLines((prev) =>
+      prev
+        .map((l) =>
+          l.product.id === id ? { ...l, quantity: Math.max(0, quantity) } : l,
+        )
+        .filter((l) => l.quantity > 0),
+    );
+  }, []);
+
+  const clear = useCallback(() => setLines([]), []);
+
+  const count = useMemo(
+    () => lines.reduce((sum, l) => sum + l.quantity, 0),
+    [lines],
+  );
+  const subtotal = useMemo(
+    () => lines.reduce((sum, l) => sum + l.product.salePrice * l.quantity, 0),
+    [lines],
+  );
+
+  return (
+    <CartContext.Provider
+      value={{ lines, count, subtotal, add, remove, setQuantity, clear }}
+    >
+      {children}
+    </CartContext.Provider>
+  );
+}
+
+export function useCart(): CartContextValue {
+  const ctx = useContext(CartContext);
+  if (ctx) return ctx;
+  return {
+    lines: [],
+    count: 0,
+    subtotal: 0,
+    add: () => {},
+    remove: () => {},
+    setQuantity: () => {},
+    clear: () => {},
+  };
+}

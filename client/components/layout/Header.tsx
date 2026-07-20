@@ -16,6 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useWishlist } from "@/context/WishlistContext";
+import { useCart } from "@/context/CartContext";
 
 // Add CSS keyframes for marquee
 const marqueeStyles = `
@@ -43,6 +44,7 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const { count: wishlistCount } = useWishlist();
+  const { count: cartCount } = useCart();
   const router = useRouter();
   const pathname = usePathname();
   const isActive = (item: NavItem) => {
@@ -137,11 +139,16 @@ export default function Header() {
                 )}
               </Link>
               <Link
-                href="/shop"
+                href="/cart"
                 aria-label="Cart"
-                className="rounded-full p-2 text-ink/70 transition-colors hover:bg-cream hover:text-gold"
+                className="relative rounded-full p-2 text-ink/70 transition-colors hover:bg-cream hover:text-gold"
               >
                 <CartIcon className="h-5 w-5" />
+                {cartCount > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-white">
+                    {cartCount}
+                  </span>
+                )}
               </Link>
 
               <Link

@@ -5,6 +5,7 @@ import { Heart, Plus } from "lucide-react";
 import { Product } from "@/types/shop";
 import { useRouter } from "next/navigation";
 import { useWishlist } from "@/context/WishlistContext";
+import { useCart } from "@/context/CartContext";
 
 interface ProductCardProps {
   product: Product;
@@ -19,10 +20,15 @@ export default function ProductCard({
 }: ProductCardProps) {
   const router = useRouter();
   const { isInWishlist, toggle } = useWishlist();
+  const { add: addToCart } = useCart();
   const isFavorite = isInWishlist(product.id);
   const handleFavorite = () => {
     toggle(product);
     onToggleFavorite?.(product);
+  };
+  const handleQuickAdd = () => {
+    addToCart(product);
+    onQuickAdd?.(product);
   };
   return (
     <div className="group overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-shadow hover:shadow-lg">
@@ -50,8 +56,9 @@ export default function ProductCard({
 
         <button
           type="button"
-          aria-label="Quick add"
-          onClick={() => onQuickAdd?.(product)}
+          aria-label="Add to cart"
+          title="Add to cart"
+          onClick={handleQuickAdd}
           className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#7C6B29] text-white shadow-sm transition-transform hover:scale-105"
         >
           <Plus className="h-4 w-4" />

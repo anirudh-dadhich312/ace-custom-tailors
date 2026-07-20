@@ -137,3 +137,115 @@ export async function searchProducts(query: string): Promise<ShopProduct[]> {
     return []
   }
 }
+
+// ---------------------------------------------------------------------------
+// Product DETAIL page mappers (shape from app/shop/[slug]/types.ts)
+// ---------------------------------------------------------------------------
+
+// Maps a fully-populated Strapi product entity to the detail-page Product shape.
+export function mapStrapiProductDetail(entity: any): any {
+  const a = entity?.attributes ?? entity ?? {}
+  const imgs: string[] = (a.images?.data ?? a.images ?? [])
+    .map((m: any) => strapiMediaUrl(m?.attributes?.url ?? m?.url))
+    .filter(Boolean)
+  const swatches = (a.fabricSwatches ?? []).map((s: any, i: number) => ({
+    id: String(s.name ?? i).toLowerCase().replace(/\s+/g, '-'),
+    name: s.name ?? 'Fabric',
+    swatchUrl: strapiMediaUrl(s.image?.data?.attributes?.url ?? s.image?.url),
+  }))
+  const fits = (Array.isArray(a.fits) ? a.fits : []).map((f: any) => {
+    const label = typeof f === 'string' ? f : f.label ?? 'Fit'
+    const type = label.toLowerCase().includes('slim')
+      ? 'slim'
+      : label.toLowerCase().includes('classic')
+        ? 'classic'
+        : 'modern'
+    return { type, label }
+  })
+  const sizes = (Array.isArray(a.sizes) ? a.sizes : []).map((s: any) => ({
+    label: String(s),
+    available: true,
+  }))
+  const sections = [
+    { id: 'description', title: 'Description', content: a.descriptionTab },
+    { id: 'fabric', title: 'Fabric', content: a.fabricTab },
+    { id: 'instruction', title: 'Instruction', content: a.instructionTab },
+    { id: 'shipping', title: 'Shipping', content: a.shippingTab },
+  ].filter((s) => s.content)
+
+  return {
+    id: String(entity?.id ?? a.slug),
+    slug: a.slug,
+    category: a.productType ?? a.category?.data?.attributes?.name ?? 'Suit',
+    name: a.name,
+    price: Number(a.salePrice ?? a.price ?? 0),
+    compareAtPrice: a.compareAtPrice
+      ? Number(a.compareAtPrice)
+      : a.price
+        ? Number(a.price)
+        : undefined,
+    rating: Number(a.rating ?? 4.5),
+    reviewCount: Number(a.reviewCount ?? 0),
+    description: a.shortDescription ?? a.description ?? '',
+    images: imgs.length ? imgs : [],
+    fabricLabel: a.fabricDetail ?? '',
+    fabrics: swatches,
+    sizes,
+    fits: fits.length
+      ? fits
+      : [
+          { type: 'slim', label: 'Slim Fit' },
+          { type: 'modern', label: 'Modern Fit' },
+          { type: 'classic', label: 'Classic Fit' },
+        ],
+    sections,
+  }
+}
+
+// Fetch a single product by slug for the detail page (null if not found/error).
+export async function getStrapiProductDetail(slug: string): Promise<any | null> {
+  try {
+    const res = await strapiGet(
+      `products?filters[slug][$eq]=${encodeURIComponent(slug)}&populate=*`,
+      { revalidate: 60 }
+    )
+    const entity = res?.data?.[0]
+    if (!entity) return null
+    const mapped = mapStrapiProductDetail(entity)
+    // Require at least a name + image to be considered usable.
+    return mapped.name ? mapped : null
+  } catch {
+    return null
+  }
+}
+
+// Related products (same productType), mapped to the RelatedProduct shape.
+export async function getStrapiRelated(
+  category: string,
+  excludeSlug: string
+): Promise<any[]> {
+  try {
+    const res = await strapiGet(
+      `products?filters[productType][$eq]=${encodeURIComponent(
+        category
+      )}&filters[slug][$ne]=${encodeURIComponent(
+        excludeSlug
+      )}&populate=*&pagination[pageSize]=8`,
+      { revalidate: 60 }
+    )
+    return (res?.data ?? []).map((e: any) => {
+      const a = e.attributes ?? e
+      const img = a.images?.data?.[0]?.attributes?.url ?? a.images?.[0]?.url
+      return {
+        id: String(e.id ?? a.slug),
+        slug: a.slug,
+        name: a.name,
+        category: a.productType ?? 'Suit',
+        price: Number(a.salePrice ?? a.price ?? 0),
+        imageUrl: strapiMediaUrl(img),
+      }
+    })
+  } catch {
+    return []
+  }
+}

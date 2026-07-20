@@ -608,7 +608,16 @@ export const RELATED: RelatedProduct[] = [
   },
 ];
 
+import {
+  getStrapiProductDetail,
+  getStrapiRelated,
+} from "@/lib/strapi";
+
 export async function getProduct(slug: string): Promise<Product | null> {
+  // Prefer live Strapi data; fall back to the bundled static product so the
+  // page still renders if the CMS is unreachable or the slug isn't in Strapi.
+  const live = await getStrapiProductDetail(slug);
+  if (live) return live as Product;
   return PRODUCTS.find((p) => p.slug === slug) ?? null;
 }
 
@@ -616,6 +625,8 @@ export async function getRelatedProducts(
   category: string,
   excludeSlug: string,
 ): Promise<RelatedProduct[]> {
+  const live = await getStrapiRelated(category, excludeSlug);
+  if (live.length) return live as RelatedProduct[];
   return RELATED.filter(
     (p) => p.category === category && p.slug !== excludeSlug,
   );

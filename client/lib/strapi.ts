@@ -42,6 +42,53 @@ export async function strapiPut(endpoint: string, data: unknown) {
   return res.json()
 }
 
+// Fetch a landing-page single-type with deep nested populate. Returns the
+// normalized `attributes` object (hero, faqs, features, seo…) or null.
+// Strapi v4 needs explicit nested populate — `populate=deep` is not supported.
+export interface LandingPageContent {
+  heroEyebrow?: string
+  heroHeading?: string
+  heroHighlight?: string
+  heroSubheading?: string
+  faqs?: { question: string; answer: string }[]
+  seoTitle?: string
+  seoDescription?: string
+}
+
+export async function getLandingPage(
+  singleType: string
+): Promise<LandingPageContent | null> {
+  try {
+    const populate = [
+      'populate[hero][populate]=*',
+      'populate[intro][populate]=*',
+      'populate[fabrics][populate]=*',
+      'populate[features][populate]=*',
+      'populate[processSteps][populate]=*',
+      'populate[consultationBanner][populate]=*',
+      'populate[galleryImage][populate]=*',
+      'populate[sections][populate]=*',
+      'populate[faqs][populate]=*',
+    ].join('&')
+    const res = await strapiGet(`${singleType}?${populate}`, { revalidate: 60 })
+    const a = res?.data?.attributes
+    if (!a) return null
+    return {
+      heroEyebrow: a.hero?.eyebrow,
+      heroHeading: a.hero?.heading,
+      heroHighlight: a.hero?.highlight,
+      heroSubheading: a.hero?.subheading,
+      faqs: Array.isArray(a.faqs)
+        ? a.faqs.map((f: any) => ({ question: f.question, answer: f.answer }))
+        : [],
+      seoTitle: a.seoTitle,
+      seoDescription: a.seoDescription,
+    }
+  } catch {
+    return null
+  }
+}
+
 // Resolve a (possibly relative) Strapi media URL to an absolute URL.
 export function strapiMediaUrl(url: string | undefined | null): string {
   if (!url) return ''

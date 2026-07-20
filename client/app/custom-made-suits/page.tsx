@@ -17,6 +17,7 @@ import {
 } from "@/data/customMadeSuits";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import GalleryGrid from "@/components/common/GalleryGrid";
+import { getLandingPage } from "@/lib/strapi";
 
 export const metadata: Metadata = {
   title: "Custom Made Suits | Bespoke Elegance",
@@ -65,7 +66,10 @@ const galleryImages = {
   ],
 } as const;
 
-export default function CustomMadeSuitsPage() {
+export default async function CustomMadeSuitsPage() {
+  // CMS-driven FAQs (falls back to the component's built-in list if empty).
+  const cms = await getLandingPage("custom-suits-page");
+  const cmsFaqs = (cms?.faqs ?? []).map((f) => ({ q: f.question, a: f.answer }));
   return (
     <>
       <Section
@@ -223,7 +227,7 @@ export default function CustomMadeSuitsPage() {
          sectionClassName = "py-16"
         />
         <CTASection />
-        <FaqAccordion />
+        <FaqAccordion faqs={cmsFaqs.length ? cmsFaqs : undefined} />
       </PageShell>
     </>
   );

@@ -87,3 +87,10 @@ services:
         sync: false
       - key: CLOUDINARY_SECRET
         sync: false
+      # ---- One-time image migration ----
+      # After setting the Cloudinary keys above, set REUPLOAD_IMAGES=true ONCE in
+      # the dashboard and redeploy: on boot it deletes the old broken /uploads
+      # records, re-uploads assets to Cloudinary, and re-links products. Then
+      # set it back to false so it never runs again.
+      - key: REUPLOAD_IMAGES
+        sync: false

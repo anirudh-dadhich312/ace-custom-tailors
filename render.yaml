@@ -75,3 +75,15 @@ services:
       # ---- Seed control: 'true' for first deploy, then set 'false' in dashboard ----
       - key: SEED_ENABLED
         value: 'true'
+      # ---- Cloudinary media storage (REQUIRED on Render) ----
+      # Render's free tier has an EPHEMERAL disk: locally-uploaded media is wiped
+      # on every redeploy, leaving broken image URLs. Cloudinary stores media
+      # off-box (CDN) so it survives redeploys.
+      # Set these in the Render dashboard (Environment tab) from your Cloudinary
+      # account dashboard. Without them, Strapi falls back to local uploads.
+      - key: CLOUDINARY_NAME
+        sync: false # set manually in the dashboard
+      - key: CLOUDINARY_KEY
+        sync: false
+      - key: CLOUDINARY_SECRET
+        sync: false

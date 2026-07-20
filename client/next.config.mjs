@@ -12,6 +12,8 @@ const nextConfig = {
       { protocol: 'https', hostname: 'www.acecustomtailors.com' },
       // Strapi backend hosted on Render (any *.onrender.com subdomain).
       { protocol: 'https', hostname: '*.onrender.com' },
+      // Media served from Cloudinary (Strapi upload provider in production).
+      { protocol: 'https', hostname: 'res.cloudinary.com' },
     ],
   },
   async redirects() {

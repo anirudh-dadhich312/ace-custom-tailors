@@ -84,6 +84,9 @@ export interface ShopProduct {
   originalPrice: number
   salePrice: number
   isFavorite?: boolean
+  sizes?: string[]
+  colors?: string[]
+  pattern?: string
 }
 
 export function mapStrapiProduct(entity: any): ShopProduct {
@@ -103,6 +106,9 @@ export function mapStrapiProduct(entity: any): ShopProduct {
     originalPrice: original || sale,
     salePrice: sale,
     isFavorite: false,
+    sizes: Array.isArray(a.sizes) ? a.sizes.map(String) : [],
+    colors: Array.isArray(a.colors) ? a.colors.map(String) : [],
+    pattern: a.pattern ?? undefined,
   }
 }
 

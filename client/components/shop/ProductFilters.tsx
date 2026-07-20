@@ -1,13 +1,13 @@
 "use client";
 
 import { SlidersHorizontal } from "lucide-react";
-import { categories, sizes, colors } from "../../data/shop";
-import type { FilterState } from "../../types/shop";
+import type { FilterState, Product } from "../../types/shop";
 import FilterSection from "./FilterSection";
 
 interface ProductFiltersProps {
   filters: FilterState;
   onChange: (filters: FilterState) => void;
+  products: Product[]; // live products — filter options are derived from these
   minPrice?: number;
   maxPrice?: number;
 }
@@ -18,26 +18,60 @@ const emptyFilters = (minPrice: number, maxPrice: number): FilterState => ({
   priceMax: maxPrice,
   sizes: [],
   colors: [],
+  patterns: [],
 });
+
+// Small human label for a hex value (falls back to the hex itself).
+const HEX_LABELS: Record<string, string> = {
+  "#1a1a1a": "Black",
+  "#111111": "Black",
+  "#0f172a": "Navy",
+  "#1f2a44": "Navy",
+  "#3a2f2a": "Brown",
+  "#6b7280": "Grey",
+  "#5a2e2e": "Maroon",
+};
 
 export default function ProductFilters({
   filters,
   onChange,
+  products,
   minPrice = 29,
   maxPrice = 1000,
 }: ProductFiltersProps) {
-  const toggleSize = (id: string) => {
-    const next = filters.sizes.includes(id)
-      ? filters.sizes.filter((s) => s !== id)
-      : [...filters.sizes, id];
-    onChange({ ...filters, sizes: next });
-  };
+  // --- Derive filter options from the live product set --------------------
+  const categoryCounts = new Map<string, number>();
+  const sizeSet = new Set<string>();
+  const colorSet = new Set<string>();
+  const patternSet = new Set<string>();
 
-  const toggleColor = (id: string) => {
-    const next = filters.colors.includes(id)
-      ? filters.colors.filter((c) => c !== id)
-      : [...filters.colors, id];
-    onChange({ ...filters, colors: next });
+  for (const p of products) {
+    if (p.category) {
+      categoryCounts.set(p.category, (categoryCounts.get(p.category) ?? 0) + 1);
+    }
+    (p.sizes ?? []).forEach((s) => sizeSet.add(s));
+    (p.colors ?? []).forEach((c) => colorSet.add(c));
+    if (p.pattern) patternSet.add(p.pattern);
+  }
+
+  const categories = [
+    { id: "all", label: "All Suits", count: products.length },
+    ...Array.from(categoryCounts.entries()).map(([label, count]) => ({
+      id: label,
+      label,
+      count,
+    })),
+  ];
+  const sizes = Array.from(sizeSet);
+  const colors = Array.from(colorSet);
+  const patterns = Array.from(patternSet);
+
+  const toggle = (key: "sizes" | "colors" | "patterns", val: string) => {
+    const cur = filters[key];
+    const next = cur.includes(val)
+      ? cur.filter((v) => v !== val)
+      : [...cur, val];
+    onChange({ ...filters, [key]: next });
   };
 
   return (
@@ -45,9 +79,7 @@ export default function ProductFilters({
       <div className="mb-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <SlidersHorizontal className="h-4 w-4 text-neutral-700" />
-          <span className="text-sm font-semibold text-neutral-900">
-            Filter
-          </span>
+          <span className="text-sm font-semibold text-neutral-900">Filter</span>
         </div>
         <button
           type="button"
@@ -75,9 +107,7 @@ export default function ProductFilters({
                   }`}
                 >
                   <span>{cat.label}</span>
-                  <span className="text-xs text-neutral-400">
-                    ({cat.count})
-                  </span>
+                  <span className="text-xs text-neutral-400">({cat.count})</span>
                 </button>
               </li>
             );
@@ -85,12 +115,37 @@ export default function ProductFilters({
         </ul>
       </FilterSection>
 
-      {/* Pattern (placeholder, extend as needed) */}
-      <FilterSection title="Pattern">
-        <p className="text-sm text-neutral-500">
-          Solid, Striped, Checked, Herringbone
-        </p>
-      </FilterSection>
+      {/* Pattern */}
+      {patterns.length > 0 && (
+        <FilterSection title="Pattern">
+          <div className="flex flex-col gap-1">
+            {patterns.map((pat) => {
+              const active = filters.patterns.includes(pat);
+              return (
+                <button
+                  key={pat}
+                  type="button"
+                  onClick={() => toggle("patterns", pat)}
+                  className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors ${
+                    active
+                      ? "bg-[#F3EFD9] font-medium text-[#5B5220]"
+                      : "text-neutral-600 hover:bg-neutral-50"
+                  }`}
+                >
+                  <span
+                    className={`h-3.5 w-3.5 rounded border ${
+                      active
+                        ? "border-[#7C6B29] bg-[#7C6B29]"
+                        : "border-neutral-300"
+                    }`}
+                  />
+                  {pat}
+                </button>
+              );
+            })}
+          </div>
+        </FilterSection>
+      )}
 
       {/* Price */}
       <FilterSection title="Price">
@@ -138,48 +193,53 @@ export default function ProductFilters({
       </FilterSection>
 
       {/* Size */}
-      <FilterSection title="Size" defaultOpen>
-        <div className="grid grid-cols-4 gap-2">
-          {sizes.map((size) => {
-            const active = filters.sizes.includes(size.id);
-            return (
-              <button
-                key={size.id}
-                type="button"
-                onClick={() => toggleSize(size.id)}
-                className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors ${
-                  active
-                    ? "border-[#7C6B29] bg-[#7C6B29] text-white"
-                    : "border-neutral-200 text-neutral-600 hover:border-[#7C6B29]"
-                }`}
-              >
-                {size.label}
-              </button>
-            );
-          })}
-        </div>
-      </FilterSection>
+      {sizes.length > 0 && (
+        <FilterSection title="Size" defaultOpen>
+          <div className="grid grid-cols-4 gap-2">
+            {sizes.map((size) => {
+              const active = filters.sizes.includes(size);
+              return (
+                <button
+                  key={size}
+                  type="button"
+                  onClick={() => toggle("sizes", size)}
+                  className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors ${
+                    active
+                      ? "border-[#7C6B29] bg-[#7C6B29] text-white"
+                      : "border-neutral-200 text-neutral-600 hover:border-[#7C6B29]"
+                  }`}
+                >
+                  {size}
+                </button>
+              );
+            })}
+          </div>
+        </FilterSection>
+      )}
 
-      {/* Colors */}
-      <FilterSection title="Colours" defaultOpen>
-        <div className="flex flex-wrap gap-3">
-          {colors.map((color) => {
-            const active = filters.colors.includes(color.id);
-            return (
-              <button
-                key={color.id}
-                type="button"
-                aria-label={color.label}
-                onClick={() => toggleColor(color.id)}
-                style={{ backgroundColor: color.hex }}
-                className={`h-6 w-6 rounded-full ring-offset-2 transition-shadow ${
-                  active ? "ring-2 ring-[#7C6B29]" : "ring-0"
-                }`}
-              />
-            );
-          })}
-        </div>
-      </FilterSection>
+      {/* Colours */}
+      {colors.length > 0 && (
+        <FilterSection title="Colours" defaultOpen>
+          <div className="flex flex-wrap gap-3">
+            {colors.map((hex) => {
+              const active = filters.colors.includes(hex);
+              return (
+                <button
+                  key={hex}
+                  type="button"
+                  aria-label={HEX_LABELS[hex.toLowerCase()] ?? hex}
+                  title={HEX_LABELS[hex.toLowerCase()] ?? hex}
+                  onClick={() => toggle("colors", hex)}
+                  style={{ backgroundColor: hex }}
+                  className={`h-6 w-6 rounded-full border border-neutral-200 ring-offset-2 transition-shadow ${
+                    active ? "ring-2 ring-[#7C6B29]" : "ring-0"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        </FilterSection>
+      )}
     </aside>
   );
 }

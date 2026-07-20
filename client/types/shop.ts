@@ -7,20 +7,25 @@ export interface Product {
     originalPrice: number;
     salePrice: number;
     isFavorite?: boolean;
+    // Filterable attributes (from Strapi; optional so static data still fits).
+    sizes?: string[];
+    colors?: string[];
+    pattern?: string;
   }
-  
+
   export interface CategoryOption {
     id: string;
     label: string;
     count: number;
   }
-  
+
   export interface FilterState {
     category: string;
     priceMin: number;
     priceMax: number;
     sizes: string[];
     colors: string[];
+    patterns: string[];
   }
   
   export interface SizeOption {

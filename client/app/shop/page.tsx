@@ -40,6 +40,7 @@ const ShopPage = () => {
     priceMax: MAX_PRICE,
     sizes: [],
     colors: [],
+    patterns: [],
   });
 
   const filteredProducts = useMemo(() => {
@@ -47,10 +48,36 @@ const ShopPage = () => {
       const matchesSearch = product.name
         .toLowerCase()
         .includes(search.toLowerCase());
+
       const matchesPrice =
         product.salePrice >= filters.priceMin &&
         product.salePrice <= filters.priceMax;
-      return matchesSearch && matchesPrice;
+
+      const matchesCategory =
+        filters.category === "all" || product.category === filters.category;
+
+      // Size / colour / pattern: a product matches if it has ANY of the
+      // selected values (empty selection = no constraint).
+      const matchesSize =
+        filters.sizes.length === 0 ||
+        (product.sizes ?? []).some((s) => filters.sizes.includes(s));
+
+      const matchesColor =
+        filters.colors.length === 0 ||
+        (product.colors ?? []).some((c) => filters.colors.includes(c));
+
+      const matchesPattern =
+        filters.patterns.length === 0 ||
+        (product.pattern ? filters.patterns.includes(product.pattern) : false);
+
+      return (
+        matchesSearch &&
+        matchesPrice &&
+        matchesCategory &&
+        matchesSize &&
+        matchesColor &&
+        matchesPattern
+      );
     });
   }, [search, filters, allProducts]);
 
@@ -193,6 +220,7 @@ const ShopPage = () => {
                   <ProductFilters
                     filters={filters}
                     onChange={handleFilterChange}
+                    products={allProducts}
                     minPrice={MIN_PRICE}
                     maxPrice={MAX_PRICE}
                   />
@@ -217,6 +245,7 @@ const ShopPage = () => {
               <ProductFilters
                 filters={filters}
                 onChange={handleFilterChange}
+                products={allProducts}
                 minPrice={MIN_PRICE}
                 maxPrice={MAX_PRICE}
               />

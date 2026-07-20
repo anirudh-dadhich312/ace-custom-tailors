@@ -274,18 +274,18 @@ export const shopImageFiles = [
 // Mirrors client/data/shop.ts exactly (slugs, categories, prices, image cycle)
 // so the shop page can switch from static data to the live API with no UI change.
 export const shopProducts = [
-  { name: 'Modern Burgundy Suit', slug: 'modern-burgundy-suit', productType: 'Formal Suit', categorySlug: 'custom-made-suits', price: 399, salePrice: 299, img: 'shop-2843.png' },
-  { name: 'Classic Navy Suit', slug: 'classic-navy-suit', productType: 'Business Suit', categorySlug: 'custom-made-suits', price: 429, salePrice: 329, img: 'shop-2849.png' },
-  { name: 'Elegant White Tuxedo', slug: 'elegant-white-tuxedo', productType: 'Wedding Suit', categorySlug: 'wedding-suits', price: 499, salePrice: 379, img: 'shop-2855.png' },
-  { name: 'Premium Brown Blazer', slug: 'premium-brown-blazer', productType: 'Blazer', categorySlug: 'custom-made-suits', price: 349, salePrice: 269, img: 'shop-2864.png' },
-  { name: 'Royal Blue Suit', slug: 'royal-blue-suit', productType: 'Formal Suit', categorySlug: 'custom-made-suits', price: 419, salePrice: 309, img: 'shop-2843.png' },
-  { name: 'Executive Charcoal Suit', slug: 'executive-charcoal-suit', productType: 'Business Suit', categorySlug: 'custom-made-suits', price: 439, salePrice: 329, img: 'shop-2849.png' },
-  { name: 'Ivory Wedding Tuxedo', slug: 'ivory-wedding-tuxedo-shop', productType: 'Wedding Suit', categorySlug: 'wedding-suits', price: 529, salePrice: 399, img: 'shop-2855.png' },
-  { name: 'Slim Fit Camel Blazer', slug: 'slim-fit-camel-blazer', productType: 'Blazer', categorySlug: 'custom-made-suits', price: 359, salePrice: 279, img: 'shop-2864.png' },
-  { name: 'Midnight Black Suit', slug: 'midnight-black-suit', productType: 'Formal Suit', categorySlug: 'custom-made-suits', price: 449, salePrice: 339, img: 'shop-2843.png' },
-  { name: 'Slate Grey Business Suit', slug: 'slate-grey-business-suit', productType: 'Business Suit', categorySlug: 'custom-made-suits', price: 409, salePrice: 319, img: 'shop-2849.png' },
-  { name: 'Champagne Wedding Suit', slug: 'champagne-wedding-suit', productType: 'Wedding Suit', categorySlug: 'wedding-suits', price: 549, salePrice: 419, img: 'shop-2855.png' },
-  { name: 'Tailored Green Blazer', slug: 'tailored-green-blazer', productType: 'Blazer', categorySlug: 'custom-made-suits', price: 369, salePrice: 289, img: 'shop-2864.png' },
+  { name: 'Modern Burgundy Suit', slug: 'modern-burgundy-suit', productType: 'Formal Suit', pattern: 'Solid', categorySlug: 'custom-made-suits', price: 399, salePrice: 299, img: 'shop-2843.png' },
+  { name: 'Classic Navy Suit', slug: 'classic-navy-suit', productType: 'Business Suit', pattern: 'Striped', categorySlug: 'custom-made-suits', price: 429, salePrice: 329, img: 'shop-2849.png' },
+  { name: 'Elegant White Tuxedo', slug: 'elegant-white-tuxedo', productType: 'Wedding Suit', pattern: 'Solid', categorySlug: 'wedding-suits', price: 499, salePrice: 379, img: 'shop-2855.png' },
+  { name: 'Premium Brown Blazer', slug: 'premium-brown-blazer', productType: 'Blazer', pattern: 'Herringbone', categorySlug: 'custom-made-suits', price: 349, salePrice: 269, img: 'shop-2864.png' },
+  { name: 'Royal Blue Suit', slug: 'royal-blue-suit', productType: 'Formal Suit', pattern: 'Solid', categorySlug: 'custom-made-suits', price: 419, salePrice: 309, img: 'shop-2843.png' },
+  { name: 'Executive Charcoal Suit', slug: 'executive-charcoal-suit', productType: 'Business Suit', pattern: 'Checked', categorySlug: 'custom-made-suits', price: 439, salePrice: 329, img: 'shop-2849.png' },
+  { name: 'Ivory Wedding Tuxedo', slug: 'ivory-wedding-tuxedo-shop', productType: 'Wedding Suit', pattern: 'Solid', categorySlug: 'wedding-suits', price: 529, salePrice: 399, img: 'shop-2855.png' },
+  { name: 'Slim Fit Camel Blazer', slug: 'slim-fit-camel-blazer', productType: 'Blazer', pattern: 'Herringbone', categorySlug: 'custom-made-suits', price: 359, salePrice: 279, img: 'shop-2864.png' },
+  { name: 'Midnight Black Suit', slug: 'midnight-black-suit', productType: 'Formal Suit', pattern: 'Solid', categorySlug: 'custom-made-suits', price: 449, salePrice: 339, img: 'shop-2843.png' },
+  { name: 'Slate Grey Business Suit', slug: 'slate-grey-business-suit', productType: 'Business Suit', pattern: 'Striped', categorySlug: 'custom-made-suits', price: 409, salePrice: 319, img: 'shop-2849.png' },
+  { name: 'Champagne Wedding Suit', slug: 'champagne-wedding-suit', productType: 'Wedding Suit', pattern: 'Solid', categorySlug: 'wedding-suits', price: 549, salePrice: 419, img: 'shop-2855.png' },
+  { name: 'Tailored Green Blazer', slug: 'tailored-green-blazer', productType: 'Blazer', pattern: 'Checked', categorySlug: 'custom-made-suits', price: 369, salePrice: 289, img: 'shop-2864.png' },
 ]
 
 // Enrichment applied to every product at seed time (Figma detail-page fields).

@@ -49,11 +49,13 @@ export async function reuploadImages(strapi: any) {
   const uploaded = Object.values(imageIdByFile).filter(Boolean).length
   strapi.log.info(`[reupload] uploaded ${uploaded} images to provider`)
 
-  // 3) Re-link shop products (by slug) to their image.
+  // 3) Re-link shop products (by slug) to their image AND correct their
+  //    productType/pattern (an earlier seed spread enrichment over these, so
+  //    every product wrongly became "Formal Suit" / "Solid"). This restores the
+  //    variety the shop filters need.
   let relinked = 0
   for (const sp of shopProducts) {
     const imgId = imageIdByFile[sp.img]
-    if (!imgId) continue
     const found = await strapi.entityService.findMany('api::product.product', {
       filters: { slug: sp.slug },
       limit: 1,
@@ -61,7 +63,11 @@ export async function reuploadImages(strapi: any) {
     const product = Array.isArray(found) ? found[0] : found
     if (product) {
       await strapi.entityService.update('api::product.product', product.id, {
-        data: { images: [imgId] },
+        data: {
+          ...(imgId ? { images: [imgId] } : {}),
+          productType: sp.productType,
+          pattern: (sp as any).pattern ?? 'Solid',
+        },
       })
       relinked++
     }

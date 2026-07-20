@@ -154,18 +154,21 @@ async function seedShopProductsIfMissing(strapi: any) {
     const image = await uploadImage(strapi, assetPath(sp.img))
     const entity = await strapi.entityService.create('api::product.product', {
       data: {
+        // Enrichment first, then per-product fields OVERRIDE it (so each
+        // product keeps its own productType/pattern for the shop filters).
+        ...productEnrichment,
+        sizes: productEnrichment.suitSizes,
+        rating: 4.5,
+        reviewCount: 24,
         name: sp.name,
         slug: sp.slug,
         productType: sp.productType,
+        pattern: (sp as any).pattern ?? productEnrichment.pattern,
         price: sp.price,
         salePrice: sp.salePrice,
         compareAtPrice: sp.price,
         shortDescription: `${sp.name} — expertly tailored for a flawless fit.`,
         description: `${sp.name} crafted from premium fabric with hand-finished detailing.`,
-        ...productEnrichment,
-        sizes: productEnrichment.suitSizes,
-        rating: 4.5,
-        reviewCount: 24,
         category: categoryIdBySlug[sp.categorySlug] ?? null,
         images: image ? [image] : undefined,
         isActive: true,

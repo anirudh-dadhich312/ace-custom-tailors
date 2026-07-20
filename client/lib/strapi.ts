@@ -125,6 +125,19 @@ export async function getShopProducts(): Promise<ShopProduct[]> {
   }
 }
 
+// Featured shop products (isFeatured=true), mapped to the shop card shape.
+export async function getFeaturedShopProducts(): Promise<ShopProduct[]> {
+  try {
+    const res = await strapiGet(
+      'products?filters[isFeatured][$eq]=true&filters[isActive][$eq]=true&populate=*&pagination[pageSize]=8',
+      { revalidate: 60 }
+    )
+    return (res?.data ?? []).map(mapStrapiProduct)
+  } catch {
+    return []
+  }
+}
+
 // Global product search — matches name / productType (server-side, case-insensitive).
 export async function searchProducts(query: string): Promise<ShopProduct[]> {
   const q = query.trim()

@@ -1,13 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
-import {
-  Mail,
-  Eye,
-  Apple,
-} from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Mail, Eye } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 type LoginData = {
   email: string;
@@ -17,9 +16,22 @@ type LoginData = {
 
 export default function LoginForm() {
   const { register, handleSubmit } = useForm<LoginData>();
+  const { login } = useAuth();
+  const router = useRouter();
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const onSubmit = (data: LoginData) => {
-    console.log(data);
+  const onSubmit = async (data: LoginData) => {
+    setLoading(true);
+    setError("");
+    try {
+      await login(data.email, data.password);
+      router.push("/");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Sign in failed.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -189,12 +201,20 @@ export default function LoginForm() {
 
             </div>
 
+            {error && (
+              <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">
+                {error}
+              </p>
+            )}
+
             {/* Button */}
 
             <button
-              className="w-full h-12 bg-black text-white font-bold rounded-md hover:bg-neutral-800 transition"
+              type="submit"
+              disabled={loading}
+              className="w-full h-12 bg-black text-white font-bold rounded-md hover:bg-neutral-800 transition disabled:opacity-60"
             >
-              Sign In
+              {loading ? "Signing in…" : "Sign In"}
             </button>
 
           </form>

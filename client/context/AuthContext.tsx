@@ -1,0 +1,131 @@
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useCallback,
+  type ReactNode,
+} from "react";
+
+const STRAPI_URL =
+  process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
+const STORAGE_KEY = "ace_auth_v1";
+
+export interface AuthUser {
+  id: number;
+  username: string;
+  email: string;
+}
+
+interface AuthState {
+  user: AuthUser | null;
+  token: string | null;
+}
+
+interface AuthContextValue {
+  user: AuthUser | null;
+  token: string | null;
+  isAuthenticated: boolean;
+  login: (identifier: string, password: string) => Promise<void>;
+  register: (
+    username: string,
+    email: string,
+    password: string,
+  ) => Promise<void>;
+  logout: () => void;
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<AuthState>({ user: null, token: null });
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) setState(JSON.parse(raw));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const persist = useCallback((next: AuthState) => {
+    setState(next);
+    try {
+      if (next.token) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const login = useCallback(
+    async (identifier: string, password: string) => {
+      const res = await fetch(`${STRAPI_URL}/api/auth/local`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(
+          data?.error?.message || "Invalid email or password.",
+        );
+      }
+      persist({ user: data.user, token: data.jwt });
+    },
+    [persist],
+  );
+
+  const register = useCallback(
+    async (username: string, email: string, password: string) => {
+      const res = await fetch(`${STRAPI_URL}/api/auth/local/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(
+          data?.error?.message || "Could not create your account.",
+        );
+      }
+      persist({ user: data.user, token: data.jwt });
+    },
+    [persist],
+  );
+
+  const logout = useCallback(() => {
+    persist({ user: null, token: null });
+  }, [persist]);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user: state.user,
+        token: state.token,
+        isAuthenticated: Boolean(state.token),
+        login,
+        register,
+        logout,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth(): AuthContextValue {
+  const ctx = useContext(AuthContext);
+  if (ctx) return ctx;
+  return {
+    user: null,
+    token: null,
+    isAuthenticated: false,
+    login: async () => {},
+    register: async () => {},
+    logout: () => {},
+  };
+}

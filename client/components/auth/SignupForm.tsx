@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
 import { Mail, Eye, Phone, Lock, User } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 type SignupData = {
   firstName: string;
@@ -17,9 +20,32 @@ type SignupData = {
 
 export default function SignupForm() {
   const { register, handleSubmit } = useForm<SignupData>();
+  const { register: registerUser } = useAuth();
+  const router = useRouter();
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const onSubmit = (data: SignupData) => {
-    console.log(data);
+  const onSubmit = async (data: SignupData) => {
+    setError("");
+    if (data.password !== data.confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+    setLoading(true);
+    try {
+      // Strapi requires a username — build one from the name (fallback: email).
+      const username =
+        `${data.firstName ?? ""}${data.lastName ?? ""}`.trim() ||
+        data.email.split("@")[0];
+      await registerUser(username, data.email, data.password);
+      router.push("/");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Could not create your account.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -271,11 +297,18 @@ export default function SignupForm() {
                 BUTTON
             ==================== */}
 
+            {error && (
+              <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">
+                {error}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="w-full h-12 bg-black text-white font-bold rounded-md hover:bg-neutral-800 transition"
+              disabled={loading}
+              className="w-full h-12 bg-black text-white font-bold rounded-md hover:bg-neutral-800 transition disabled:opacity-60"
             >
-              Create Account
+              {loading ? "Creating account…" : "Create Account"}
             </button>
           </form>
 

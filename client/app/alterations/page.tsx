@@ -19,7 +19,7 @@ export const metadata = {
     "Masterful alterations for a flawless fit. Explore our tailoring services for men and women.",
 };
 
-export const heroContent = {
+const heroContent = {
   eyebrowLine: "FROM ORDINARY",
   headline: "TO EXTRAORDINARY",
   subtitle: "Masterful Alterations for a Flawless Fit",

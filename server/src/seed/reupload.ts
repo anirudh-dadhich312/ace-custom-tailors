@@ -25,8 +25,9 @@ export async function reuploadImages(strapi: any) {
   strapi.log.info('[reupload] REUPLOAD_IMAGES set — re-uploading media…')
 
   // 1) Delete existing media files so uploadImage() can't reuse broken records.
+  // NOTE: the low-level query() API rejects limit:-1 — use a large positive cap.
   const existingFiles = await strapi.query('plugin::upload.file').findMany({
-    limit: -1,
+    limit: 1000,
   })
   for (const f of existingFiles) {
     try {

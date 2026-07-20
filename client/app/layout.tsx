@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import PromoBanner from '@/components/home/PromoBanner'
 import TawkChat from '@/components/chat/TawkChat'
+import { WishlistProvider } from '@/context/WishlistContext'
 import { CANONICAL_URL } from '@/lib/constants'
 
 // Body / UI font (Figma: Roboto 500/600)
@@ -82,11 +83,13 @@ export default function RootLayout({
       <body
         className={`${roboto.variable} ${inter.variable} ${prompt.variable} ${playfair.variable} ${bellefair.variable} ${bebasNeue.variable} font-sans text-ink antialiased`}
       >
-        <PromoBanner />
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <TawkChat />
+        <WishlistProvider>
+          <PromoBanner />
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <TawkChat />
+        </WishlistProvider>
       </body>
     </html>
   )

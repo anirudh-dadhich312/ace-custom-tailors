@@ -9,6 +9,8 @@ import WishlistSidebar from "@/components/wishlist/WishlistSidebar";
 import { products as allProducts } from "@/data/shop";
 import { useState } from "react";
 import { Product } from "@/types/shop";
+import { useWishlist } from "@/context/WishlistContext";
+import Link from "next/link";
 import { relatedProducts } from "instantsearch.js/es/widgets";
 import WishlistCTA from "@/components/wishlist/WishlistCTA";
 import { SlidersHorizontal, X } from "lucide-react";
@@ -25,13 +27,18 @@ const categories = [
 const WishlistPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const totalPages = Math.max(1, Math.ceil(allProducts.length / PAGE_SIZE));
+  const { items: wishlistItems } = useWishlist();
+  const totalPages = Math.max(1, Math.ceil(wishlistItems.length / PAGE_SIZE));
+  const pagedItems = wishlistItems.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
   const handleToggleFavorite = (product: Product) => {
-    console.log("toggled favorite:", product.id);
+    // handled by the ProductCard via the wishlist context
   };
 
   const handleQuickAdd = (product: Product) => {
-    console.log("quick added:", product.id);
+    // wire to cart when built
   };
   return (
     <main className="bg-[#F9F9F9] py-10">
@@ -47,7 +54,7 @@ const WishlistPage = () => {
           </button>
 
           <span className="text-sm font-medium text-neutral-600">
-            {allProducts.length} Items
+            {wishlistItems.length} Items
           </span>
         </div>
         {isSidebarOpen && (
@@ -87,31 +94,53 @@ const WishlistPage = () => {
             {/* <div className="mt-8 px-10 "> */}
             <div className="mt-6 px-4 sm:px-6 lg:px-10">
               <h2 className="font-roboto text-2xl font-semibold text-[#1C1811]">
-                24 Items
+                {wishlistItems.length}{" "}
+                {wishlistItems.length === 1 ? "Item" : "Items"}
               </h2>
             </div>
 
-            {/* Product Grid */}
-            {/* <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4 px-10"> */}
-            <div className="mt-6 grid grid-cols-2 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8 xl:grid-cols-4 xl:px-10">
-              {allProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onQuickAdd={handleQuickAdd}
-                  onToggleFavorite={handleToggleFavorite}
-                />
-              ))}
-            </div>
+            {wishlistItems.length === 0 ? (
+              /* Empty state */
+              <div className="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-16 text-center">
+                <p className="text-lg font-semibold text-neutral-800">
+                  Your wishlist is empty
+                </p>
+                <p className="mt-2 max-w-sm text-sm text-neutral-500">
+                  Tap the heart on any product to save it here for later.
+                </p>
+                <Link
+                  href="/shop"
+                  className="mt-6 rounded-md bg-[#7C6B29] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#665824]"
+                >
+                  Browse Products
+                </Link>
+              </div>
+            ) : (
+              <>
+                {/* Product Grid */}
+                <div className="mt-6 grid grid-cols-2 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8 xl:grid-cols-4 xl:px-10">
+                  {pagedItems.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      onQuickAdd={handleQuickAdd}
+                      onToggleFavorite={handleToggleFavorite}
+                    />
+                  ))}
+                </div>
 
-            {/* Load More */}
-            <div className="mt-10 flex justify-center">
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={setCurrentPage}
-              />
-            </div>
+                {/* Load More */}
+                {totalPages > 1 && (
+                  <div className="mt-10 flex justify-center">
+                    <Pagination
+                      currentPage={currentPage}
+                      totalPages={totalPages}
+                      onPageChange={setCurrentPage}
+                    />
+                  </div>
+                )}
+              </>
+            )}
           </div>
         </div>
 

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { Heart, Plus } from "lucide-react";
 import { Product } from "@/types/shop";
 import { useRouter } from "next/navigation";
+import { useWishlist } from "@/context/WishlistContext";
 
 interface ProductCardProps {
   product: Product;
@@ -17,10 +17,11 @@ export default function ProductCard({
   onQuickAdd,
   onToggleFavorite,
 }: ProductCardProps) {
-  const [isFavorite, setIsFavorite] = useState(product.isFavorite ?? false);
   const router = useRouter();
+  const { isInWishlist, toggle } = useWishlist();
+  const isFavorite = isInWishlist(product.id);
   const handleFavorite = () => {
-    setIsFavorite((prev) => !prev);
+    toggle(product);
     onToggleFavorite?.(product);
   };
   return (

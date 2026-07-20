@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { useWishlist } from "@/context/WishlistContext";
 
 // Add CSS keyframes for marquee
 const marqueeStyles = `
@@ -41,6 +42,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const { count: wishlistCount } = useWishlist();
   const router = useRouter();
   const pathname = usePathname();
   const isActive = (item: NavItem) => {
@@ -125,9 +127,14 @@ export default function Header() {
               <Link
                 href="/wishlist"
                 aria-label="Wishlist"
-                className="hidden rounded-full p-2 text-ink/70 transition-colors hover:bg-cream hover:text-gold sm:inline-flex"
+                className="relative hidden rounded-full p-2 text-ink/70 transition-colors hover:bg-cream hover:text-gold sm:inline-flex"
               >
                 <HeartIcon className="h-5 w-5" />
+                {wishlistCount > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-white">
+                    {wishlistCount}
+                  </span>
+                )}
               </Link>
               <Link
                 href="/shop"

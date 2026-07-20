@@ -6,7 +6,7 @@ export default function RequestedServices() {
     <section className="bg-white pb-12 sm:pb-16 md:pb-20">
       <div className="mx-auto max-w-[80vw] px-4 sm:px-6">
         
-        <h2 className="text-center font-bebas text-[28px] sm:text-[36px] md:text-[42px] leading-none font-semibold uppercase text-[#1A1A1A]">
+        <h2 className="text-center font-bebas text-[28px] sm:text-[36px] md:text-[42px] leading-none  uppercase text-[#1A1A1A]">
           Our Most Requested Services
         </h2>
 

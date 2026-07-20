@@ -17,7 +17,7 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'Made to Measure', href: '/made-to-measure' },
   {
     label: 'Women',
-    href: '',
+    href: '#',
     children: [
       { label: 'Custom Suits', href: '/women/custom-suits' },
       { label: 'Alterations', href: '/women/alterations' },
@@ -35,10 +35,8 @@ export const SERVICE_LINKS: NavChild[] = [
   { label: 'Custom Made Suits', href: '/custom-made-suits' },
   { label: 'Wedding Suits', href: '/wedding-suits' },
   { label: 'Alterations', href: '/alterations' },
-  { label: 'Custom Shirts', href: '/custom-made-shirt' },
-  { label: 'Custom Pants', href: '/custom-made-pants' },
-  { label: 'Custom Shoes', href: '/custom-made-shoe' },
-  { label: 'Tuxedo Rentals', href: '/rental-suits' },
+  { label: 'Women Custom Suits', href: '/women/custom-suits' },
+  { label: 'Women Alterations', href: '/women/alterations' },
 ]
 
 // Footer quick links.

@@ -15,7 +15,7 @@ interface WishlistSidebarProps {
 
 const WishlistSidebar = ({ totalItems, categories }: WishlistSidebarProps) => {
   return (
-    <aside className="w-full border border-[#EBEBEB] bg-[#FDFCFC] p-6 lg:max-w-[378px]">
+    <aside className="w-full bg-[#FDFCFC] p-6 lg:max-w-[378px]">
       {/* Header */}
       <div>
         <div className="flex items-center gap-2">

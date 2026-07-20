@@ -10,14 +10,14 @@ import ContentWithImage from "@/components/common/ContentWithImage";
 import {
   consultationBanner,
   fitCta,
-  measureHero,
+  // measureHero,
   serviceHighlights,
 } from "@/data/madeToMeasure";
 import FabricCollection from "@/components/custom-made-suits/FabricCollection";
-import Hero from "@/components/madeMeasure/Hero";
+// import Hero from "@/components/madeMeasure/Hero";
 // import ServiceHighlights from "@/components/madeMeasure/ServiceHighlights";
-import CTABanner from "@/components/common/CTABanner";
 import Image from "next/image";
+import Hero from "@/components/common/Hero";
 import { Allison } from "next/font/google";
 import { FitCta } from "@/components/alterations";
 import ServiceHighlights from "@/components/common/ServiceHighlights";
@@ -54,10 +54,33 @@ const categories = [
   },
   { src: "/images/categories/measure (1).png", label: "Suits" },
 ];
+const measureHero = {
+    backgroundImage: "/images/measure/measureHero.png",
+  
+    title: "Tailored Precision Without the Wait",
+  
+    subtitle: "Perfectly Measured, Perfectly Priced, and Ready in Two Weeks",
+  
+    primaryButton: {
+      text: "Schedule Your Fitting Today",
+      href: "/book-appointment",
+    },
+  };
 export default function MadeToMeasure() {
   return (
     <>
-      <Hero {...measureHero} />
+      {/* <Hero {...measureHero} /> */}
+      <Hero
+        backgroundImage="/images/measure/measureHero.png"
+        title={"Tailored Precision\nON Without the Wait"}
+        subtitle="Tailored to Perfection, Crafted for Memories" 
+        primaryButton={{
+          text: "Schedule Your Fitting Today",
+          href: "/book-appointment",
+        }}
+        textColor="text-black"
+        subtitleColor="text-black"
+      />
       <PageShell>
         {/* <AboutSection /> */}
         <ContentWithImage
@@ -88,21 +111,13 @@ export default function MadeToMeasure() {
         />
         <ProcessTimeline />
         <FabricCollection />
-        {/* <CTABanner
-          title={consultationBanner.title}
-          subtitle={consultationBanner.subtitle}
-          description={consultationBanner.description}
-          buttonText={consultationBanner.buttonText}
-          image={consultationBanner.image}
-        /> */}
         <FitCta fitCta={fitCta} />
-
-        <Section className="bg-white py-12 sm:py-16 lg:py-24">
+        <Section className="bg-white py-12">
           <Container>
             <div className="mx-auto max-w-6xl text-center">
               {/* Heading */}
               <div className="relative mx-auto inline-flex items-center justify-center">
-                <h2 className="font-bebas text-3xl uppercase text-gold sm:text-4xl lg:text-4xl">
+                <h2 className="font-bebas text-2xl sm:text-3xl md:text-4xl uppercase text-gold">
                   The Ace Advantage
                 </h2>
 
@@ -149,8 +164,9 @@ export default function MadeToMeasure() {
           width={1120}
           // height={520}
           priority
+          sectionClassName="py-12"
         />
-        <Testimonials />
+        <Testimonials sectionClassName="py-0" />
         {/* <CTASection /> */}
         <FaqAccordion />
       </PageShell>

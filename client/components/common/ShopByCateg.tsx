@@ -88,11 +88,11 @@ const ShopByCategory = ({
 
   return (
     <Section className="bg-white pb-20">
-      <Container>
-        <div className="">
+      <Container className ="container-site">
+        {/* <div className="container-site"> */}
           {/* Heading */}
           <div className="relative mb-8 flex items-center justify-center lg:mb-10">
-            <h2 className="font-bebas font-medium text-3xl lg:text-4xl uppercase leading-none text-[#191612]">
+            <h2 className="font-bebas  text-2xl sm:text-3xl md:text-4xl uppercase leading-none text-[#191612]">
               {title}
             </h2>
           </div>
@@ -117,7 +117,7 @@ const ShopByCategory = ({
                     key={`${category.src}-${index}`}
                     className="min-w-0 flex-[0_0_78%] pl-4 xs:flex-[0_0_58%] sm:flex-[0_0_42%] sm:pl-6 md:flex-[0_0_32%] lg:flex-[0_0_23.5%]"
                   >
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md">
+                    <div className="relative aspect-[4/5] w-full overflow-hidden ">
                       <Image
                         src={category.src}
                         alt={category.label}
@@ -125,7 +125,7 @@ const ShopByCategory = ({
                         sizes="(max-width: 768px) 60vw, 23vw"
                         className="object-cover"
                       />
-                      <span className="absolute bottom-1 right-0 rounded-md bg-black/40 px-3 py-2 text-end text-sm font-semibold uppercase tracking-wide text-white backdrop-blur-[1px] lg:text-lg">
+                      <span className="absolute bottom-0 right-0 rounded-md bg-black/40 px-3 py-2 text-end text-sm font-semibold uppercase tracking-wide text-white backdrop-blur-[1px] lg:text-lg">
                         {category.label}
                       </span>
                     </div>
@@ -144,7 +144,7 @@ const ShopByCategory = ({
               <ChevronRight className="h-6 w-6" />
             </button>
           </div>
-        </div>
+        {/* </div> */}
       </Container>
     </Section>
   );

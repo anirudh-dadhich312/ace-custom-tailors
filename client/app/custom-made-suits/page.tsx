@@ -208,17 +208,20 @@ export default function CustomMadeSuitsPage() {
           description={consultationBanner.description}
           buttonText={consultationBanner.buttonText}
           image={consultationBanner.image}
+          imageposition="right-[92px]"
         />
         {/* <Gallery title={galleryImages.title} images={galleryImages.images} /> */}
         <ImageSection
-          image="/images/gallery/image 284.png"
+          image="/images/gallery/Group 1607.png"
           alt="Ace Custom Tailors Gallery"
           width={1096}
           // height={520}
           priority
         />
         
-        <Testimonials />
+        <Testimonials 
+         sectionClassName = "py-16"
+        />
         <CTASection />
         <FaqAccordion />
       </PageShell>

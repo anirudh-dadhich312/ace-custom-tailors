@@ -28,7 +28,6 @@ export default function Hero({
       className="relative  overflow-hidden"
       aria-label={title}
     >
-      {/* <div className="relative w-full" style={{ aspectRatio: "12 / 5.5" }}> */}
       <div
         className="relative h-[280px] sm:h-[360px] md:h-[480px] lg:h-[70vh] w-full inset-0 bg-cover bg-top"
         style={{ backgroundImage: `url(${backgroundImage})` }}
@@ -46,7 +45,7 @@ export default function Hero({
                 {/* <h1 className="font-bebas text-white uppercase text-[42px] leading-[48px] lg:text-[64px] lg:leading-[68px]">
                   {title}
                 </h1> */}
-                <h1 className="font-bebas whitespace-pre-line text-black text-xl sm:text-3xl md:text-5xl lg:text-6xl  uppercase font-medium ">
+                <h1 className="font-bebas whitespace-pre-line text-black text-xl sm:text-3xl md:text-5xl lg:text-6xl  uppercase ">
                   {title}
                 </h1>
 

@@ -22,7 +22,7 @@ const WishlistCTA = () => {
         {/* Content */}
         <div className="absolute inset-0 flex items-center justify-end">
           <div className="max-w-3xl px-8 text-white lg:mr-4 ">
-            <h2 className="font-bebas text-3xl uppercase leading-none lg:text-5xl font-medium">
+            <h2 className="font-bebas text-3xl uppercase leading-none lg:text-5xl">
               Found Your Perfect Suit?
             </h2>
 

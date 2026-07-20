@@ -47,7 +47,6 @@ export default function MissionSection() {
                 className="
                   font-bebas
                   uppercase
-                  font-semibold
                   tracking-tight
                   scale-y-125
                   text-[#1A1715]

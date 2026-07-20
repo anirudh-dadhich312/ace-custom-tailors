@@ -26,11 +26,11 @@ interface ContentWithImageProps {
 function StatCard({ number, label }: Stat) {
   return (
     <div className="flex flex-col">
-      <span className="font-bebas text-[32px] sm:text-[40px] md:text-[48px] leading-none text-gold font-bold">
+      <span className="font-bebas text-[32px] sm:text-[40px] md:text-[48px] leading-none text-gold">
         {number}
       </span>
 
-      <span className="mt-1 sm:mt-2 font-roboto text-xs sm:text-sm font-semibold uppercase text-[#7D702B]">
+      <span className="mt-1 sm:mt-2 font-roboto text-xs sm:text-sm  uppercase text-[#7D702B]">
         {label}
       </span>
     </div>
@@ -81,7 +81,7 @@ export default function ContentWithImage({
             }`}
           >
             {eyebrow && (
-              <div className="mb-3 flex flex-col">
+              <div className="mb-6 flex flex-col">
                 <p className="font-roboto text-[20px] font-medium uppercase text-gold">
                   {eyebrow}
                 </p>
@@ -90,7 +90,7 @@ export default function ContentWithImage({
               </div>
             )}
 
-            <h2 className="mb-6 font-bebas text-3xl font-medium uppercase sm:text-5xl tracking-normal">
+            <h2 className="mb-6 font-bebas text-3xl  uppercase sm:text-5xl tracking-normal">
               {title}
             </h2>
 
@@ -101,7 +101,7 @@ export default function ContentWithImage({
             </div>
 
             {stats && stats.length > 0 && (
-              <div className="mt-8 flex flex-wrap gap-x-12 gap-y-6 border-t border-sand/40 lg:pt-20 pt-10">
+              <div className=" flex flex-wrap gap-x-12 gap-y-6  border-sand/40 lg:pt-20 pt-10">
                 {stats.map((stat) => (
                   <StatCard key={stat.label} {...stat} />
                 ))}

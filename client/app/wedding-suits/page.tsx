@@ -50,24 +50,24 @@ const categories = [
     src: "/images/categories/wedding (4).png",
     label: "Traditional wedding",
   },
-  
+
   { src: "/images/categories/wedding (3).png", label: "Formal weddings" },
 ];
 export default function WeddingSuits() {
   return (
     <>
       {/* <Hero {...weddingHero} /> */}
-      <Hero 
-       backgroundImage= "/images/wedding/wedingSuitHero.png"
-       title= "MAKE A STATEMENT\nON YOUR WEDDING DAY"
-       subtitle= "Tailored to Perfection, Crafted for Memories"
-       primaryButton= {{
-         text: "Schedule Your Fitting Today",
-         href: "/book-appointment",
-       }}
-       textColor="text-white"
-       subtitleColor="text-white"
-       />
+      <Hero
+        backgroundImage="/images/wedding/wedingSuitHero.png"
+        title={"MAKE A STATEMENT\nON YOUR WEDDING DAY"}
+        subtitle="Tailored to Perfection, Crafted for Memories"
+        primaryButton={{
+          text: "Schedule Your Fitting Today",
+          href: "/book-appointment",
+        }}
+        textColor="text-white"
+        subtitleColor="text-white"
+      />
       <PageShell>
         <ContentWithImage
           image="/images/wedding/Rectangle 2747.png"
@@ -94,13 +94,13 @@ export default function WeddingSuits() {
         <WhyChooseUs {...weddingWhyChooseUs} />
         <ProcessTimeline />
         {/* promise */}
-        <Section className="bg-white py-20 lg:py-24">
+        <Section className="bg-white py-16 ">
           <Container>
             <div className="mx-auto text-center">
               {/* Heading */}
 
               <div className="relative mx-auto flex w-fit items-center justify-center ">
-                <h2 className="font-bebas text-3xl  font-normal uppercase text-gold">
+                <h2 className="font-bebas text-2xl sm:text-3xl md:text-4xl font-normal uppercase text-gold">
                   OUR PROMISE
                 </h2>
 
@@ -132,6 +132,7 @@ export default function WeddingSuits() {
           description={consultationBanner.description}
           buttonText={consultationBanner.buttonText}
           image={consultationBanner.image}
+          imageposition="right-[0px]"
         />
         {/* <Gallery  /> */}
         <ImageSection
@@ -139,9 +140,11 @@ export default function WeddingSuits() {
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}
-          // priority 
+          // priority
         />
-        <Testimonials />
+        <Testimonials 
+         sectionClassName = "py-16"
+         />
         <CTASection />
         <FaqAccordion />
       </PageShell>

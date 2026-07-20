@@ -12,7 +12,7 @@ const ProcessTimeline = () => {
           {/* Header */}
           <div className="mb-10 sm:mb-12 md:mb-14 lg:mb-16 text-center">
 
-            <h2 className="font-bebas font-medium text-2xl sm:text-3xl md:text-4xl lg:text-[48px] uppercase leading-none text-[#191612]">
+            <h2 className="font-bebas text-2xl sm:text-3xl md:text-4xl  uppercase leading-none text-[#191612]">
               From Fabric To Fit
             </h2>
 

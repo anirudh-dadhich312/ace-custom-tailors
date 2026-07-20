@@ -50,7 +50,7 @@ const TILES: Tile[] = [
     href: '/women/custom-suits',
     image: '/images/home/home-Collections-1.png',
     className: '',
-    size: 'medium',
+    size: 'small',
   },
   {
     eyebrow: 'Find Your',
@@ -78,11 +78,11 @@ export default function CategoryMosaic() {
       <div className="container-site">
         {/* Section Header */}
         <div className="mb-8 text-center">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-gold-bright">
+          {/* <p className="text-sm font-medium uppercase tracking-[0.2em] text-gold-bright">
             E-Commerce Categories
-          </p>
+          </p> */}
           <h2 className="mt-1 font-babes text-3xl font-bold text-ink sm:text-3xl lg:text-4xl ">
-            Explore Our Collections
+            E-Commerce Categories
           </h2>
         </div>
 
@@ -94,7 +94,7 @@ export default function CategoryMosaic() {
             if (tile.size === 'large') {
               heightClass = 'h-80 lg:h-full'
             } else if (tile.size === 'medium') {
-              heightClass = 'h-64 lg:h-[220px]'
+              heightClass = 'h-64 lg:h-[440px]'
             } else {
               heightClass = 'h-48 lg:h-[220px]'
             }

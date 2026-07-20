@@ -98,7 +98,7 @@ export default function HeroSlider() {
                   {slide.eyebrow}
                 </p>
               )}
-              <h1 className="font-bebas text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-6xl">
+              <h1 className="font-bebas text-4xl  leading-tight text-ink sm:text-5xl lg:text-6xl">
                 {slide.titleStart}{' '}
                 <span className="text-gold-bright">{slide.titleAccent}</span>
               </h1>

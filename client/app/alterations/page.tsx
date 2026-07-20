@@ -6,6 +6,7 @@ import {
 } from "@/components/alterations";
 import FAQ from "@/components/alterations/FAQ";
 import ContentWithImage from "@/components/common/ContentWithImage";
+import Hero from "@/components/common/Hero";
 import ImageSection from "@/components/common/ImageSection";
 import ServiceHighlights from "@/components/common/ServiceHighlights";
 import Testimonials from "@/components/common/Testimonials/Testimonials";
@@ -16,6 +17,18 @@ export const metadata = {
   title: "Alterations | Ace Custom Tailors",
   description:
     "Masterful alterations for a flawless fit. Explore our tailoring services for men and women.",
+};
+
+export const heroContent = {
+  eyebrowLine: "FROM ORDINARY",
+  headline: "TO EXTRAORDINARY",
+  subtitle: "Masterful Alterations for a Flawless Fit",
+  ctaLabel: "Schedule Your Fitting Today",
+  images: {
+    background: "/images/alterations/alt-hero.jpg",
+    tools: "/images/alterations/alt-tools.png",
+    suit: "/images/alterations/alt-suit.png",
+  },
 };
 
 export default function AlterationsPage() {
@@ -56,10 +69,10 @@ export default function AlterationsPage() {
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}
-          priority
+          // priority
+          // sectionClassName="py-16"
         />
-        <Testimonials />
-
+        <Testimonials sectionClassName="py-16" />
         <FAQ />
       </PageShell>
     </main>

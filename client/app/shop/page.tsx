@@ -82,7 +82,7 @@ const ShopPage = () => {
     // hero section
     <main className="">
       <Section
-        className="relative h-[340px] overflow-hidden sm:h-[420px] lg:h-[620px]"
+        className="relative h-[400px] overflow-hidden sm:h-[420px] lg:h-[620px]"
         aria-label="Shop Hero"
       >
         {/* Background */}
@@ -128,13 +128,13 @@ const ShopPage = () => {
 
           {/* Text */}
           <div className="relative z-20 flex max-w-[520px] flex-col items-center text-center text-white">
-            <h1 className="font-bebas text-[82px] leading-[0.9]">
+            <h1 className="font-bebas sm:text-[82px] text-5xl  leading-[0.9]">
               GET UP TO
               <br />
               <span className="text-[#2F170E]">50%</span> OFF
             </h1>
 
-            <h2 className="mt-7 font-bebas text-[34px] uppercase tracking-tight">
+            <h2 className="mt-7 font-bebas sm:text-4xl text-3xl uppercase tracking-tight">
               ON YOUR FIRST <span className="text-[#2F170E]">SALE</span>
             </h2>
 
@@ -159,7 +159,7 @@ const ShopPage = () => {
           <div className="mb-6 flex items-center justify-between lg:hidden">
             <button
               onClick={() => setIsFilterOpen(true)}
-              className="flex items-center gap-2 rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium"
+              className="flex items-center gap-2 rounded-lg border border-neutral-300 px-4 py-2 text-sm"
             >
               <SlidersHorizontal className="h-4 w-4" />
               Filters
@@ -201,7 +201,7 @@ const ShopPage = () => {
                 <div className="sticky bottom-0 border-t bg-white p-4">
                   <button
                     onClick={() => setIsFilterOpen(false)}
-                    className="w-full rounded-lg bg-[#7C6B29] py-3 font-medium text-white"
+                    className="w-full rounded-lg bg-[#7C6B29] py-3 text-white"
                   >
                     Apply Filters
                   </button>

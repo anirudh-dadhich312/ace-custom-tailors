@@ -30,7 +30,7 @@ export default function ServiceHighlights({
         {/* Heading */}
         <div className="flex flex-col items-center">
           <h2
-            className={`font-bebas scale-y-110 text-2xl font-semibold uppercase leading-none tracking-normal text-[#151311] sm:text-3xl lg:text-4xl ${headingClassName}`}
+            className={`font-bebas scale-y-110 text-2xl uppercase leading-none tracking-normal text-[#151311] sm:text-3xl lg:text-4xl ${headingClassName}`}
           >
             {heading}
           </h2>

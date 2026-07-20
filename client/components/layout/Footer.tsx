@@ -1,12 +1,22 @@
+"use client"
 import Link from "next/link";
 import { QUICK_LINKS, SERVICE_LINKS } from "@/lib/navigation";
 import { BUSINESS_INFO } from "@/lib/constants";
+import { useForm } from "react-hook-form";
+import { ArrowRight } from "lucide-react";
 import {
   MapPinIcon,
   PhoneIcon,
   MailIcon,
   ClockIcon,
 } from "@/components/ui/icons";
+import {
+  FaLinkedinIn,
+  FaTwitter,
+  FaYoutube,
+  FaInstagram,
+  FaWhatsapp,
+} from "react-icons/fa";
 import Image from "next/image";
 
 const TRUST = [
@@ -15,26 +25,31 @@ const TRUST = [
   { title: "Secure Payment", sub: "100% protected" },
   { title: "24/7 Support", sub: "We're here to help" },
 ];
-
+const SOCIALS = [
+  { icon: FaLinkedinIn, href: "#" },
+  { icon: FaTwitter, href: "#" },
+  { icon: FaYoutube, href: "#" },
+  { icon: FaInstagram, href: "#" },
+  { icon: FaWhatsapp, href: "#" },
+];
 export default function Footer() {
   const year = new Date().getFullYear();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    defaultValues: {
+      email: "",
+    },
+  });
 
+  const onSubmit = (data: any) => {
+    console.log(data);
+  };
   return (
     <footer className="bg-ink text-slate-300">
       {/* Trust badges strip */}
-      {/* <div className="border-b border-slate-800">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 md:grid-cols-4 lg:px-8">
-          {TRUST.map((t) => (
-            <div key={t.title} className="text-center md:text-left">
-              <p className="text-sm font-semibold uppercase tracking-wide text-gold-bright">
-                {t.title}
-              </p>
-              <p className="mt-1 text-xs text-slate-400">{t.sub}</p>
-            </div>
-          ))}
-        </div>
-      </div> */}
-
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {/* Brand */}
         <div>
@@ -53,11 +68,28 @@ export default function Footer() {
           <p className="mt-5 text-sm leading-relaxed text-slate-400">
             {BUSINESS_INFO.tagline}
           </p>
+          <div className="mt-6">
+            {/* <h4 className="mb-3 text-sm font-semibold uppercase text-gold">
+              ACE CUSTOM TAILORS
+            </h4> */}
+
+            <div className="flex items-center gap-3">
+              {SOCIALS.map(({ icon: Icon, href }, index) => (
+                <Link
+                  key={index}
+                  href={href}
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#8E7B2D] transition hover:bg-gold hover:text-white"
+                >
+                  <Icon size={15} />
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Quick links */}
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-gold">
             Quick Links
           </h3>
           <ul className="mt-4 space-y-2 text-sm">
@@ -76,7 +108,7 @@ export default function Footer() {
 
         {/* Services */}
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-gold">
             Services
           </h3>
           <ul className="mt-4 space-y-2 text-sm">
@@ -95,7 +127,47 @@ export default function Footer() {
 
         {/* Contact */}
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-gold">
+              Subscribe Our Newsletter
+            </h3>
+
+            <p className="mt-3 text-sm leading-6 text-slate-300">
+              Stay up to date on the latest news, promotions, and events.
+            </p>
+
+            <form onSubmit={handleSubmit(onSubmit)} className="mt-5">
+              <div className="flex overflow-hidden">
+                <input
+                  type="email"
+                  placeholder="Enter Your Email"
+                  {...register("email", {
+                    required: "Email is required",
+                    pattern: {
+                      value: /^\S+@\S+$/i,
+                      message: "Invalid email",
+                    },
+                  })}
+                  className="h-11 flex-1 bg-white px-4 text-sm text-black outline-none"
+                />
+
+                <button
+                  type="submit"
+                  className="flex h-11 w-14 items-center justify-center bg-gold text-white transition hover:bg-gold-dark"
+                >
+                  <ArrowRight size={18} />
+                </button>
+              </div>
+
+              {errors.email && (
+                <p className="mt-2 text-xs text-red-400">
+                  {String(errors.email.message)}
+                </p>
+              )}
+            </form>
+          </div>
+          <div className="mt-8">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-gold">
             Visit Us
           </h3>
           <ul className="mt-4 space-y-3 text-sm text-slate-400">
@@ -128,6 +200,7 @@ export default function Footer() {
               <span>{BUSINESS_INFO.hours}</span>
             </li>
           </ul>
+        </div>
         </div>
       </div>
 

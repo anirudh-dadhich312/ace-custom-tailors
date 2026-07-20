@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { MAIN_NAV } from "@/lib/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { MAIN_NAV, NavItem } from "@/lib/navigation";
 import MobileMenu from "./MobileMenu";
 import {
   UserIcon,
@@ -13,7 +13,6 @@ import {
   ChevronDownIcon,
   SearchIcon,
 } from "@/components/ui/icons";
-import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 
@@ -43,7 +42,21 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
+  const pathname = usePathname();
+  const isActive = (item: NavItem) => {
+    if (item.children?.length) {
+      return item.children.some(
+        (child) =>
+          pathname === child.href || pathname.startsWith(child.href + "/"),
+      );
+    }
 
+    if (!item.href) return false;
+
+    if (item.href === "/") return pathname === "/";
+
+    return pathname === item.href || pathname.startsWith(item.href + "/");
+  };
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const q = searchQuery.trim();
@@ -68,26 +81,8 @@ export default function Header() {
           scrolled ? "shadow-md" : "shadow-sm",
         )}
       >
-        {/* MIDDLE HEADER - Logo + Search + Sign In */}
         <div className="border-b border-gray-100">
           <div className="mx-auto flex h-16 container-site items-center justify-between gap-4 px-4 lg:h-20 lg:px-8">
-            {/* Logo */}
-            {/* <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-bright text-gold">
-                <span className="font-display text-lg font-bold leading-none">
-                  A
-                </span>
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="font-display text-sm font-bold tracking-tight text-ink lg:text-base">
-                  Ace Custom Tailors
-                </span>
-                <span className="text-[9px] font-medium uppercase tracking-[0.18em] text-gold-bright">
-                  Louisville, KY
-                </span>
-              </span>
-            </Link> */}
-
             <Link href="/" className="flex shrink-0 items-center">
               <Image
                 src="/images/logo.png"
@@ -96,7 +91,6 @@ export default function Header() {
                 height={70}
                 priority
                 className="h-12 w-auto lg:h-20"
-                // className="w-auto  h-auto"
               />
             </Link>
             {/* Search Bar */}
@@ -172,21 +166,25 @@ export default function Header() {
               {MAIN_NAV.map((item) => (
                 <div key={item.label} className="group relative">
                   <Link
-                    href={item.href}
-                    className="flex items-center gap-1 px-4 py-3 font-nav text-[18px] font-medium text-ink/80 transition-colors hover:text-gold"
-                    style={{ fontFamily: "var(--font-open-sans)" }}
+                    href={item.href || "#"}
+                    className={cn(
+                      "flex items-center gap-1 px-4 py-3 font-nav text-[18px] font-medium transition-colors",
+                      isActive(item)
+                        ? "text-gold border-b-2 border-gold"
+                        : "text-ink/80 hover:text-gold",
+                    )}
                   >
                     {item.label}
                     {item.children && <ChevronDownIcon className="h-3 w-3" />}
                   </Link>
+
                   {item.children && (
                     <div className="invisible absolute left-0 top-full z-50 min-w-[200px] rounded-md border border-black/5 bg-white py-2 opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100">
                       {item.children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block px-4 py-2 font-nav text-sm text-ink/70 transition-colors hover:bg-cream hover:text-gold"
-                          style={{ fontFamily: "var(--font-open-sans)" }}
+                          className="block px-4 py-2 text-sm text-ink/70 transition-colors hover:bg-cream hover:text-gold"
                         >
                           {child.label}
                         </Link>

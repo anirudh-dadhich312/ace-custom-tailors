@@ -89,7 +89,7 @@ export default function WomentAlterations() {
         <Section className="py-16 lg:py-24">
         <div className="mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="font-bebas scale-y-110 text-2xl font-semibold uppercase leading-none tracking-normal text-[#151311] sm:text-3xl lg:text-4xl">
+            <h2 className="font-bebas scale-y-110 text-2xl uppercase leading-none tracking-normal text-[#151311] sm:text-3xl lg:text-4xl">
             OUR MOST REQUESTED SERVICES FOR WOMEN
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-black font-medium">

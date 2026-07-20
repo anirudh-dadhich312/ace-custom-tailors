@@ -11,6 +11,7 @@ interface CTABannerProps {
   image: string;
   imageAlt?: string;
   className?: string;
+  imageposition?: string;
 }
 
 const CTABanner = ({
@@ -21,18 +22,17 @@ const CTABanner = ({
   buttonHref = "/contact",
   image,
   imageAlt = "CTA Image",
-  className = "",
+  className = "", 
+  imageposition = "right",
 }: CTABannerProps) => {
   return (
-    <Section className={`bg-white ${className} py-20 lg:py-24`}>
+    <Section className={`bg-white ${className} py-16 lg:py-24`}>
       <Container>
         {/* <div className="relative mx-auto h-[403px] w-full overflow-visible rounded-[2px] bg-gradient"> */}
-        <div className="relative mx-auto w-full  rounded-[2px] bg-gradient lg:h-[403px]">
+        <div className="relative mx-auto w-full  rounded-[2px] bg-gradient lg:h-[370zpx]">
           {/* Content */}
-          {/* <div className="relative z-10 flex w-full items-center"> */}
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center">
-            {/* <div className="w-full px-10 py-12 lg:w-3/4 lg:px-24"> */}
-            <div className="w-full px-6 py-10 text-center lg:w-3/4 lg:px-24 lg:py-12 lg:text-left">
+            <div className="w-full px-6 py-14 text-center lg:w-3/4 lg:px-24  lg:text-left items-center">
               <h2 className="font-bebas text-3xl uppercase text-white lg:text-[56px] lg:leading-[40px]">
                 {title}
               </h2>
@@ -66,7 +66,8 @@ const CTABanner = ({
             </div>
 
             {/* Desktop Image */}
-            <div className="absolute right-[92px] -top-[112px] hidden lg:block">
+            <div className={`absolute ${imageposition} -top-[163px] hidden lg:block`}>
+            {/* <div className="absolute right-[92px] -top-[163px] hidden lg:block"> */}
               <Image
                 src={image}
                 alt={imageAlt}

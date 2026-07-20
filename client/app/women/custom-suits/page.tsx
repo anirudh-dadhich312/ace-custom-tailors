@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Container, PageShell, Section } from "@/components/layout/page";
+import {PageShell, Section } from "@/components/layout/page";
 import WhyChooseUs from "@/components/common/WhyChooseUs/WhyChooseUs";
 import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
 import Testimonials from "@/components/common/Testimonials/Testimonials";
@@ -8,7 +8,7 @@ import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import Hero from "@/components/common/Hero";
 import ImageSection from "@/components/common/ImageSection";
-import { measureHero, measureWhyChooseUs } from "@/data/womenCustom";
+import { measureWhyChooseUs } from "@/data/womenCustom";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ShopByCategory from "@/components/common/ShopByCateg";
 import SplitBanner from "@/components/common/SplitBanner";
@@ -48,7 +48,7 @@ export default function CustomSuits() {
       {/* <Hero {...measureHero} /> */}
       <Hero
         backgroundImage="/images/womencustom/measureHero.png"
-        title="Custom Dresses TO DEFINE YOUR STYLE"
+        title={"Custom Dresses TO DEFINE\nYOUR STYLE"}
         subtitle="Step into timeless elegance with suits tailored to express your confidence, grace, and individuality."
         primaryButton={{
           text: "Schedule Your Fitting Today",
@@ -84,17 +84,17 @@ export default function CustomSuits() {
       </PageShell>
 
       {/* CTA banner */}
-      <Section className="bg-white py-20 lg:py-24">
+      <Section className="">
         <SplitBanner
           backgroundImage="/images/womencustom/measureBanner.png"
           contentPosition="right"
           title={
             <h2 className="font-bebas uppercase leading-none">
-              <span className="text-[34px] lg:text-[52px] font-medium text-black">
+              <span className="text-[34px] lg:text-[52px]  text-black">
                 Bring Your{" "}
               </span>
 
-              <span className="text-[34px] lg:text-[52px] font-medium text-gold">
+              <span className="text-[34px] lg:text-[52px]  text-gold">
                 Vision To Life!
               </span>
             </h2>
@@ -113,9 +113,10 @@ export default function CustomSuits() {
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}
-          priority
+          // priority
+          sectionClassName="py-16 lg:py-20"
         />
-        <Testimonials />
+        <Testimonials sectionClassName="pb-16" />
         <CTASection />
         <FaqAccordion />
       </PageShell>

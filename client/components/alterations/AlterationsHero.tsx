@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { heroContent } from "@/lib/alterations-data";
 import { Container } from "postcss";
+import Link from "next/link";
 
 export default function AlterationsHero() {
   const { images } = heroContent;
@@ -44,9 +45,11 @@ export default function AlterationsHero() {
             {heroContent.subtitle}
           </p>
 
+          <Link href="/contact">
           <button className="mt-6 sm:mt-8 md:mt-10 lg:mt-10 h-[44px] sm:h-[50px] md:h-[54px] lg:h-[56px] w-full sm:w-[280px] md:w-[310px] lg:w-[340px] border-2 border-white text-[14px] sm:text-[16px] md:text-[17px] lg:text-[18px] x uppercase tracking-wide text-white transition duration-300 hover:border-[#C4AD4B] hover:bg-[#C4AD4B] hover:text-[#151311] font-roboto font-medium">
             {heroContent.ctaLabel}
           </button>
+          </Link>
         </div>
 
         <div className="hidden lg:block absolute right-[2%] bottom-[-18%] h-full w-[45%] ">

@@ -1,0 +1,187 @@
+"use client";
+
+import { ChevronDown } from "lucide-react";
+import { useForm } from "react-hook-form";
+
+type FormValues = {
+  fullName: string;
+  suburb: string;
+  phone: string;
+  email: string;
+  service: string;
+  date: string;
+  time: string;
+  message: string;
+};
+
+export default function AppointmentForm() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormValues>();
+
+  const onSubmit = (data: FormValues) => {
+    console.log(data);
+  };
+
+  return (
+    <div className="w-full max-w-[500px] border border-[#D9D9D9] bg-white px-10 py-9 shadow-[0_8px_25px_rgba(0,0,0,0.12)]">
+      {/* Heading */}
+      <h2 className="mb-9 text-center text-[52px] font-black uppercase leading-none tracking-[-1px]">
+        GET YOUR{" "}
+        <span className="text-[#FF705B]">QUOTE</span>
+      </h2>
+
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-6"
+      >
+        {/* Full Name */}
+        <div>
+          <label className="mb-2 block text-[15px] font-semibold text-[#2F2F2F]">
+            Full Name*
+          </label>
+
+          <input
+            {...register("fullName", {
+              required: "Full name is required",
+            })}
+            placeholder="Your full name"
+            className="appointment-input"
+          />
+
+          {errors.fullName && (
+            <p className="mt-1 text-xs text-red-500">
+              {errors.fullName.message}
+            </p>
+          )}
+        </div>
+
+        {/* Suburb */}
+        <div>
+          <label className="mb-2 block text-[15px] font-semibold text-[#2F2F2F]">
+            Suburb / Postcode*
+          </label>
+
+          <input
+            {...register("suburb")}
+            placeholder="Enter your suburb or postcode"
+            className="appointment-input"
+          />
+        </div>
+
+        {/* Phone + Email */}
+        <div className="grid grid-cols-2 gap-5">
+          <div>
+            <label className="mb-2 block text-[15px] font-semibold">
+              Phone Number*
+            </label>
+
+            <input
+              {...register("phone")}
+              placeholder="Your Phone Number"
+              className="appointment-input"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-[15px] font-semibold">
+              Email Address*
+            </label>
+
+            <input
+              {...register("email")}
+              placeholder="Your Email Address"
+              className="appointment-input"
+            />
+          </div>
+        </div>
+
+        {/* Services */}
+        <div>
+          <label className="mb-2 block text-[15px] font-semibold">
+            Services Type*
+          </label>
+
+          <div className="relative">
+            <select
+              {...register("service")}
+              defaultValue=""
+              className="appointment-input appearance-none pr-12 text-[#8D8D8D]"
+            >
+              <option value="" disabled>
+                Select a services
+              </option>
+
+              <option>Custom Suit</option>
+              <option>Wedding Suit</option>
+              <option>Alterations</option>
+            </select>
+
+            <ChevronDown
+              size={22}
+              strokeWidth={3}
+              className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[#222]"
+            />
+          </div>
+        </div>
+
+        {/* Date */}
+        <div>
+          <label className="mb-2 block text-[15px] font-semibold">
+            Preferred Date*
+          </label>
+
+          <input
+            type="text"
+            placeholder="Select date"
+            {...register("date")}
+            className="appointment-input"
+          />
+        </div>
+
+        {/* Time */}
+        <div>
+          <label className="mb-2 block text-[15px] font-semibold">
+            Preferred Time*
+          </label>
+
+          <input
+            type="text"
+            placeholder="Select time"
+            {...register("time")}
+            className="appointment-input"
+          />
+        </div>
+
+        {/* Additional Information */}
+        <div>
+          <label className="mb-2 block text-[15px] font-semibold">
+            Additional Information
+          </label>
+
+          <textarea
+            rows={5}
+            {...register("message")}
+            placeholder="Tell us about your preferences, event date, fabric choices or any special requests"
+            className="appointment-textarea"
+          />
+        </div>
+
+        {/* Button */}
+        <button
+          type="submit"
+          className="mt-2 h-[54px] w-full rounded bg-[#8A7A2A] text-[15px] font-semibold text-white transition-all duration-300 hover:bg-[#76671F]"
+        >
+          Book Appointment
+        </button>
+
+        {/* Footer */}
+        <p className="text-center text-[11px] text-[#6F6F6F]">
+          Your information is secure and will not be shared.
+        </p>
+      </form>
+    </div>
+  );
+}

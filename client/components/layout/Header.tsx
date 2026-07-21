@@ -120,7 +120,7 @@ export default function Header() {
             {/* Right Actions */}
             <div className="flex items-center gap-1 lg:gap-2 flex-shrink-0">
               <Link
-                href="/account"
+                href="/my-account/profile"
                 aria-label="Account"
                 className="hidden rounded-full p-2 text-ink/70 transition-colors hover:bg-cream hover:text-gold sm:inline-flex"
               >

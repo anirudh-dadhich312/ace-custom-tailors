@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Product, ProductSelection } from "@/app/shop/[slug]/types";
+import type { Product as ShopProduct } from "@/types/shop";
 import { useRouter } from "next/navigation";
-// import type { Product, ProductSelection } from "../types";
+import { useCart } from "@/context/CartContext";
 
 interface ProductOptionsProps {
   product: Product;
@@ -18,7 +19,9 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
     quantity: 1,
   });
   const [isAdding, setIsAdding] = useState(false);
+  const [added, setAdded] = useState(false);
   const router = useRouter();
+  const { add: addToCart } = useCart();
 
   const discountPct = product.compareAtPrice
     ? Math.round(
@@ -27,15 +30,28 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
       )
     : null;
 
-  async function handleAddToCart() {
+  // Map the rich detail-page product to the flat cart/shop shape.
+  const toCartProduct = (): ShopProduct => ({
+    id: product.id,
+    slug: product.slug,
+    category: product.category,
+    name: product.name,
+    image: product.images?.[0] ?? "",
+    originalPrice: product.compareAtPrice ?? product.price,
+    salePrice: product.price,
+  });
+
+  function handleAddToCart() {
     setIsAdding(true);
-    try {
-      // Replace with real cart mutation (server action / store call).
-      await new Promise((resolve) => setTimeout(resolve, 400));
-      console.log("Added to cart", { productId: product.id, ...selection });
-    } finally {
-      setIsAdding(false);
-    }
+    addToCart(toCartProduct(), { size: selection.size, quantity: selection.quantity });
+    setAdded(true);
+    setIsAdding(false);
+    setTimeout(() => setAdded(false), 2000);
+  }
+
+  function handleBuyNow() {
+    addToCart(toCartProduct(), { size: selection.size, quantity: selection.quantity });
+    router.push("/checkout");
   }
 
   return (
@@ -188,11 +204,11 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
           disabled={isAdding}
           className="rounded-md border border-neutral-300 py-3 text-sm  lg:text-xl font-semibold text-neutral-900 transition hover:border-neutral-500 disabled:opacity-50"
         >
-          {isAdding ? "Adding..." : "Add to Cart"}
+          {added ? "✓ Added to Cart" : isAdding ? "Adding..." : "Add to Cart"}
         </button>
         <button
           type="button"
-          onClick={() => router.push("/checkout")}
+          onClick={handleBuyNow}
           className="rounded-md bg-gold hover:bg-[#665824] py-3 text-sm lg:text-xl font-semibold text-white transition"
         >
           Buy Now

@@ -2,13 +2,16 @@
 import OrderSummary from "@/components/checkout/OrderSummary";
 import PaymentMethodList from "@/components/checkout/PaymentMethodList";
 import React, { useMemo, useState } from "react";
-import { ORDER_ITEMS, ORDER_TOTALS } from "./data/orderSummary";
+import { ORDER_ITEMS } from "./data/orderSummary";
+import type { OrderItem } from "./type";
 import CardForm from "@/components/checkout/CardForm";
 import SecurePaymentCard from "@/components/checkout/SecurePaymentCard";
 import CheckoutTrustBadges from "@/components/checkout/CheckoutTrustBadges";
 import { useRouter } from "next/navigation";
 import { calculateTotals } from "@/utils/utils";
 import { FormProvider, useForm } from "react-hook-form";
+import { useCart } from "@/context/CartContext";
+import Link from "next/link";
 
 type CouponStatus = "idle" | "applied" | "invalid";
 
@@ -36,15 +39,32 @@ const CheckoutPage = () => {
     },
   });
   const router = useRouter();
+  const { lines: cartLines, clear: clearCart } = useCart();
+
+  // Use the real cart; fall back to the sample items only if the cart is empty
+  // (so the demo/checkout preview never shows an empty screen).
+  const orderItems: OrderItem[] = useMemo(() => {
+    if (cartLines.length === 0) return ORDER_ITEMS;
+    return cartLines.map((l) => ({
+      id: l.product.id,
+      name: l.product.name,
+      fabric: l.product.category ?? "",
+      size: l.size ?? "-",
+      qty: l.quantity,
+      price: l.product.salePrice,
+      image: l.product.image || "/images/no_image.jpg",
+    }));
+  }, [cartLines]);
+
   const totals = useMemo(
     () =>
       calculateTotals({
-        items: ORDER_ITEMS,
+        items: orderItems,
         discount,
         shipping: 0,
         taxRate: 0.08,
       }),
-    [discount],
+    [discount, orderItems],
   );
   const applyCoupon = () => {
     if (!couponCode.trim()) return;
@@ -77,7 +97,7 @@ const CheckoutPage = () => {
               (data as any).fullName || (data as any).cardName || "Guest",
             customerEmail: (data as any).email || "guest@acecustomtailors.com",
             customerPhone: (data as any).phone || undefined,
-            items: ORDER_ITEMS,
+            items: orderItems,
             subtotal: totals.subtotal,
             shippingFee: 0,
             tax: totals.tax,
@@ -91,6 +111,7 @@ const CheckoutPage = () => {
         /* non-fatal — proceed to confirmation regardless */
       });
 
+      clearCart();
       router.push(`/shop/order-confirmed?order=${orderNumber}`);
     } finally {
       setIsSubmitting(false);
@@ -136,7 +157,7 @@ const CheckoutPage = () => {
               <CardForm />
 
               <SecurePaymentCard
-                total={ORDER_TOTALS.total}
+                total={totals.total}
                 isSubmitting={isSubmitting}
                 onPay={submitPayment}
               />
@@ -146,7 +167,7 @@ const CheckoutPage = () => {
           {/* Right column */}
           <div>
             <OrderSummary
-              items={ORDER_ITEMS}
+              items={orderItems}
               totals={totals}
               couponCode={couponCode}
               onCouponChange={setCouponCode}

@@ -97,12 +97,15 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
         {product.description}
       </p>
 
-      {/* Fabric */}
+      {/* Fabric — only shown when the product has fabric swatches */}
+      {product.fabrics.length > 0 && (
       <fieldset className="mt-6">
         <legend className="text-lg font-semibold uppercase tracking-wide text-black">
           Fabric
         </legend>
-        <p className="mt-1 text-sm text-neutral-500">{product.fabricLabel}</p>
+        {product.fabricLabel && (
+          <p className="mt-1 text-sm text-neutral-500">{product.fabricLabel}</p>
+        )}
         <div className="mt-3 flex gap-2">
           {product.fabrics.map((fabric) => (
             <button
@@ -131,8 +134,10 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
           ))}
         </div>
       </fieldset>
+      )}
 
       {/* Size */}
+      {product.sizes.length > 0 && (
       <fieldset className="mt-6">
         <div className="flex items-center justify-between">
           <legend className="text-lg font-semibold uppercase tracking-wide text-neutral-900">
@@ -168,8 +173,10 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
           ))}
         </div>
       </fieldset>
+      )}
 
       {/* Fit */}
+      {product.fits.length > 0 && (
       <fieldset className="mt-6">
         <legend className="text-lg font-semibold uppercase tracking-wide text-neutral-900">
           Fit
@@ -195,6 +202,7 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
           ))}
         </div>
       </fieldset>
+      )}
 
       {/* Actions */}
       <div className="mt-8 flex flex-col gap-3">

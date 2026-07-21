@@ -76,7 +76,7 @@ export default function SignupForm() {
 
           <div className="text-right text-sm mb-10">
             Already have an account?
-            <Link href="/signin" className="ml-2 font-semibold text-[#867739]">
+            <Link href="/sign-in" className="ml-2 font-semibold text-[#867739]">
               Sign In
             </Link>
           </div>

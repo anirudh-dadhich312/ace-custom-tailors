@@ -1,0 +1,92 @@
+"use client";
+
+import {
+  CalendarDays,
+  Mail,
+  Phone,
+  ShoppingBag,
+} from "lucide-react";
+import Image from "next/image";
+
+export default function ProfileHeader() {
+  return (
+    <section className="border border-[#E6E6E6] bg-white">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.8fr_1fr_1fr_auto]">
+
+        {/* User */}
+        <div className="flex items-center gap-5 border-b border-r border-[#ECECEC] p-6 lg:border-b-0">
+          <div className="relative h-[74px] w-[74px] overflow-hidden rounded-full bg-[#EAE5D6]">
+            <Image
+              src="/images/profile/avatar.png"
+              alt="profile"
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          <div>
+            <h2 className="font-roboto text-[28px] font-medium text-[#222]">
+              Karthikeyan R.
+            </h2>
+
+            <div className="mt-2 flex items-center gap-2">
+              <Mail size={15} className="text-[#B0B0B0]" />
+
+              <span className="text-[14px] text-[#8B8B8B]">
+                karthikyanXXXX@gmail.com
+              </span>
+            </div>
+
+            <div className="mt-2 flex items-center gap-2">
+              <Phone size={15} className="text-[#B0B0B0]" />
+
+              <span className="text-[14px] text-[#8B8B8B]">
+                +91 818234XXXX
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Member Since */}
+        <div className="flex flex-col items-center justify-center border-b border-r border-[#ECECEC] p-6 lg:border-b-0">
+          <CalendarDays
+            size={26}
+            className="mb-3 text-[#A18B37]"
+          />
+
+          <p className="text-[15px] text-[#8A8A8A]">
+            Member Since
+          </p>
+
+          <span className="mt-1 text-[16px] font-medium text-[#333]">
+            Jan 15, 2024
+          </span>
+        </div>
+
+        {/* Orders */}
+        <div className="flex flex-col items-center justify-center border-b border-r border-[#ECECEC] p-6 lg:border-b-0">
+          <ShoppingBag
+            size={26}
+            className="mb-3 text-[#A18B37]"
+          />
+
+          <p className="text-[15px] text-[#8A8A8A]">
+            Total Orders
+          </p>
+
+          <span className="mt-1 text-[16px] font-medium text-[#333]">
+            5 Orders
+          </span>
+        </div>
+
+        {/* Button */}
+        <div className="flex items-center justify-center p-6">
+          <button className="rounded border border-[#A18B37] px-5 py-2 font-medium text-[#A18B37] transition hover:bg-[#A18B37] hover:text-white">
+            Change Password
+          </button>
+        </div>
+
+      </div>
+    </section>
+  );
+}

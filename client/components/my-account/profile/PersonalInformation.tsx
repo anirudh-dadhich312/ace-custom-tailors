@@ -1,0 +1,349 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useForm, type UseFormRegisterReturn } from "react-hook-form";
+import { Calendar, ChevronDown, Pencil } from "lucide-react";
+import PhoneInputLib from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
+
+type FormValues = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  altPhone: string;
+  phone: string;
+  dob: string;
+  gender: string;
+  preferredContact: string;
+};
+
+export default function PersonalInformation() {
+  const [isEditing, setIsEditing] = useState(false);
+  const { register, handleSubmit } = useForm<FormValues>({
+    defaultValues: useMemo(
+      () => ({
+        firstName: "Ace Custom Tailors",
+        lastName: "",
+        email: "contact@acecustomtailors.com",
+        altPhone: "",
+        phone: "",
+        dob: "",
+        gender: "",
+        preferredContact: "",
+      }),
+      []
+    ),
+  });
+
+  const onSubmit = (data: FormValues) => {
+    console.log(data);
+    setIsEditing(false);
+  };
+
+  const handleEditToggle = () => {
+    if (isEditing) {
+      void handleSubmit(onSubmit)();
+      return;
+    }
+
+    setIsEditing(true);
+  };
+
+  return (
+    <div>
+      {/* Heading */}
+<div className="mb-4 flex items-center justify-between px-4 sm:px-6">
+  <h2 className="font-roboto text-[20px] font-medium text-[#1E1E1E] sm:text-[22px] lg:text-[24px]">
+    Personal Information
+  </h2>
+
+  <button
+    type="button"
+    onClick={handleEditToggle}
+    className="ml-auto flex items-center gap-1 text-[15px] font-medium text-[#222]"
+  >
+    {isEditing ? "Save" : "Edit"}
+    <Pencil
+      size={13}
+      className="text-[#9B8538]"
+    />
+  </button>
+</div>
+
+      {/* Card */}
+      <section className="border border-[#E6E6E6] bg-white px-4 py-5 sm:px-6 sm:py-6">
+        {" "}
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+          <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-x-16">
+            {" "}   
+            <Input
+              label="Full Name*"
+              placeholder="Ace Custom Tailors"
+              register={register("firstName")}
+              disabled={!isEditing}
+            />
+            <Input
+              label="Last Name*"
+              placeholder="Enter last name"
+              register={register("lastName")}
+              disabled={!isEditing}
+            />
+            <Input
+              label="Email Address"
+              type="email"
+              placeholder="contact@acecustomtailors.com"
+              register={register("email")}
+              disabled={!isEditing}
+            />
+            <PhoneInput
+              label="Alternative Phone (Optional)"
+              placeholder="+91 98765 43210"
+              value=""
+              onChange={() => {}}
+              disabled={!isEditing}
+            />
+            <PhoneInput
+              label="Phone Number"
+              placeholder="+91 98765 43210"
+              value=""
+              onChange={() => {}}
+              disabled={!isEditing}
+            />
+            <SelectInput
+              label="Gender"
+              placeholder="Select Gender"
+              register={register("gender")}
+              options={["Male", "Female", "Other"]}
+              disabled={!isEditing}
+            />
+            <DateInput
+              label="Date of Birth"
+              placeholder="DD/MM/YYYY"
+              register={register("dob")}
+              disabled={!isEditing}
+            />
+            <SelectInput
+              label="Preferred Contact"
+              placeholder="Select Contact"
+              register={register("preferredContact")}
+              options={["Email", "Phone"]}
+              disabled={!isEditing}
+            />
+          </div>
+        </form>
+      </section>
+    </div>
+  );
+}
+
+type InputProps = {
+  label: string;
+  placeholder: string;
+  register: UseFormRegisterReturn;
+  type?: string;
+  disabled?: boolean;
+};
+
+function Input({ label, placeholder, register, type = "text", disabled = false }: InputProps) {
+  return (
+    <div>
+      <label className="mb-2 block text-[13px] font-semibold text-[#363636] sm:text-[14px] lg:text-[15px]">
+        {label}
+      </label>
+
+      <input
+        {...register}
+        type={type}
+        placeholder={placeholder}
+        disabled={disabled}
+        className="
+h-[42px]
+w-full
+border
+border-[#DDDDDD]
+px-3
+text-[13px]
+text-[#555]
+outline-none
+placeholder:text-[#B4B4B4]
+disabled:cursor-not-allowed
+disabled:bg-[#F7F7F7]
+sm:h-[44px]
+sm:text-[14px]
+"
+      />
+    </div>
+  );
+}
+type PhoneInputProps = {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  disabled?: boolean;
+};
+
+function PhoneInput({
+  label,
+  value,
+  onChange,
+  placeholder,
+  disabled = false,
+}: PhoneInputProps) {
+  return (
+    <div>
+      <label className="mb-2 block text-[13px] font-semibold text-[#363636] sm:text-[14px] lg:text-[15px]">
+        {label}
+      </label>
+
+      <PhoneInputLib
+        country="in"
+        enableSearch
+        value={value}
+        onChange={onChange}
+        disabled={disabled}
+        placeholder={placeholder}
+        searchPlaceholder="Search country..."
+
+        inputStyle={{
+          width: "100%",
+          height: "44px",
+          border: "1px solid #DDDDDD",
+          borderRadius: "0px",
+          fontSize: "14px",
+          color: "#555",
+          paddingLeft: "52px",
+        }}
+
+        buttonStyle={{
+          border: "1px solid #DDDDDD",
+          borderRight: "1px solid #E5E5E5",
+          background: "#fff",
+        }}
+
+        dropdownStyle={{
+          maxHeight: "300px",
+          width: "320px",
+        }}
+
+        containerStyle={{
+          width: "100%",
+        }}
+      />
+    </div>
+  );
+}
+
+
+
+type DateInputProps = {
+  label: string;
+  placeholder: string;
+  register: UseFormRegisterReturn;
+  disabled?: boolean;
+};
+
+function DateInput({
+  label,
+  placeholder,
+  register,
+  disabled = false,
+}: DateInputProps) {
+  return (
+    <div>
+      <label className="mb-2 block text-[13px] font-semibold text-[#363636] sm:text-[14px] lg:text-[15px]">
+        {label}
+      </label>
+
+      <div className="relative">
+        <Calendar
+          size={16}
+          strokeWidth={1.8}
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#A6A6A6]"
+        />
+
+        <input
+          {...register}
+          type="date"
+          disabled={disabled}
+          className="
+            h-[42px]
+            w-full
+            border
+            border-[#DDDDDD]
+            bg-white
+            pl-10
+            pr-3
+            text-[13px]
+            text-[#555555]
+            outline-none
+            transition-colors
+            focus:border-[#9B8538]
+            sm:h-[44px]
+            sm:text-[14px]
+          "
+        />
+      </div>
+    </div>
+  );
+}
+type SelectInputProps = {
+  label: string;
+  placeholder: string;
+  register: UseFormRegisterReturn;
+  options: string[];
+  disabled?: boolean;
+};
+
+function SelectInput({
+  label,
+  placeholder,
+  register,
+  options,
+  disabled = false,
+}: SelectInputProps) {
+  return (
+    <div>
+      <label className="mb-2 block text-[13px] font-semibold text-[#363636] sm:text-[14px] lg:text-[15px]">
+        {label}
+      </label>
+
+      <div className="relative">
+        <select
+          defaultValue=""
+          {...register}
+          disabled={disabled}
+          className="
+h-[42px]
+w-full
+appearance-none
+border
+border-[#DDDDDD]
+bg-white
+px-3
+text-[13px]
+text-[#555]
+outline-none
+sm:h-[44px]
+sm:text-[14px]
+"
+        >
+          <option value="" disabled>
+            {placeholder}
+          </option>
+
+          {options.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+
+        <ChevronDown
+          size={15}
+          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#777]"
+        />
+      </div>
+    </div>
+  );
+}

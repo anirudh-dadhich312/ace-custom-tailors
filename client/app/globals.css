@@ -51,3 +51,50 @@ body {
   }
 }
 
+
+.appointment-input {
+  @apply h-[54px]
+  w-full
+  rounded-md
+  border
+  border-[#D7D7D7]
+  bg-white
+  px-4
+  text-[15px]
+  text-[#222]
+  placeholder:text-[#989898]
+  placeholder:font-normal
+  outline-none
+  transition-all
+  duration-300
+  focus:border-[#8A7A2A]
+  focus:ring-2
+  focus:ring-[#8A7A2A]/20;
+}
+
+.appointment-textarea {
+  @apply h-[130px]
+  w-full
+  resize-none
+  rounded-md
+  border
+  border-[#D7D7D7]
+  bg-white
+  px-4
+  py-4
+  text-[15px]
+  text-[#222]
+  placeholder:text-[#989898]
+  outline-none
+  transition-all
+  duration-300
+  focus:border-[#8A7A2A]
+  focus:ring-2
+  focus:ring-[#8A7A2A]/20;
+}
+
+
+
+
+
+

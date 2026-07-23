@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
-import AppointmentForm from "@/components/booking/AppointmentForm";
-import { BUSINESS_INFO } from "@/lib/constants";
-import { MapPinIcon, PhoneIcon, MailIcon, ClockIcon } from "@/components/ui/icons";
+
+import Hero from "@/components/common/Hero";
+import AppointmentForm from "@/components/appointment/AppointmentForm";
+import FeatureCard from "@/components/appointment/FeatureCard";
+import { features } from "@/components/appointment/feature-data";
+import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
+import { MapPin, Mail, Phone } from "lucide-react";
+import FaqAccordion from "@/components/common/FaqAccordion";
 
 export const metadata: Metadata = {
   title: "Book an Appointment | Ace Custom Tailors Louisville KY",
@@ -23,65 +28,163 @@ export const metadata: Metadata = {
 export default function BookAppointmentPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-cream">
-        <div className="container-site py-14 text-center lg:py-20">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-gold-bright">
-            Ace Custom Tailors
-          </p>
-          <h1 className="mt-2 font-bebas text-4xl font-bold text-ink sm:text-5xl">
-            Book Your Appointment
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-ink/70">
-            Schedule a consultation, fitting, or alteration with our master
-            tailors. We&rsquo;ll confirm your slot within 24 hours.
-          </p>
+      <div className="relative">
+        <Hero
+          backgroundImage="/images/appointment/appointment-banner.png"
+          title="book your appointment"
+          subtitle="Experience personalized tailoring with trusted custom suit specialists"
+          primaryButton={{
+            text: "Schedule Your Fitting Today",
+            href: "/contact",
+          }}
+          textColor="text-white"
+          subtitleColor="text-white"
+        />
+
+        {/* Floating Form */}
+        <div className="absolute right-0 top-20 z-30 hidden w-full max-w-[500px] xl:right-16 xl:block">
+          <AppointmentForm />
+        </div>
+      </div>
+
+      <section className="bg-[#F7F7F7] pb-28 pt-20">
+        <div className="mx-auto max-w-[1320px] px-4 xl:px-0">
+          <div className="grid grid-cols-1 justify-items-center gap-32 sm:grid-cols-2 xl:grid-cols-4 xl:pr-[450px]">
+            {features.map((feature) => (
+              <FeatureCard key={feature.title} {...feature} />
+            ))}
+          </div>
+
+          {/* Mobile Form */}
+          <div className="mt-12 xl:hidden">
+            <AppointmentForm />
+          </div>
         </div>
       </section>
 
-      {/* Form + info */}
-      <section className="bg-white py-14 lg:py-20">
-        <div className="container-site grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-          {/* Form */}
-          <div>
-            <AppointmentForm />
-          </div>
+      <section className="max-w-[1280px] lg:ml-72">
+        <ProcessTimeline />
+      </section>
 
-          {/* Business info panel */}
-          <aside className="h-fit rounded-lg border border-black/10 bg-cream/50 p-6 lg:p-8">
-            <h2 className="font-display text-xl font-bold text-ink">
-              Visit Our Studio
-            </h2>
-            <p className="mt-2 text-sm text-ink/60">
-              Prefer to drop by? We&rsquo;d love to see you in person.
-            </p>
-            <ul className="mt-6 space-y-4 text-sm text-ink/70">
-              <li className="flex items-start gap-3">
-                <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                <span>{BUSINESS_INFO.address}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                <a href={`tel:${BUSINESS_INFO.phone}`} className="hover:text-gold">
-                  {BUSINESS_INFO.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <MailIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                <a
-                  href={`mailto:${BUSINESS_INFO.email}`}
-                  className="hover:text-gold"
-                >
-                  {BUSINESS_INFO.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                <span>{BUSINESS_INFO.hours}</span>
-              </li>
-            </ul>
-          </aside>
-        </div>
+      <section>
+        <section className="bg-white py-12 sm:py-16 lg:py-20">
+          <div className="mx-auto flex max-w-[1280px] flex-col gap-12 px-4 sm:px-6 lg:flex-row lg:items-start lg:justify-between lg:px-0">
+            {/* Left */}
+            <div className="w-full lg:max-w-[506px]">
+              {/* Visit */}
+              <h2 className="inline-block border-b border-[#A88E3D] pb-2 font-roboto text-[28px] font-bold text-[#2A2A2A] sm:text-[32px] lg:text-[36px]">
+                Visit Our Store
+              </h2>
+
+              <div className="mt-6 space-y-5 sm:mt-8">
+                {/* Address */}
+                <div className="flex items-start gap-4">
+                  <MapPin
+                    size={24}
+                    strokeWidth={1.8}
+                    className="mt-1 shrink-0 text-[#9B8538] sm:h-7 sm:w-7"
+                  />
+
+                  <p className="font-roboto text-[16px] leading-7 text-[#666] sm:text-[18px]">
+                    3042 Bardstown Rd,
+                    <br className="sm:hidden" />
+                    Louisville, KY 40205
+                  </p>
+                </div>
+
+                {/* Email */}
+                <div className="flex items-center gap-4">
+                  <Mail
+                    size={24}
+                    strokeWidth={1.8}
+                    className="shrink-0 text-[#9B8538] sm:h-7 sm:w-7"
+                  />
+
+                  <a
+                    href="mailto:contact@acecustomtailors.com"
+                    className="break-all font-roboto text-[16px] text-[#666] hover:text-[#9B8538] sm:text-[18px]"
+                  >
+                    contact@acecustomtailors.com
+                  </a>
+                </div>
+
+                {/* Phone */}
+                <div className="flex items-center gap-4">
+                  <Phone
+                    size={24}
+                    strokeWidth={1.8}
+                    className="shrink-0 text-[#9B8538] sm:h-7 sm:w-7"
+                  />
+
+                  <a
+                    href="tel:+15024324366"
+                    className="font-roboto text-[16px] text-[#666] hover:text-[#9B8538] sm:text-[18px]"
+                  >
+                    +502 432 43 66
+                  </a>
+                </div>
+              </div>
+
+              <div className="my-8 h-px w-full bg-[#D9D9D9] sm:my-10" />
+
+              {/* Working Hours */}
+              <h2 className="inline-block border-b border-[#A88E3D] pb-2 font-roboto text-[28px] font-bold text-[#2A2A2A] sm:text-[32px] lg:text-[36px]">
+                Working Hours
+              </h2>
+
+              <div className="mt-6 space-y-4 sm:mt-8">
+                <div className="flex flex-col gap-1 border-b border-[#D9D9D9] pb-3 sm:flex-row sm:items-center sm:justify-between">
+                  <span className="font-roboto text-[18px] font-medium lg:text-[20px]">
+                    Monday - Friday
+                  </span>
+
+                  <span className="font-roboto text-[16px] text-[#555] lg:text-[20px]">
+                    10:00 AM - 7:00 PM
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-1 border-b border-[#D9D9D9] pb-3 sm:flex-row sm:items-center sm:justify-between">
+                  <span className="font-roboto text-[18px] font-medium lg:text-[20px]">
+                    Saturday
+                  </span>
+
+                  <span className="font-roboto text-[16px] text-[#555] lg:text-[20px]">
+                    10:00 AM - 6:00 PM
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-1 border-b border-[#D9D9D9] pb-3 sm:flex-row sm:items-center sm:justify-between">
+                  <span className="font-roboto text-[18px] font-medium lg:text-[20px]">
+                    Sunday
+                  </span>
+
+                  <span className="font-roboto text-[16px] text-[#555] lg:text-[20px]">
+                    Closed
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right */}
+            <div className="w-full lg:mt-10 lg:w-[773px]">
+              <div className="overflow-hidden rounded-md border border-[#E5E5E5]">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3134.8572523424154!2d-85.67656022343796!3d38.213210686782524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88690b6886d5367d%3A0x178aefde698e38aa!2s3042%20Bardstown%20Rd%2C%20Louisville%2C%20KY%2040205%2C%20USA!5e0!3m2!1sen!2sin!4v1784194338970!5m2!1sen!2sin"
+                  className="h-[280px] w-full sm:h-[380px] md:h-[450px] lg:h-[501px]"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  title="Ace Custom Tailors Location"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section>
+        <FaqAccordion />
       </section>
     </>
   );

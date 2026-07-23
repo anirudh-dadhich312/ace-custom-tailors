@@ -1,14 +1,13 @@
 import Image from "next/image";
 // import { fitCta } from "@/lib/alterations-data";
-
-export default function FitCta({fitCta}:any) {
+import Link from "next/link";
+export default function FitCta({ fitCta }: any) {
   return (
     <section className="bg-white py-16">
       <div className="relative mx-auto h-[240px] sm:h-[260px] md:h-[300px] lg:h-[403px] overflow-visible bg-[#151311] rounded-lg sm:rounded-none mt-10">
-
         <div className="absolute right-[6%] bottom-0 z-10 hidden h-[100%] w-[34%] lg:block">
           <Image
-            src="/images/alterations/alt-tools.png"   
+            src="/images/alterations/alt-tools.png"
             alt=""
             fill
             className="object-contain object-bottom opacity-80"
@@ -17,7 +16,6 @@ export default function FitCta({fitCta}:any) {
 
         <div className="relative z-20 flex h-full items-center px-4 sm:px-6 md:px-12 lg:px-20">
           <div className="max-w-[320px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[420px]">
-
             <h2 className="font-bebas uppercase">
               <span className="block text-[28px] sm:text-[36px] md:text-[48px] lg:text-[58px] leading-[28px] sm:leading-[36px] md:leading-[48px] lg:leading-[62px] text-white font-medium">
                 {fitCta.heading1}
@@ -32,12 +30,13 @@ export default function FitCta({fitCta}:any) {
               {fitCta.paragraph}
             </p>
 
-            <button className="mt-4 sm:mt-5 md:mt-6 h-[40px] sm:h-[44px] md:h-[48px] bg-[#A58A36] px-5 sm:px-6 md:px-7 font-roboto text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] font-medium text-white transition hover:bg-[#8f7730] rounded-sm sm:rounded-none">
-              {fitCta.ctaLabel}
-            </button>
+            <Link href="/contact">
+              <button className="mt-4 h-[40px] rounded-sm bg-[#A58A36] px-5 font-roboto text-[12px] font-medium text-white transition hover:bg-[#8f7730] sm:mt-5 sm:h-[44px] sm:rounded-none sm:px-6 sm:text-[13px] md:mt-6 md:h-[48px] md:px-7 md:text-[14px] lg:text-[15px]">
+                {fitCta.ctaLabel}
+              </button>
+            </Link>
           </div>
         </div>
-
 
         <div className="hidden lg:absolute lg:block bottom-0 right-[1%] sm:right-[2%] z-30 h-[220px] w-[160px] sm:h-[260px] sm:w-[200px] md:h-[340px] md:w-[280px] lg:h-[500px] lg:w-[380px]">
           <Image

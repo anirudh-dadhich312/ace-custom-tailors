@@ -1,7 +1,6 @@
 import {
   MapPin,
   Clock3,
-  CalendarDays,
 } from "lucide-react";
 
 export default function FindUsSection() {

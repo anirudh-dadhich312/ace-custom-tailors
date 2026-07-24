@@ -58,13 +58,6 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
     product.category,
     product.slug,
   );
-  const handleToggleFavorite = (product: Product) => {
-    console.log("toggled favorite:", product.id);
-  };
-
-  const handleQuickAdd = (product: Product) => {
-    console.log("quick added:", product.id);
-  };
   return (
     <>
       <PageShell>
@@ -134,20 +127,18 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
                 You May Also Like
               </h2>
               <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
-                {products.map((product) => (
-                  // <ProductCard
-                  //   key={related.id}
-                  //   title={related.name}
-                  //   category="Formal Suit"
-                  //   price={related.price}
-                  //   imageUrl={related.imageUrl}
-                  //   href={`/products/${related.slug}`}
-                  // />
+                {relatedProducts.map((related) => (
                   <ProductCard
-                    key={product.id}
-                    product={product}
-                    // onQuickAdd={handleQuickAdd}
-                    // onToggleFavorite={handleToggleFavorite}
+                    key={related.id}
+                    product={{
+                      id: related.id,
+                      slug: related.slug,
+                      name: related.name,
+                      category: related.category,
+                      image: related.imageUrl,
+                      salePrice: related.price,
+                      originalPrice: related.price,
+                    }}
                   />
                 ))}
               </div>

@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useWishlist } from "@/context/WishlistContext";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 
 // Add CSS keyframes for marquee
 const marqueeStyles = `
@@ -45,6 +46,7 @@ export default function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const { count: wishlistCount } = useWishlist();
   const { count: cartCount } = useCart();
+  const { isAuthenticated, user } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const isActive = (item: NavItem) => {
@@ -151,12 +153,22 @@ export default function Header() {
                 )}
               </Link>
 
-              <Link
-                href="/sign-in"
-                className="ml-1 hidden rounded-btn bg-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gold-dark md:inline-flex"
-              >
-                Sign In
-              </Link>
+              {isAuthenticated ? (
+                <Link
+                  href="/account"
+                  className="ml-1 hidden max-w-[140px] items-center gap-1.5 rounded-btn bg-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gold-dark md:inline-flex"
+                >
+                  <UserIcon className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{user?.username ?? "Account"}</span>
+                </Link>
+              ) : (
+                <Link
+                  href="/sign-in"
+                  className="ml-1 hidden rounded-btn bg-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gold-dark md:inline-flex"
+                >
+                  Sign In
+                </Link>
+              )}
 
               {/* Mobile hamburger */}
               <button

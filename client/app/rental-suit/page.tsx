@@ -29,7 +29,7 @@ const TRUST_BADGES = [
     icon: "/images/rental-suit/icons/Clock.svg",
   },
 ] as const;
-export const steps = [
+const steps = [
   {
     title: "Choose Your Style",
     description: "Browse our collection and select your perfect tuxedo.",

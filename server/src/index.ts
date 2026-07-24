@@ -73,5 +73,11 @@ export default {
     } catch (e) {
       strapi.log.error(`[bootstrap] reupload failed: ${e}`)
     }
+    try {
+      const { seedPageImages } = await import('./seed/pageImages')
+      await seedPageImages(strapi)
+    } catch (e) {
+      strapi.log.error(`[bootstrap] page image seed failed: ${e}`)
+    }
   },
 }

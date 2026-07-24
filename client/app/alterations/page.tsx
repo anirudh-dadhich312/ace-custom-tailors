@@ -12,6 +12,7 @@ import ServiceHighlights from "@/components/common/ServiceHighlights";
 import Testimonials from "@/components/common/Testimonials/Testimonials";
 import { PageShell } from "@/components/layout/page";
 import { fitCta, serviceHighlights } from "@/lib/alterations-data";
+import { getLandingPage } from "@/lib/strapi";
 
 export const metadata = {
   title: "Alterations | Ace Custom Tailors",
@@ -31,7 +32,31 @@ const heroContent = {
   },
 };
 
-export default function AlterationsPage() {
+export default async function AlterationsPage() {
+  // CMS content (Strapi single-type), every field falling back to static.
+  const cms = await getLandingPage("alterations-page");
+
+  // Merge CMS serviceHighlights into static (keep static images).
+  const highlights =
+    cms?.serviceHighlights && cms.serviceHighlights.length > 0
+      ? serviceHighlights.map((s, i) => ({
+          ...s,
+          title: cms.serviceHighlights?.[i]?.title ?? s.title,
+          description: cms.serviceHighlights?.[i]?.description ?? s.description,
+        }))
+      : serviceHighlights;
+
+  // Map CMS fitCta (title/subtitle/description/buttonText) → component shape.
+  const mergedFitCta = cms?.fitCta
+    ? {
+        heading1: cms.fitCta.title ?? fitCta.heading1,
+        heading2: cms.fitCta.subtitle ?? fitCta.heading2,
+        paragraph: cms.fitCta.description ?? fitCta.paragraph,
+        ctaLabel: cms.fitCta.buttonText ?? fitCta.ctaLabel,
+        image: fitCta.image,
+      }
+    : fitCta;
+
   return (
     <main>
       <AlterationsHero />
@@ -39,30 +64,32 @@ export default function AlterationsPage() {
         <ContentWithImage
           image="/images/alterations/Rectangle 2747.png"
           imageAlt="measureabout"
-          eyebrow="ALTERATIONS"
-          title="Why Choose Ace for Your Alterations?"
-          description={[
-            `At Ace Custom Tailors, we specialize in men and women alterations that others shy away from. Whether it’s resizing, reshaping, or repairing, our experienced tailors ensure every stitch is perfect." Visual: Icons or images representing different types of alterations (e.g., resizing a jacket, tapering pants, relining a coat).`,
-          ]}
-          stats={[
-            {
-              number: "10K+",
-              label: "Happy Customers",
-            },
-            {
-              number: "23K+",
-              label: "Product Delivered",
-            },
-          ]}
+          eyebrow={cms?.whyChooseUs?.eyebrow ?? "ALTERATIONS"}
+          title={cms?.whyChooseUs?.title ?? "Why Choose Ace for Your Alterations?"}
+          description={
+            cms?.whyChooseUs?.paragraphs && cms.whyChooseUs.paragraphs.length > 0
+              ? cms.whyChooseUs.paragraphs
+              : [
+                  `At Ace Custom Tailors, we specialize in men and women alterations that others shy away from. Whether it’s resizing, reshaping, or repairing, our experienced tailors ensure every stitch is perfect." Visual: Icons or images representing different types of alterations (e.g., resizing a jacket, tapering pants, relining a coat).`,
+                ]
+          }
+          stats={
+            cms?.whyChooseUs?.stats && cms.whyChooseUs.stats.length > 0
+              ? cms.whyChooseUs.stats
+              : [
+                  { number: "10K+", label: "Happy Customers" },
+                  { number: "23K+", label: "Product Delivered" },
+                ]
+          }
         />
         {/* <ServiceHighlights /> */}
         <ServiceHighlights
           heading="TAILORED SERVICES WITH SWIFT TURNAROUND"
-          serviceHighlights={serviceHighlights}
+          serviceHighlights={highlights}
         />
         <ProcessSteps />
         <RequestedServices />
-        <FitCta fitCta={fitCta} />
+        <FitCta fitCta={mergedFitCta} />
         {/* <SmileyShelf /> */}
         <ImageSection
           image="/images/alterations/Group 1799.png"

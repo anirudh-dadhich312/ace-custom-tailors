@@ -118,9 +118,23 @@ export interface LandingPageContent {
   consultationBanner?: CmsCtaBanner
   whyChooseEyebrow?: string
   whyChooseTitle?: string
+  // Alterations-page specific sections (also optional/additive).
+  whyChooseUs?: CmsContentWithImage
+  serviceHighlights?: CmsFeature[]
+  requestedServices?: CmsRequestedService[]
+  fitCta?: CmsCtaBanner
+  processIntroHeading?: string
+  processIntroText?: string
   faqs?: CmsFaq[]
   seoTitle?: string
   seoDescription?: string
+}
+
+export interface CmsRequestedService {
+  title?: string
+  description?: string
+  items?: string[]
+  image?: string
 }
 
 // Pull a single media URL out of a Strapi relation ({ data: { attributes: { url } } }).
@@ -143,6 +157,11 @@ export async function getLandingPage(
       'populate[galleryImage][populate]=*',
       'populate[sections][populate]=*',
       'populate[faqs][populate]=*',
+      // Alterations-page specific
+      'populate[whyChooseUs][populate]=*',
+      'populate[serviceHighlights][populate]=*',
+      'populate[requestedServices][populate]=*',
+      'populate[fitCta][populate]=*',
     ].join('&')
     const res = await strapiGet(`${singleType}?${populate}`, { revalidate: 60 })
     const a = res?.data?.attributes
@@ -223,6 +242,51 @@ export async function getLandingPage(
         : undefined,
       whyChooseEyebrow: a.whyChooseEyebrow,
       whyChooseTitle: a.whyChooseTitle,
+      whyChooseUs: a.whyChooseUs
+        ? {
+            eyebrow: a.whyChooseUs.eyebrow,
+            title: a.whyChooseUs.title,
+            paragraphs: Array.isArray(a.whyChooseUs.paragraphs)
+              ? a.whyChooseUs.paragraphs
+              : undefined,
+            image: cmsMedia(a.whyChooseUs.image),
+            imagePosition: a.whyChooseUs.imagePosition,
+            stats: Array.isArray(a.whyChooseUs.stats)
+              ? a.whyChooseUs.stats.map((s: any) => ({
+                  number: s.number,
+                  label: s.label,
+                }))
+              : undefined,
+          }
+        : undefined,
+      serviceHighlights: Array.isArray(a.serviceHighlights)
+        ? a.serviceHighlights.map((f: any) => ({
+            title: f.title,
+            description: f.description,
+            icon: f.icon,
+            image: cmsMedia(f.image),
+          }))
+        : undefined,
+      requestedServices: Array.isArray(a.requestedServices)
+        ? a.requestedServices.map((r: any) => ({
+            title: r.title,
+            description: r.description,
+            items: Array.isArray(r.items) ? r.items : undefined,
+            image: cmsMedia(r.image),
+          }))
+        : undefined,
+      fitCta: a.fitCta
+        ? {
+            title: a.fitCta.title,
+            subtitle: a.fitCta.subtitle,
+            description: a.fitCta.description,
+            buttonText: a.fitCta.buttonText,
+            buttonHref: a.fitCta.buttonHref,
+            image: cmsMedia(a.fitCta.image),
+          }
+        : undefined,
+      processIntroHeading: a.processIntroHeading,
+      processIntroText: a.processIntroText,
       faqs: Array.isArray(a.faqs)
         ? a.faqs.map((f: any) => ({ question: f.question, answer: f.answer }))
         : [],

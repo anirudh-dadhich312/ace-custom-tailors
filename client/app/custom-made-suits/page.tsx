@@ -94,7 +94,7 @@ export default async function CustomMadeSuitsPage() {
                 font-bebas font-normal text-center text-gold-hero
                text-2xl sm:text-5xl lg:text-6xl tracking-normal"
               >
-                EXPERIENCE
+                {cms?.hero?.eyebrow ?? "EXPERIENCE"}
               </p>
 
               {/* Primary heading – "BESPOKE ELEGANCE" — #191612 */}
@@ -103,7 +103,9 @@ export default async function CustomMadeSuitsPage() {
                 font-bebas font-normal text-center text-brand-secondary
                  tracking-normal text-4xl sm:text-5xl lg:text-6xl"
               >
-                BESPOKE ELEGANCE
+                {cms?.hero?.heading
+                  ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`
+                  : "BESPOKE ELEGANCE"}
               </h1>
 
               {/* ── Decorative divider — 190 px rule with centre diamond ─────── */}
@@ -143,8 +145,8 @@ export default async function CustomMadeSuitsPage() {
 
               {/* Sub-heading / descriptor */}
               <p className="mt-3 md:mt-4 font-roboto text-sm lg:text-[20px] w-3/4">
-                Tailor-Made Suits Crafted from the World&rsquo;s Finest
-                Materials
+                {cms?.hero?.subheading ??
+                  "Tailor-Made Suits Crafted from the World’s Finest Materials"}
               </p>
 
               {/* CTAs */}

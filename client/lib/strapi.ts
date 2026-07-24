@@ -42,17 +42,91 @@ export async function strapiPut(endpoint: string, data: unknown) {
   return res.json()
 }
 
-// Fetch a landing-page single-type with deep nested populate. Returns the
-// normalized `attributes` object (hero, faqs, features, seo…) or null.
+// Fetch a landing-page single-type with deep nested populate. Returns a
+// normalized object surfacing every section (hero, intro, fabrics, features,
+// process, banners, faqs, seo…) or null on any error.
 // Strapi v4 needs explicit nested populate — `populate=deep` is not supported.
+// Media fields resolve to absolute URLs (or undefined when unset in the CMS),
+// so callers can fall back to their static image paths.
+
+export interface CmsStat {
+  number: string
+  label: string
+}
+export interface CmsHero {
+  eyebrow?: string
+  heading?: string
+  highlight?: string
+  subheading?: string
+  primaryCtaLabel?: string
+  primaryCtaHref?: string
+  secondaryCtaLabel?: string
+  secondaryCtaHref?: string
+  image?: string
+  backgroundImage?: string
+}
+export interface CmsContentWithImage {
+  eyebrow?: string
+  title?: string
+  paragraphs?: string[]
+  image?: string
+  imagePosition?: 'left' | 'right'
+  stats?: CmsStat[]
+}
+export interface CmsFabric {
+  name?: string
+  subtitle?: string
+  image?: string
+}
+export interface CmsFeature {
+  title?: string
+  description?: string
+  icon?: string
+  image?: string
+}
+export interface CmsProcessStep {
+  stepNumber?: string
+  title?: string
+  description?: string
+  image?: string
+}
+export interface CmsCtaBanner {
+  title?: string
+  subtitle?: string
+  description?: string
+  buttonText?: string
+  buttonHref?: string
+  image?: string
+}
+export interface CmsFaq {
+  question: string
+  answer: string
+}
+
 export interface LandingPageContent {
+  // Flat hero fields kept for backward-compat with existing callers.
   heroEyebrow?: string
   heroHeading?: string
   heroHighlight?: string
   heroSubheading?: string
-  faqs?: { question: string; answer: string }[]
+  // Full structured sections.
+  hero?: CmsHero
+  intro?: CmsContentWithImage
+  fabrics?: CmsFabric[]
+  features?: CmsFeature[]
+  processSteps?: CmsProcessStep[]
+  consultationBanner?: CmsCtaBanner
+  whyChooseEyebrow?: string
+  whyChooseTitle?: string
+  faqs?: CmsFaq[]
   seoTitle?: string
   seoDescription?: string
+}
+
+// Pull a single media URL out of a Strapi relation ({ data: { attributes: { url } } }).
+function cmsMedia(field: any): string | undefined {
+  const url = field?.data?.attributes?.url
+  return url ? strapiMediaUrl(url) : undefined
 }
 
 export async function getLandingPage(
@@ -73,11 +147,82 @@ export async function getLandingPage(
     const res = await strapiGet(`${singleType}?${populate}`, { revalidate: 60 })
     const a = res?.data?.attributes
     if (!a) return null
+
+    const hero: CmsHero | undefined = a.hero
+      ? {
+          eyebrow: a.hero.eyebrow,
+          heading: a.hero.heading,
+          highlight: a.hero.highlight,
+          subheading: a.hero.subheading,
+          primaryCtaLabel: a.hero.primaryCtaLabel,
+          primaryCtaHref: a.hero.primaryCtaHref,
+          secondaryCtaLabel: a.hero.secondaryCtaLabel,
+          secondaryCtaHref: a.hero.secondaryCtaHref,
+          image: cmsMedia(a.hero.image),
+          backgroundImage: cmsMedia(a.hero.backgroundImage),
+        }
+      : undefined
+
+    const intro: CmsContentWithImage | undefined = a.intro
+      ? {
+          eyebrow: a.intro.eyebrow,
+          title: a.intro.title,
+          paragraphs: Array.isArray(a.intro.paragraphs)
+            ? a.intro.paragraphs
+            : undefined,
+          image: cmsMedia(a.intro.image),
+          imagePosition: a.intro.imagePosition,
+          stats: Array.isArray(a.intro.stats)
+            ? a.intro.stats.map((s: any) => ({
+                number: s.number,
+                label: s.label,
+              }))
+            : undefined,
+        }
+      : undefined
+
     return {
-      heroEyebrow: a.hero?.eyebrow,
-      heroHeading: a.hero?.heading,
-      heroHighlight: a.hero?.highlight,
-      heroSubheading: a.hero?.subheading,
+      heroEyebrow: hero?.eyebrow,
+      heroHeading: hero?.heading,
+      heroHighlight: hero?.highlight,
+      heroSubheading: hero?.subheading,
+      hero,
+      intro,
+      fabrics: Array.isArray(a.fabrics)
+        ? a.fabrics.map((f: any) => ({
+            name: f.name,
+            subtitle: f.subtitle,
+            image: cmsMedia(f.image),
+          }))
+        : undefined,
+      features: Array.isArray(a.features)
+        ? a.features.map((f: any) => ({
+            title: f.title,
+            description: f.description,
+            icon: f.icon,
+            image: cmsMedia(f.image),
+          }))
+        : undefined,
+      processSteps: Array.isArray(a.processSteps)
+        ? a.processSteps.map((p: any) => ({
+            stepNumber: p.stepNumber,
+            title: p.title,
+            description: p.description,
+            image: cmsMedia(p.image),
+          }))
+        : undefined,
+      consultationBanner: a.consultationBanner
+        ? {
+            title: a.consultationBanner.title,
+            subtitle: a.consultationBanner.subtitle,
+            description: a.consultationBanner.description,
+            buttonText: a.consultationBanner.buttonText,
+            buttonHref: a.consultationBanner.buttonHref,
+            image: cmsMedia(a.consultationBanner.image),
+          }
+        : undefined,
+      whyChooseEyebrow: a.whyChooseEyebrow,
+      whyChooseTitle: a.whyChooseTitle,
       faqs: Array.isArray(a.faqs)
         ? a.faqs.map((f: any) => ({ question: f.question, answer: f.answer }))
         : [],

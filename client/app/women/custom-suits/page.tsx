@@ -12,6 +12,7 @@ import { measureWhyChooseUs } from "@/data/womenCustom";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ShopByCategory from "@/components/common/ShopByCateg";
 import SplitBanner from "@/components/common/SplitBanner";
+import { getLandingPage } from "@/lib/strapi";
 
 export const metadata: Metadata = {
   title: "Custom Made Suits | Bespoke Elegance",
@@ -42,39 +43,42 @@ const categories = [
   },
   { src: "/images/categories/measure (1).png", label: "Suits" },
 ];
-export default function CustomSuits() {
+export default async function CustomSuits() {
+  // CMS content (Strapi single-type custom-dresses-page), falling back to static.
+  const cms = await getLandingPage("custom-dresses-page");
+  const cmsFaqs =
+    cms?.faqs && cms.faqs.length > 0
+      ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
+      : undefined;
+  const heroTitle = cms?.hero?.heading
+    ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`
+    : "Custom Dresses TO DEFINE\nYOUR STYLE";
   return (
     <>
       {/* <Hero {...measureHero} /> */}
       <Hero
-        backgroundImage="/images/womencustom/measureHero.png"
-        title={"Custom Dresses TO DEFINE\nYOUR STYLE"}
-        subtitle="Step into timeless elegance with suits tailored to express your confidence, grace, and individuality."
+        backgroundImage={cms?.hero?.backgroundImage ?? "/images/womencustom/measureHero.png"}
+        title={heroTitle}
+        subtitle={cms?.hero?.subheading ?? "Step into timeless elegance with suits tailored to express your confidence, grace, and individuality."}
         primaryButton={{
-          text: "Schedule Your Fitting Today",
-          href: "/book-appointment",
+          text: cms?.hero?.primaryCtaLabel ?? "Schedule Your Fitting Today",
+          href: cms?.hero?.primaryCtaHref ?? "/book-appointment",
         }}
         subtitleColor="text-white"
       />
       <PageShell>
         <ContentWithImage
-          image="/images/womencustom/measureabout.png"
+          image={cms?.intro?.image ?? "/images/womencustom/measureabout.png"}
           imageAlt="measureAbout"
-          eyebrow="CUSTOM SUITS"
-          title="Perfect fit, powerful style, made just for you."
-          description={[
+          eyebrow={cms?.intro?.eyebrow ?? "CUSTOM SUITS"}
+          title={cms?.intro?.title ?? "Perfect fit, powerful style, made just for you."}
+          description={cms?.intro?.paragraphs && cms.intro.paragraphs.length > 0 ? cms.intro.paragraphs : [
             "Using premium fabrics sourced globally, our custom dresses are made to highlight your unique shape and style. Ace Custom Tailors combines expert craftsmanship with modern design — from custom suits to uniform alterations — so you can conquer every room with comfort, confidence and elegance.",
             "With every stitch, we ensure that your suit not only fits perfectly but also enhances the significance of your special day. Because at Ace, we believe that every groom deserves to feel as exceptional as he looks — from your perfectly tailored suit to your custom made shoes, every detail of your wedding look is crafted just for you.",
           ]}
-          stats={[
-            {
-              number: "10K+",
-              label: "Happy Customers",
-            },
-            {
-              number: "23K+",
-              label: "Product Delivered",
-            },
+          stats={cms?.intro?.stats && cms.intro.stats.length > 0 ? cms.intro.stats : [
+            { number: "10K+", label: "Happy Customers" },
+            { number: "23K+", label: "Product Delivered" },
           ]}
         />
         <ShopByCategory title="Shop by Category" categories={categories} />
@@ -118,7 +122,7 @@ export default function CustomSuits() {
         />
         <Testimonials sectionClassName="pb-16" />
         <CTASection />
-        <FaqAccordion />
+        <FaqAccordion faqs={cmsFaqs} />
       </PageShell>
     </>
   );

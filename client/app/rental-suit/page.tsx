@@ -7,6 +7,7 @@ import { featuredRentals } from "@/data/rental-suit";
 import Link from "next/link";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import RentalPackages from "@/components/rental-suit/Rental-Package";
+import RentalEnquiryForm from "@/components/rental/RentalEnquiryForm";
 const TRUST_BADGES = [
   {
     title: "Premium Designer Collection",
@@ -89,7 +90,7 @@ export default function RentalSuitPage() {
       </p>
 
       <Link
-        href="/contact"
+        href="#rental-enquiry"
         className="mt-8 inline-flex h-[48px] items-center justify-center rounded-[4px] bg-[#9B8538] px-8 font-roboto text-[16px] font-medium text-white transition hover:bg-[#8A772F]"
       >
         Book Your Rental
@@ -362,6 +363,26 @@ export default function RentalSuitPage() {
     </div>
   </div>
 </section>
+
+      {/* Rental enquiry form */}
+      <section id="rental-enquiry" className="bg-cream/40 py-14 lg:py-20">
+        <div className="mx-auto w-[92%] max-w-[900px]">
+          <div className="mb-8 text-center">
+            <p className="text-sm font-medium uppercase tracking-[0.2em] text-gold-bright">
+              Reserve Your Look
+            </p>
+            <h2 className="mt-2 font-bebas text-3xl font-bold text-ink sm:text-4xl">
+              Request a Rental
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-ink/70">
+              Tell us about your event and preferred style — our team will
+              confirm availability, sizing, and pricing.
+            </p>
+          </div>
+          <RentalEnquiryForm />
+        </div>
+      </section>
+
       <FaqAccordion />
     </>
   );

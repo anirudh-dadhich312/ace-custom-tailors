@@ -93,6 +93,7 @@ export async function seedPageImages(strapi: any) {
 
   strapi.log.info('[pageImages] SEED_PAGE_IMAGES set — attaching images to landing pages…')
 
+  let updated = 0
   // Cache uploads by filename so repeated files across pages reuse one media id.
   const idByFile: Record<string, number | null> = {}
   const upload = async (file?: string): Promise<number | null> => {
@@ -105,26 +106,20 @@ export async function seedPageImages(strapi: any) {
 
   for (const plan of PAGE_IMAGE_PLAN) {
     try {
-      // Read the current single-type with its components populated so we can
-      // rebuild them WITH images (Strapi replaces component arrays on update).
-      const current: any = await strapi.entityService.findMany(plan.uid, {
-        populate: {
-          hero: true,
-          intro: true,
-          whyChooseUs: true,
-          consultationBanner: true,
-          fitCta: true,
-          galleryImage: true,
-          features: true,
-          serviceHighlights: true,
-          processSteps: true,
-          fabrics: true,
-        },
+      // Read the current single-type with ALL components populated. Use '*' —
+      // naming fields that don't exist on a given content-type (e.g. fitCta on
+      // custom-suits-page) makes entityService THROW in Strapi 4.26, which would
+      // skip the whole page. '*' populates whatever components the page has.
+      const found: any = await strapi.entityService.findMany(plan.uid, {
+        populate: '*',
       })
-      if (!current) {
-        strapi.log.warn(`[pageImages] ${plan.uid} not found — skipping`)
+      // Single-types normally return an object; guard against an array too.
+      const current: any = Array.isArray(found) ? found[0] : found
+      if (!current || !current.id) {
+        strapi.log.warn(`[pageImages] ${plan.uid} not found (or no id) — skipping`)
         continue
       }
+      strapi.log.info(`[pageImages] ${plan.uid} found (id=${current.id}) — building images…`)
 
       const data: any = {}
 
@@ -194,14 +189,24 @@ export async function seedPageImages(strapi: any) {
         if (data[k] === undefined) delete data[k]
       }
 
+      const setKeys = Object.keys(data)
       await strapi.entityService.update(plan.uid, current.id, { data })
-      strapi.log.info(`[pageImages] updated ${plan.uid}`)
-    } catch (e) {
-      strapi.log.error(`[pageImages] failed for ${plan.uid}: ${e}`)
+      updated++
+      strapi.log.info(
+        `[pageImages] updated ${plan.uid} — set fields: [${setKeys.join(', ')}]`
+      )
+    } catch (e: any) {
+      strapi.log.error(
+        `[pageImages] failed for ${plan.uid}: ${e?.message ?? e}` +
+          (e?.details ? ` details=${JSON.stringify(e.details)}` : '')
+      )
     }
   }
 
-  strapi.log.info('[pageImages] done')
+  const totalUploaded = Object.values(idByFile).filter(Boolean).length
+  strapi.log.info(
+    `[pageImages] done — updated ${updated}/${PAGE_IMAGE_PLAN.length} pages, ${totalUploaded} images uploaded`
+  )
 }
 
 // Strapi returns component objects with id/createdAt etc.; strip those so an

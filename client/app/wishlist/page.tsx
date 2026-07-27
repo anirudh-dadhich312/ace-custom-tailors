@@ -79,7 +79,7 @@ const WishlistPage = () => {
         <div className="flex flex-col lg:flex-row">
           {/* Left Sidebar */}
           <aside className="hidden shrink-0 lg:block lg:w-[280px]">
-            <WishlistSidebar totalItems={24} categories={categories} />
+            <WishlistSidebar totalItems={wishlistItems.length} categories={categories} />
           </aside>
 
           {/* Right Content */}

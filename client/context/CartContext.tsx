@@ -17,13 +17,18 @@ export interface CartLine {
   product: Product;
   quantity: number;
   size?: string;
+  fabric?: string;
+  fit?: string;
 }
 
 interface CartContextValue {
   lines: CartLine[];
   count: number; // total quantity
   subtotal: number;
-  add: (product: Product, opts?: { size?: string; quantity?: number }) => void;
+  add: (
+    product: Product,
+    opts?: { size?: string; quantity?: number; fabric?: string; fit?: string },
+  ) => void;
   remove: (id: string) => void;
   setQuantity: (id: string, quantity: number) => void;
   clear: () => void;
@@ -55,18 +60,35 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [lines, hydrated]);
 
   const add = useCallback(
-    (product: Product, opts?: { size?: string; quantity?: number }) => {
+    (
+      product: Product,
+      opts?: { size?: string; quantity?: number; fabric?: string; fit?: string },
+    ) => {
       const qty = opts?.quantity ?? 1;
       setLines((prev) => {
+        // Same product + same size/fabric/fit merges into one line.
         const idx = prev.findIndex(
-          (l) => l.product.id === product.id && l.size === opts?.size,
+          (l) =>
+            l.product.id === product.id &&
+            l.size === opts?.size &&
+            l.fabric === opts?.fabric &&
+            l.fit === opts?.fit,
         );
         if (idx >= 0) {
           const next = [...prev];
           next[idx] = { ...next[idx], quantity: next[idx].quantity + qty };
           return next;
         }
-        return [...prev, { product, quantity: qty, size: opts?.size }];
+        return [
+          ...prev,
+          {
+            product,
+            quantity: qty,
+            size: opts?.size,
+            fabric: opts?.fabric,
+            fit: opts?.fit,
+          },
+        ];
       });
     },
     [],

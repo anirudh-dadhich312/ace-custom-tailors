@@ -3,7 +3,7 @@ import OrderSummary from "@/components/checkout/OrderSummary";
 import PaymentMethodList from "@/components/checkout/PaymentMethodList";
 import React, { useMemo, useState } from "react";
 import { ORDER_ITEMS } from "./data/orderSummary";
-import type { OrderItem } from "./type";
+import type { OrderItem, PaymentMethodId } from "./type";
 import CardForm from "@/components/checkout/CardForm";
 import SecurePaymentCard from "@/components/checkout/SecurePaymentCard";
 import CheckoutTrustBadges from "@/components/checkout/CheckoutTrustBadges";
@@ -29,6 +29,7 @@ const CheckoutPage = () => {
   const [couponStatus, setCouponStatus] = useState<CouponStatus>("idle");
   const [discount, setDiscount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>("card");
   const methods = useForm<CardData>({
     mode: "onChange",
     defaultValues: {
@@ -123,7 +124,7 @@ const CheckoutPage = () => {
             shippingFee: 0,
             tax: totals.tax,
             total: totals.total,
-            paymentMethod: (data as any).paymentMethod || "card",
+            paymentMethod,
             paymentStatus: "paid",
             orderStatus: "placed",
           },
@@ -160,8 +161,8 @@ const CheckoutPage = () => {
           {/* Left column */}
           <div className="flex flex-col gap-8">
             <PaymentMethodList
-            // selected={selectedMethod}
-            // onChange={setSelectedMethod}
+              selected={paymentMethod}
+              onChange={setPaymentMethod}
             />
             {/* {selectedMethod === "card" && ( */}
             {/* <CardForm 

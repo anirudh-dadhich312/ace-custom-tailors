@@ -11,12 +11,13 @@ import {
 import {
   FaLinkedinIn,
   FaTwitter,
-  FaYoutube,
   FaInstagram,
-  FaWhatsapp,
+  FaFacebookF,
 } from "react-icons/fa";
 
-import { CONTACT_INFO, SOCIALS } from "./contact-data";
+import { CONTACT_INFO } from "./contact-data";
+import { useEffect, useState } from "react";
+import { getContactInfo, type ContactInfo as CmsContactInfo } from "@/lib/strapi";
 
 const iconMap = {
   mail: Mail,
@@ -24,14 +25,24 @@ const iconMap = {
   map: MapPin,
 };
 
-const socialMap = {
-  linkedin: FaLinkedinIn,
-  twitter: FaTwitter,
-  youtube: FaYoutube,
-  instagram: FaInstagram,
-  whatsapp: FaWhatsapp,
-};
+// Platforms we can link, mapped to their CMS field + icon.
+const SOCIAL_PLATFORMS = [
+  { key: "linkedin", icon: FaLinkedinIn },
+  { key: "twitter", icon: FaTwitter },
+  { key: "instagram", icon: FaInstagram },
+  { key: "facebook", icon: FaFacebookF },
+] as const;
+
 export default function ContactInfo() {
+  const [contact, setContact] = useState<CmsContactInfo | null>(null);
+  useEffect(() => {
+    getContactInfo().then(setContact);
+  }, []);
+  const socials = SOCIAL_PLATFORMS.map((p) => ({
+    ...p,
+    href: (contact?.[p.key as keyof CmsContactInfo] as string) || "",
+  })).filter((s) => s.href);
+
   return (
     <div className="w-full max-w-[500px] pt-2 sm:pt-4 lg:pt-5">
       {/* Heading */}
@@ -81,20 +92,21 @@ export default function ContactInfo() {
         })}
       </div>
 
-      {/* Social */}
-      <div className="mt-10 sm:mt-12 lg:mt-16">
-        <h4 className="font-roboto text-[20px] font-semibold text-[#2C2C2C] sm:text-[22px] lg:text-[24px]">
-          Follow Us On:
-        </h4>
+      {/* Social — only shown when the CMS has at least one real link */}
+      {socials.length > 0 && (
+        <div className="mt-10 sm:mt-12 lg:mt-16">
+          <h4 className="font-roboto text-[20px] font-semibold text-[#2C2C2C] sm:text-[22px] lg:text-[24px]">
+            Follow Us On:
+          </h4>
 
-        <div className="mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
-          {SOCIALS.map((social) => {
-            const Icon =
-              socialMap[social as keyof typeof socialMap] ?? MessageCircle;
-
-            return (
-              <button
-                key={social}
+          <div className="mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
+            {socials.map(({ key, href, icon: Icon }) => (
+              <a
+                key={key}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={key}
                 className="
                   flex
                   h-[44px]
@@ -116,11 +128,11 @@ export default function ContactInfo() {
                 "
               >
                 <Icon className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />
-              </button>
-            );
-          })}
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

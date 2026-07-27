@@ -96,15 +96,8 @@ const ShopPage = () => {
     setCurrentPage(1);
   };
 
-  const handleToggleFavorite = (product: Product) => {
-    // wire up to persistence layer / API as needed
-    console.log("toggled favorite:", product.id);
-  };
-
-  const handleQuickAdd = (product: Product) => {
-    // wire up to cart state / API as needed
-    console.log("quick added:", product.id);
-  };
+  // Note: ProductCard already wires the heart → wishlist and + → cart via
+  // context internally; no extra page-level handler is needed.
   return (
     // hero section
     <main className="">
@@ -255,12 +248,7 @@ const ShopPage = () => {
             <div className="flex-1">
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {paginatedProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onQuickAdd={handleQuickAdd}
-                    onToggleFavorite={handleToggleFavorite}
-                  />
+                  <ProductCard key={product.id} product={product} />
                 ))}
               </div>
 

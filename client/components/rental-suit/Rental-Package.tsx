@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 const packages = [
   {
@@ -163,9 +164,12 @@ export default function RentalPackages() {
             </div>
 
             {/* Button */}
-            <button className="mt-6 h-[46px] w-full bg-[#9B8538] text-[15px] font-semibold text-white transition hover:bg-[#8A772F] sm:text-[16px]">
+            <Link
+              href="#rental-enquiry"
+              className="mt-6 flex h-[46px] w-full items-center justify-center bg-[#9B8538] text-[15px] font-semibold text-white transition hover:bg-[#8A772F] sm:text-[16px]"
+            >
               Select Package
-            </button>
+            </Link>
           </div>
         </div>
       ))}

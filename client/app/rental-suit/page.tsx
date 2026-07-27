@@ -148,7 +148,7 @@ export default function RentalSuitPage() {
 
           <div className="mt-14 flex justify-center">
             <Link
-              href="/rental-suits/collections"
+              href="#rental-enquiry"
               className="flex h-[44px] w-[180px] items-center justify-center rounded-[4px] border border-[#B8B8B8] bg-white font-roboto text-[18px] font-medium text-[#8A7A2F] transition hover:bg-[#8A7A2F] hover:text-white"
             >
               View All Collections

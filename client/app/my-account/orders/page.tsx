@@ -19,15 +19,16 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 export default function OrdersPage() {
-  const { user, token, isAuthenticated } = useAuth();
+  const { user, token, isAuthenticated, hydrated } = useAuth();
   const router = useRouter();
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
-    // Wait for auth to hydrate; redirect guests.
-    if (isAuthenticated === false && !user) {
+    // Wait until the stored session has been read before deciding anything.
+    if (!hydrated) return;
+    if (!isAuthenticated) {
       router.replace("/sign-in");
       return;
     }
@@ -42,7 +43,7 @@ export default function OrdersPage() {
     return () => {
       active = false;
     };
-  }, [user, token, isAuthenticated, router]);
+  }, [hydrated, user, token, isAuthenticated, router]);
 
   return (
     <main className="bg-[#F8F8F8] py-10">

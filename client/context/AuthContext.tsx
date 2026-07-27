@@ -28,6 +28,9 @@ interface AuthContextValue {
   user: AuthUser | null;
   token: string | null;
   isAuthenticated: boolean;
+  // False until the stored session has been read from localStorage. Pages that
+  // gate on auth must wait for this before deciding to redirect a guest.
+  hydrated: boolean;
   login: (identifier: string, password: string) => Promise<void>;
   register: (
     username: string,
@@ -41,6 +44,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AuthState>({ user: null, token: null });
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     try {
@@ -48,6 +52,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (raw) setState(JSON.parse(raw));
     } catch {
       /* ignore */
+    } finally {
+      setHydrated(true);
     }
   }, []);
 
@@ -107,6 +113,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user: state.user,
         token: state.token,
         isAuthenticated: Boolean(state.token),
+        hydrated,
         login,
         register,
         logout,
@@ -124,6 +131,7 @@ export function useAuth(): AuthContextValue {
     user: null,
     token: null,
     isAuthenticated: false,
+    hydrated: true,
     login: async () => {},
     register: async () => {},
     logout: () => {},

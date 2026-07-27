@@ -11,7 +11,7 @@ const STRAPI_URL =
   process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
 
 export default function ChangePasswordPage() {
-  const { user, token, isAuthenticated } = useAuth();
+  const { user, token, isAuthenticated, hydrated } = useAuth();
   const router = useRouter();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [current, setCurrent] = useState("");
@@ -23,8 +23,8 @@ export default function ChangePasswordPage() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    if (isAuthenticated === false && !user) router.replace("/sign-in");
-  }, [isAuthenticated, user, router]);
+    if (hydrated && !isAuthenticated) router.replace("/sign-in");
+  }, [hydrated, isAuthenticated, router]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();

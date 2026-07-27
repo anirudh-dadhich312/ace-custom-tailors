@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useForm } from "react-hook-form";
 
@@ -18,11 +19,49 @@ export default function AppointmentForm() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<FormValues>();
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
+    "idle",
+  );
+  const [feedback, setFeedback] = useState("");
 
-  const onSubmit = (data: FormValues) => {
-    console.log(data);
+  const onSubmit = async (data: FormValues) => {
+    setStatus("submitting");
+    setFeedback("");
+    // Map the form fields to the /api/appointments contract.
+    const [firstName, ...rest] = data.fullName.trim().split(" ");
+    const lastName = rest.join(" ") || firstName;
+    const payload = {
+      firstName,
+      lastName,
+      email: data.email,
+      phone: data.phone,
+      serviceType: data.service,
+      preferredDate: data.date,
+      preferredTime: data.time,
+      notes: [data.suburb ? `Suburb/Postcode: ${data.suburb}` : "", data.message]
+        .filter(Boolean)
+        .join("\n"),
+    };
+    try {
+      const res = await fetch("/api/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || "Could not book appointment.");
+      }
+      setStatus("success");
+      setFeedback(json.message || "Appointment booked! Check your email.");
+      reset();
+    } catch (err) {
+      setStatus("error");
+      setFeedback(err instanceof Error ? err.message : "Something went wrong.");
+    }
   };
 
   return (
@@ -172,10 +211,22 @@ export default function AppointmentForm() {
         {/* Button */}
         <button
           type="submit"
-          className="mt-2 h-[54px] w-full rounded bg-[#8A7A2A] text-[15px] font-semibold text-white transition-all duration-300 hover:bg-[#76671F]"
+          disabled={status === "submitting"}
+          className="mt-2 h-[54px] w-full rounded bg-[#8A7A2A] text-[15px] font-semibold text-white transition-all duration-300 hover:bg-[#76671F] disabled:opacity-60"
         >
-          Book Appointment
+          {status === "submitting" ? "Booking…" : "Book Appointment"}
         </button>
+
+        {status === "success" && (
+          <p className="rounded bg-green-50 px-4 py-3 text-center text-[13px] text-green-700">
+            {feedback}
+          </p>
+        )}
+        {status === "error" && (
+          <p className="rounded bg-red-50 px-4 py-3 text-center text-[13px] text-red-600">
+            {feedback}
+          </p>
+        )}
 
         {/* Footer */}
         <p className="text-center text-[11px] text-[#6F6F6F]">

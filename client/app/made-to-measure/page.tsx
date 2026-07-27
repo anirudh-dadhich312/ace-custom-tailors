@@ -21,6 +21,7 @@ import Hero from "@/components/common/Hero";
 import { Allison } from "next/font/google";
 import { FitCta } from "@/components/alterations";
 import ServiceHighlights from "@/components/common/ServiceHighlights";
+import { getLandingPage } from "@/lib/strapi";
 const allison = Allison({
   subsets: ["latin"],
   weight: "400",
@@ -66,17 +67,42 @@ const measureHero = {
       href: "/book-appointment",
     },
   };
-export default function MadeToMeasure() {
+export default async function MadeToMeasure() {
+  // CMS content (Strapi single-type). Every field falls back to the existing
+  // static value below, so the page renders fully even if the CMS is empty or
+  // the backend is unreachable.
+  const cms = await getLandingPage("made-to-measure-page");
+
+  // Merge CMS features into the static serviceHighlights (keep static images,
+  // which the CMS does not yet provide; override title/description if present).
+  const highlights =
+    cms?.features && cms.features.length > 0
+      ? serviceHighlights.map((s, i) => ({
+          ...s,
+          title: cms.features?.[i]?.title ?? s.title,
+          description: cms.features?.[i]?.description ?? s.description,
+        }))
+      : serviceHighlights;
+
+  const cmsFaqs =
+    cms?.faqs && cms.faqs.length > 0
+      ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
+      : undefined;
+
+  const heroTitle = cms?.hero?.heading
+    ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`
+    : "Tailored Precision\nON Without the Wait";
+
   return (
     <>
       {/* <Hero {...measureHero} /> */}
       <Hero
-        backgroundImage="/images/measure/measureHero.png"
-        title={"Tailored Precision\nON Without the Wait"}
-        subtitle="Tailored to Perfection, Crafted for Memories" 
+        backgroundImage={cms?.hero?.backgroundImage ?? "/images/measure/measureHero.png"}
+        title={heroTitle}
+        subtitle={cms?.hero?.subheading ?? "Tailored to Perfection, Crafted for Memories"}
         primaryButton={{
-          text: "Schedule Your Fitting Today",
-          href: "/book-appointment",
+          text: cms?.hero?.primaryCtaLabel ?? "Schedule Your Fitting Today",
+          href: cms?.hero?.primaryCtaHref ?? "/book-appointment",
         }}
         textColor="text-black"
         subtitleColor="text-black"
@@ -84,30 +110,24 @@ export default function MadeToMeasure() {
       <PageShell>
         {/* <AboutSection /> */}
         <ContentWithImage
-          image="/images/measure/measurAbout.png"
+          image={cms?.intro?.image ?? "/images/measure/measurAbout.png"}
           imageAlt="measureabout"
-          eyebrow="MADE TO MEASURE"
-          title="Superior Fit, Delivered Fast"
-          description={[
+          eyebrow={cms?.intro?.eyebrow ?? "MADE TO MEASURE"}
+          title={cms?.intro?.title ?? "Superior Fit, Delivered Fast"}
+          description={cms?.intro?.paragraphs && cms.intro.paragraphs.length > 0 ? cms.intro.paragraphs : [
             "If you’re seeking a suit that’s made just for you without the complexity of a fully custom garment, our Made to Measure suits offer the ideal solution. With just your measurements and a choice from seven luxurious fabrics — including breathable linen suits — your suit is crafted and delivered in as little as two weeks.",
             "Whether you're dressing for business, weddings, formal events, or everyday confidence, your Made to Measure suit is expertly crafted and delivered in as little as two weeks—without compromising on elegance or fit.",
           ]}
-          stats={[
-            {
-              number: "10K+",
-              label: "Happy Customers",
-            },
-            {
-              number: "23K+",
-              label: "Product Delivered",
-            },
+          stats={cms?.intro?.stats && cms.intro.stats.length > 0 ? cms.intro.stats : [
+            { number: "10K+", label: "Happy Customers" },
+            { number: "23K+", label: "Product Delivered" },
           ]}
         />
 
         {/* <ServiceHighlights serviceHighlights={serviceHighlights} /> */}
         <ServiceHighlights
-          heading="Why Made to Measure?"
-          serviceHighlights={serviceHighlights}
+          heading={cms?.whyChooseTitle ?? "Why Made to Measure?"}
+          serviceHighlights={highlights}
         />
         <ProcessTimeline />
         <FabricCollection />
@@ -168,7 +188,7 @@ export default function MadeToMeasure() {
         />
         <Testimonials sectionClassName="py-0" />
         {/* <CTASection /> */}
-        <FaqAccordion />
+        <FaqAccordion faqs={cmsFaqs} />
       </PageShell>
     </>
   );

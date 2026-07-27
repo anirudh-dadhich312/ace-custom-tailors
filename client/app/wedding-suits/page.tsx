@@ -19,6 +19,7 @@ import ImageSection from "@/components/common/ImageSection";
 import CTABanner from "@/components/common/CTABanner";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ShopByCategory from "@/components/common/ShopByCateg";
+import { getLandingPage } from "@/lib/strapi";
 const allison = Allison({
   subsets: ["latin"],
   weight: "400",
@@ -53,41 +54,44 @@ const categories = [
 
   { src: "/images/categories/wedding (3).png", label: "Formal weddings" },
 ];
-export default function WeddingSuits() {
+export default async function WeddingSuits() {
+  // CMS content (Strapi single-type), every field falling back to static.
+  const cms = await getLandingPage("wedding-suits-page");
+  const cmsFaqs =
+    cms?.faqs && cms.faqs.length > 0
+      ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
+      : undefined;
+  const heroTitle = cms?.hero?.heading
+    ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`
+    : "MAKE A STATEMENT\nON YOUR WEDDING DAY";
   return (
     <>
       {/* <Hero {...weddingHero} /> */}
       <Hero
-        backgroundImage="/images/wedding/wedingSuitHero.png"
-        title={"MAKE A STATEMENT\nON YOUR WEDDING DAY"}
-        subtitle="Tailored to Perfection, Crafted for Memories"
+        backgroundImage={cms?.hero?.backgroundImage ?? "/images/wedding/wedingSuitHero.png"}
+        title={heroTitle}
+        subtitle={cms?.hero?.subheading ?? "Tailored to Perfection, Crafted for Memories"}
         primaryButton={{
-          text: "Schedule Your Fitting Today",
-          href: "/book-appointment",
+          text: cms?.hero?.primaryCtaLabel ?? "Schedule Your Fitting Today",
+          href: cms?.hero?.primaryCtaHref ?? "/book-appointment",
         }}
         textColor="text-white"
         subtitleColor="text-white"
       />
       <PageShell>
         <ContentWithImage
-          image="/images/wedding/Rectangle 2747.png"
+          image={cms?.intro?.image ?? "/images/wedding/Rectangle 2747.png"}
           imageAlt="Wedding Suit"
-          eyebrow="WEDDING SUITS"
-          title="Elevate Your Wedding Day with a Suit Tailored Just for You"
-          description={[
+          eyebrow={cms?.intro?.eyebrow ?? "WEDDING SUITS"}
+          title={cms?.intro?.title ?? "Elevate Your Wedding Day with a Suit Tailored Just for You"}
+          description={cms?.intro?.paragraphs && cms.intro.paragraphs.length > 0 ? cms.intro.paragraphs : [
             "At Ace Custom Tailors, your wedding suit isn’t just clothing—it’s a statement of who you are. Our custom wedding suits are meticulously handcrafted from the world's most luxurious fabrics, ensuring you walk down the aisle with confidence and style. Recognized among the finest tailors in Lexington and Louisville, Ace Custom Tailors brings unmatched craftsmanship to every wedding. Whether you envision a classic black tuxedo, a modern velvet jacket, or a suit that matches the theme of your wedding, we are dedicated to bringing your vision to life.",
 
             "With every stitch, we ensure that your suit not only fits perfectly but also enhances the significance of your special day. Because at Ace, we believe that every groom deserves to feel as exceptional as he looks — from your perfectly tailored suit to your custom made shoes, every detail of your wedding look is crafted just for you.",
           ]}
-          stats={[
-            {
-              number: "10K+",
-              label: "Happy Customers",
-            },
-            {
-              number: "23K+",
-              label: "Product Delivered",
-            },
+          stats={cms?.intro?.stats && cms.intro.stats.length > 0 ? cms.intro.stats : [
+            { number: "10K+", label: "Happy Customers" },
+            { number: "23K+", label: "Product Delivered" },
           ]}
         />
         <ShopByCategory title="Shop by Category" categories={categories} />
@@ -146,7 +150,7 @@ export default function WeddingSuits() {
          sectionClassName = "py-16"
          />
         <CTASection />
-        <FaqAccordion />
+        <FaqAccordion faqs={cmsFaqs} />
       </PageShell>
     </>
   );

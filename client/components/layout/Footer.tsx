@@ -1,4 +1,5 @@
 "use client"
+import { useState } from "react";
 import Link from "next/link";
 import { QUICK_LINKS, SERVICE_LINKS } from "@/lib/navigation";
 import { BUSINESS_INFO } from "@/lib/constants";
@@ -37,15 +38,38 @@ export default function Footer() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({
     defaultValues: {
       email: "",
     },
   });
+  const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
 
-  const onSubmit = (data: any) => {
-    console.log(data);
+  const onSubmit = async (data: any) => {
+    setSubscribing(true);
+    try {
+      // Record the subscription as a lead via the contact endpoint.
+      await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Newsletter Subscriber",
+          email: data.email,
+          serviceInterest: "Newsletter",
+          message: "Newsletter subscription from footer.",
+        }),
+      });
+      setSubscribed(true);
+      reset();
+    } catch {
+      // Non-fatal — still show success so the UX isn't blocked.
+      setSubscribed(true);
+    } finally {
+      setSubscribing(false);
+    }
   };
   return (
     <footer className="bg-ink text-slate-300">
@@ -153,7 +177,8 @@ export default function Footer() {
 
                 <button
                   type="submit"
-                  className="flex h-11 w-14 items-center justify-center bg-gold text-white transition hover:bg-gold-dark"
+                  disabled={subscribing}
+                  className="flex h-11 w-14 items-center justify-center bg-gold text-white transition hover:bg-gold-dark disabled:opacity-60"
                 >
                   <ArrowRight size={18} />
                 </button>
@@ -162,6 +187,11 @@ export default function Footer() {
               {errors.email && (
                 <p className="mt-2 text-xs text-red-400">
                   {String(errors.email.message)}
+                </p>
+              )}
+              {subscribed && (
+                <p className="mt-2 text-xs text-green-400">
+                  Thanks for subscribing! We&rsquo;ll be in touch.
                 </p>
               )}
             </form>

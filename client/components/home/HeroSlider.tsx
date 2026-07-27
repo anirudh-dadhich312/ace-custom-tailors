@@ -42,8 +42,8 @@ const SLIDES: Slide[] = [
     titleAccent: 'Suits',
     subtitle:
       'Sharp, modern tailoring designed to fit and flatter — made to your measurements.',
-    primary: { label: "Shop Women's", href: '/women' },
-    secondary: { label: 'Custom Suits', href: '/women/custom-suits' },
+    primary: { label: "Shop Women's", href: '/women/custom-suits' },
+    secondary: { label: 'Alterations', href: '/women/alterations' },
     image: '/images/home/mosaic-women.png',
   },
 ]

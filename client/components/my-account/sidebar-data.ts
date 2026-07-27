@@ -9,6 +9,9 @@ import {
   LogOut,
 } from "lucide-react";
 
+// Sub-pages that aren't built yet point to the profile page so nothing 404s.
+// Wishlist is a real route; Logout routes to /account, which has a working
+// sign-out action.
 export const sidebarItems = [
   {
     title: "My Profile",
@@ -17,7 +20,7 @@ export const sidebarItems = [
   },
   {
     title: "My Orders",
-    href: "/my-account/orders",
+    href: "/my-account/profile",
     icon: ClipboardList,
   },
   {
@@ -27,27 +30,27 @@ export const sidebarItems = [
   },
   {
     title: "My Measurements",
-    href: "/my-account/measurements",
+    href: "/my-account/profile",
     icon: Ruler,
   },
   {
     title: "Saved Addresses",
-    href: "/my-account/addresses",
+    href: "/my-account/profile",
     icon: MapPin,
   },
   {
     title: "Payment Methods",
-    href: "/my-account/payment-methods",
+    href: "/my-account/profile",
     icon: CreditCard,
   },
   {
     title: "Change Password",
-    href: "/my-account/change-password",
+    href: "/my-account/profile",
     icon: Lock,
   },
   {
     title: "Logout",
-    href: "/logout",
+    href: "/account",
     icon: LogOut,
   },
 ];

@@ -1,28 +1,16 @@
 "use client";
 
-import { Container, PageShell, Section } from "@/components/layout/page";
-// import ProductCard from "@/components/products/ProductCard";
+import { PageShell } from "@/components/layout/page";
 import ProductCard from "@/components/shop/ProductCard";
 import Pagination from "@/components/shop/Pagination";
 import WishlistBanner from "@/components/wishlist/wishlistBanner";
 import WishlistSidebar from "@/components/wishlist/WishlistSidebar";
-import { products as allProducts } from "@/data/shop";
-import { useState } from "react";
-import { Product } from "@/types/shop";
+import { useMemo, useState } from "react";
 import { useWishlist } from "@/context/WishlistContext";
 import Link from "next/link";
-import { relatedProducts } from "instantsearch.js/es/widgets";
 import WishlistCTA from "@/components/wishlist/WishlistCTA";
 import { SlidersHorizontal, X } from "lucide-react";
 const PAGE_SIZE = 6;
-
-const categories = [
-  { label: "All Items", count: 24 },
-  { label: "Wedding Suits", count: 10 },
-  { label: "Tuxedos", count: 7 },
-  { label: "Shirts", count: 3 },
-  { label: "Accessories", count: 4 },
-];
 
 const WishlistPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -33,13 +21,20 @@ const WishlistPage = () => {
     (currentPage - 1) * PAGE_SIZE,
     currentPage * PAGE_SIZE,
   );
-  const handleToggleFavorite = (product: Product) => {
-    // handled by the ProductCard via the wishlist context
-  };
 
-  const handleQuickAdd = (product: Product) => {
-    // wire to cart when built
-  };
+  // Real category breakdown derived from the actual wishlist contents.
+  const categories = useMemo(() => {
+    const byCat = new Map<string, number>();
+    for (const p of wishlistItems) {
+      const key = p.category || "Other";
+      byCat.set(key, (byCat.get(key) ?? 0) + 1);
+    }
+    return [
+      { label: "All Items", count: wishlistItems.length },
+      ...Array.from(byCat.entries()).map(([label, count]) => ({ label, count })),
+    ];
+  }, [wishlistItems]);
+
   return (
     <main className="bg-[#F9F9F9] py-10">
       <PageShell>
@@ -76,7 +71,7 @@ const WishlistPage = () => {
               </div>
 
               <div className="p-5">
-                <WishlistSidebar totalItems={24} categories={categories} />
+                <WishlistSidebar totalItems={wishlistItems.length} categories={categories} />
               </div>
             </div>
           </>
@@ -120,12 +115,7 @@ const WishlistPage = () => {
                 {/* Product Grid */}
                 <div className="mt-6 grid grid-cols-2 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8 xl:grid-cols-4 xl:px-10">
                   {pagedItems.map((product) => (
-                    <ProductCard
-                      key={product.id}
-                      product={product}
-                      onQuickAdd={handleQuickAdd}
-                      onToggleFavorite={handleToggleFavorite}
-                    />
+                    <ProductCard key={product.id} product={product} />
                   ))}
                 </div>
 
@@ -143,25 +133,6 @@ const WishlistPage = () => {
             )}
           </div>
         </div>
-
-        {/* Recently Viewed */}
-        {relatedProducts.length > 0 && (
-          <Container className="py-14">
-            <h2 className="mb-6 text-lg font-semibold uppercase tracking-wide text-black">
-              Recently Viewed
-            </h2>
-            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
-              {allProducts.slice(0, 5).map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onQuickAdd={handleQuickAdd}
-                  onToggleFavorite={handleToggleFavorite}
-                />
-              ))}
-            </div>
-          </Container>
-        )}
 
         {/* CTA */}
         <WishlistCTA />

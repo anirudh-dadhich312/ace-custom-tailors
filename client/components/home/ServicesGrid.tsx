@@ -36,13 +36,13 @@ const SERVICES: ServiceCard[] = [
   },
   {
     title: 'Custom Shirts',
-    href: '/custom-made-shirt',
+    href: '/made-to-measure',
     image: '/images/home/mosaic-accessories.png',
     description: 'Shirts cut to your exact size',
   },
   {
     title: 'Tuxedo Rentals',
-    href: '/rental-suits',
+    href: '/rental-suit',
     image: '/images/home/mosaic-women.png',
     description: 'Premium tuxedos for any event',
   },

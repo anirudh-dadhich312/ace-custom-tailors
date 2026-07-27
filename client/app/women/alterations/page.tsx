@@ -14,6 +14,7 @@ import ServiceHighlights from "@/components/common/ServiceHighlights";
 import SplitBanner from "@/components/common/SplitBanner";
 import WomensAlterationServices from "@/components/womenAlterations/WomensAlterationServices";
 import AlterationServiceCard from "@/components/womenAlterations/AlterationServiceCard";
+import { getLandingPage } from "@/lib/strapi";
 export const metadata: Metadata = {
   title: "Custom Made Suits | Bespoke Elegance",
   description:
@@ -43,7 +44,13 @@ const categories = [
   },
   { src: "/images/categories/measure (1).png", label: "Suits" },
 ];
-export default function WomentAlterations() {
+export default async function WomentAlterations() {
+  // Share the alterations-page CMS FAQ (falls back to the built-in list).
+  const cms = await getLandingPage("alterations-page");
+  const cmsFaqs =
+    cms?.faqs && cms.faqs.length > 0
+      ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
+      : undefined;
   return (
     <main className="bg-[#F9F9F9]">
       {/* <Hero {...AlterationsHero} /> */}
@@ -143,7 +150,7 @@ export default function WomentAlterations() {
         />
         <Testimonials />
         {/* <CTASection /> */}
-        <FaqAccordion />
+        <FaqAccordion faqs={cmsFaqs} />
       </PageShell>
     </main>
   );

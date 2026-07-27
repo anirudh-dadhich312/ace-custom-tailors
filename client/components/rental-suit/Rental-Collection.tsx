@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 interface RentalCardProps {
   item: {
@@ -42,11 +43,15 @@ export default function RentalCard({ item }: RentalCardProps) {
           From {item.price}
         </p>
 
-        <button
+        <Link
+          href="#rental-enquiry"
           className="
             mt-auto
+            flex
             h-[28px]
             w-full
+            items-center
+            justify-center
             rounded-[2px]
             border
             border-[#9B8538]
@@ -59,7 +64,7 @@ export default function RentalCard({ item }: RentalCardProps) {
           "
         >
           Book Now
-        </button>
+        </Link>
       </div>
     </article>
   );

@@ -94,3 +94,10 @@ services:
       # set it back to false so it never runs again.
       - key: REUPLOAD_IMAGES
         sync: false
+      # ---- One-time landing-page image attach ----
+      # Set SEED_PAGE_IMAGES=true ONCE in the dashboard and redeploy: on boot it
+      # uploads the seed asset images and attaches them to the landing-page
+      # single-types (hero, intro, features, banners…) so the client sees real
+      # images in Strapi they can swap. Then set it back to false.
+      - key: SEED_PAGE_IMAGES
+        sync: false

@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { Calendar, ChevronDown, Pencil } from "lucide-react";
 import PhoneInputLib from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
+import { useAuth } from "@/context/AuthContext";
 
 type FormValues = {
   firstName: string;
@@ -17,26 +18,58 @@ type FormValues = {
   preferredContact: string;
 };
 
+const PROFILE_KEY = "ace_profile_v1";
+
 export default function PersonalInformation() {
+  const { user } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
-  const { register, handleSubmit } = useForm<FormValues>({
+  const [saved, setSaved] = useState(false);
+  const { register, handleSubmit, reset, watch, setValue } = useForm<FormValues>({
     defaultValues: useMemo(
       () => ({
-        firstName: "Ace Custom Tailors",
+        firstName: user?.username || "",
         lastName: "",
-        email: "contact@acecustomtailors.com",
+        email: user?.email || "",
         altPhone: "",
         phone: "",
         dob: "",
         gender: "",
         preferredContact: "",
       }),
-      []
+      [user]
     ),
   });
 
+  // Load any locally-saved profile details and merge with the auth user.
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(PROFILE_KEY);
+      const parsed = stored ? JSON.parse(stored) : {};
+      reset({
+        firstName: parsed.firstName || user?.username || "",
+        lastName: parsed.lastName || "",
+        email: user?.email || parsed.email || "",
+        altPhone: parsed.altPhone || "",
+        phone: parsed.phone || "",
+        dob: parsed.dob || "",
+        gender: parsed.gender || "",
+        preferredContact: parsed.preferredContact || "",
+      });
+    } catch {
+      /* ignore */
+    }
+  }, [user, reset]);
+
   const onSubmit = (data: FormValues) => {
-    console.log(data);
+    // Persist to localStorage so edits survive a refresh. (A server-side
+    // profile endpoint can replace this later without changing the UI.)
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
+    } catch {
+      /* ignore */
+    }
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2500);
     setIsEditing(false);
   };
 
@@ -62,7 +95,7 @@ export default function PersonalInformation() {
     onClick={handleEditToggle}
     className="ml-auto flex items-center gap-1 text-[15px] font-medium text-[#222]"
   >
-    {isEditing ? "Save" : "Edit"}
+    {isEditing ? "Save" : saved ? "Saved ✓" : "Edit"}
     <Pencil
       size={13}
       className="text-[#9B8538]"
@@ -98,15 +131,15 @@ export default function PersonalInformation() {
             <PhoneInput
               label="Alternative Phone (Optional)"
               placeholder="+91 98765 43210"
-              value=""
-              onChange={() => {}}
+              value={watch("altPhone")}
+              onChange={(v: string) => setValue("altPhone", v)}
               disabled={!isEditing}
             />
             <PhoneInput
               label="Phone Number"
               placeholder="+91 98765 43210"
-              value=""
-              onChange={() => {}}
+              value={watch("phone")}
+              onChange={(v: string) => setValue("phone", v)}
               disabled={!isEditing}
             />
             <SelectInput

@@ -21,7 +21,7 @@ export const services = [
     description:
       "Handcrafted for style, durability, and all-day comfort.",
     icon: "/images/about/shoe.svg",
-    href: "/custom-shoes",
+    href: "/made-to-measure",
   },
   {
     id: 4,
@@ -37,7 +37,7 @@ export const services = [
     description:
       "Premium suits available for any formal event.",
     icon: "/images/about/bow.svg",
-    href: "/rentals",
+    href: "/rental-suit",
   },
   {
     id: 6,
@@ -45,7 +45,7 @@ export const services = [
     description:
       "Crafted for a perfect fit and timeless appeal.",
     icon: "/images/about/shirt.svg",
-    href: "/custom-shirts",
+    href: "/made-to-measure",
   },
   {
     id: 7,

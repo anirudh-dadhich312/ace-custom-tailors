@@ -20,7 +20,7 @@ export const sidebarItems = [
   },
   {
     title: "My Orders",
-    href: "/my-account/profile",
+    href: "/my-account/orders",
     icon: ClipboardList,
   },
   {
@@ -45,7 +45,7 @@ export const sidebarItems = [
   },
   {
     title: "Change Password",
-    href: "/my-account/profile",
+    href: "/my-account/change-password",
     icon: Lock,
   },
   {

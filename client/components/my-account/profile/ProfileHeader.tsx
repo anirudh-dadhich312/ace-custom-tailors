@@ -80,7 +80,7 @@ export default function ProfileHeader() {
         {/* Button */}
         <div className="flex items-center justify-center p-6">
           <a
-            href="/contact"
+            href="/my-account/change-password"
             className="rounded border border-[#A18B37] px-5 py-2 font-medium text-[#A18B37] transition hover:bg-[#A18B37] hover:text-white"
           >
             Change Password

@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import { calculateTotals } from "@/utils/utils";
 import { FormProvider, useForm } from "react-hook-form";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 import Link from "next/link";
 
 type CouponStatus = "idle" | "applied" | "invalid";
@@ -40,6 +41,7 @@ const CheckoutPage = () => {
   });
   const router = useRouter();
   const { lines: cartLines, clear: clearCart } = useCart();
+  const { user } = useAuth();
 
   // Use the real cart; fall back to the sample items only if the cart is empty
   // (so the demo/checkout preview never shows an empty screen).
@@ -93,10 +95,14 @@ const CheckoutPage = () => {
         body: JSON.stringify({
           data: {
             orderNumber,
+            // Tie the order to the logged-in user (falls back to the card
+            // holder name / guest when not authenticated).
             customerName:
-              (data as any).fullName || (data as any).cardName || "Guest",
-            customerEmail: (data as any).email || "guest@acecustomtailors.com",
-            customerPhone: (data as any).phone || undefined,
+              user?.username ||
+              data.cardHolderName ||
+              "Guest",
+            customerEmail: user?.email || "guest@acecustomtailors.com",
+            customerPhone: undefined,
             items: orderItems,
             subtotal: totals.subtotal,
             shippingFee: 0,

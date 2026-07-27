@@ -327,6 +327,94 @@ export const getTestimonials = () =>
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')
 
+// Orders for a given customer email, newest first. Used by /my-account/orders.
+export interface CustomerOrder {
+  id: number
+  orderNumber: string
+  total: number
+  orderStatus: string
+  paymentStatus: string
+  items: any[]
+  createdAt: string
+}
+
+export async function getOrdersByEmail(
+  email: string,
+  token?: string,
+): Promise<CustomerOrder[]> {
+  if (!email) return []
+  try {
+    const q =
+      `orders?filters[customerEmail][$eq]=${encodeURIComponent(email)}` +
+      `&sort=createdAt:desc&pagination[pageSize]=50`
+    const res = await fetch(`${STRAPI_URL}/api/${q}`, {
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : authHeaders(),
+      cache: 'no-store',
+    })
+    if (!res.ok) return []
+    const json = await res.json()
+    const rows = Array.isArray(json?.data) ? json.data : []
+    return rows.map((r: any) => {
+      const a = r.attributes ?? r
+      return {
+        id: r.id,
+        orderNumber: a.orderNumber,
+        total: Number(a.total) || 0,
+        orderStatus: a.orderStatus || 'placed',
+        paymentStatus: a.paymentStatus || 'pending',
+        items: Array.isArray(a.items) ? a.items : [],
+        createdAt: a.createdAt,
+      }
+    })
+  } catch {
+    return []
+  }
+}
+
+// Global contact info + social links (Strapi single-type). Falls back to null.
+export interface ContactInfo {
+  businessName?: string
+  addressLine?: string
+  city?: string
+  state?: string
+  postalCode?: string
+  phone?: string
+  email?: string
+  hours?: string
+  mapEmbedUrl?: string
+  instagram?: string
+  facebook?: string
+  twitter?: string
+  linkedin?: string
+}
+
+export async function getContactInfo(): Promise<ContactInfo | null> {
+  try {
+    const res = await strapiGet('contact-info', { revalidate: 300 })
+    const a = res?.data?.attributes
+    if (!a) return null
+    return {
+      businessName: a.businessName,
+      addressLine: a.addressLine,
+      city: a.city,
+      state: a.state,
+      postalCode: a.postalCode,
+      phone: a.phone,
+      email: a.email,
+      hours: a.hours,
+      mapEmbedUrl: a.mapEmbedUrl,
+      instagram: a.instagram,
+      facebook: a.facebook,
+      twitter: a.twitter,
+      linkedin: a.linkedin,
+    }
+  } catch {
+    return null
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Shop: map a Strapi product entity -> the frontend's `Product` shape
 // (client/types/shop.ts). Lets the shop page consume the API with no UI change.

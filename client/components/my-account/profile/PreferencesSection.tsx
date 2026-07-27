@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Mail,
   MessageSquareText,
@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import ToggleSwitch from "./ToggleSwitch";
 
+const PREFS_KEY = "ace_prefs_v1";
+
 export default function PreferencesSection() {
   const [preferences, setPreferences] = useState({
     emailNotifications: true,
@@ -16,11 +18,26 @@ export default function PreferencesSection() {
     promotions: true,
   });
 
+  // Load saved preferences.
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(PREFS_KEY);
+      if (stored) setPreferences((p) => ({ ...p, ...JSON.parse(stored) }));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
   const toggle = (key: keyof typeof preferences) => {
-    setPreferences((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+    setPreferences((prev) => {
+      const nextPrefs = { ...prev, [key]: !prev[key] };
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(nextPrefs));
+      } catch {
+        /* ignore */
+      }
+      return nextPrefs;
+    });
   };
 
   return (

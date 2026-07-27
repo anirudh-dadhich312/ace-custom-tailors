@@ -27,7 +27,7 @@ export type CardData = {
 const CheckoutPage = () => {
   const [couponCode, setCouponCode] = useState("");
   const [couponStatus, setCouponStatus] = useState<CouponStatus>("idle");
-  const [discount, setDiscount] = useState(89);
+  const [discount, setDiscount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const methods = useForm<CardData>({
     mode: "onChange",
@@ -68,16 +68,31 @@ const CheckoutPage = () => {
       }),
     [discount, orderItems],
   );
+  // Real coupon rules computed against the current subtotal.
   const applyCoupon = () => {
-    if (!couponCode.trim()) return;
+    const code = couponCode.trim().toUpperCase();
+    if (!code) return;
 
-    const isValid = couponCode.trim().toUpperCase() === "ACE10";
-    if (isValid) {
-      setDiscount(89);
-      setCouponStatus("applied");
-    } else {
+    const COUPONS: Record<string, { type: "percent" | "fixed"; value: number }> = {
+      ACE10: { type: "percent", value: 10 },
+      ACE20: { type: "percent", value: 20 },
+      WELCOME50: { type: "fixed", value: 50 },
+    };
+
+    const rule = COUPONS[code];
+    if (!rule) {
+      setDiscount(0);
       setCouponStatus("invalid");
+      return;
     }
+
+    const computed =
+      rule.type === "percent"
+        ? Math.round(totals.subtotal * (rule.value / 100) * 100) / 100
+        : rule.value;
+    // Never discount more than the subtotal.
+    setDiscount(Math.min(computed, totals.subtotal));
+    setCouponStatus("applied");
   };
 
   const submitPayment = methods.handleSubmit(async (data) => {

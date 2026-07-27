@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { QUICK_LINKS, SERVICE_LINKS } from "@/lib/navigation";
 import { BUSINESS_INFO } from "@/lib/constants";
@@ -14,11 +14,11 @@ import {
 import {
   FaLinkedinIn,
   FaTwitter,
-  FaYoutube,
   FaInstagram,
-  FaWhatsapp,
+  FaFacebookF,
 } from "react-icons/fa";
 import Image from "next/image";
+import { getContactInfo, type ContactInfo } from "@/lib/strapi";
 
 const TRUST = [
   { title: "Free Shipping", sub: "On US orders over $200" },
@@ -26,13 +26,14 @@ const TRUST = [
   { title: "Secure Payment", sub: "100% protected" },
   { title: "24/7 Support", sub: "We're here to help" },
 ];
-const SOCIALS = [
-  { icon: FaLinkedinIn, href: "#" },
-  { icon: FaTwitter, href: "#" },
-  { icon: FaYoutube, href: "#" },
-  { icon: FaInstagram, href: "#" },
-  { icon: FaWhatsapp, href: "#" },
-];
+// Social platforms; hrefs are filled from the contact-info CMS single-type at
+// runtime and only rendered when a real URL exists.
+const SOCIAL_PLATFORMS = [
+  { key: "linkedin", icon: FaLinkedinIn },
+  { key: "twitter", icon: FaTwitter },
+  { key: "instagram", icon: FaInstagram },
+  { key: "facebook", icon: FaFacebookF },
+] as const;
 export default function Footer() {
   const year = new Date().getFullYear();
   const {
@@ -47,6 +48,17 @@ export default function Footer() {
   });
   const [subscribed, setSubscribed] = useState(false);
   const [subscribing, setSubscribing] = useState(false);
+  const [contact, setContact] = useState<ContactInfo | null>(null);
+
+  useEffect(() => {
+    getContactInfo().then(setContact);
+  }, []);
+
+  // Resolve each platform to its CMS URL (only render ones that have a link).
+  const socials = SOCIAL_PLATFORMS.map((p) => ({
+    ...p,
+    href: (contact?.[p.key as keyof ContactInfo] as string) || "",
+  })).filter((s) => s.href);
 
   const onSubmit = async (data: any) => {
     setSubscribing(true);
@@ -97,17 +109,22 @@ export default function Footer() {
               ACE CUSTOM TAILORS
             </h4> */}
 
-            <div className="flex items-center gap-3">
-              {SOCIALS.map(({ icon: Icon, href }, index) => (
-                <Link
-                  key={index}
-                  href={href}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#8E7B2D] transition hover:bg-gold hover:text-white"
-                >
-                  <Icon size={15} />
-                </Link>
-              ))}
-            </div>
+            {socials.length > 0 && (
+              <div className="flex items-center gap-3">
+                {socials.map(({ icon: Icon, href, key }) => (
+                  <a
+                    key={key}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={key}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#8E7B2D] transition hover:bg-gold hover:text-white"
+                  >
+                    <Icon size={15} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 

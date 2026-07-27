@@ -5,6 +5,7 @@ import Container from "@/components/layout/page/Container";
 import Section from "@/components/layout/page/Section";
 import { Allison } from "next/font/google";
 import Image from "next/image";
+import { getAboutPage } from "@/lib/strapi";
 
 const allison = Allison({
   subsets: ["latin"],
@@ -34,7 +35,13 @@ const TRUST_BADGES = [
   },
 ] as const;
 
-export default function Aboutus() {
+export default async function Aboutus() {
+  // Pull editable stats from the about-page CMS single-type (falls back to the
+  // static design values).
+  const cms = await getAboutPage();
+  const yearsLabel = cms?.yearsOfExperience
+    ? `${cms.yearsOfExperience}+`
+    : "12+";
   return (
     <>
       <div className="overflow-hidden ">
@@ -127,7 +134,7 @@ export default function Aboutus() {
                 {/* Item 1 */}
                 <div className="flex flex-col items-center justify-center gap-1 text-center sm:flex-row sm:gap-4 sm:text-left">
                   <h3 className="font-bebas text-[28px] leading-none text-white sm:text-[52px]">
-                    12+
+                    {yearsLabel}
                   </h3>
 
                   <div className="leading-tight">
@@ -176,7 +183,7 @@ export default function Aboutus() {
           </div>
         </section>
 
-        <OurStory />
+        <OurStory story={cms?.story} />
         <section className="py-8">
           <div className="mx-auto w-[92%] max-w-[1280px]">
             <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0">

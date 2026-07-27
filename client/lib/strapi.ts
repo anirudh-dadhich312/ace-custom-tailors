@@ -373,6 +373,33 @@ export async function getOrdersByEmail(
   }
 }
 
+// About page content (Strapi single-type). Falls back to null.
+export interface AboutPageContent {
+  story?: string
+  yearsOfExperience?: number
+  seoTitle?: string
+  seoDescription?: string
+}
+
+export async function getAboutPage(): Promise<AboutPageContent | null> {
+  try {
+    const res = await strapiGet(
+      'about-page?populate[hero][populate]=*&populate[features][populate]=*&populate[sections][populate]=*',
+      { revalidate: 300 },
+    )
+    const a = res?.data?.attributes
+    if (!a) return null
+    return {
+      story: a.story,
+      yearsOfExperience: a.yearsOfExperience,
+      seoTitle: a.seoTitle,
+      seoDescription: a.seoDescription,
+    }
+  } catch {
+    return null
+  }
+}
+
 // Global contact info + social links (Strapi single-type). Falls back to null.
 export interface ContactInfo {
   businessName?: string

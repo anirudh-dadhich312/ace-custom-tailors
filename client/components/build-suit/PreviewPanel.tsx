@@ -18,12 +18,13 @@ export default function PreviewPanel() {
       className="
         w-full
         bg-[#FAFAFA]
-        border-t
+        border
         lg:border-t-0
         lg:border-l
         border-[#E6E6E6]
+        py-3
         lg:w-[485px]
-        lg:h-[640px]
+        lg:h-[660px]
       "
     >
       {/* Main Preview */}
@@ -91,7 +92,7 @@ export default function PreviewPanel() {
           $1295
         </p>
 
-        <p className="mx-auto mt-4 max-w-[300px] text-[14px] leading-6 text-[#777777] sm:text-[16px]">
+        <p className="mx-auto mt-4 text-[14px] leading-6 text-[#777777] sm:text-[16px]">
           Price may vary based on fabric and customizations
         </p>
       </div>

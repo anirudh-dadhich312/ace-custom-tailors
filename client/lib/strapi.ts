@@ -373,6 +373,60 @@ export async function getOrdersByEmail(
   }
 }
 
+// ---------------------------------------------------------------------------
+// Authenticated user profile (uses the user's JWT, NOT the shared API token).
+// Backed by /api/users/me (GET) and our custom PUT /api/users/me self-update.
+// ---------------------------------------------------------------------------
+export interface MeProfile {
+  id: number
+  username: string
+  email: string
+  firstName?: string
+  lastName?: string
+  phone?: string
+  dateOfBirth?: string
+  gender?: string
+  addresses?: any
+  preferences?: any
+  measurements?: any
+}
+
+export async function getMe(token: string): Promise<MeProfile | null> {
+  if (!token) return null
+  try {
+    const res = await fetch(`${STRAPI_URL}/api/users/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: 'no-store',
+    })
+    if (!res.ok) return null
+    return res.json()
+  } catch {
+    return null
+  }
+}
+
+// Update the caller's own profile. Body fields are whitelisted server-side.
+export async function updateMe(
+  token: string,
+  data: Record<string, unknown>,
+): Promise<MeProfile | null> {
+  if (!token) return null
+  try {
+    const res = await fetch(`${STRAPI_URL}/api/users/me`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    })
+    if (!res.ok) return null
+    return res.json()
+  } catch {
+    return null
+  }
+}
+
 // About page content (Strapi single-type). Falls back to null.
 export interface AboutPageContent {
   story?: string

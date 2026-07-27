@@ -1,0 +1,60 @@
+// Extends the users-permissions plugin with a SAFE "update my own profile"
+// endpoint. We deliberately do NOT grant the built-in `user.update` action
+// (which lets an authenticated user update ANY user by id). Instead we add
+// `PUT /api/users/me`, which only ever updates ctx.state.user (the caller),
+// and whitelists profile fields so role/password/blocked can never be set here.
+
+const EDITABLE_FIELDS = [
+  'firstName',
+  'lastName',
+  'phone',
+  'dateOfBirth',
+  'gender',
+  'addresses',
+  'preferences',
+  'measurements',
+] as const;
+
+export default (plugin: any) => {
+  // Custom controller action: update the authenticated user's own profile.
+  plugin.controllers.user.updateMe = async (ctx: any) => {
+    const user = ctx.state.user;
+    if (!user || !user.id) {
+      return ctx.unauthorized('You must be logged in.');
+    }
+
+    const body = ctx.request.body ?? {};
+    const data: Record<string, unknown> = {};
+    for (const key of EDITABLE_FIELDS) {
+      if (key in body) data[key] = body[key];
+    }
+
+    const updated = await strapi
+      .plugin('users-permissions')
+      .service('user')
+      .edit(user.id, data);
+
+    // Strip sensitive fields before returning.
+    const {
+      password,
+      resetPasswordToken,
+      confirmationToken,
+      ...safe
+    } = updated;
+    ctx.body = safe;
+  };
+
+  // Register the route. Must come before the plugin's `/users/:id` route so
+  // "me" isn't captured as an :id param.
+  plugin.routes['content-api'].routes.unshift({
+    method: 'PUT',
+    path: '/users/me',
+    handler: 'user.updateMe',
+    config: {
+      prefix: '',
+      policies: [],
+    },
+  });
+
+  return plugin;
+};

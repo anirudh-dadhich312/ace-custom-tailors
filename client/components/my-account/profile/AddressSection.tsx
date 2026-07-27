@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { MapPin, Pencil, Plus } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { getMe, updateMe } from "@/lib/strapi";
 
 type Address = {
   name: string;
@@ -25,28 +27,51 @@ const emptyAddress: Address = {
   phone: "",
 };
 
+// Offline fallback cache.
 const ADDRESS_KEY = "ace_address_v1";
 
 export default function AddressSection() {
+  const { token } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [showNewAddressForm, setShowNewAddressForm] = useState(false);
   const [address, setAddress] = useState<Address>(emptyAddress);
 
-  // Load any saved address.
+  // Load the saved address from the server (first entry of the addresses
+  // array); fall back to the local cache when offline.
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(ADDRESS_KEY);
-      if (stored) setAddress({ ...emptyAddress, ...JSON.parse(stored) });
-    } catch {
-      /* ignore */
+    let active = true;
+    async function load() {
+      const me = token ? await getMe(token) : null;
+      const first =
+        Array.isArray(me?.addresses) && me!.addresses.length > 0
+          ? me!.addresses[0]
+          : null;
+      if (first) {
+        if (active) setAddress({ ...emptyAddress, ...first });
+        return;
+      }
+      try {
+        const stored = localStorage.getItem(ADDRESS_KEY);
+        if (stored && active) setAddress({ ...emptyAddress, ...JSON.parse(stored) });
+      } catch {
+        /* ignore */
+      }
     }
-  }, []);
+    load();
+    return () => {
+      active = false;
+    };
+  }, [token]);
 
   const handleChange = (field: keyof Address, value: string) => {
     setAddress((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    // Persist as the first (primary) address on the user; cache locally too.
+    if (token) {
+      await updateMe(token, { addresses: [address] });
+    }
     try {
       localStorage.setItem(ADDRESS_KEY, JSON.stringify(address));
     } catch {

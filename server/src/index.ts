@@ -53,6 +53,40 @@ async function grantPublicPermissions(strapi: any) {
   }
 }
 
+// Grant the AUTHENTICATED role the ability to read and update its OWN profile.
+// `user.me` → GET /api/users/me; `user.updateMe` → our custom safe self-update.
+// We never grant `user.update` (which would allow updating any user by id).
+const AUTHENTICATED_PLUGIN_ACTIONS = [
+  'plugin::users-permissions.user.me',
+  'plugin::users-permissions.user.updateMe',
+]
+
+async function grantAuthenticatedPermissions(strapi: any) {
+  const role = await strapi
+    .query('plugin::users-permissions.role')
+    .findOne({ where: { type: 'authenticated' } })
+
+  if (!role) {
+    strapi.log.warn(
+      '[bootstrap] authenticated role not found — skipping profile permissions',
+    )
+    return
+  }
+
+  for (const action of AUTHENTICATED_PLUGIN_ACTIONS) {
+    const existing = await strapi
+      .query('plugin::users-permissions.permission')
+      .findOne({ where: { action, role: role.id } })
+
+    if (!existing) {
+      await strapi.query('plugin::users-permissions.permission').create({
+        data: { action, role: role.id },
+      })
+      strapi.log.info(`[bootstrap] granted authenticated: ${action}`)
+    }
+  }
+}
+
 export default {
   register(/* { strapi } */) {},
 
@@ -61,6 +95,13 @@ export default {
       await grantPublicPermissions(strapi)
     } catch (e) {
       strapi.log.error(`[bootstrap] failed to set public permissions: ${e}`)
+    }
+    try {
+      await grantAuthenticatedPermissions(strapi)
+    } catch (e) {
+      strapi.log.error(
+        `[bootstrap] failed to set authenticated permissions: ${e}`,
+      )
     }
     try {
       await seed(strapi)

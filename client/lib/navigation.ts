@@ -12,9 +12,24 @@ export interface NavItem {
 // Primary navigation — mirrors acecustomtailors.com.
 export const MAIN_NAV: NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'Custom Made Suits', href: '/custom-made-suits' },
-  { label: 'Wedding Suits', href: '/wedding-suits' },
-  { label: 'Made to Measure', href: '/made-to-measure' },
+  {
+    label: 'Suits',
+    href: '/custom-made-suits',
+    children: [
+      { label: 'Custom Made Suits', href: '/custom-made-suits' },
+      { label: 'Made to Measure', href: '/made-to-measure' },
+      { label: 'Build Your Suit', href: '/build-your-suit' },
+    ],
+  },
+  {
+    label: 'Wedding',
+    href: '/wedding-suits',
+    children: [
+      { label: 'Wedding Suits', href: '/wedding-suits' },
+      { label: 'Wedding Packages', href: '/wedding-packages' },
+    ],
+  },
+  { label: 'Rentals', href: '/rental-suit' },
   {
     label: 'Women',
     href: '#',

@@ -6,13 +6,28 @@ import {
   Phone,
   ShoppingBag,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { getOrdersByEmail } from "@/lib/strapi";
 
 export default function ProfileHeader() {
-  const { user } = useAuth();
+  const { user, token } = useAuth();
   const displayName = user?.username || "Your Account";
   const email = user?.email || "—";
   const initial = displayName.charAt(0).toUpperCase();
+  const [orderCount, setOrderCount] = useState<number | null>(null);
+
+  // Real order count for the logged-in user.
+  useEffect(() => {
+    if (!user?.email) return;
+    let active = true;
+    getOrdersByEmail(user.email, token ?? undefined).then((rows) => {
+      if (active) setOrderCount(rows.length);
+    });
+    return () => {
+      active = false;
+    };
+  }, [user, token]);
 
   return (
     <section className="border border-[#E6E6E6] bg-white">
@@ -73,14 +88,16 @@ export default function ProfileHeader() {
           </p>
 
           <span className="mt-1 text-[16px] font-medium text-[#333]">
-            —
+            {orderCount === null
+              ? "…"
+              : `${orderCount} Order${orderCount === 1 ? "" : "s"}`}
           </span>
         </div>
 
         {/* Button */}
         <div className="flex items-center justify-center p-6">
           <a
-            href="/contact"
+            href="/my-account/change-password"
             className="rounded border border-[#A18B37] px-5 py-2 font-medium text-[#A18B37] transition hover:bg-[#A18B37] hover:text-white"
           >
             Change Password

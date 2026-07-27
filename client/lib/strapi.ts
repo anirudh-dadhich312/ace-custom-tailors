@@ -327,6 +327,175 @@ export const getTestimonials = () =>
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')
 
+// Orders for a given customer email, newest first. Used by /my-account/orders.
+export interface CustomerOrder {
+  id: number
+  orderNumber: string
+  total: number
+  orderStatus: string
+  paymentStatus: string
+  items: any[]
+  createdAt: string
+}
+
+export async function getOrdersByEmail(
+  email: string,
+  token?: string,
+): Promise<CustomerOrder[]> {
+  if (!email) return []
+  try {
+    const q =
+      `orders?filters[customerEmail][$eq]=${encodeURIComponent(email)}` +
+      `&sort=createdAt:desc&pagination[pageSize]=50`
+    const res = await fetch(`${STRAPI_URL}/api/${q}`, {
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : authHeaders(),
+      cache: 'no-store',
+    })
+    if (!res.ok) return []
+    const json = await res.json()
+    const rows = Array.isArray(json?.data) ? json.data : []
+    return rows.map((r: any) => {
+      const a = r.attributes ?? r
+      return {
+        id: r.id,
+        orderNumber: a.orderNumber,
+        total: Number(a.total) || 0,
+        orderStatus: a.orderStatus || 'placed',
+        paymentStatus: a.paymentStatus || 'pending',
+        items: Array.isArray(a.items) ? a.items : [],
+        createdAt: a.createdAt,
+      }
+    })
+  } catch {
+    return []
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Authenticated user profile (uses the user's JWT, NOT the shared API token).
+// Backed by /api/users/me (GET) and our custom PUT /api/users/me self-update.
+// ---------------------------------------------------------------------------
+export interface MeProfile {
+  id: number
+  username: string
+  email: string
+  firstName?: string
+  lastName?: string
+  phone?: string
+  dateOfBirth?: string
+  gender?: string
+  addresses?: any
+  preferences?: any
+  measurements?: any
+}
+
+export async function getMe(token: string): Promise<MeProfile | null> {
+  if (!token) return null
+  try {
+    const res = await fetch(`${STRAPI_URL}/api/users/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: 'no-store',
+    })
+    if (!res.ok) return null
+    return res.json()
+  } catch {
+    return null
+  }
+}
+
+// Update the caller's own profile. Body fields are whitelisted server-side.
+export async function updateMe(
+  token: string,
+  data: Record<string, unknown>,
+): Promise<MeProfile | null> {
+  if (!token) return null
+  try {
+    const res = await fetch(`${STRAPI_URL}/api/users/me`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    })
+    if (!res.ok) return null
+    return res.json()
+  } catch {
+    return null
+  }
+}
+
+// About page content (Strapi single-type). Falls back to null.
+export interface AboutPageContent {
+  story?: string
+  yearsOfExperience?: number
+  seoTitle?: string
+  seoDescription?: string
+}
+
+export async function getAboutPage(): Promise<AboutPageContent | null> {
+  try {
+    const res = await strapiGet(
+      'about-page?populate[hero][populate]=*&populate[features][populate]=*&populate[sections][populate]=*',
+      { revalidate: 300 },
+    )
+    const a = res?.data?.attributes
+    if (!a) return null
+    return {
+      story: a.story,
+      yearsOfExperience: a.yearsOfExperience,
+      seoTitle: a.seoTitle,
+      seoDescription: a.seoDescription,
+    }
+  } catch {
+    return null
+  }
+}
+
+// Global contact info + social links (Strapi single-type). Falls back to null.
+export interface ContactInfo {
+  businessName?: string
+  addressLine?: string
+  city?: string
+  state?: string
+  postalCode?: string
+  phone?: string
+  email?: string
+  hours?: string
+  mapEmbedUrl?: string
+  instagram?: string
+  facebook?: string
+  twitter?: string
+  linkedin?: string
+}
+
+export async function getContactInfo(): Promise<ContactInfo | null> {
+  try {
+    const res = await strapiGet('contact-info', { revalidate: 300 })
+    const a = res?.data?.attributes
+    if (!a) return null
+    return {
+      businessName: a.businessName,
+      addressLine: a.addressLine,
+      city: a.city,
+      state: a.state,
+      postalCode: a.postalCode,
+      phone: a.phone,
+      email: a.email,
+      hours: a.hours,
+      mapEmbedUrl: a.mapEmbedUrl,
+      instagram: a.instagram,
+      facebook: a.facebook,
+      twitter: a.twitter,
+      linkedin: a.linkedin,
+    }
+  } catch {
+    return null
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Shop: map a Strapi product entity -> the frontend's `Product` shape
 // (client/types/shop.ts). Lets the shop page consume the API with no UI change.

@@ -69,6 +69,16 @@ export default function CartPage() {
                             Size: {line.size}
                           </p>
                         )}
+                        {line.fabric && (
+                          <p className="mt-0.5 text-xs text-neutral-500">
+                            Fabric: {line.fabric}
+                          </p>
+                        )}
+                        {line.fit && (
+                          <p className="mt-0.5 text-xs text-neutral-500">
+                            Fit: {line.fit}
+                          </p>
+                        )}
                       </div>
                       <button
                         onClick={() => remove(line.product.id)}

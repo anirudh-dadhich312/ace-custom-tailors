@@ -6,6 +6,7 @@ import { Calendar, ChevronDown, Pencil } from "lucide-react";
 import PhoneInputLib from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { useAuth } from "@/context/AuthContext";
+import { getMe, updateMe } from "@/lib/strapi";
 
 type FormValues = {
   firstName: string;
@@ -18,10 +19,11 @@ type FormValues = {
   preferredContact: string;
 };
 
+// Kept as an offline fallback if the backend is unreachable.
 const PROFILE_KEY = "ace_profile_v1";
 
 export default function PersonalInformation() {
-  const { user } = useAuth();
+  const { user, token } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [saved, setSaved] = useState(false);
   const { register, handleSubmit, reset, watch, setValue } = useForm<FormValues>({
@@ -40,29 +42,52 @@ export default function PersonalInformation() {
     ),
   });
 
-  // Load any locally-saved profile details and merge with the auth user.
+  // Load the profile from the server (cross-device); fall back to the last
+  // locally-cached copy if the backend is unreachable.
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(PROFILE_KEY);
-      const parsed = stored ? JSON.parse(stored) : {};
+    let active = true;
+    const localFallback = () => {
+      try {
+        const stored = localStorage.getItem(PROFILE_KEY);
+        return stored ? JSON.parse(stored) : {};
+      } catch {
+        return {};
+      }
+    };
+    async function load() {
+      const me = token ? await getMe(token) : null;
+      const src = me ?? localFallback();
+      if (!active) return;
       reset({
-        firstName: parsed.firstName || user?.username || "",
-        lastName: parsed.lastName || "",
-        email: user?.email || parsed.email || "",
-        altPhone: parsed.altPhone || "",
-        phone: parsed.phone || "",
-        dob: parsed.dob || "",
-        gender: parsed.gender || "",
-        preferredContact: parsed.preferredContact || "",
+        firstName: src.firstName || user?.username || "",
+        lastName: src.lastName || "",
+        email: user?.email || src.email || "",
+        altPhone: src.altPhone || "",
+        phone: src.phone || "",
+        dob: src.dateOfBirth || src.dob || "",
+        gender: src.gender || "",
+        preferredContact: src.preferredContact || "",
       });
-    } catch {
-      /* ignore */
     }
-  }, [user, reset]);
+    load();
+    return () => {
+      active = false;
+    };
+  }, [user, token, reset]);
 
-  const onSubmit = (data: FormValues) => {
-    // Persist to localStorage so edits survive a refresh. (A server-side
-    // profile endpoint can replace this later without changing the UI.)
+  const onSubmit = async (data: FormValues) => {
+    // Save to the server (cross-device) and cache locally as a fallback.
+    if (token) {
+      // Note: notification `preferences` are owned by PreferencesSection, so we
+      // don't write that field here (avoids clobbering the toggles).
+      await updateMe(token, {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        phone: data.phone,
+        dateOfBirth: data.dob || undefined,
+        gender: data.gender || undefined,
+      });
+    }
     try {
       localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
     } catch {

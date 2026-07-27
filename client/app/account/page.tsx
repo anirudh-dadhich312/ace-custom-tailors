@@ -9,15 +9,25 @@ import { useCart } from "@/context/CartContext";
 import { User, Heart, ShoppingBag, LogOut } from "lucide-react";
 
 export default function AccountPage() {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, hydrated, logout } = useAuth();
   const { count: wishlistCount } = useWishlist();
   const { count: cartCount } = useCart();
   const router = useRouter();
 
-  // Redirect guests to sign-in.
+  // Redirect guests to sign-in — but only once the session has hydrated.
   useEffect(() => {
-    if (!isAuthenticated) router.replace("/sign-in");
-  }, [isAuthenticated, router]);
+    if (hydrated && !isAuthenticated) router.replace("/sign-in");
+  }, [hydrated, isAuthenticated, router]);
+
+  // Show a neutral loading state until auth is known (prevents a flash/redirect
+  // for logged-in users on first paint).
+  if (!hydrated) {
+    return (
+      <main className="container-site py-20 text-center">
+        <p className="text-neutral-500">Loading…</p>
+      </main>
+    );
+  }
 
   if (!isAuthenticated || !user) {
     return (

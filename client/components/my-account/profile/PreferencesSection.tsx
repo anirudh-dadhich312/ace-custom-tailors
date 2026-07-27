@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Mail,
   MessageSquareText,
@@ -8,19 +8,69 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import ToggleSwitch from "./ToggleSwitch";
+import { useAuth } from "@/context/AuthContext";
+import { getMe, updateMe } from "@/lib/strapi";
+
+// Offline fallback cache.
+const PREFS_KEY = "ace_prefs_v1";
+
+type Prefs = {
+  emailNotifications: boolean;
+  smsNotifications: boolean;
+  promotions: boolean;
+};
 
 export default function PreferencesSection() {
-  const [preferences, setPreferences] = useState({
+  const { token } = useAuth();
+  const [preferences, setPreferences] = useState<Prefs>({
     emailNotifications: true,
     smsNotifications: true,
     promotions: true,
   });
 
-  const toggle = (key: keyof typeof preferences) => {
-    setPreferences((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+  // Load preferences from the server; fall back to the local cache.
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      const me = token ? await getMe(token) : null;
+      const p = me?.preferences;
+      if (p && typeof p === "object" && active) {
+        setPreferences((prev) => ({
+          emailNotifications: p.emailNotifications ?? prev.emailNotifications,
+          smsNotifications: p.smsNotifications ?? prev.smsNotifications,
+          promotions: p.promotions ?? prev.promotions,
+        }));
+        return;
+      }
+      try {
+        const stored = localStorage.getItem(PREFS_KEY);
+        if (stored && active)
+          setPreferences((prev) => ({ ...prev, ...JSON.parse(stored) }));
+      } catch {
+        /* ignore */
+      }
+    }
+    load();
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  const toggle = (key: keyof Prefs) => {
+    setPreferences((prev) => {
+      const nextPrefs = { ...prev, [key]: !prev[key] };
+      // Persist to the server (merging with any existing profile prefs) and
+      // cache locally.
+      if (token) {
+        void updateMe(token, { preferences: nextPrefs });
+      }
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(nextPrefs));
+      } catch {
+        /* ignore */
+      }
+      return nextPrefs;
+    });
   };
 
   return (

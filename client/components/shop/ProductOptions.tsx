@@ -41,16 +41,30 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
     salePrice: product.price,
   });
 
+  // Resolve the selected fabric/fit ids to readable labels for the cart line.
+  const cartOpts = () => {
+    const fabricName = product.fabrics.find(
+      (f) => f.id === selection.fabricId,
+    )?.name;
+    const fitLabel = product.fits.find((f) => f.type === selection.fit)?.label;
+    return {
+      size: selection.size,
+      quantity: selection.quantity,
+      fabric: fabricName,
+      fit: fitLabel,
+    };
+  };
+
   function handleAddToCart() {
     setIsAdding(true);
-    addToCart(toCartProduct(), { size: selection.size, quantity: selection.quantity });
+    addToCart(toCartProduct(), cartOpts());
     setAdded(true);
     setIsAdding(false);
     setTimeout(() => setAdded(false), 2000);
   }
 
   function handleBuyNow() {
-    addToCart(toCartProduct(), { size: selection.size, quantity: selection.quantity });
+    addToCart(toCartProduct(), cartOpts());
     router.push("/checkout");
   }
 

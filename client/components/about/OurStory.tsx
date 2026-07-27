@@ -1,6 +1,13 @@
 import Image from "next/image";
 
-export default function OurStory() {
+interface OurStoryProps {
+  story?: string;
+}
+
+const DEFAULT_STORY =
+  "At Ace Custom Tailors, we believe every garment tells a story. From simple repairs to custom suits and men and women alterations, we take the time to understand your needs and ensure the perfect result. If a task isn't within our expertise, we'll refer you to someone who can. Our focus is delivering honest, high-quality, and personalized service with care.";
+
+export default function OurStory({ story }: OurStoryProps) {
   return (
     <section className="overflow-hidden bg-white py-16 lg:py-24 sm:py-[90px] selection:bg-sand">
       <div className="mx-auto flex max-w-[1220px] flex-col items-start justify-between gap-10 px-4 sm:px-6 lg:flex-row lg:gap-8 xl:px-0">
@@ -10,13 +17,8 @@ export default function OurStory() {
             OUR STORY
           </h2>
 
-          <p className="mt-6 max-w-full font-roboto text-[16px] leading-[1.7] text-[#666666] sm:mt-8 sm:text-[18px] lg:text-[20px]">
-            At Ace Custom Tailors, we believe every garment tells a story. From
-            simple repairs to custom suits and men and women alterations, we
-            take the time to understand your needs and ensure the perfect
-            result. If a task isn&apos;t within our expertise, we&apos;ll refer
-            you to someone who can. Our focus is delivering honest,
-            high-quality, and personalized service with care.
+          <p className="mt-6 max-w-full whitespace-pre-line font-roboto text-[16px] leading-[1.7] text-[#666666] sm:mt-8 sm:text-[18px] lg:text-[20px]">
+            {story || DEFAULT_STORY}
           </p>
         </div>
 

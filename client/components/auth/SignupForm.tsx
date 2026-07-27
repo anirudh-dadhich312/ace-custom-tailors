@@ -330,7 +330,9 @@ export default function SignupForm() {
 
           <button
             type="button"
-            className="w-full h-12 border rounded-md flex items-center justify-center gap-3 hover:bg-gray-50 transition"
+            disabled
+            title="Social sign-up coming soon"
+            className="w-full h-12 border rounded-md flex items-center justify-center gap-3 opacity-50 cursor-not-allowed transition"
           >
             <Image
               src="/images/login/google.svg"
@@ -348,7 +350,9 @@ export default function SignupForm() {
 
           <button
             type="button"
-            className="w-full h-12 border rounded-md flex items-center justify-center gap-3 mt-4 hover:bg-gray-50 transition"
+            disabled
+            title="Social sign-up coming soon"
+            className="w-full h-12 border rounded-md flex items-center justify-center gap-3 mt-4 opacity-50 cursor-not-allowed transition"
           >
             <Image
               src="/images/login/apple.svg"

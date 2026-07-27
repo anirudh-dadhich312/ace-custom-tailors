@@ -16,12 +16,17 @@ const STATIC_ROUTES = [
   "/women/alterations",
   "/build-your-suit",
   "/book-appointment",
+  "/rental-suit",
+  "/wedding-packages",
   "/about",
   "/contact",
   "/checkout",
+  "/cart",
   "/wishlist",
   "/sign-in",
   "/sign-up",
+  "/terms",
+  "/privacy-policy",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -3,7 +3,7 @@ import OrderSummary from "@/components/checkout/OrderSummary";
 import PaymentMethodList from "@/components/checkout/PaymentMethodList";
 import React, { useMemo, useState } from "react";
 import { ORDER_ITEMS } from "./data/orderSummary";
-import type { OrderItem } from "./type";
+import type { OrderItem, PaymentMethodId } from "./type";
 import CardForm from "@/components/checkout/CardForm";
 import SecurePaymentCard from "@/components/checkout/SecurePaymentCard";
 import CheckoutTrustBadges from "@/components/checkout/CheckoutTrustBadges";
@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import { calculateTotals } from "@/utils/utils";
 import { FormProvider, useForm } from "react-hook-form";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 import Link from "next/link";
 
 type CouponStatus = "idle" | "applied" | "invalid";
@@ -26,8 +27,9 @@ export type CardData = {
 const CheckoutPage = () => {
   const [couponCode, setCouponCode] = useState("");
   const [couponStatus, setCouponStatus] = useState<CouponStatus>("idle");
-  const [discount, setDiscount] = useState(89);
+  const [discount, setDiscount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>("card");
   const methods = useForm<CardData>({
     mode: "onChange",
     defaultValues: {
@@ -40,6 +42,7 @@ const CheckoutPage = () => {
   });
   const router = useRouter();
   const { lines: cartLines, clear: clearCart } = useCart();
+  const { user } = useAuth();
 
   // Use the real cart; fall back to the sample items only if the cart is empty
   // (so the demo/checkout preview never shows an empty screen).
@@ -66,16 +69,31 @@ const CheckoutPage = () => {
       }),
     [discount, orderItems],
   );
+  // Real coupon rules computed against the current subtotal.
   const applyCoupon = () => {
-    if (!couponCode.trim()) return;
+    const code = couponCode.trim().toUpperCase();
+    if (!code) return;
 
-    const isValid = couponCode.trim().toUpperCase() === "ACE10";
-    if (isValid) {
-      setDiscount(89);
-      setCouponStatus("applied");
-    } else {
+    const COUPONS: Record<string, { type: "percent" | "fixed"; value: number }> = {
+      ACE10: { type: "percent", value: 10 },
+      ACE20: { type: "percent", value: 20 },
+      WELCOME50: { type: "fixed", value: 50 },
+    };
+
+    const rule = COUPONS[code];
+    if (!rule) {
+      setDiscount(0);
       setCouponStatus("invalid");
+      return;
     }
+
+    const computed =
+      rule.type === "percent"
+        ? Math.round(totals.subtotal * (rule.value / 100) * 100) / 100
+        : rule.value;
+    // Never discount more than the subtotal.
+    setDiscount(Math.min(computed, totals.subtotal));
+    setCouponStatus("applied");
   };
 
   const submitPayment = methods.handleSubmit(async (data) => {
@@ -93,16 +111,20 @@ const CheckoutPage = () => {
         body: JSON.stringify({
           data: {
             orderNumber,
+            // Tie the order to the logged-in user (falls back to the card
+            // holder name / guest when not authenticated).
             customerName:
-              (data as any).fullName || (data as any).cardName || "Guest",
-            customerEmail: (data as any).email || "guest@acecustomtailors.com",
-            customerPhone: (data as any).phone || undefined,
+              user?.username ||
+              data.cardHolderName ||
+              "Guest",
+            customerEmail: user?.email || "guest@acecustomtailors.com",
+            customerPhone: undefined,
             items: orderItems,
             subtotal: totals.subtotal,
             shippingFee: 0,
             tax: totals.tax,
             total: totals.total,
-            paymentMethod: (data as any).paymentMethod || "card",
+            paymentMethod,
             paymentStatus: "paid",
             orderStatus: "placed",
           },
@@ -139,8 +161,8 @@ const CheckoutPage = () => {
           {/* Left column */}
           <div className="flex flex-col gap-8">
             <PaymentMethodList
-            // selected={selectedMethod}
-            // onChange={setSelectedMethod}
+              selected={paymentMethod}
+              onChange={setPaymentMethod}
             />
             {/* {selectedMethod === "card" && ( */}
             {/* <CardForm 

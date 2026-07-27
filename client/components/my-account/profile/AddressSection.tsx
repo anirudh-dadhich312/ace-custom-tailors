@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MapPin, Pencil, Plus } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { getMe, updateMe } from "@/lib/strapi";
 
 type Address = {
   name: string;
@@ -14,27 +16,67 @@ type Address = {
   phone: string;
 };
 
-const initialAddress: Address = {
-  name: "Karthikeyan R.",
-  line1: "No. 123, 4th Main Road,",
-  line2: "Anna Nagar West,",
-  city: "Chennai",
-  state: "Tamil Nadu",
-  postalCode: "600040",
-  country: "India",
-  phone: "+91 81234 56789",
+const emptyAddress: Address = {
+  name: "",
+  line1: "",
+  line2: "",
+  city: "",
+  state: "",
+  postalCode: "",
+  country: "",
+  phone: "",
 };
 
+// Offline fallback cache.
+const ADDRESS_KEY = "ace_address_v1";
+
 export default function AddressSection() {
+  const { token } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [showNewAddressForm, setShowNewAddressForm] = useState(false);
-  const [address, setAddress] = useState<Address>(initialAddress);
+  const [address, setAddress] = useState<Address>(emptyAddress);
+
+  // Load the saved address from the server (first entry of the addresses
+  // array); fall back to the local cache when offline.
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      const me = token ? await getMe(token) : null;
+      const first =
+        Array.isArray(me?.addresses) && me!.addresses.length > 0
+          ? me!.addresses[0]
+          : null;
+      if (first) {
+        if (active) setAddress({ ...emptyAddress, ...first });
+        return;
+      }
+      try {
+        const stored = localStorage.getItem(ADDRESS_KEY);
+        if (stored && active) setAddress({ ...emptyAddress, ...JSON.parse(stored) });
+      } catch {
+        /* ignore */
+      }
+    }
+    load();
+    return () => {
+      active = false;
+    };
+  }, [token]);
 
   const handleChange = (field: keyof Address, value: string) => {
     setAddress((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    // Persist as the first (primary) address on the user; cache locally too.
+    if (token) {
+      await updateMe(token, { addresses: [address] });
+    }
+    try {
+      localStorage.setItem(ADDRESS_KEY, JSON.stringify(address));
+    } catch {
+      /* ignore */
+    }
     setIsEditing(false);
     setShowNewAddressForm(false);
   };

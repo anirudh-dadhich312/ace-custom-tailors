@@ -231,9 +231,14 @@ export default function LoginForm() {
 
           </div>
 
-          {/* Google */}
+          {/* Google — OAuth not configured yet; disabled so it doesn't mislead */}
 
-          <button className="w-full border rounded-md h-12 flex items-center justify-center gap-3 hover:bg-gray-50">
+          <button
+            type="button"
+            disabled
+            title="Social sign-in coming soon"
+            className="w-full border rounded-md h-12 flex items-center justify-center gap-3 opacity-50 cursor-not-allowed"
+          >
 
             <Image
               src="/images/login/google.svg"
@@ -246,9 +251,14 @@ export default function LoginForm() {
 
           </button>
 
-          {/* Apple */}
+          {/* Apple — OAuth not configured yet; disabled */}
 
-          <button className="w-full border rounded-md h-12 flex items-center justify-center gap-3 mt-4 hover:bg-gray-50">
+          <button
+            type="button"
+            disabled
+            title="Social sign-in coming soon"
+            className="w-full border rounded-md h-12 flex items-center justify-center gap-3 mt-4 opacity-50 cursor-not-allowed"
+          >
 
             <Image
               src="/images/login/apple.svg"
@@ -261,9 +271,13 @@ export default function LoginForm() {
 
           </button>
 
-          {/* Guest */}
+          {/* Guest — real: continue to the site without an account */}
 
-          <button className="w-full border rounded-md h-12 flex items-center justify-center gap-3 mt-4 hover:bg-gray-50">
+          <button
+            type="button"
+            onClick={() => router.push("/")}
+            className="w-full border rounded-md h-12 flex items-center justify-center gap-3 mt-4 hover:bg-gray-50"
+          >
             <Image
               src="/images/login/user.svg"
               width={20}

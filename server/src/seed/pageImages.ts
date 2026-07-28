@@ -87,12 +87,18 @@ const PAGE_IMAGE_PLAN: Array<{
   },
 ]
 
+// Boot-time entry: only runs when SEED_PAGE_IMAGES is set.
 export async function seedPageImages(strapi: any) {
   const flag = process.env.SEED_PAGE_IMAGES
   if (!(flag === 'true' || flag === '1')) return
+  strapi.log.info('[pageImages] SEED_PAGE_IMAGES set — attaching images…')
+  await runPageImages(strapi)
+}
 
-  strapi.log.info('[pageImages] SEED_PAGE_IMAGES set — attaching images to landing pages…')
-
+// Core logic, returns a diagnostic report. Callable on-demand from a debug
+// route so we can see exactly what happens without reading server logs.
+export async function runPageImages(strapi: any) {
+  const report: any = { assetDir: assetPath(''), uploads: {}, pages: [] }
   let updated = 0
   // Cache uploads by filename so repeated files across pages reuse one media id.
   const idByFile: Record<string, number | null> = {}
@@ -192,21 +198,32 @@ export async function seedPageImages(strapi: any) {
       const setKeys = Object.keys(data)
       await strapi.entityService.update(plan.uid, current.id, { data })
       updated++
+      report.pages.push({ uid: plan.uid, ok: true, setFields: setKeys })
       strapi.log.info(
         `[pageImages] updated ${plan.uid} — set fields: [${setKeys.join(', ')}]`
       )
     } catch (e: any) {
+      report.pages.push({
+        uid: plan.uid,
+        ok: false,
+        error: e?.message ?? String(e),
+        details: e?.details,
+      })
       strapi.log.error(
         `[pageImages] failed for ${plan.uid}: ${e?.message ?? e}` +
           (e?.details ? ` details=${JSON.stringify(e.details)}` : '')
       )
     }
   }
+  report.uploads = idByFile
+  report.updatedPages = updated
 
   const totalUploaded = Object.values(idByFile).filter(Boolean).length
   strapi.log.info(
     `[pageImages] done — updated ${updated}/${PAGE_IMAGE_PLAN.length} pages, ${totalUploaded} images uploaded`
   )
+  report.totalUploaded = totalUploaded
+  return report
 }
 
 // Strapi returns component objects with id/createdAt etc.; strip those so an

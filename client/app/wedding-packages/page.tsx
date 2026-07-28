@@ -3,6 +3,63 @@ import Link from "next/link";
 import { getWeddingPackages } from "@/lib/strapi";
 import type { WeddingPackage } from "@/lib/types";
 import WeddingPackageCard from "@/components/wedding/WeddingPackageCard";
+import RentalCategoryCard from "@/components/rental-suit/Rental-Category";
+import { featuredRentals } from "@/data/wedding-packages";
+import { rentalCategories } from "@/data/wedding-packages";
+import RentalPackages from "@/components/rental-suit/Rental-Package";
+import Image from "next/image";
+import FaqAccordion from "@/components/common/FaqAccordion";
+import { rentalPackages, rentalPageConfig } from "@/data/wedding-packages";
+
+const TRUST_BADGES = [
+  {
+    title: "Elegant Coordination",
+    body: "Perfectly matched outfits for couples, bridesmaids, groomsmen, and family members.",
+    icon: "/images/rental-suit/icons/Diamond.svg",
+  },
+  {
+    title: "Personalized Fittings",
+    body: " Every member receives individual measurements for exceptional comfort and fit.",
+    icon: "/images/rental-suit/icons/suit.svg",
+  },
+  {
+    title: "Premium Craftsmanship",
+    body: "Luxury fabrics and expert tailoring designed to last beyond your wedding day.",
+    icon: "/images/rental-suit/icons/Tag.svg",
+  },
+  {
+    title: "Group Benefits",
+    body: "Exclusive wedding package pricing with dedicated styling assistance.",
+    icon: "/images/rental-suit/icons/Clock.svg",
+  },
+] as const;
+const steps = [
+  {
+    title: "Choose Your Style",
+    description: "Browse our collection and select your perfect tuxedo.",
+    image: "/images/rental-suit/style.png",
+  },
+  {
+    title: "Book Fitting",
+    description: "Schedule an appointment at your convenience.",
+    image: "/images/rental-suit/fitting.png",
+  },
+  {
+    title: "Measurements",
+    description: "We take precise measurements for the perfect fit.",
+    image: "/images/rental-suit/measurement.png",
+  },
+  {
+    title: "Pickup",
+    description: "Collect your tuxedo before your special event.",
+    image: "/images/rental-suit/pickup.png",
+  },
+  {
+    title: "Return",
+    description: "Return it after your event—simple and hassle-free.",
+    image: "/images/rental-suit/return.png",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Wedding Packages | Group & Groomsmen Tailoring | Ace Custom Tailors",
@@ -35,23 +92,81 @@ export default async function WeddingPackagesPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-cream">
-        <div className="container-site py-14 text-center lg:py-20">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-gold-bright">
-            For Your Big Day
-          </p>
-          <h1 className="mt-2 font-bebas text-4xl font-bold text-ink sm:text-5xl">
-            Wedding Packages
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-ink/70">
-            Coordinated, made-to-measure looks for the groom and the whole
-            party — with group rates and priority fittings.
-          </p>
+     
+      <section
+        className="relative h-[420px] sm:h-[520px] md:h-[620px] lg:h-[720px]"
+        aria-label="Premium Tuxedo Rentals for Every Occasion"
+      >
+        {/* Background */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: "url('/images/wedding-packages/wedding-packages-hero.png')",
+          }}
+        />
+
+
+        {/* Content */}
+        <div className="relative mx-auto flex h-full max-w-[1280px] items-center px-5 sm:px-8 lg:px-0">
+          <div className="w-full max-w-[760px] lg:max-w-[650px]">
+            <h1 className="font-bebas text-[42px] leading-[44px] text-[#141414] sm:text-[54px] sm:leading-[56px] md:text-[68px] md:leading-[68px] lg:text-[72px] lg:leading-[72px]">
+              Wedding Packages Crafted 
+              <br />
+             for Your Perfect Day
+            </h1>
+
+            <p className="mt-5 max-w-[620px] font-roboto text-[15px] leading-7 text-[#585858] sm:text-[16px] sm:leading-8 lg:text-[18px] lg:leading-[32px]">
+              Celebrate your special day with custom-tailored wedding attire for the bride, groom, bridesmaids, and groomsmen. Our wedding packages combine premium craftsmanship, coordinated styling, and personalized fittings to create a flawless look for every member of your wedding party.
+            </p>
+
+            <Link
+              href="#rental-enquiry"
+              className="mt-8 inline-flex h-[48px] items-center justify-center rounded-[4px] bg-[#9B8538] px-8 font-roboto text-[16px] font-medium text-white transition hover:bg-[#8A772F]"
+            >
+              Book Free Consultation
+            </Link>
+          </div>
         </div>
       </section>
+      <section className="py-8 mt-10">
+              <div className="mx-auto w-[92%] max-w-[1280px]">
+                <h2 className=" text-center font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+                    Why Choose Our Wedding Packages?
+                  </h2>
+                <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0 mt-10">
+                  <div className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:gap-y-0">
+                    {TRUST_BADGES.map((badge, index) => (
+                      <div
+                        key={badge.title}
+                        className={`relative flex flex-col items-center px-3 text-center sm:px-5 lg:px-10 ${
+                          index !== TRUST_BADGES.length - 1
+                            ? "md:after:absolute md:after:right-0 md:after:top-1/2 md:after:h-[80px] md:after:-translate-y-1/2 md:after:border-r md:after:border-dashed md:after:border-[#B6A772] lg:after:h-[110px]"
+                            : ""
+                        }`}
+                      >
+                        <Image
+                          src={badge.icon}
+                          alt={badge.title}
+                          width={42}
+                          height={42}
+                          className="mb-4 h-8 w-8 sm:h-10 sm:w-10 lg:mb-5 lg:h-[42px] lg:w-[42px]"
+                        />
+      
+                        <h3 className="font-roboto text-[13px] font-semibold uppercase leading-tight text-white sm:text-[15px] lg:text-[16px]">
+                          {badge.title}
+                        </h3>
+      
+                        <p className="mt-2 max-w-[180px] font-roboto text-[12px] leading-5 text-[#D4D4D4] sm:mt-3 sm:text-[13px] sm:leading-6 lg:text-[14px] lg:leading-[22px]">
+                          {badge.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
 
-      {/* Packages */}
+      {/* Packages
       <section className="bg-white py-14 lg:py-20">
         <div className="container-site">
           {packages.length > 0 ? (
@@ -81,7 +196,7 @@ export default async function WeddingPackagesPage() {
             </div>
           )}
 
-          {/* CTA */}
+          
           <div className="mt-14 rounded-2xl bg-ink px-8 py-12 text-center">
             <h2 className="font-bebas text-3xl font-bold text-white">
               Planning a Wedding?
@@ -98,7 +213,122 @@ export default async function WeddingPackagesPage() {
             </Link>
           </div>
         </div>
+      </section> */}
+     <RentalPackages 
+               packages={rentalPackages}
+               sectionTitle={rentalPageConfig.sectionTitle}
+               sectionSubtitle={rentalPageConfig.sectionSubtitle}
+               ctaText={rentalPageConfig.ctaText}
+               ctaLink={rentalPageConfig.ctaLink}
+               showPrice={rentalPageConfig.showPrice}
+               columns={rentalPageConfig.columns}
+               showBadge={rentalPageConfig.showBadge}
+               titleColor={rentalPageConfig.titleColor}
+               accentColor={rentalPageConfig.accentColor}
+               bgColor={rentalPageConfig.bgColor}
+             />
+            <section className=" py-12 sm:py-16 lg:py-20 bg-[#F6F6F6]">
+              <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0">
+                {/* Heading */}
+                <div className="text-center">
+                  <h2 className="font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+                    HOW IT WORKS
+                  </h2>
+      
+                  <div className="mx-auto mt-3 h-[2px] w-[90px] bg-[#9B8538] sm:w-[120px]" />
+                </div>
+      
+                {/* Content */}
+                <div className="mt-8 rounded-[4px] px-5 py-8 sm:mt-10 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-y-12 lg:grid-cols-5 lg:gap-8">
+                    {steps.map((step) => (
+                      <div
+                        key={step.title}
+                        className="flex flex-col items-center text-center"
+                      >
+                        {/* Circle Image */}
+                        <div className="relative h-[72px] w-[72px] overflow-hidden rounded-full sm:h-[82px] sm:w-[82px]">
+                          <Image
+                            src={step.image}
+                            alt={step.title}
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+      
+                        {/* Title */}
+                        <h3 className="mt-4 font-roboto text-[15px] font-semibold text-[#171717] sm:mt-5 sm:text-[16px]">
+                          {step.title}
+                        </h3>
+      
+                        {/* Divider */}
+                        <div className="mt-3 flex items-center gap-[6px]">
+                          <span className="h-[5px] w-[5px] rounded-full bg-[#9B8538]" />
+                          <div className="h-[2px] w-[36px] bg-[#9B8538] sm:w-[42px]" />
+                          <span className="h-[5px] w-[5px] rounded-full bg-[#9B8538]" />
+                        </div>
+      
+                        {/* Description */}
+                        <p className="mt-3 max-w-[170px] font-roboto text-[13px] leading-6 text-[#7B7B7B] sm:mt-4 sm:max-w-[180px] sm:text-[14px] sm:leading-[24px]">
+                          {step.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+                  <section className="py-20">
+        <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
+          <h2 className="text-center font-bebas text-[48px] uppercase text-[#171717]">
+            Wedding Gallery
+          </h2>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {rentalCategories.map((category) => (
+              <RentalCategoryCard key={category.id} category={category} />
+            ))}
+          </div>
+
+          
+        </div>
       </section>
+
+      <section
+        className="relative py-5 "
+        aria-label="Premium Tuxedo Rentals for Every Occasion"
+      >
+        {/* Background */}
+        <div
+          className="absolute inset-0 bg-cover bg-center max-w-[1280px] mx-auto rounded-[15px]"
+          style={{
+            backgroundImage: "url('/images/wedding-packages/wedding-packages-CTA.png')",
+          }}
+        />
+
+
+        {/* Content */}
+        <div className="relative mx-auto flex h-full max-w-[1280px] items-center px-5 sm:px-8 lg:px-0 justify-center">
+          <div className="w-full max-w-[760px] lg:max-w-[650px]">
+            <h2 className=" text-[18px]  text-[#000] font-[800] ">
+              Ready to Dress Your Wedding Party?
+            </h2>
+
+            <p className="mt-5 max-w-[620px] font-roboto text-[12px]  text-[#797979] ">
+              From the bride and groom to bridesmaids and groomsmen, we'll ensure everyone looks <br/>exceptional on your special day.
+            </p>
+
+            <Link
+              href="#rental-enquiry"
+              className="mt-2 inline-flex h-[34px] items-center justify-center rounded-[4px] bg-[#9B8538] px-4 font-roboto text-[12px] font-medium text-white transition hover:bg-[#8A772F]"
+            >
+              Book Wedding Consultation
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <FaqAccordion />
     </>
   );
 }

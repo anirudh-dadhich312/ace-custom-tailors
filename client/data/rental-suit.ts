@@ -1,3 +1,5 @@
+import { RentalPackage, PageConfig } from "@/types/rental";
+
 export const rentalCategories = [
   {
     id: 1,
@@ -60,3 +62,57 @@ export const featuredRentals = [
     image: "/images/rental-suit/slim-fit.png",
   },
 ];
+
+export const rentalPackages: RentalPackage[] = [
+  {
+    title: "CLASSIC PACKAGE",
+    description: "Timeless style for any formal occasion.",
+    image: "/images/rental-suit/classic.png",
+    price: "$99",
+    featured: false,
+    features: ["Jacket", "Pants", "Standard Fitting"],
+  },
+  {
+    title: "PREMIUM PACKAGE",
+    description: "The perfect balance of style and sophistication.",
+    image: "/images/rental-suit/premium.png",
+    price: "$149",
+    featured: true,
+    features: [
+      "Jacket",
+      "Pants",
+      "Shoes",
+      "Bow Tie / Necktie",
+      "Pocket Square",
+      "Garment Bag",
+    ],
+  },
+  {
+    title: "LUXURY PACKAGE",
+    description: "The complete look for your most memorable moments.",
+    image: "/images/rental-suit/luxury.png",
+    price: "$199",
+    featured: false,
+    features: [
+      "Jacket",
+      "Pants",
+      "Shoes",
+      "Bow Tie / Necktie",
+      "Pocket Square",
+      "Garment Bag",
+    ],
+  },
+];
+
+export const rentalPageConfig: PageConfig = {
+  sectionTitle: "RENTAL PACKAGES",
+  sectionSubtitle: "Find the perfect suit for your special occasion",
+  ctaText: "Select Package",
+  ctaLink: "#rental-enquiry",
+  showPrice: true,
+  columns: 3,
+  showBadge: true,
+  titleColor: "#171717",
+  accentColor: "#9B8538",
+  bgColor: "white",
+};

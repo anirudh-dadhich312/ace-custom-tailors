@@ -318,11 +318,67 @@ export const getProductBySlug = (slug: string) =>
 export const getCategories = () =>
   strapiGet('categories?sort=displayOrder:asc&populate=*')
 
+// Categories mapped to the "Shop by Category" tile shape ({ src, label }).
+export interface CategoryTile {
+  src: string
+  label: string
+  slug: string
+}
+
+export async function getCategoryTiles(): Promise<CategoryTile[]> {
+  try {
+    const res = await getCategories()
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows
+      .map((r: any) => {
+        const a = r.attributes ?? r
+        const img = a.image?.data?.attributes?.url
+        return {
+          src: img ? strapiMediaUrl(img) : '',
+          label: a.name,
+          slug: a.slug,
+        }
+      })
+      .filter((t: CategoryTile) => t.src && t.label)
+  } catch {
+    return []
+  }
+}
+
 export const getFeaturedProducts = () =>
   strapiGet('products?filters[isFeatured][$eq]=true&populate=*')
 
 export const getTestimonials = () =>
   strapiGet('testimonials?filters[isApproved][$eq]=true&sort=displayOrder:asc')
+
+// Approved testimonials mapped to the carousel card shape. The testimonial
+// content-type has no image field, so a default avatar is supplied.
+export interface TestimonialCardData {
+  id: number
+  review: string
+  name: string
+  location: string
+  image: string
+}
+
+export async function getTestimonialCards(): Promise<TestimonialCardData[]> {
+  try {
+    const res = await getTestimonials()
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows.map((r: any) => {
+      const a = r.attributes ?? r
+      return {
+        id: r.id,
+        review: a.reviewText,
+        name: a.customerName,
+        location: a.location || '',
+        image: '/images/custom-made/testimonial-avatar.png',
+      }
+    })
+  } catch {
+    return []
+  }
+}
 
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')

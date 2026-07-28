@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Section, Container } from "@/components/layout/page";
 import TestimonialCard from "./TestimonialCard";
-import { testimonials } from "@/data/customMadeSuits";
+import { testimonials as staticTestimonials } from "@/data/customMadeSuits";
+import { getTestimonialCards } from "@/lib/strapi";
 interface TestimonialsnProps {
   sectionClassName?: string;
 }
@@ -15,6 +16,15 @@ const Testimonials = (
     sectionClassName = "",
   }
 ) => {
+  // Live testimonials from Strapi (approved only); fall back to the bundled
+  // list so the carousel always renders.
+  const [testimonials, setTestimonials] = useState(staticTestimonials);
+  useEffect(() => {
+    getTestimonialCards().then((rows) => {
+      if (rows.length) setTestimonials(rows as typeof staticTestimonials);
+    });
+  }, []);
+
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "start",

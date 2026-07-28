@@ -19,7 +19,7 @@ import ImageSection from "@/components/common/ImageSection";
 import CTABanner from "@/components/common/CTABanner";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ShopByCategory from "@/components/common/ShopByCateg";
-import { getLandingPage } from "@/lib/strapi";
+import { getLandingPage, getCategoryTiles } from "@/lib/strapi";
 const allison = Allison({
   subsets: ["latin"],
   weight: "400",
@@ -57,6 +57,8 @@ const categories = [
 export default async function WeddingSuits() {
   // CMS content (Strapi single-type), every field falling back to static.
   const cms = await getLandingPage("wedding-suits-page");
+  const cmsCategories = await getCategoryTiles();
+  const shopCategories = cmsCategories.length > 0 ? cmsCategories : categories;
   const cmsFaqs =
     cms?.faqs && cms.faqs.length > 0
       ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
@@ -94,7 +96,7 @@ export default async function WeddingSuits() {
             { number: "23K+", label: "Product Delivered" },
           ]}
         />
-        <ShopByCategory title="Shop by Category" categories={categories} />
+        <ShopByCategory title="Shop by Category" categories={shopCategories} />
         <WhyChooseUs {...weddingWhyChooseUs} />
         <ProcessTimeline />
         {/* promise */}

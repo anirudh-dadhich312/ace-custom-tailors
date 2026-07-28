@@ -43,6 +43,22 @@ export default function ContactInfo() {
     href: (contact?.[p.key as keyof CmsContactInfo] as string) || "",
   })).filter((s) => s.href);
 
+  // Merge CMS contact details over the static defaults.
+  const cmsAddress = contact
+    ? [contact.addressLine, contact.city, contact.state, contact.postalCode]
+        .filter(Boolean)
+        .join(", ")
+    : "";
+  const contactItems = CONTACT_INFO.map((item) => {
+    if (item.icon === "mail")
+      return { ...item, value: contact?.email || item.value };
+    if (item.icon === "phone")
+      return { ...item, value: contact?.phone || item.value };
+    if (item.icon === "map")
+      return { ...item, value: cmsAddress || item.value };
+    return item;
+  });
+
   return (
     <div className="w-full max-w-[500px] pt-2 sm:pt-4 lg:pt-5">
       {/* Heading */}
@@ -60,7 +76,7 @@ export default function ContactInfo() {
 
       {/* Contact */}
       <div className="mt-10 space-y-6 sm:mt-12 sm:space-y-8 lg:mt-14 lg:space-y-9">
-        {CONTACT_INFO.map((item) => {
+        {contactItems.map((item) => {
           const Icon = iconMap[item.icon as keyof typeof iconMap];
 
           return (

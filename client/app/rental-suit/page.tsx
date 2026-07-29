@@ -388,6 +388,7 @@ export default function RentalSuitPage() {
 
         {/* FAQ Section */}
         <FaqAccordion />
+        
       </main>
     </>
   );

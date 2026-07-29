@@ -1,0 +1,73 @@
+import SuitCard from "./SuitCard";
+import SuitTabs from "./SuitTabs";
+
+import {
+  CollectionItem,
+  CollectionTab,
+} from "@/types/collection";
+
+interface SuitCollectionProps {
+  heading?: string;
+  title: string;
+  total: number;
+  suits: CollectionItem[];
+
+  tabs?: CollectionTab[];
+
+  activeTab?: string;
+  onTabChange?: (slug: string) => void;
+
+  productBaseRoute?: string;
+  buttonText?: string;
+}
+
+export default function SuitCollection({
+  heading = "BROWSE BY SUIT TYPE",
+  title,
+  total,
+  suits,
+  tabs,
+  activeTab,
+  onTabChange,
+  productBaseRoute = "/product",
+  buttonText = "View Details",
+}: SuitCollectionProps) {
+  return (
+    <section className="py-16 lg:py-20">
+      <div className="mx-auto max-w-[1320px] px-4">
+        <div className="text-center">
+          <h2 className="font-bebas text-[46px] text-[#171717]">
+            {heading}
+          </h2>
+
+          <div className="mx-auto mt-3 h-[2px] w-[150px] bg-[#8F7B2F]" />
+        </div>
+
+        {tabs && activeTab && onTabChange && (
+          <div className="mt-10">
+            <SuitTabs
+              tabs={tabs}
+              activeTab={activeTab}
+              onTabChange={onTabChange}
+            />
+          </div>
+        )}
+
+        <p className="mt-10 font-roboto text-[15px] text-[#555]">
+          Showing 1–{suits.length} of {total} {title}
+        </p>
+
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {suits.map((item) => (
+            <SuitCard
+              key={item.id}
+              item={item}
+              productBaseRoute={productBaseRoute}
+              buttonText={buttonText}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

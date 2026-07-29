@@ -56,7 +56,7 @@ export default async function WomentAlterations() {
       {/* <Hero {...AlterationsHero} /> */}
 
       <Hero
-        backgroundImage="/images/womenAlterations/AlterationsHero.png"
+        backgroundImage={cms?.hero?.backgroundImage ?? "/images/womenAlterations/AlterationsHero.png"}
         title="Love Your Clothes Again with Our Tailored Women's Alterations"
         subtitle="Masterful tailoring to enhance your style and ensure the perfect fit for every garment."
         primaryButton={{
@@ -142,7 +142,7 @@ export default async function WomentAlterations() {
       </Section>
       <PageShell>
         <ImageSection
-          image="/images/gallery/Group 1904.png"
+          image={cms?.galleryImage ?? "/images/gallery/Group 1904.png"}
           alt="Ace Custom Tailors Gallery"
           width={1120}
           height={520}

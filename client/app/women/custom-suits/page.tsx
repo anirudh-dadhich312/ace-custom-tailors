@@ -115,7 +115,7 @@ export default async function CustomSuits() {
       </Section>
       <PageShell>
         <ImageSection
-          image="/images/gallery/altGallery.png"
+          image={cms?.galleryImage ?? "/images/gallery/altGallery.png"}
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}

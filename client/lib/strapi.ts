@@ -116,6 +116,7 @@ export interface LandingPageContent {
   features?: CmsFeature[]
   processSteps?: CmsProcessStep[]
   consultationBanner?: CmsCtaBanner
+  galleryImage?: string
   whyChooseEyebrow?: string
   whyChooseTitle?: string
   // Alterations-page specific sections (also optional/additive).
@@ -240,6 +241,7 @@ export async function getLandingPage(
             image: cmsMedia(a.consultationBanner.image),
           }
         : undefined,
+      galleryImage: cmsMedia(a.galleryImage?.image),
       whyChooseEyebrow: a.whyChooseEyebrow,
       whyChooseTitle: a.whyChooseTitle,
       whyChooseUs: a.whyChooseUs

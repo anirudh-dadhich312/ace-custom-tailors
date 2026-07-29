@@ -80,7 +80,7 @@ export default async function CustomMadeSuitsPage() {
         <div
           className="relative h-[360px] sm:h-[360px] lg:h-[70vh] w-full inset-0 bg-cover bg-top"
           style={{
-            backgroundImage: `url("/images/custom-made/hero/hero-banner.png")`,
+            backgroundImage: `url("${cms?.hero?.backgroundImage ?? "/images/custom-made/hero/hero-banner.png"}")`,
           }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
@@ -218,7 +218,7 @@ export default async function CustomMadeSuitsPage() {
         />
         {/* <Gallery title={galleryImages.title} images={galleryImages.images} /> */}
         <ImageSection
-          image="/images/gallery/Group 1607.png"
+          image={cms?.galleryImage ?? "/images/gallery/Group 1607.png"}
           alt="Ace Custom Tailors Gallery"
           width={1096}
           // height={520}

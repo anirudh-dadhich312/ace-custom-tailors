@@ -195,7 +195,7 @@ export default async function MadeToMeasure() {
         {/* banner */}
 
         <ImageSection
-          image="/images/measure/measureGallery.png"
+          image={cms?.galleryImage ?? "/images/measure/measureGallery.png"}
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}

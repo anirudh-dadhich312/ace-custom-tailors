@@ -363,18 +363,27 @@ export interface TestimonialCardData {
   image: string
 }
 
+// Real avatar images that exist in public/; the testimonial content-type has
+// no image field, so we cycle these across the CMS testimonials.
+const TESTIMONIAL_AVATARS = [
+  '/images/testimonials/Ellipse 644.png',
+  '/images/testimonials/Ellipse 645.png',
+  '/images/testimonials/Ellipse 646.png',
+  '/images/testimonials/Ellipse 647.png',
+]
+
 export async function getTestimonialCards(): Promise<TestimonialCardData[]> {
   try {
     const res = await getTestimonials()
     const rows = Array.isArray(res?.data) ? res.data : []
-    return rows.map((r: any) => {
+    return rows.map((r: any, i: number) => {
       const a = r.attributes ?? r
       return {
         id: r.id,
         review: a.reviewText,
         name: a.customerName,
         location: a.location || '',
-        image: '/images/custom-made/testimonial-avatar.png',
+        image: TESTIMONIAL_AVATARS[i % TESTIMONIAL_AVATARS.length],
       }
     })
   } catch {

@@ -1,0 +1,96 @@
+export const allSuits = [
+  {
+    id: 1,
+    slug: "classic-navy-suit",
+    title: "Classic Navy Suit",
+    category: "classic",
+    price: "799",
+    image: "/images/wedding/classic/navy.png",
+  },
+  {
+    id: 2,
+    slug: "classic-black-suit",
+    title: "Classic Black Suit",
+    category: "tuxedo",
+    price: "799",
+    image: "/images/wedding/classic/black.png",
+  },
+  {
+    id: 3,
+    slug: "classic-charcoal-suit",
+    title: "Classic Charcoal Suit",
+    category: "three-piece",
+    price: "799",
+    image: "/images/wedding/classic/charcoal.png",
+  },
+  {
+    id: 4,
+    slug: "classic-light-grey-suit",
+    title: "Classic Light Grey Suit",
+    category: "double-breasted",
+    price: "799",
+    image: "/images/wedding/classic/light-grey.png",
+  },
+  {
+    id: 5,
+    slug: "classic-brown-suit",
+    title: "Classic Brown Suit",
+    category: "slim-fit",
+    price: "799",
+    image: "/images/wedding/classic/brown.png",
+  },
+  {
+    id: 6,
+    slug: "classic-beige-suit",
+    title: "Classic Beige Suit",
+    category: "linen",
+    price: "799",
+    image: "/images/wedding/classic/beige.png",
+  },
+  {
+    id: 7,
+    slug: "classic-midnight-blue-suit",
+    title: "Classic Midnight Blue Suit",
+    category: "classic",
+    price: "799",
+    image: "/images/wedding/classic/midnight-blue.png",
+  },
+  {
+    id: 8,
+    slug: "classic-olive-green-suit",
+    title: "Classic Olive Green Suit",
+    category: "tuxedo",
+    price: "799",
+    image: "/images/wedding/classic/olive.png",
+  },
+  {
+    id: 9,
+    slug: "classic-steel-grey-suit",
+    title: "Classic Steel Grey Suit",
+    category: "three-piece",
+    price: "799",
+    image: "/images/wedding/classic/steel-grey.png",
+  },
+  {
+    id: 10,
+    slug: "classic-wine-suit",
+    title: "Classic Wine Suit",
+    category: "double-breasted",
+    price: "799",
+    image: "/images/wedding/classic/wine.png",
+  },
+];
+
+
+
+
+export const suitColors = [
+  { id: 1, name: "Black", color: "#050507" },
+  { id: 2, name: "Royal Blue", color: "#17148D" },
+  { id: 3, name: "Grey", color: "#9798A3" },
+  { id: 4, name: "Navy", color: "#1A237E" },
+  { id: 5, name: "Brown", color: "#764634" },
+  { id: 6, name: "Beige", color: "#F0D9B0" },
+  { id: 7, name: "White", color: "#FFFFFF" },
+  { id: 8, name: "Olive", color: "#5C7530" },
+];

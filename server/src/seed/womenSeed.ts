@@ -70,7 +70,16 @@ export async function runWomenSeed(strapi: any) {
       })
       const found = Array.isArray(existing) ? existing[0] : existing
       if (found) {
-        report.skipped.push(p.slug)
+        // Already created — but publish it if it's still a draft (earlier runs
+        // created drafts that the public API hides).
+        if (!found.publishedAt) {
+          await strapi.entityService.update('api::product.product', found.id, {
+            data: { publishedAt: new Date().toISOString() },
+          })
+          report.created.push({ slug: p.slug, republished: true })
+        } else {
+          report.skipped.push(p.slug)
+        }
         continue
       }
 
@@ -88,6 +97,9 @@ export async function runWomenSeed(strapi: any) {
           isActive: true,
           isCustomizable: true,
           shortDescription: p.name,
+          // product has draftAndPublish on — publish immediately so the public
+          // API returns these (otherwise they're hidden drafts).
+          publishedAt: new Date().toISOString(),
         },
       })
       report.created.push({ slug: p.slug, img: !!imgId, cat: !!catId })

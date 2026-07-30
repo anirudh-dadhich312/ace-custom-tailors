@@ -292,6 +292,7 @@ export default function WomenTuxedoPage() {
         </div>
       </section>
 
+
       <section className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-full px-4 lg:px-0">
           <div className="relative h-[280px] overflow-hidden rounded-[12px] sm:h-[340px] lg:h-[346px] lg:rounded-none">
@@ -329,7 +330,7 @@ export default function WomenTuxedoPage() {
                     font-bebas
                     text-black
                     leading-tight
-                    whitespace-nowrap
+                    lg:whitespace-nowrap
                     text-[22px]
       
                     sm:text-[28px]
@@ -340,7 +341,7 @@ export default function WomenTuxedoPage() {
                     lg:leading-[32px]
                   "
                 >
-                  Ready to Design Your Perfect Dress?{" "}
+                Ready to Design Your Perfect Dress?
                 </h2>
 
                 {/* Description */}
@@ -364,7 +365,7 @@ export default function WomenTuxedoPage() {
                     lg:leading-[28px]
                   "
                 >
-                  Book a complimentary consultation with our tailoring specialists and experience premium made-to-measure craftsmanship designed exclusively for you.{" "}
+               Book a complimentary consultation with our tailoring specialists and experience premium made-to-measure craftsmanship designed exclusively for you.{" "}
                 </p>
 
                 {/* Button */}

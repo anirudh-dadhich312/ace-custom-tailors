@@ -290,13 +290,13 @@ export default function WomenSkirtPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 lg:py-20">
+            <section className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-full px-4 lg:px-0">
           <div className="relative h-[280px] overflow-hidden rounded-[12px] sm:h-[340px] lg:h-[346px] lg:rounded-none">
             {/* Background Image */}
             <Image
               src="/images/womenhub/ctaskirtbanner.png"
-              alt="Skirt Consultation"
+              alt="Tuxedo Consultation"
               fill
               priority
               className="object-cover "
@@ -327,7 +327,7 @@ export default function WomenSkirtPage() {
                     font-bebas
                     text-black
                     leading-tight
-                    whitespace-nowrap
+                    lg:whitespace-nowrap
                     text-[22px]
       
                     sm:text-[28px]
@@ -338,7 +338,7 @@ export default function WomenSkirtPage() {
                     lg:leading-[32px]
                   "
                 >
-                  Ready to Create Your Perfect Skirt?
+                 Ready to Create Your Perfect Skirt?
                 </h2>
 
                 {/* Description */}
@@ -362,7 +362,7 @@ export default function WomenSkirtPage() {
                     lg:leading-[28px]
                   "
                 >
-                 Book a complimentary consultation with our tailoring specialists and experience made-to-measure craftsmanship designed exclusively for you.{" "}
+              Book a complimentary consultation with our tailoring specialists and experience made-to-measure craftsmanship designed exclusively for you.{" "}
                 </p>
 
                 {/* Button */}

@@ -329,7 +329,7 @@ export default function WomenTuxedoPage() {
                     font-bebas
                     text-black
                     leading-tight
-                    whitespace-nowrap
+                    lg:whitespace-nowrap
                     text-[22px]
       
                     sm:text-[28px]

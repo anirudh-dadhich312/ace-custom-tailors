@@ -214,3 +214,50 @@ export const tuxedoTypes = [
     activeIcon: "/images/womenhub/tuxedo-white.png",
   },
 ];
+
+
+
+export const dressTypes = [
+  {
+    id: 1,
+    title: "All Dresses",
+    slug: "all-dresses",
+    icon: "/images/womenhub/dress-black.png",
+    activeIcon: "/images/womenhub/dress-white.png",
+  },
+  {
+    id: 2,
+    title: "Classic Tuxedos",
+    slug: "classic-tuxedos",
+    icon: "/images/womenhub/dress-black.png",
+    activeIcon: "/images/womenhub/dress-white.png",
+  },
+  {
+    id: 3,
+    title: "Double-Breasted",
+    slug: "double-breasted",
+     icon: "/images/womenhub/dress-black.png",
+    activeIcon: "/images/womenhub/dress-white.png",
+  },
+  {
+    id: 4,
+    title: "Peak Lapel",
+    slug: "peak-lapel",
+   icon: "/images/womenhub/dress-black.png",
+    activeIcon: "/images/womenhub/dress-white.png",
+  },
+  {
+    id: 5,
+    title: "Shawl Collar",
+    slug: "shawl-collar",
+     icon: "/images/womenhub/dress-black.png",
+    activeIcon: "/images/womenhub/dress-white.png",
+  },
+  {
+    id: 6,
+    title: "Velvet Tuxedos",
+    slug: "velvet-tuxedos",
+    icon: "/images/womenhub/dress-black.png",
+    activeIcon: "/images/womenhub/dress-white.png",
+  },
+];

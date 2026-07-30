@@ -9,8 +9,9 @@ import Link from "next/link";
 import Image from "next/image";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
 import { allPants, pantColors } from "@/data/women-hub/all-pants";
+import { getCollectionByCategory } from "@/lib/strapi";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 
 type RentalCategory = {
@@ -73,10 +74,18 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
 export default function WomenPantPage() {
   const [selectedTab, setSelectedTab] = useState("all-pants");
 
+  // Live products from Strapi (women-pants category); fall back to static.
+  const [pants, setPants] = useState(allPants);
+  useEffect(() => {
+    getCollectionByCategory("women-pants").then((rows) => {
+      if (rows.length) setPants(rows as typeof allPants);
+    });
+  }, []);
+
   const filteredPants =
     selectedTab === "all-pants"
-      ? allPants
-      : allPants.filter((item) => item.category === selectedTab);
+      ? pants
+      : pants.filter((item) => item.category === selectedTab);
 
   const steps = [
     {

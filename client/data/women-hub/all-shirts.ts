@@ -1,11 +1,11 @@
-export const allShirts = [
+﻿export const allShirts = [
   {
     id: 1,
     slug: "white-oxford-shirt",
     title: "White Oxford Shirt",
     category: "oxford-shirts",
     price: "799",
-    image: "/images/womenhub/business/white-oxford-shirt.png",
+    image: "/images/womenhub/allshirts/white-oxford-shirt.png",
   },
   {
     id: 2,
@@ -13,7 +13,7 @@ export const allShirts = [
     title: "Classic Black Shirt",
     category: "formal-shirts",
     price: "799",
-    image: "/images/womenhub/business/classic-black-shirt.png",
+    image: "/images/womenhub/allshirts/classic-black-shirt.png",
   },
   {
     id: 3,
@@ -21,7 +21,7 @@ export const allShirts = [
     title: "Sky Blue Business Shirt",
     category: "business-shirts",
     price: "799",
-    image: "/images/womenhub/business/sky-blue-business-shirt.png",
+    image: "/images/womenhub/allshirts/sky-blue-business-shirt.png",
   },
   {
     id: 4,
@@ -29,7 +29,7 @@ export const allShirts = [
     title: "Beige Linen Shirt",
     category: "linen-shirts",
     price: "799",
-    image: "/images/womenhub/business/beige-linen-shirt.png",
+    image: "/images/womenhub/allshirts/beige-linen-shirt.png",
   },
   {
     id: 5,
@@ -37,7 +37,7 @@ export const allShirts = [
     title: "Navy Tailored Shirt",
     category: "business-shirts",
     price: "799",
-    image: "/images/womenhub/business/navy-tailored-shirt.png",
+    image: "/images/womenhub/allshirts/navy-tailored-shirt.png",
   },
   {
     id: 6,
@@ -45,7 +45,7 @@ export const allShirts = [
     title: "Pink Cotton Shirt",
     category: "casual-shirts",
     price: "799",
-    image: "/images/womenhub/business/pink-cotton-shirt.png",
+    image: "/images/womenhub/allshirts/pink-cotton-shirt.png",
   },
   {
     id: 7,
@@ -53,7 +53,7 @@ export const allShirts = [
     title: "Grey Office Shirt",
     category: "business-shirts",
     price: "799",
-    image: "/images/womenhub/business/grey-office-shirt.png",
+    image: "/images/womenhub/allshirts/grey-office-shirt.png",
   },
   {
     id: 8,
@@ -61,7 +61,7 @@ export const allShirts = [
     title: "Olive Casual Shirt",
     category: "casual-shirts",
     price: "799",
-    image: "/images/womenhub/business/olive-casual-shirt.png",
+    image: "/images/womenhub/allshirts/olive-casual-shirt.png",
   },
   {
     id: 9,
@@ -69,7 +69,7 @@ export const allShirts = [
     title: "Ivory Silk Shirt",
     category: "silk-shirts",
     price: "799",
-    image: "/images/womenhub/business/ivory-silk-shirt.png",
+    image: "/images/womenhub/allshirts/ivory-silk-shirt.png",
   },
   {
     id: 10,
@@ -77,7 +77,7 @@ export const allShirts = [
     title: "Striped Business Shirt",
     category: "business-shirts",
     price: "799",
-    image: "/images/womenhub/business/striped-business-shirt.png",
+    image: "/images/womenhub/allshirts/striped-business-shirt.png",
   },
 ];
 

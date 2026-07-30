@@ -1,8 +1,21 @@
-import { processSteps } from "@/data/customMadeSuits";
+import { processSteps as staticSteps } from "@/data/customMadeSuits";
 import { Container, Section } from "@/components/layout/page";
 import ProcessStep from "./ProcessStep";
 
-const ProcessTimeline = () => {
+interface StepItem {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+interface ProcessTimelineProps {
+  // CMS process steps (need an icon/image); falls back to the static set.
+  steps?: StepItem[];
+}
+
+const ProcessTimeline = ({ steps }: ProcessTimelineProps) => {
+  const list =
+    steps && steps.length > 0 ? steps : (staticSteps as StepItem[]);
   return (
     <Section className="bg-white py-12 sm:py-16 md:py-20 lg:py-24">
       <Container>
@@ -23,11 +36,11 @@ const ProcessTimeline = () => {
           {/* Timeline */}
           <div className="grid grid-cols-2 gap-4 sm:gap-6 md:gap-8 md:grid-cols-3 lg:grid-cols-6 lg:gap-6">
 
-            {processSteps.map((step, index) => (
+            {list.map((step, index) => (
               <ProcessStep
-                key={step.id}
+                key={index}
                 {...step}
-                isLast={index === processSteps.length - 1}
+                isLast={index === list.length - 1}
               />
             ))}
 

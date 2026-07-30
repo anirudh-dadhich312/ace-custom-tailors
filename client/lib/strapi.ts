@@ -116,6 +116,7 @@ export interface LandingPageContent {
   features?: CmsFeature[]
   processSteps?: CmsProcessStep[]
   consultationBanner?: CmsCtaBanner
+  galleryImage?: string
   whyChooseEyebrow?: string
   whyChooseTitle?: string
   // Alterations-page specific sections (also optional/additive).
@@ -240,6 +241,7 @@ export async function getLandingPage(
             image: cmsMedia(a.consultationBanner.image),
           }
         : undefined,
+      galleryImage: cmsMedia(a.galleryImage?.image),
       whyChooseEyebrow: a.whyChooseEyebrow,
       whyChooseTitle: a.whyChooseTitle,
       whyChooseUs: a.whyChooseUs
@@ -318,11 +320,76 @@ export const getProductBySlug = (slug: string) =>
 export const getCategories = () =>
   strapiGet('categories?sort=displayOrder:asc&populate=*')
 
+// Categories mapped to the "Shop by Category" tile shape ({ src, label }).
+export interface CategoryTile {
+  src: string
+  label: string
+  slug: string
+}
+
+export async function getCategoryTiles(): Promise<CategoryTile[]> {
+  try {
+    const res = await getCategories()
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows
+      .map((r: any) => {
+        const a = r.attributes ?? r
+        const img = a.image?.data?.attributes?.url
+        return {
+          src: img ? strapiMediaUrl(img) : '',
+          label: a.name,
+          slug: a.slug,
+        }
+      })
+      .filter((t: CategoryTile) => t.src && t.label)
+  } catch {
+    return []
+  }
+}
+
 export const getFeaturedProducts = () =>
   strapiGet('products?filters[isFeatured][$eq]=true&populate=*')
 
 export const getTestimonials = () =>
   strapiGet('testimonials?filters[isApproved][$eq]=true&sort=displayOrder:asc')
+
+// Approved testimonials mapped to the carousel card shape. The testimonial
+// content-type has no image field, so a default avatar is supplied.
+export interface TestimonialCardData {
+  id: number
+  review: string
+  name: string
+  location: string
+  image: string
+}
+
+// Real avatar images that exist in public/; the testimonial content-type has
+// no image field, so we cycle these across the CMS testimonials.
+const TESTIMONIAL_AVATARS = [
+  '/images/testimonials/Ellipse 644.png',
+  '/images/testimonials/Ellipse 645.png',
+  '/images/testimonials/Ellipse 646.png',
+  '/images/testimonials/Ellipse 647.png',
+]
+
+export async function getTestimonialCards(): Promise<TestimonialCardData[]> {
+  try {
+    const res = await getTestimonials()
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows.map((r: any, i: number) => {
+      const a = r.attributes ?? r
+      return {
+        id: r.id,
+        review: a.reviewText,
+        name: a.customerName,
+        location: a.location || '',
+        image: TESTIMONIAL_AVATARS[i % TESTIMONIAL_AVATARS.length],
+      }
+    })
+  } catch {
+    return []
+  }
+}
 
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')

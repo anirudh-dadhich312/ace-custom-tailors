@@ -18,12 +18,17 @@ const PUBLIC_PERMISSIONS: Record<string, string[]> = {
   'about-page': ['find'],
   'contact-info': ['find'],
   faq: ['find'],
-  // Submissions — create (+ appointment update for SMS reminder)
-  appointment: ['create', 'find', 'findOne', 'update'],
+  // Submissions — create only for the public. We do NOT expose find/findOne on
+  // order or appointment to the public role: those hold customer PII (names,
+  // emails, addresses) and were previously world-readable. Order history is
+  // read by the authenticated user via the JWT-scoped /my-account/orders query
+  // (granted to the authenticated role below); the SMS-reminder cron reads
+  // appointments server-side with the admin API token, not the public role.
+  appointment: ['create'],
   'suit-build-order': ['create'],
   'rental-order': ['create'],
   'lead-inquiry': ['create'],
-  order: ['create', 'find', 'findOne'],
+  order: ['create'],
 }
 
 async function grantPublicPermissions(strapi: any) {
@@ -61,6 +66,12 @@ const AUTHENTICATED_PLUGIN_ACTIONS = [
   'plugin::users-permissions.user.updateMe',
 ]
 
+// Authenticated users may read orders (their own history) + appointments.
+const AUTHENTICATED_API_PERMISSIONS: Record<string, string[]> = {
+  order: ['find', 'findOne'],
+  appointment: ['find', 'findOne'],
+}
+
 async function grantAuthenticatedPermissions(strapi: any) {
   const role = await strapi
     .query('plugin::users-permissions.role')
@@ -73,7 +84,14 @@ async function grantAuthenticatedPermissions(strapi: any) {
     return
   }
 
-  for (const action of AUTHENTICATED_PLUGIN_ACTIONS) {
+  const actions = [
+    ...AUTHENTICATED_PLUGIN_ACTIONS,
+    ...Object.entries(AUTHENTICATED_API_PERMISSIONS).flatMap(([ct, acts]) =>
+      acts.map((a) => `api::${ct}.${ct}.${a}`),
+    ),
+  ]
+
+  for (const action of actions) {
     const existing = await strapi
       .query('plugin::users-permissions.permission')
       .findOne({ where: { action, role: role.id } })

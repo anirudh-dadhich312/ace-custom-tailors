@@ -12,7 +12,7 @@ import { measureWhyChooseUs } from "@/data/womenCustom";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ShopByCategory from "@/components/common/ShopByCateg";
 import SplitBanner from "@/components/common/SplitBanner";
-import { getLandingPage } from "@/lib/strapi";
+import { getLandingPage, getCategoryTiles } from "@/lib/strapi";
 
 export const metadata: Metadata = {
   title: "Custom Made Suits | Bespoke Elegance",
@@ -46,6 +46,8 @@ const categories = [
 export default async function CustomSuits() {
   // CMS content (Strapi single-type custom-dresses-page), falling back to static.
   const cms = await getLandingPage("custom-dresses-page");
+  const cmsCategories = await getCategoryTiles();
+  const shopCategories = cmsCategories.length > 0 ? cmsCategories : categories;
   const cmsFaqs =
     cms?.faqs && cms.faqs.length > 0
       ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
@@ -81,7 +83,7 @@ export default async function CustomSuits() {
             { number: "23K+", label: "Product Delivered" },
           ]}
         />
-        <ShopByCategory title="Shop by Category" categories={categories} />
+        <ShopByCategory title="Shop by Category" categories={shopCategories} />
 
         <WhyChooseUs {...measureWhyChooseUs} />
         <ProcessTimeline />
@@ -113,7 +115,7 @@ export default async function CustomSuits() {
       </Section>
       <PageShell>
         <ImageSection
-          image="/images/gallery/altGallery.png"
+          image={cms?.galleryImage ?? "/images/gallery/altGallery.png"}
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}

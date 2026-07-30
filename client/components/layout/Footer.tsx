@@ -60,6 +60,17 @@ export default function Footer() {
     href: (contact?.[p.key as keyof ContactInfo] as string) || "",
   })).filter((s) => s.href);
 
+  // Contact details: prefer CMS, fall back to the static BUSINESS_INFO.
+  const cmsAddress = contact
+    ? [contact.addressLine, contact.city, contact.state, contact.postalCode]
+        .filter(Boolean)
+        .join(", ")
+    : "";
+  const address = cmsAddress || BUSINESS_INFO.address;
+  const email = contact?.email || BUSINESS_INFO.email;
+  const phone = contact?.phone || BUSINESS_INFO.phone;
+  const hours = contact?.hours || BUSINESS_INFO.hours;
+
   const onSubmit = async (data: any) => {
     setSubscribing(true);
     try {
@@ -220,31 +231,25 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-slate-400">
             <li className="flex items-start gap-2">
               <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-bright" />
-              <span>{BUSINESS_INFO.address}</span>
+              <span>{address}</span>
             </li>
             <li className="flex items-start gap-2">
               <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-bright" />
-              <a
-                href={`mailto:${BUSINESS_INFO.email}`}
-                className="hover:text-gold-bright"
-              >
-                {BUSINESS_INFO.email}
+              <a href={`mailto:${email}`} className="hover:text-gold-bright">
+                {email}
               </a>
             </li>
-            {BUSINESS_INFO.phone && (
+            {phone && (
               <li className="flex items-start gap-2">
                 <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-bright" />
-                <a
-                  href={`tel:${BUSINESS_INFO.phone}`}
-                  className="hover:text-gold-bright"
-                >
-                  {BUSINESS_INFO.phone}
+                <a href={`tel:${phone}`} className="hover:text-gold-bright">
+                  {phone}
                 </a>
               </li>
             )}
             <li className="flex items-start gap-2">
               <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-bright" />
-              <span>{BUSINESS_INFO.hours}</span>
+              <span>{hours}</span>
             </li>
           </ul>
         </div>

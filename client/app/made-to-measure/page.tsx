@@ -129,8 +129,24 @@ export default async function MadeToMeasure() {
           heading={cms?.whyChooseTitle ?? "Why Made to Measure?"}
           serviceHighlights={highlights}
         />
-        <ProcessTimeline />
-        <FabricCollection />
+        <ProcessTimeline
+          steps={cms?.processSteps
+            ?.filter((s) => s.image)
+            .map((s) => ({
+              title: s.title ?? "",
+              description: s.description ?? "",
+              icon: s.image as string,
+            }))}
+        />
+        <FabricCollection
+          fabrics={cms?.fabrics
+            ?.filter((f) => f.image)
+            .map((f) => ({
+              title: f.name ?? "",
+              subtitle: f.subtitle ?? "",
+              image: f.image as string,
+            }))}
+        />
         <FitCta fitCta={fitCta} />
         <Section className="bg-white py-12">
           <Container>
@@ -179,7 +195,7 @@ export default async function MadeToMeasure() {
         {/* banner */}
 
         <ImageSection
-          image="/images/measure/measureGallery.png"
+          image={cms?.galleryImage ?? "/images/measure/measureGallery.png"}
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}

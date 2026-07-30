@@ -16,7 +16,12 @@ import { uploadImage, assetPath } from './upload'
 // media ids rather than piling up duplicates.
 
 // The single-types to update and which component fields carry a single image.
-// Image filenames are from the existing seed asset pool (server/scripts/figma/assets).
+// These use the ACTUAL page images copied from client/public/images into the
+// asset folder (page-*.png), so the CMS holds the correct designed images — not
+// the generic mosaic collages the first migration cycled in. We only set hero,
+// hero background, and gallery (the big, visible slots). We deliberately do NOT
+// cycle generic images into fabrics/features/process — that caused mismatched,
+// repeated images. Those stay empty so the frontend uses its proper static art.
 const PAGE_IMAGE_PLAN: Array<{
   uid: string
   heroImage?: string
@@ -27,72 +32,59 @@ const PAGE_IMAGE_PLAN: Array<{
   consultationImage?: string
   fitCtaImage?: string
   galleryImage?: string
-  // Cycle these across repeatable components (features, processSteps, fabrics).
-  cyclePool: string[]
+  cyclePool?: string[]
 }> = [
   {
     uid: 'api::custom-suits-page.custom-suits-page',
-    heroImage: 'hero-suit.png',
-    heroBackground: 'hero-suit.png',
-    introImage: 'mosaic-men.png',
-    whyChooseBackground: 'mosaic-customize.png',
-    consultationImage: 'mosaic-accessories.png',
-    galleryImage: 'mosaic-men.png',
-    cyclePool: ['shop-2843.png', 'shop-2849.png', 'shop-2855.png', 'shop-2864.png'],
+    heroImage: 'page-customsuits-hero.png',
+    heroBackground: 'page-customsuits-hero.png',
+    galleryImage: 'page-customsuits-gallery.png',
   },
   {
     uid: 'api::made-to-measure-page.made-to-measure-page',
-    heroImage: 'hero-suit.png',
-    heroBackground: 'hero-suit.png',
-    introImage: 'mosaic-customize.png',
-    whyChooseBackground: 'mosaic-men.png',
-    consultationImage: 'mosaic-accessories.png',
-    galleryImage: 'mosaic-customize.png',
-    cyclePool: ['shop-2843.png', 'shop-2849.png', 'shop-2855.png', 'shop-2864.png'],
+    heroImage: 'page-m2m-hero.png',
+    heroBackground: 'page-m2m-hero.png',
+    introImage: 'page-m2m-intro.png',
+    galleryImage: 'page-m2m-gallery.png',
   },
   {
     uid: 'api::wedding-suits-page.wedding-suits-page',
-    heroImage: 'wedding-banner.png',
-    heroBackground: 'wedding-banner.png',
-    introImage: 'mosaic-men.png',
-    whyChooseBackground: 'wedding-banner.png',
-    consultationImage: 'mosaic-accessories.png',
-    galleryImage: 'wedding-banner.png',
-    cyclePool: ['shop-2843.png', 'shop-2849.png', 'shop-2855.png', 'shop-2864.png'],
+    heroImage: 'page-wedding-hero.png',
+    heroBackground: 'page-wedding-hero.png',
+    galleryImage: 'page-wedding-gallery.png',
   },
   {
     uid: 'api::custom-dresses-page.custom-dresses-page',
-    heroImage: 'mosaic-women.png',
-    heroBackground: 'mosaic-women.png',
-    introImage: 'mosaic-women.png',
-    whyChooseBackground: 'mosaic-customize.png',
-    consultationImage: 'mosaic-accessories.png',
-    galleryImage: 'mosaic-women.png',
-    cyclePool: ['shop-2843.png', 'shop-2849.png', 'shop-2855.png', 'shop-2864.png'],
+    heroImage: 'page-women-hero.png',
+    heroBackground: 'page-women-hero.png',
+    galleryImage: 'page-women-gallery.png',
   },
   {
     uid: 'api::alterations-page.alterations-page',
-    heroImage: 'mosaic-customize.png',
-    heroBackground: 'mosaic-customize.png',
-    whyChooseUsImage: 'mosaic-men.png',
-    fitCtaImage: 'mosaic-accessories.png',
-    galleryImage: 'mosaic-customize.png',
-    cyclePool: ['shop-2843.png', 'shop-2849.png', 'shop-2855.png', 'shop-2864.png'],
+    heroImage: 'page-alterations-hero.png',
+    heroBackground: 'page-alterations-hero.png',
+    whyChooseUsImage: 'page-alterations-hero.png',
+    galleryImage: 'page-alterations-gallery.png',
   },
   {
     uid: 'api::about-page.about-page',
-    heroImage: 'hero-suit.png',
-    heroBackground: 'hero-suit.png',
-    cyclePool: ['mosaic-men.png', 'mosaic-women.png', 'mosaic-customize.png'],
+    heroImage: 'page-about-hero.png',
+    heroBackground: 'page-about-hero.png',
   },
 ]
 
+// Boot-time entry: only runs when SEED_PAGE_IMAGES is set.
 export async function seedPageImages(strapi: any) {
   const flag = process.env.SEED_PAGE_IMAGES
   if (!(flag === 'true' || flag === '1')) return
+  strapi.log.info('[pageImages] SEED_PAGE_IMAGES set — attaching images…')
+  await runPageImages(strapi)
+}
 
-  strapi.log.info('[pageImages] SEED_PAGE_IMAGES set — attaching images to landing pages…')
-
+// Core logic, returns a diagnostic report. Callable on-demand from a debug
+// route so we can see exactly what happens without reading server logs.
+export async function runPageImages(strapi: any) {
+  const report: any = { assetDir: assetPath(''), uploads: {}, pages: [] }
   let updated = 0
   // Cache uploads by filename so repeated files across pages reuse one media id.
   const idByFile: Record<string, number | null> = {}
@@ -174,15 +166,22 @@ export async function seedPageImages(strapi: any) {
         }
       }
 
-      // Repeatable components — cycle the pool across each item.
-      data.features = await cycleImages(current.features, plan.cyclePool, upload)
-      data.serviceHighlights = await cycleImages(
-        current.serviceHighlights,
-        plan.cyclePool,
-        upload
-      )
-      data.processSteps = await cycleImages(current.processSteps, plan.cyclePool, upload)
-      data.fabrics = await cycleImages(current.fabrics, plan.cyclePool, upload)
+      // Repeatable components: the first migration cycled generic mosaic/shop
+      // images into these, causing mismatched/repeated images. Clear those
+      // images (set to null) so the frontend uses its proper static art. Only
+      // set images if a cyclePool is explicitly provided (none are now).
+      const clearOrCycle = async (items: any) => {
+        if (!Array.isArray(items) || items.length === 0) return undefined
+        if (plan.cyclePool && plan.cyclePool.length) {
+          return cycleImages(items, plan.cyclePool, upload)
+        }
+        // Rebuild each item WITHOUT an image (null clears the media relation).
+        return items.map((it: any) => ({ ...stripComponentMeta(it), image: null }))
+      }
+      data.features = await clearOrCycle(current.features)
+      data.serviceHighlights = await clearOrCycle(current.serviceHighlights)
+      data.processSteps = await clearOrCycle(current.processSteps)
+      data.fabrics = await clearOrCycle(current.fabrics)
 
       // Drop undefined repeatable keys (component wasn't present on this page).
       for (const k of ['features', 'serviceHighlights', 'processSteps', 'fabrics']) {
@@ -192,21 +191,32 @@ export async function seedPageImages(strapi: any) {
       const setKeys = Object.keys(data)
       await strapi.entityService.update(plan.uid, current.id, { data })
       updated++
+      report.pages.push({ uid: plan.uid, ok: true, setFields: setKeys })
       strapi.log.info(
         `[pageImages] updated ${plan.uid} — set fields: [${setKeys.join(', ')}]`
       )
     } catch (e: any) {
+      report.pages.push({
+        uid: plan.uid,
+        ok: false,
+        error: e?.message ?? String(e),
+        details: e?.details,
+      })
       strapi.log.error(
         `[pageImages] failed for ${plan.uid}: ${e?.message ?? e}` +
           (e?.details ? ` details=${JSON.stringify(e.details)}` : '')
       )
     }
   }
+  report.uploads = idByFile
+  report.updatedPages = updated
 
   const totalUploaded = Object.values(idByFile).filter(Boolean).length
   strapi.log.info(
     `[pageImages] done — updated ${updated}/${PAGE_IMAGE_PLAN.length} pages, ${totalUploaded} images uploaded`
   )
+  report.totalUploaded = totalUploaded
+  return report
 }
 
 // Strapi returns component objects with id/createdAt etc.; strip those so an

@@ -92,7 +92,7 @@ export default async function AlterationsPage() {
         <FitCta fitCta={mergedFitCta} />
         {/* <SmileyShelf /> */}
         <ImageSection
-          image="/images/alterations/Group 1799.png"
+          image={cms?.galleryImage ?? "/images/alterations/Group 1799.png"}
           alt="Ace Custom Tailors Gallery"
           width={1120}
           // height={520}

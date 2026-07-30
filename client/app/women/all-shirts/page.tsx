@@ -189,7 +189,7 @@ const filteredShirts =
       <section className="py-8 mt-10">
         <div className="mx-auto w-[92%] max-w-[1280px]">
           <h2 className="text-center font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
-            Why Choose ACE Custom Tailors?{" "}
+            Why Choose Our Shirts?{" "}
           </h2>
           <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0 mt-10">
             <div className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:gap-y-0">

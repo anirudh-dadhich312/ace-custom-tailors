@@ -7,6 +7,7 @@ interface CollectionTab {
   title: string;
   slug: string;
   icon: string;
+   activeIcon?: string;
 }
 
 interface SuitTabsProps {
@@ -37,13 +38,12 @@ export default function SuitTabs({
                   : "border-[#BEBEBE] bg-white text-[#444] hover:border-[#8F7B2F]"
               }`}
           >
-            <Image
-              src={tab.icon}
-              alt={tab.title}
-              width={26}
-              height={26}
-              className={active ? "brightness-0 invert" : ""}
-            />
+      <Image
+  src={active && tab.activeIcon ? tab.activeIcon : tab.icon}
+  alt={tab.title}
+  width={26}
+  height={26}
+/>
 
             <span className="font-roboto text-[18px] font-medium">
               {tab.title}

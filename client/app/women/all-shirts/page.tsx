@@ -176,7 +176,7 @@ const filteredShirts =
       />
 
       <SuitCollection
-        title="Pants"
+        title="Shirts"
         total={filteredShirts.length}
         suits={filteredShirts}
         tabs={shirtTypes}

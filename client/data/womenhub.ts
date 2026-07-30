@@ -68,6 +68,12 @@ export const shirtTypes = [
     slug: "silk-shirts",
     icon: "/images/wedding/tuxedo.png",
   },
+  {
+    id: 7,
+    title: "Business Shirts",
+    slug: "business-shirts",
+    icon: "/images/wedding/tuxedo.png",
+  },
 ];
 
 export const pantTypes = [
@@ -137,14 +143,20 @@ export const skirtTypes = [
   },
   {
     id: 5,
-    title: "Maxi Skirts",
-    slug: "maxi-skirts",
+    title: "Pencil Skirts",
+    slug: "pencil-skirts",
     icon: "/images/womenhub/skirt-black.png",
   },
   {
     id: 6,
     title: "Wrap Skirts",
     slug: "wrap-skirts",
+    icon: "/images/womenhub/skirt-black.png",
+  },
+  {
+    id: 7,
+    title: "Tailored Skirts",
+    slug: "tailored-skirts",
     icon: "/images/womenhub/skirt-black.png",
   },
 ];

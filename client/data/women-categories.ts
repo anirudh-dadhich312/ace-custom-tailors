@@ -5,7 +5,7 @@ export const womenCategories = [
     description:
       "Elegant custom dresses tailored for weddings, formal events, and special occasions.",
     image: "/images/womenhub/dresses.png",
-    href: "/womenhub/dresses",
+    href: "/women/custom-suits",
   },
   {
     id: 2,
@@ -13,15 +13,15 @@ export const womenCategories = [
     description:
       "Premium tailored shirts designed for professional and everyday wear.",
     image: "/images/womenhub/shirts.png",
-    href: "/womenhub/shirts",
+    href: "/women/all-shirts",
   },
   {
     id: 3,
     title: "Pants",
     description:
-      "Modern womenhub's trousers offering comfort, confidence, and flawless style.",
+      "Modern women's trousers offering comfort, confidence, and flawless style.",
     image: "/images/womenhub/pants.png",
-    href: "/womenhub/pants",
+    href: "/women/all-pants",
   },
   {
     id: 4,
@@ -29,14 +29,14 @@ export const womenCategories = [
     description:
       "Beautiful tailored skirts made for modern elegance and versatility.",
     image: "/images/womenhub/skirts.png",
-    href: "/womenhub/skirts",
+    href: "/women/all-skirts",
   },
   {
     id: 5,
-    title: "women's Tuxedos",
+    title: "Women's Tuxedos",
     description:
       "Luxury tuxedos designed for bold, confident, and timeless sophistication.",
     image: "/images/womenhub/tuxedos.png",
-    href: "/womenhub/tuxedos",
+    href: "/women/custom-suits",
   },
 ];

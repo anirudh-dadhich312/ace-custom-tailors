@@ -295,7 +295,7 @@ export default function WomenTuxedoPage() {
 
       <section className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-full px-4 lg:px-0">
-          <div className="relative h-[280px] overflow-hidden rounded-[12px] sm:h-[340px] lg:h-[346px] lg:rounded-none">
+          <div className="relative bg-cyan-300 h-[380px] overflow-hidden rounded-[12px] sm:h-[340px] lg:h-[346px] lg:rounded-none">
             {/* Background Image */}
             <Image
               src="/images/womenhub/dressctabanner.png"
@@ -333,7 +333,7 @@ export default function WomenTuxedoPage() {
                     lg:whitespace-nowrap
                     text-[22px]
       
-                    sm:text-[28px]
+                    sm:text-[22px]
       
                     md:text-[34px]
       
@@ -354,7 +354,7 @@ export default function WomenTuxedoPage() {
                     text-[13px]
                     leading-6
       
-                    sm:text-[15px]
+                    sm:text-[12px]
       
                     md:text-[16px]
                     md:leading-7
@@ -365,7 +365,7 @@ export default function WomenTuxedoPage() {
                     lg:leading-[28px]
                   "
                 >
-               Book a complimentary consultation with our tailoring specialists and experience premium made-to-measure craftsmanship designed exclusively for you.{" "}
+              Book a complimentary consultation with our tailoring experts and experience the art of personalized luxury tailoring.{" "}
                 </p>
 
                 {/* Button */}

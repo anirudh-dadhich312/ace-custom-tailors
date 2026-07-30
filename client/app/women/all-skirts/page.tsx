@@ -66,7 +66,7 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
   );
 }
 
-export default function WomenPantPage() {
+export default function WomenSkirtPage() {
   const [selectedTab, setSelectedTab] = useState("all-skirts");
 
   const filteredSkirts =
@@ -296,7 +296,7 @@ export default function WomenPantPage() {
             {/* Background Image */}
             <Image
               src="/images/womenhub/ctaskirtbanner.png"
-              alt="Wedding Consultation"
+              alt="Skirt Consultation"
               fill
               priority
               className="object-cover "

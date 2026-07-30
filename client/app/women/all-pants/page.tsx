@@ -304,7 +304,7 @@ export default function WomenPantPage() {
             {/* Background Image */}
             <Image
               src="/images/womenhub/ctapantbanner.png"
-              alt="Wedding Consultation"
+              alt="Pant Consultation"
               fill
               priority
               className="object-cover "

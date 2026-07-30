@@ -148,3 +148,45 @@ export const skirtTypes = [
     icon: "/images/womenhub/skirt-black.png",
   },
 ];
+
+
+
+
+export const tuxedoTypes = [
+  {
+    id: 1,
+    title: "All Tuxedos",
+    slug: "all-tuxedos",
+    icon: "/images/womenhub/tuxedo-white.png",
+  },
+  {
+    id: 2,
+    title: "Classic Tuxedos",
+    slug: "classic-tuxedos",
+    icon: "/images/womenhub/tuxedo-black.png",
+  },
+  {
+    id: 3,
+    title: "Double-Breasted",
+    slug: "double-breasted",
+    icon: "/images/womenhub/tuxedo-black.png",
+  },
+  {
+    id: 4,
+    title: "Peak Lapel",
+    slug: "peak-lapel",
+    icon: "/images/womenhub/tuxedo-black.png",
+  },
+  {
+    id: 5,
+    title: "Shawl Collar",
+    slug: "shawl-collar",
+    icon: "/images/womenhub/tuxedo-black.png",
+  },
+  {
+    id: 6,
+    title: "Velvet Tuxedos",
+    slug: "velvet-tuxedos",
+    icon: "/images/womenhub/tuxedo-black.png",
+  },
+];

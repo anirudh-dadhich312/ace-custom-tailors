@@ -71,7 +71,7 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
   );
 }
 
-export default function WomenPantPage() {
+export default function WomenShirtPage() {
   const [selectedTab, setSelectedTab] = useState("all-shirts");
 
 const filteredShirts =
@@ -305,7 +305,7 @@ const filteredShirts =
             {/* Background Image */}
             <Image
               src="/images/womenhub/ctabanner.png"
-              alt="Wedding Consultation"
+              alt="Shirt Consultation"
               fill
               priority
               className="object-cover "

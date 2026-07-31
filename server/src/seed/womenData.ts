@@ -91,7 +91,7 @@ export const womenProducts: WomenSeedProduct[] = [
 
   // ---- Tuxedos (group: women-tuxedos) ----
   { name: "Classic Black Women's Tuxedo", slug: 'classic-black-womens-tuxedo', categorySlug: 'women-tuxedos', subType: 'classic-tuxedos', price: 149, imageSrc: 'tuxedos/classic-black-womens-tuxedo.png' },
-  { name: 'Midnight Blue Tuxedo', slug: 'midnight-blue-tuxedo', categorySlug: 'women-tuxedos', subType: 'classic-tuxedos', price: 149, imageSrc: 'tuxedos/midnight-blue-tuxedo.png' },
+  { name: 'Midnight Blue Tuxedo', slug: 'women-midnight-blue-tuxedo', categorySlug: 'women-tuxedos', subType: 'classic-tuxedos', price: 149, imageSrc: 'tuxedos/midnight-blue-tuxedo.png' },
   { name: 'Ivory Wedding Tuxedo', slug: 'women-ivory-wedding-tuxedo', categorySlug: 'women-tuxedos', subType: 'peak-lapel', price: 799, imageSrc: 'tuxedos/ivory-wedding-tuxedo.png' },
   { name: 'White Satin Lapel Tuxedo', slug: 'white-satin-lapel-tuxedo', categorySlug: 'women-tuxedos', subType: 'peak-lapel', price: 123, imageSrc: 'tuxedos/white-satin-lapel-tuxedo.png' },
   { name: 'Emerald Green Tuxedo', slug: 'emerald-green-tuxedo', categorySlug: 'women-tuxedos', subType: 'velvet-tuxedos', price: 732, imageSrc: 'tuxedos/emerald-green-tuxedo.png' },

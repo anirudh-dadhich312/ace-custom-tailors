@@ -76,7 +76,7 @@ export default function BuilderWizard() {
       }
       const res = await fetch('/api/suit-builder', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },+
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
       const data = await res.json()

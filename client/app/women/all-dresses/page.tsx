@@ -9,10 +9,11 @@ import Link from "next/link";
 import Image from "next/image";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { pantColors } from "@/data/women-hub/all-pants";
 import { allDresses } from "@/data/women-hub/all-dresses";
+import { getCollectionByCategory } from "@/lib/strapi";
 
 type RentalCategory = {
   id: string | number;
@@ -71,10 +72,18 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
 export default function WomenTuxedoPage() {
   const [selectedTab, setSelectedTab] = useState("all-dresses");
 
+  // Live products from Strapi (women-dresses category); fall back to static.
+  const [dresses, setDresses] = useState(allDresses);
+  useEffect(() => {
+    getCollectionByCategory("women-dresses").then((rows) => {
+      if (rows.length) setDresses(rows as typeof allDresses);
+    });
+  }, []);
+
   const filteredDresses =
     selectedTab === "all-dresses"
-      ? allDresses
-      : allDresses.filter((shirt) => shirt.category === selectedTab);
+      ? dresses
+      : dresses.filter((shirt) => shirt.category === selectedTab);
 
   const steps = [
     {

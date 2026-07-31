@@ -24,6 +24,8 @@ export const womenCategories = [
   { name: "Women's Shirts", slug: 'women-shirts', displayOrder: 20 },
   { name: "Women's Pants", slug: 'women-pants', displayOrder: 21 },
   { name: "Women's Skirts", slug: 'women-skirts', displayOrder: 22 },
+  { name: "Women's Dresses", slug: 'women-dresses', displayOrder: 23 },
+  { name: "Women's Tuxedos", slug: 'women-tuxedos', displayOrder: 24 },
 ]
 
 export const womenProducts: WomenSeedProduct[] = [
@@ -74,4 +76,28 @@ export const womenProducts: WomenSeedProduct[] = [
   { name: 'Classic Olive Green Suit', slug: 'wedding-classic-olive-green-suit', categorySlug: 'wedding-suits', subType: 'tuxedo', price: 799, imageSrc: 'wedding/classic/olive.png' },
   { name: 'Classic Steel Grey Suit', slug: 'wedding-classic-steel-grey-suit', categorySlug: 'wedding-suits', subType: 'three-piece', price: 799, imageSrc: 'wedding/classic/steel-grey.png' },
   { name: 'Classic Wine Suit', slug: 'wedding-classic-wine-suit', categorySlug: 'wedding-suits', subType: 'double-breasted', price: 799, imageSrc: 'wedding/classic/wine.png' },
+
+  // ---- Dresses (group: women-dresses) ----
+  { name: 'Classic Black Evening Dress', slug: 'classic-black-evening-dress', categorySlug: 'women-dresses', subType: 'classic-dresses', price: 149, imageSrc: 'dresses/classic-black-evening-dress.png' },
+  { name: 'Ivory Bridal Reception Dress', slug: 'ivory-bridal-reception-dress', categorySlug: 'women-dresses', subType: 'peak-lapel', price: 149, imageSrc: 'dresses/ivory-bridal-reception-dress.png' },
+  { name: 'Emerald Green Formal Dress', slug: 'emerald-green-formal-dress', categorySlug: 'women-dresses', subType: 'velvet-dresses', price: 799, imageSrc: 'dresses/emerald-green-formal-dress.png' },
+  { name: 'Navy Midi Dress', slug: 'navy-midi-dress', categorySlug: 'women-dresses', subType: 'classic-dresses', price: 123, imageSrc: 'dresses/navy-midi-dress.png' },
+  { name: 'Burgundy Cocktail Dress', slug: 'burgundy-cocktail-dress', categorySlug: 'women-dresses', subType: 'double-breasted', price: 732, imageSrc: 'dresses/burgundy-cocktail-dress.png' },
+  { name: 'Champagne Satin Dress', slug: 'champagne-satin-dress', categorySlug: 'women-dresses', subType: 'shawl-collar', price: 232, imageSrc: 'dresses/champagne-satin-dress.png' },
+  { name: 'Blush Pink Party Dress', slug: 'blush-pink-party-dress', categorySlug: 'women-dresses', subType: 'double-breasted', price: 321, imageSrc: 'dresses/blush-pink-party-dress.png' },
+  { name: 'Royal Blue Evening Gown', slug: 'royal-blue-evening-gown', categorySlug: 'women-dresses', subType: 'peak-lapel', price: 123, imageSrc: 'dresses/royal-blue-evening-gown.png' },
+  { name: 'White Tailored Dress', slug: 'white-tailored-dress', categorySlug: 'women-dresses', subType: 'classic-dresses', price: 234, imageSrc: 'dresses/white-tailored-dress.png' },
+  { name: 'Olive Wrap Dress', slug: 'olive-wrap-dress', categorySlug: 'women-dresses', subType: 'shawl-collar', price: 145, imageSrc: 'dresses/olive-wrap-dress.png' },
+
+  // ---- Tuxedos (group: women-tuxedos) ----
+  { name: "Classic Black Women's Tuxedo", slug: 'classic-black-womens-tuxedo', categorySlug: 'women-tuxedos', subType: 'classic-tuxedos', price: 149, imageSrc: 'tuxedos/classic-black-womens-tuxedo.png' },
+  { name: 'Midnight Blue Tuxedo', slug: 'midnight-blue-tuxedo', categorySlug: 'women-tuxedos', subType: 'classic-tuxedos', price: 149, imageSrc: 'tuxedos/midnight-blue-tuxedo.png' },
+  { name: 'Ivory Wedding Tuxedo', slug: 'women-ivory-wedding-tuxedo', categorySlug: 'women-tuxedos', subType: 'peak-lapel', price: 799, imageSrc: 'tuxedos/ivory-wedding-tuxedo.png' },
+  { name: 'White Satin Lapel Tuxedo', slug: 'white-satin-lapel-tuxedo', categorySlug: 'women-tuxedos', subType: 'peak-lapel', price: 123, imageSrc: 'tuxedos/white-satin-lapel-tuxedo.png' },
+  { name: 'Emerald Green Tuxedo', slug: 'emerald-green-tuxedo', categorySlug: 'women-tuxedos', subType: 'velvet-tuxedos', price: 732, imageSrc: 'tuxedos/emerald-green-tuxedo.png' },
+  { name: 'Burgundy Evening Tuxedo', slug: 'burgundy-evening-tuxedo', categorySlug: 'women-tuxedos', subType: 'velvet-tuxedos', price: 232, imageSrc: 'tuxedos/burgundy-evening-tuxedo.png' },
+  { name: 'Navy Peak Lapel Tuxedo', slug: 'navy-peak-lapel-tuxedo', categorySlug: 'women-tuxedos', subType: 'peak-lapel', price: 321, imageSrc: 'tuxedos/navy-peak-lapel-tuxedo.png' },
+  { name: 'Charcoal Grey Tuxedo', slug: 'charcoal-grey-tuxedo', categorySlug: 'women-tuxedos', subType: 'double-breasted', price: 123, imageSrc: 'tuxedos/charcoal-grey-tuxedo.png' },
+  { name: 'Beige Summer Tuxedo', slug: 'beige-summer-tuxedo', categorySlug: 'women-tuxedos', subType: 'shawl-collar', price: 234, imageSrc: 'tuxedos/beige-summer-tuxedo.png' },
+  { name: 'Cream Double-Breasted Tuxedo', slug: 'cream-double-breasted-tuxedo', categorySlug: 'women-tuxedos', subType: 'double-breasted', price: 145, imageSrc: 'tuxedos/cream-double-breasted-tuxedo.png' },
 ]

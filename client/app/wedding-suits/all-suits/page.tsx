@@ -8,7 +8,8 @@ import Link from "next/link";
 import Image from "next/image";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getCollectionByCategory } from "@/lib/strapi";
 import { suitTypes } from "@/data/wedding-suits-data";
 import { allSuits, suitColors } from "@/data/wedding-suits/all-suits";
 
@@ -69,10 +70,28 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
 export default function WomenPantPage() {
   const [selectedTab, setSelectedTab] = useState("all-suits");
 
+  // Live products from Strapi (wedding-suits category), limited to the suit
+  // sub-styles these tabs use; fall back to static.
+  const SUIT_STYLES = [
+    "classic",
+    "tuxedo",
+    "three-piece",
+    "double-breasted",
+    "slim-fit",
+    "linen",
+  ];
+  const [suits, setSuits] = useState(allSuits);
+  useEffect(() => {
+    getCollectionByCategory("wedding-suits").then((rows) => {
+      const styled = rows.filter((r) => SUIT_STYLES.includes(r.category));
+      if (styled.length) setSuits(styled as typeof allSuits);
+    });
+  }, []);
+
   const filteredSuits =
     selectedTab === "all-suits"
-      ? allSuits
-      : allSuits.filter((item) => item.category === selectedTab);
+      ? suits
+      : suits.filter((item) => item.category === selectedTab);
 
   const steps = [
     {

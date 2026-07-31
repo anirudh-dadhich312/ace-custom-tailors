@@ -394,6 +394,47 @@ export async function getTestimonialCards(): Promise<TestimonialCardData[]> {
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')
 
+// Products in a group category (women-shirts/pants/skirts, wedding-suits),
+// mapped to the CollectionItem shape the women/wedding pages use. `category`
+// carries the sub-style slug (from productType) for client-side tab filtering.
+// Returns [] on error/empty so callers fall back to their static data.
+export interface CollectionProduct {
+  id: number
+  slug: string
+  title: string
+  image: string
+  price: string
+  category: string
+}
+
+export async function getCollectionByCategory(
+  categorySlug: string,
+): Promise<CollectionProduct[]> {
+  try {
+    const q =
+      `products?filters[category][slug][$eq]=${encodeURIComponent(categorySlug)}` +
+      `&filters[isActive][$eq]=true&populate=images&pagination[pageSize]=100`
+    const res = await strapiGet(q, { revalidate: 60 })
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows
+      .map((r: any) => {
+        const a = r.attributes ?? r
+        const img = a.images?.data?.[0]?.attributes?.url
+        return {
+          id: r.id,
+          slug: a.slug,
+          title: a.name,
+          image: img ? strapiMediaUrl(img) : '',
+          price: String(a.price ?? ''),
+          category: a.productType ?? '',
+        }
+      })
+      .filter((p: CollectionProduct) => p.slug && p.image)
+  } catch {
+    return []
+  }
+}
+
 // Orders for a given customer email, newest first. Used by /my-account/orders.
 export interface CustomerOrder {
   id: number

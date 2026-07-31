@@ -27,15 +27,21 @@ export const MAIN_NAV: NavItem[] = [
     children: [
       { label: 'Wedding Suits', href: '/wedding-suits' },
       { label: 'Wedding Packages', href: '/wedding-packages' },
+      { label: 'Wedding All Suits ', href: '/wedding-suits/all-suits' },
     ],
   },
   { label: 'Rentals', href: '/rental-suit' },
   {
-    label: 'Women',
-    href: '#',
+    label: 'Women Hub',
+    href: '/women',
     children: [
       { label: 'Custom Suits', href: '/women/custom-suits' },
       { label: 'Alterations', href: '/women/alterations' },
+      { label: 'Women Shirts', href: '/women/all-shirts' },
+      { label: 'Women Pants', href: '/women/all-pants' },
+      { label: 'Women Skirts', href: '/women/all-skirts' },
+      { label: 'Women Tuxedos', href: '/women/all-tuxedos' },
+      { label: 'Women Dresses', href: '/women/all-dresses' },
     ],
   },
   { label: 'Alterations', href: '/alterations' },

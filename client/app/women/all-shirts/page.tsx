@@ -10,8 +10,9 @@ import Image from "next/image";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
 
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { allShirts, shirtColors } from "@/data/women-hub/all-shirts";
+import { getCollectionByCategory } from "@/lib/strapi";
 
 
 type RentalCategory = {
@@ -74,10 +75,18 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
 export default function WomenShirtPage() {
   const [selectedTab, setSelectedTab] = useState("all-shirts");
 
+  // Live products from Strapi (women-shirts category); fall back to static.
+  const [shirts, setShirts] = useState(allShirts);
+  useEffect(() => {
+    getCollectionByCategory("women-shirts").then((rows) => {
+      if (rows.length) setShirts(rows as typeof allShirts);
+    });
+  }, []);
+
 const filteredShirts =
   selectedTab === "all-shirts"
-    ? allShirts
-    : allShirts.filter((shirt) => shirt.category === selectedTab);
+    ? shirts
+    : shirts.filter((shirt) => shirt.category === selectedTab);
 
   const steps = [
     {
@@ -176,7 +185,7 @@ const filteredShirts =
       />
 
       <SuitCollection
-        title="Pants"
+        title="Shirts"
         total={filteredShirts.length}
         suits={filteredShirts}
         tabs={shirtTypes}

@@ -22,15 +22,17 @@ export default function WomenHero({
 }: WomenHeroProps) {
   return (
     <section className="relative w-full">
-     <div className="relative h-[420px] w-full overflow-hidden sm:h-[520px] lg:h-[700px] xl:h-[760px]">
+     <div className="relative h-[420px] w-full overflow-hidden sm:h-[520px] lg:h-[550px] xl:h-[660px]">
         {/* Background */}
         <Image
           src={backgroundImage}
           alt={title}
           fill
           priority
-          className="object-cover"
+          className="object-cover object-left"
         />
+
+<div className="absolute inset-0 bg-white/55 lg:hidden" />
 
         {/* Content */}
         <div className="absolute inset-0 flex items-center">

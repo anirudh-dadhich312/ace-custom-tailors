@@ -48,7 +48,7 @@ export default function SuitCard({
   return (
     <article className="overflow-hidden rounded-[4px] border border-[#E3E3E3] bg-white">
       {/* Image */}
-      <div className="relative h-[180px] bg-[#F8F8F8]">
+      <div className="relative h-[210px]  bg-[#F8F8F8]">
         <Image
           src={item.image}
           alt={item.title}

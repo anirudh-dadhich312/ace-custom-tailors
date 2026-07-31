@@ -29,7 +29,7 @@ export default function SuitCollection({
   tabs,
   activeTab,
   onTabChange,
-  productBaseRoute = "/product",
+  productBaseRoute = "/shop",
   buttonText = "View Details",
 }: SuitCollectionProps) {
   return (

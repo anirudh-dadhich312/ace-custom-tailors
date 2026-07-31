@@ -37,7 +37,7 @@ const defaultSizes = ["38", "40", "42", "44", "46"];
 
 export default function SuitCard({
   item,
-  productBaseRoute = "/product",
+  productBaseRoute = "/shop",
   buttonText = "View Details",
   colors = defaultColors,
   sizes = defaultSizes,

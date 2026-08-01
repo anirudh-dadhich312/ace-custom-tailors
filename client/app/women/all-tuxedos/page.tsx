@@ -169,6 +169,7 @@ export default function WomenTuxedoPage() {
       />
 
       <SuitCollection
+      heading="BROWSE BY TUXEDO TYPE"
         title="Tuxedos"
         total={filteredTuxedos.length}
         suits={filteredTuxedos}

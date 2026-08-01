@@ -176,6 +176,7 @@ export default function WomenSkirtPage() {
       />
 
       <SuitCollection
+      heading="BROWSE BY SKIRT TYPE"
         title="Skirts"
         total={filteredSkirts.length}
         suits={filteredSkirts}

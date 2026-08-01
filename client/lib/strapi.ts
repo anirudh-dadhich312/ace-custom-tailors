@@ -479,6 +479,49 @@ export async function getRentalPackages(): Promise<
   }
 }
 
+// Homepage hero slides (home-page single-type → repeatable sections.hero),
+// mapped to the HeroSlider's Slide shape. Returns [] on error → static fallback.
+export interface HomeSlide {
+  eyebrow?: string
+  titleStart: string
+  titleAccent: string
+  subtitle: string
+  primary: { label: string; href: string }
+  secondary?: { label: string; href: string }
+  image: string
+}
+
+export async function getHomeSlides(): Promise<HomeSlide[]> {
+  try {
+    const res = await strapiGet('home-page?populate[heroSlides][populate]=*', {
+      revalidate: 60,
+    })
+    const slides = res?.data?.attributes?.heroSlides
+    if (!Array.isArray(slides) || slides.length === 0) return []
+    return slides
+      .map((s: any) => {
+        const img = s.image?.data?.attributes?.url
+        return {
+          eyebrow: s.eyebrow || undefined,
+          titleStart: s.heading ?? '',
+          titleAccent: s.highlight ?? '',
+          subtitle: s.subheading ?? '',
+          primary: {
+            label: s.primaryCtaLabel ?? 'Learn More',
+            href: s.primaryCtaHref ?? '/',
+          },
+          secondary: s.secondaryCtaLabel
+            ? { label: s.secondaryCtaLabel, href: s.secondaryCtaHref ?? '/' }
+            : undefined,
+          image: img ? strapiMediaUrl(img) : '',
+        }
+      })
+      .filter((s: HomeSlide) => s.image && s.titleStart)
+  } catch {
+    return []
+  }
+}
+
 // Global FAQ list (Strapi single-type) mapped to the FaqAccordion {q,a} shape.
 // Returns undefined when empty so the accordion uses its built-in defaults.
 export async function getFaqs(): Promise<

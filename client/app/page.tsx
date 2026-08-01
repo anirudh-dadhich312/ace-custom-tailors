@@ -12,7 +12,7 @@ import TrustBadges from "@/components/home/TrustBadges";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import ShopByCategory from "@/components/common/ShopByCateg";
 import { PageShell } from "@/components/layout/page";
-import { getCategoryTiles } from "@/lib/strapi";
+import { getCategoryTiles, getHomeSlides } from "@/lib/strapi";
 
 export const metadata: Metadata = {
   title: "Custom Ace Tailor Services for Perfect Fit | Ace Custom Tailors",
@@ -43,11 +43,14 @@ const categories = [
 
 ];
 export default async function Home() {
-  const cmsCategories = await getCategoryTiles();
+  const [cmsCategories, homeSlides] = await Promise.all([
+    getCategoryTiles(),
+    getHomeSlides(),
+  ]);
   const shopCategories = cmsCategories.length > 0 ? cmsCategories : categories;
   return (
     <>
-      <HeroSlider />
+      <HeroSlider slides={homeSlides.length > 0 ? homeSlides : undefined} />
       {/* <ServicesGrid /> */}
       <ShopByCategory title="Shop by Category" categories={shopCategories} />
       <WeddingBanner />

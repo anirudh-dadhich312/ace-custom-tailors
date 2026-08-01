@@ -22,14 +22,15 @@ interface SuitCollectionProps {
 }
 
 export default function SuitCollection({
-  heading = "BROWSE BY SUIT TYPE",
+  heading = "BROWSE BY CATEGORY",
   title,
   total,
   suits,
   tabs,
   activeTab,
   onTabChange,
-  productBaseRoute = "/product",
+  // Product detail lives at /shop/[slug] (products are seeded in Strapi).
+  productBaseRoute = "/shop",
   buttonText = "View Details",
 }: SuitCollectionProps) {
   return (

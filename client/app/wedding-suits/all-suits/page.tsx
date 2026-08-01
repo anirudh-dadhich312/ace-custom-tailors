@@ -238,8 +238,8 @@ export default function WomenPantPage() {
 
       <FeatureShowcase
         image="/images/rental-suit/featured-collection.png"
-        title="Customize Your Pants"
-        subtitle="Personalize every detail to create pants that match your lifestyle and preferences."
+        title="Customize Your Wedding Suit"
+        subtitle="Personalize every detail to create a wedding suit that matches your style and the occasion."
         features={customizationFeatures}
         buttonText="Start Customizing"
         buttonHref="/contact"

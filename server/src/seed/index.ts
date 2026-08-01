@@ -56,18 +56,28 @@ export async function seed(strapi: any) {
     file && imageIdByFile[file] ? imageIdByFile[file] : null
 
   // --- Categories (each gets a cycled image) --------------------------------
+  // Guard by slug so a partial prior run doesn't cause a unique-slug collision
+  // that aborts the whole seed.
   const categoryIdBySlug: Record<string, number> = {}
-  categories.forEach // noop to keep import order
   let ci = 0
   for (const cat of categories) {
     const image = imgId(productImageFiles[ci % productImageFiles.length])
     ci++
+    const existing = await strapi.entityService.findMany(
+      'api::category.category',
+      { filters: { slug: cat.slug }, limit: 1 }
+    )
+    const found = Array.isArray(existing) ? existing[0] : existing
+    if (found) {
+      categoryIdBySlug[cat.slug] = found.id
+      continue
+    }
     const created = await strapi.entityService.create('api::category.category', {
       data: { ...cat, image },
     })
     categoryIdBySlug[cat.slug] = created.id
   }
-  strapi.log.info(`[seed] created ${categories.length} categories`)
+  strapi.log.info(`[seed] ensured ${categories.length} categories`)
 
   // --- Products (enriched + cycled image gallery) ---------------------------
   const createdProductIds: number[] = []

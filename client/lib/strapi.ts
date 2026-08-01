@@ -394,6 +394,21 @@ export async function getTestimonialCards(): Promise<TestimonialCardData[]> {
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')
 
+// Global FAQ list (Strapi single-type) mapped to the FaqAccordion {q,a} shape.
+// Returns undefined when empty so the accordion uses its built-in defaults.
+export async function getFaqs(): Promise<
+  { q: string; a: string }[] | undefined
+> {
+  try {
+    const res = await strapiGet('faq?populate=*', { revalidate: 300 })
+    const items = res?.data?.attributes?.items
+    if (!Array.isArray(items) || items.length === 0) return undefined
+    return items.map((i: any) => ({ q: i.question, a: i.answer }))
+  } catch {
+    return undefined
+  }
+}
+
 // Products in a group category (women-shirts/pants/skirts, wedding-suits),
 // mapped to the CollectionItem shape the women/wedding pages use. `category`
 // carries the sub-style slug (from productType) for client-side tab filtering.

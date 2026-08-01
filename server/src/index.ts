@@ -138,5 +138,11 @@ export default {
     } catch (e) {
       strapi.log.error(`[bootstrap] page image seed failed: ${e}`)
     }
+    try {
+      const { seedWomen } = await import('./seed/womenSeed')
+      await seedWomen(strapi)
+    } catch (e) {
+      strapi.log.error(`[bootstrap] women seed failed: ${e}`)
+    }
   },
 }

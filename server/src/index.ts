@@ -8,6 +8,9 @@ const PUBLIC_PERMISSIONS: Record<string, string[]> = {
   category: ['find', 'findOne'],
   testimonial: ['find', 'findOne'],
   'wedding-package': ['find', 'findOne'],
+  'rental-category': ['find', 'findOne'],
+  'rental-item': ['find', 'findOne'],
+  'rental-package': ['find', 'findOne'],
   // Landing / page content — read only (single types)
   'custom-suits-page': ['find'],
   'wedding-suits-page': ['find'],
@@ -148,6 +151,12 @@ export default {
       await seedWomen(strapi)
     } catch (e) {
       strapi.log.error(`[bootstrap] women seed failed: ${e}`)
+    }
+    try {
+      const { seedRental } = await import('./seed/rentalSeed')
+      await seedRental(strapi)
+    } catch (e) {
+      strapi.log.error(`[bootstrap] rental seed failed: ${e}`)
     }
   },
 }

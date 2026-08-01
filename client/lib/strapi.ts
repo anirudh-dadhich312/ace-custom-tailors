@@ -394,6 +394,91 @@ export async function getTestimonialCards(): Promise<TestimonialCardData[]> {
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')
 
+// ---------------------------------------------------------------------------
+// Rental catalog (rental-category / rental-item / rental-package content-types)
+// Each returns the frontend's static shape so /rental-suit can swap with no UI
+// change; returns [] on error so the page falls back to its static data.
+// ---------------------------------------------------------------------------
+export async function getRentalCategories(): Promise<
+  { id: number; title: string; image: string }[]
+> {
+  try {
+    const res = await strapiGet(
+      'rental-categories?filters[isActive][$eq]=true&sort=displayOrder:asc&populate=image',
+      { revalidate: 60 },
+    )
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows
+      .map((r: any) => {
+        const a = r.attributes ?? r
+        const img = a.image?.data?.attributes?.url
+        return { id: r.id, title: a.title, image: img ? strapiMediaUrl(img) : '' }
+      })
+      .filter((c: any) => c.image && c.title)
+  } catch {
+    return []
+  }
+}
+
+export async function getRentalItems(): Promise<
+  { id: number; title: string; price: string; image: string }[]
+> {
+  try {
+    const res = await strapiGet(
+      'rental-items?filters[isActive][$eq]=true&sort=displayOrder:asc&populate=image',
+      { revalidate: 60 },
+    )
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows
+      .map((r: any) => {
+        const a = r.attributes ?? r
+        const img = a.image?.data?.attributes?.url
+        return {
+          id: r.id,
+          title: a.title,
+          price: a.rentalPrice != null ? `$${a.rentalPrice}` : '',
+          image: img ? strapiMediaUrl(img) : '',
+        }
+      })
+      .filter((i: any) => i.image && i.title)
+  } catch {
+    return []
+  }
+}
+
+export async function getRentalPackages(): Promise<
+  {
+    title: string
+    description: string
+    image: string
+    price: string
+    featured: boolean
+    features: string[]
+  }[]
+> {
+  try {
+    const res = await strapiGet(
+      'rental-packages?filters[isActive][$eq]=true&sort=displayOrder:asc&populate=image',
+      { revalidate: 60 },
+    )
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows.map((r: any) => {
+      const a = r.attributes ?? r
+      const img = a.image?.data?.attributes?.url
+      return {
+        title: a.title,
+        description: a.description ?? '',
+        image: img ? strapiMediaUrl(img) : '',
+        price: a.price != null ? `$${a.price}` : '',
+        featured: Boolean(a.featured),
+        features: Array.isArray(a.features) ? a.features : [],
+      }
+    })
+  } catch {
+    return []
+  }
+}
+
 // Global FAQ list (Strapi single-type) mapped to the FaqAccordion {q,a} shape.
 // Returns undefined when empty so the accordion uses its built-in defaults.
 export async function getFaqs(): Promise<

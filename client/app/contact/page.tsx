@@ -74,7 +74,7 @@ export default function ContactHero() {
             lg:leading-8
           "
               >
-                Get in touch with Ace Custom Tailors today. We're here to answer
+                Get in touch with Ace Custom Tailors today. We&apos;re here to answer
                 your questions, book consultations, and help you look your best.
               </p>
             </div>

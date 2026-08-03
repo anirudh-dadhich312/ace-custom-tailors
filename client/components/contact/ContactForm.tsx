@@ -142,16 +142,17 @@ export default function ContactForm() {
 
             <div className="relative">
               <input
-                inputMode="numeric"
-                maxLength={10}
+                type="tel"
+                inputMode="tel"
+                maxLength={20}
                 {...register("mobile", {
                   required: "Mobile Number is required",
                   pattern: {
-                    value: /^\d{10}$/,
-                    message: "Enter a valid 10-digit mobile number",
+                    value: /^\+?[0-9]{7,15}$/,
+                    message: "Enter a valid phone number (digits only)",
                   },
                 })}
-                placeholder="10-digit Mobile No."
+                placeholder="Mobile No."
                 className="h-[52px] w-full rounded-[3px] border border-[#D8D8D8] px-4 pr-12 text-[14px] outline-none placeholder:text-[#B5B5B5] focus:border-[#9A843A] md:w-[270px]"
               />
 

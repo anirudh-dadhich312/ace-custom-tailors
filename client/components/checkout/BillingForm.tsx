@@ -63,17 +63,17 @@ export default function BillingForm() {
           <label className="text-sm font-medium">Phone*</label>
           <input
             type="tel"
-            inputMode="numeric"
-            maxLength={10}
+            inputMode="tel"
+            maxLength={20}
             {...register("billingPhone", {
               required: "Phone is required",
               pattern: {
-                value: /^\d{10}$/,
-                message: "Enter a valid 10-digit number",
+                value: /^\+?[0-9]{7,15}$/,
+                message: "Enter a valid phone number (digits only)",
               },
             })}
             className={input}
-            placeholder="10-digit mobile"
+            placeholder="Phone number"
           />
           {errors.billingPhone && (
             <p className={err}>{String(errors.billingPhone.message)}</p>

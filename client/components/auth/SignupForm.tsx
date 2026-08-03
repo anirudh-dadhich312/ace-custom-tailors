@@ -233,17 +233,17 @@ export default function SignupForm() {
                 <div className="relative">
                   <input
                     type="tel"
-                    inputMode="numeric"
-                    maxLength={10}
+                    inputMode="tel"
+                    maxLength={20}
                     {...register("phone", {
                       required: "Phone number is required",
                       pattern: {
-                        value: /^\d{10}$/,
-                        message: "Enter a valid 10-digit mobile number",
+                        value: /^\+?[0-9]{7,15}$/,
+                        message: "Enter a valid phone number (digits only)",
                       },
                     })}
                     aria-invalid={errors.phone ? "true" : "false"}
-                    placeholder="Enter Your 10-digit Number"
+                    placeholder="Enter Your Phone Number"
                     className="w-full h-12 border rounded-md px-4 pr-10 outline-none focus:border-black"
                   />
 

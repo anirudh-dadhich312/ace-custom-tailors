@@ -148,16 +148,16 @@ export default function AppointmentForm() {
 
             <input
               type="tel"
-              inputMode="numeric"
-              maxLength={10}
+              inputMode="tel"
+              maxLength={20}
               {...register("phone", {
                 required: "Phone number is required",
                 pattern: {
-                  value: /^\d{10}$/,
-                  message: "Enter a valid 10-digit mobile number",
+                  value: /^\+?[0-9]{7,15}$/,
+                  message: "Enter a valid phone number (digits only)",
                 },
               })}
-              placeholder="Your 10-digit mobile number"
+              placeholder="Your phone number"
               className="appointment-input"
             />
             {errors.phone && (

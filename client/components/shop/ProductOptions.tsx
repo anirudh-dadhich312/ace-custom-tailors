@@ -20,6 +20,7 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
   });
   const [isAdding, setIsAdding] = useState(false);
   const [added, setAdded] = useState(false);
+  const [showSizeGuide, setShowSizeGuide] = useState(false);
   const router = useRouter();
   const { add: addToCart } = useCart();
 
@@ -83,8 +84,8 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
           {product.rating} ({product.reviewCount} Reviews)
         </span>
         <a
-          href="#ask"
-          className="text-neutral-500 underline underline-offset-2"
+          href="/contact"
+          className="text-neutral-500 underline underline-offset-2 hover:text-gold"
         >
           Ask a Question
         </a>
@@ -157,13 +158,54 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
           <legend className="text-lg font-semibold uppercase tracking-wide text-neutral-900">
             Size
           </legend>
-          <a
-            href="#size-guide"
-            className="text-sm underline underline-offset-2"
+          <button
+            type="button"
+            onClick={() => setShowSizeGuide((v) => !v)}
+            className="text-sm underline underline-offset-2 hover:text-gold"
           >
-            Size Guide
-          </a>
+            {showSizeGuide ? "Hide Size Guide" : "Size Guide"}
+          </button>
         </div>
+
+        {showSizeGuide && (
+          <div className="mt-3 overflow-x-auto rounded-md border border-neutral-200 bg-neutral-50 p-3">
+            <table className="w-full min-w-[420px] text-left text-xs">
+              <thead>
+                <tr className="border-b border-neutral-200 text-neutral-500">
+                  <th className="py-2 pr-4">Size</th>
+                  <th className="py-2 pr-4">Chest (in)</th>
+                  <th className="py-2 pr-4">Waist (in)</th>
+                  <th className="py-2 pr-4">Sleeve (in)</th>
+                </tr>
+              </thead>
+              <tbody className="text-neutral-700">
+                {[
+                  ["38", "38", "32", "24"],
+                  ["40", "40", "34", "24.5"],
+                  ["42", "42", "36", "25"],
+                  ["44", "44", "38", "25.5"],
+                  ["46", "46", "40", "26"],
+                  ["48", "48", "42", "26.5"],
+                ].map((row) => (
+                  <tr key={row[0]} className="border-b border-neutral-100 last:border-0">
+                    {row.map((cell, i) => (
+                      <td key={i} className="py-1.5 pr-4">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-2 text-[11px] text-neutral-500">
+              Measurements are approximate. For a bespoke fit,{" "}
+              <a href="/book-appointment" className="underline hover:text-gold">
+                book a fitting
+              </a>
+              .
+            </p>
+          </div>
+        )}
         <div className="mt-3 flex flex-wrap gap-2">
           {product.sizes.map((size) => (
             <button

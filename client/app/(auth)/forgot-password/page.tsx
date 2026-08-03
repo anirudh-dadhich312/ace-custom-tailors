@@ -27,6 +27,16 @@ export default function ForgotPasswordPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
+      // Strapi returns 500 when no email provider is configured (the reset
+      // email can't be sent). Rather than show a raw "Internal Server Error",
+      // tell the user to contact us — the flow works once email is set up.
+      if (res.status >= 500) {
+        setStatus("error");
+        setMessage(
+          "Password reset by email isn't available yet. Please contact us and we'll help you reset your password.",
+        );
+        return;
+      }
       if (!res.ok) {
         const json = await res.json().catch(() => ({}));
         throw new Error(json?.error?.message || "Request failed.");
@@ -35,7 +45,9 @@ export default function ForgotPasswordPage() {
     } catch (err) {
       setStatus("error");
       setMessage(
-        err instanceof Error ? err.message : "Something went wrong.",
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again or contact us.",
       );
     }
   }

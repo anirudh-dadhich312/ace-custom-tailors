@@ -119,14 +119,16 @@ export default function AppointmentForm() {
 
             <input
               type="tel"
+              inputMode="numeric"
+              maxLength={10}
               {...register("phone", {
                 required: "Phone number is required",
                 pattern: {
-                  value: /^[+\d][\d\s()-]{6,}$/,
-                  message: "Enter a valid phone number",
+                  value: /^\d{10}$/,
+                  message: "Enter a valid 10-digit mobile number",
                 },
               })}
-              placeholder="Your Phone Number"
+              placeholder="Your 10-digit mobile number"
               className="appointment-input"
             />
             {errors.phone && (
@@ -202,8 +204,7 @@ export default function AppointmentForm() {
           </label>
 
           <input
-            type="text"
-            placeholder="Select date"
+            type="date"
             {...register("date", { required: "Preferred date is required" })}
             className="appointment-input"
           />
@@ -219,8 +220,7 @@ export default function AppointmentForm() {
           </label>
 
           <input
-            type="text"
-            placeholder="Select time"
+            type="time"
             {...register("time", { required: "Preferred time is required" })}
             className="appointment-input"
           />

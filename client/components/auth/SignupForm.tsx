@@ -19,7 +19,12 @@ type SignupData = {
 };
 
 export default function SignupForm() {
-  const { register, handleSubmit } = useForm<SignupData>();
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<SignupData>();
   const { register: registerUser } = useAuth();
   const router = useRouter();
   const [error, setError] = useState("");
@@ -27,10 +32,6 @@ export default function SignupForm() {
 
   const onSubmit = async (data: SignupData) => {
     setError("");
-    if (data.password !== data.confirmPassword) {
-      setError("Passwords do not match.");
-      return;
-    }
     setLoading(true);
     try {
       // Strapi requires a username — build one from the name (fallback: email).
@@ -126,8 +127,10 @@ export default function SignupForm() {
 
                 <div className="relative mt-2">
                   <input
-                    {...register("firstName", { required: true })}
-                    required
+                    {...register("firstName", {
+                      required: "First name is required",
+                    })}
+                    aria-invalid={errors.firstName ? "true" : "false"}
                     placeholder="Enter Your First Name"
                     className="w-full h-12 border rounded-md px-4 pr-10 outline-none focus:border-black"
                   />
@@ -137,6 +140,11 @@ export default function SignupForm() {
                     className="absolute right-3 top-3 text-gray-400"
                   />
                 </div>
+                {errors.firstName && (
+                  <p className="mt-1 text-sm text-red-600">
+                    {errors.firstName.message}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -144,8 +152,10 @@ export default function SignupForm() {
 
                 <div className="relative mt-2">
                   <input
-                    {...register("lastName", { required: true })}
-                    required
+                    {...register("lastName", {
+                      required: "Last name is required",
+                    })}
+                    aria-invalid={errors.lastName ? "true" : "false"}
                     placeholder="Enter Your Last Name"
                     className="w-full h-12 border rounded-md px-4 pr-10 outline-none focus:border-black"
                   />
@@ -155,6 +165,11 @@ export default function SignupForm() {
                     className="absolute right-3 top-3 text-gray-400"
                   />
                 </div>
+                {errors.lastName && (
+                  <p className="mt-1 text-sm text-red-600">
+                    {errors.lastName.message}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -170,8 +185,14 @@ export default function SignupForm() {
               <div className="relative mt-2">
                 <input
                   type="email"
-                  {...register("email", { required: true })}
-                  required
+                  {...register("email", {
+                    required: "Email is required",
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: "Enter a valid email address",
+                    },
+                  })}
+                  aria-invalid={errors.email ? "true" : "false"}
                   placeholder="Enter Your Email Address"
                   className="w-full h-12 border rounded-md px-4 pr-10 outline-none focus:border-black"
                 />
@@ -181,6 +202,11 @@ export default function SignupForm() {
                   className="absolute right-3 top-3 text-gray-400"
                 />
               </div>
+              {errors.email && (
+                <p className="mt-1 text-sm text-red-600">
+                  {errors.email.message}
+                </p>
+              )}
             </div>
             {/* ===================
                     PHONE NUMBER
@@ -206,8 +232,15 @@ export default function SignupForm() {
 
                 <div className="relative">
                   <input
-                    {...register("phone", { required: true })}
-                    required
+                    type="tel"
+                    {...register("phone", {
+                      required: "Phone number is required",
+                      pattern: {
+                        value: /^[+\d][\d\s()-]{6,}$/,
+                        message: "Enter a valid phone number",
+                      },
+                    })}
+                    aria-invalid={errors.phone ? "true" : "false"}
                     placeholder="Enter Your Phone Number"
                     className="w-full h-12 border rounded-md px-4 pr-10 outline-none focus:border-black"
                   />
@@ -218,6 +251,11 @@ export default function SignupForm() {
                   />
                 </div>
               </div>
+              {errors.phone && (
+                <p className="mt-1 text-sm text-red-600">
+                  {errors.phone.message}
+                </p>
+              )}
             </div>
 
             {/* ===================
@@ -230,9 +268,14 @@ export default function SignupForm() {
               <div className="relative mt-2">
                 <input
                   type="password"
-                  {...register("password", { required: true, minLength: 6 })}
-                  required
-                  minLength={6}
+                  {...register("password", {
+                    required: "Password is required",
+                    minLength: {
+                      value: 6,
+                      message: "Password must be at least 6 characters",
+                    },
+                  })}
+                  aria-invalid={errors.password ? "true" : "false"}
                   placeholder="Create a password"
                   className="w-full h-12 border rounded-md px-4 pr-16 outline-none focus:border-black"
                 />
@@ -244,9 +287,15 @@ export default function SignupForm() {
                 </div>
               </div>
 
-              <p className="text-xs text-gray-500 mt-2">
-                Minimum 8 characters with uppercase, lowercase, number & symbol
-              </p>
+              {errors.password ? (
+                <p className="mt-1 text-sm text-red-600">
+                  {errors.password.message}
+                </p>
+              ) : (
+                <p className="text-xs text-gray-500 mt-2">
+                  Minimum 6 characters.
+                </p>
+              )}
             </div>
 
             {/* ===================
@@ -261,8 +310,13 @@ export default function SignupForm() {
               <div className="relative mt-2">
                 <input
                   type="password"
-                  {...register("confirmPassword", { required: true })}
-                  required
+                  {...register("confirmPassword", {
+                    required: "Please confirm your password",
+                    validate: (value) =>
+                      value === watch("password") ||
+                      "Passwords do not match",
+                  })}
+                  aria-invalid={errors.confirmPassword ? "true" : "false"}
                   placeholder="Confirm Password"
                   className="w-full h-12 border rounded-md px-4 pr-16 outline-none focus:border-black"
                 />
@@ -273,6 +327,11 @@ export default function SignupForm() {
                   <Eye size={18} className="text-gray-400 cursor-pointer" />
                 </div>
               </div>
+              {errors.confirmPassword && (
+                <p className="mt-1 text-sm text-red-600">
+                  {errors.confirmPassword.message}
+                </p>
+              )}
             </div>
 
             {/* ===================
@@ -282,8 +341,9 @@ export default function SignupForm() {
             <label className="flex items-start gap-3 text-sm text-gray-600">
               <input
                 type="checkbox"
-                {...register("agree", { required: true })}
-                required
+                {...register("agree", {
+                  required: "You must accept the terms to continue",
+                })}
                 className="mt-1 accent-[#867739]"
               />
 
@@ -301,6 +361,9 @@ export default function SignupForm() {
                 </Link>
               </span>
             </label>
+            {errors.agree && (
+              <p className="text-sm text-red-600">{errors.agree.message}</p>
+            )}
 
             {/* ===================
                 BUTTON

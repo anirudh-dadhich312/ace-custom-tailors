@@ -15,7 +15,11 @@ type LoginData = {
 };
 
 export default function LoginForm() {
-  const { register, handleSubmit } = useForm<LoginData>();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginData>();
   const { login } = useAuth();
   const router = useRouter();
   const [error, setError] = useState("");
@@ -137,7 +141,15 @@ export default function LoginForm() {
               <div className="relative mt-2">
 
                 <input
-                  {...register("email")}
+                  type="email"
+                  {...register("email", {
+                    required: "Email is required",
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: "Enter a valid email address",
+                    },
+                  })}
+                  aria-invalid={errors.email ? "true" : "false"}
                   placeholder="Enter Your Email Address"
                   className="w-full border rounded-md h-12 px-4 pr-10 outline-none focus:border-black"
                 />
@@ -148,6 +160,11 @@ export default function LoginForm() {
                 />
 
               </div>
+              {errors.email && (
+                <p className="mt-1 text-sm text-red-600">
+                  {errors.email.message}
+                </p>
+              )}
 
             </div>
 
@@ -163,7 +180,10 @@ export default function LoginForm() {
 
                 <input
                   type="password"
-                  {...register("password")}
+                  {...register("password", {
+                    required: "Password is required",
+                  })}
+                  aria-invalid={errors.password ? "true" : "false"}
                   placeholder="Enter Your Password"
                   className="w-full border rounded-md h-12 px-4 pr-10 outline-none focus:border-black"
                 />
@@ -174,6 +194,11 @@ export default function LoginForm() {
                 />
 
               </div>
+              {errors.password && (
+                <p className="mt-1 text-sm text-red-600">
+                  {errors.password.message}
+                </p>
+              )}
 
             </div>
 

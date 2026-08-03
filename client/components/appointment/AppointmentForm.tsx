@@ -118,10 +118,22 @@ export default function AppointmentForm() {
             </label>
 
             <input
-              {...register("phone")}
+              type="tel"
+              {...register("phone", {
+                required: "Phone number is required",
+                pattern: {
+                  value: /^[+\d][\d\s()-]{6,}$/,
+                  message: "Enter a valid phone number",
+                },
+              })}
               placeholder="Your Phone Number"
               className="appointment-input"
             />
+            {errors.phone && (
+              <p className="mt-1 text-sm text-red-600">
+                {errors.phone.message}
+              </p>
+            )}
           </div>
 
           <div>
@@ -130,10 +142,22 @@ export default function AppointmentForm() {
             </label>
 
             <input
-              {...register("email")}
+              type="email"
+              {...register("email", {
+                required: "Email is required",
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: "Enter a valid email address",
+                },
+              })}
               placeholder="Your Email Address"
               className="appointment-input"
             />
+            {errors.email && (
+              <p className="mt-1 text-sm text-red-600">
+                {errors.email.message}
+              </p>
+            )}
           </div>
         </div>
 
@@ -145,7 +169,7 @@ export default function AppointmentForm() {
 
           <div className="relative">
             <select
-              {...register("service")}
+              {...register("service", { required: "Please select a service" })}
               defaultValue=""
               className="appointment-input appearance-none pr-12 text-[#8D8D8D]"
             >
@@ -164,6 +188,11 @@ export default function AppointmentForm() {
               className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[#222]"
             />
           </div>
+          {errors.service && (
+            <p className="mt-1 text-sm text-red-600">
+              {errors.service.message}
+            </p>
+          )}
         </div>
 
         {/* Date */}
@@ -175,9 +204,12 @@ export default function AppointmentForm() {
           <input
             type="text"
             placeholder="Select date"
-            {...register("date")}
+            {...register("date", { required: "Preferred date is required" })}
             className="appointment-input"
           />
+          {errors.date && (
+            <p className="mt-1 text-sm text-red-600">{errors.date.message}</p>
+          )}
         </div>
 
         {/* Time */}
@@ -189,9 +221,12 @@ export default function AppointmentForm() {
           <input
             type="text"
             placeholder="Select time"
-            {...register("time")}
+            {...register("time", { required: "Preferred time is required" })}
             className="appointment-input"
           />
+          {errors.time && (
+            <p className="mt-1 text-sm text-red-600">{errors.time.message}</p>
+          )}
         </div>
 
         {/* Additional Information */}

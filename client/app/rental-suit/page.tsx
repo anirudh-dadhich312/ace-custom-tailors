@@ -344,7 +344,7 @@ export default async function RentalSuitPage() {
                     </p>
 
                     <Link
-                      href="/contact"
+                      href="/book-appointment?service=Rentals"
                       className="mt-6 inline-flex h-[44px] w-full items-center justify-center rounded-[4px] bg-[#7D702B] px-6 text-[15px] font-semibold text-white transition hover:bg-[#8A772F] sm:w-auto sm:min-w-[180px] lg:h-[39px] lg:w-[164px]"
                     >
                       Book Your Rental

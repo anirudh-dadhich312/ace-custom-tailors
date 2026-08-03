@@ -1,10 +1,11 @@
 "use client";
 import OrderSummary from "@/components/checkout/OrderSummary";
 import PaymentMethodList from "@/components/checkout/PaymentMethodList";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ORDER_ITEMS } from "./data/orderSummary";
 import type { OrderItem, PaymentMethodId } from "./type";
 import CardForm from "@/components/checkout/CardForm";
+import BillingForm from "@/components/checkout/BillingForm";
 import SecurePaymentCard from "@/components/checkout/SecurePaymentCard";
 import CheckoutTrustBadges from "@/components/checkout/CheckoutTrustBadges";
 import { useRouter } from "next/navigation";
@@ -22,7 +23,33 @@ export type CardData = {
   expiryDate: string;
   cvv: string;
   saveCard: boolean;
+  // Billing / shipping
+  billingName: string;
+  billingEmail: string;
+  billingPhone: string;
+  billingCountry: string;
+  billingAddress1: string;
+  billingAddress2: string;
+  billingCity: string;
+  billingState: string;
+  billingPostal: string;
+  shipToSame: boolean;
+  shippingAddress1: string;
+  shippingCity: string;
+  shippingPostal: string;
 };
+
+// Billing fields that must be filled before the payment step is revealed.
+const BILLING_REQUIRED: (keyof CardData)[] = [
+  "billingName",
+  "billingEmail",
+  "billingPhone",
+  "billingCountry",
+  "billingAddress1",
+  "billingCity",
+  "billingState",
+  "billingPostal",
+];
 
 const CheckoutPage = () => {
   const [couponCode, setCouponCode] = useState("");
@@ -30,6 +57,7 @@ const CheckoutPage = () => {
   const [discount, setDiscount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>("card");
+  const [step, setStep] = useState<"billing" | "payment">("billing");
   const methods = useForm<CardData>({
     mode: "onChange",
     defaultValues: {
@@ -38,11 +66,39 @@ const CheckoutPage = () => {
       expiryDate: "",
       cvv: "",
       saveCard: false,
+      billingName: "",
+      billingEmail: "",
+      billingPhone: "",
+      billingCountry: "United States",
+      billingAddress1: "",
+      billingAddress2: "",
+      billingCity: "",
+      billingState: "",
+      billingPostal: "",
+      shipToSame: true,
+      shippingAddress1: "",
+      shippingCity: "",
+      shippingPostal: "",
     },
   });
   const router = useRouter();
   const { lines: cartLines, clear: clearCart } = useCart();
   const { user } = useAuth();
+
+  // Prefill billing name/email from the logged-in user.
+  useEffect(() => {
+    if (user?.username) methods.setValue("billingName", user.username);
+    if (user?.email) methods.setValue("billingEmail", user.email);
+  }, [user, methods]);
+
+  // Validate billing fields, then reveal the payment step.
+  const goToPayment = async () => {
+    const ok = await methods.trigger(BILLING_REQUIRED);
+    if (ok) {
+      setStep("payment");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   // Use the real cart; fall back to the sample items only if the cart is empty
   // (so the demo/checkout preview never shows an empty screen).
@@ -111,14 +167,28 @@ const CheckoutPage = () => {
         body: JSON.stringify({
           data: {
             orderNumber,
-            // Tie the order to the logged-in user (falls back to the card
-            // holder name / guest when not authenticated).
+            // From the billing step (prefilled from the logged-in user).
             customerName:
-              user?.username ||
-              data.cardHolderName ||
-              "Guest",
-            customerEmail: user?.email || "guest@acecustomtailors.com",
-            customerPhone: undefined,
+              data.billingName || user?.username || "Guest",
+            customerEmail:
+              data.billingEmail || user?.email || "guest@acecustomtailors.com",
+            customerPhone: data.billingPhone || undefined,
+            shippingAddress: {
+              line1: data.shipToSame ? data.billingAddress1 : data.shippingAddress1,
+              line2: data.billingAddress2 || "",
+              city: data.shipToSame ? data.billingCity : data.shippingCity,
+              state: data.billingState,
+              postalCode: data.shipToSame ? data.billingPostal : data.shippingPostal,
+              country: data.billingCountry,
+            },
+            billingAddress: {
+              line1: data.billingAddress1,
+              line2: data.billingAddress2 || "",
+              city: data.billingCity,
+              state: data.billingState,
+              postalCode: data.billingPostal,
+              country: data.billingCountry,
+            },
             items: orderItems,
             subtotal: totals.subtotal,
             shippingFee: 0,
@@ -145,59 +215,81 @@ const CheckoutPage = () => {
       {/* <CheckoutStepper currentStep="payment" /> */}
 
       <main className="mx-auto max-w-7xl px-6 py-10 sm:px-10">
+        {/* Step indicator */}
         <div className="mb-8">
-          <h1 className="text-3xl font-black tracking-wide text-[#1A1A1A]">
-            PAYMENT DETAILS
+          <div className="flex items-center gap-3 text-sm font-semibold">
+            <span
+              className={
+                step === "billing" ? "text-[#9A843A]" : "text-neutral-400"
+              }
+            >
+              1. Billing
+            </span>
+            <span className="text-neutral-300">→</span>
+            <span
+              className={
+                step === "payment" ? "text-[#9A843A]" : "text-neutral-400"
+              }
+            >
+              2. Payment
+            </span>
+          </div>
+          <h1 className="mt-3 text-3xl font-black tracking-wide text-[#1A1A1A]">
+            {step === "billing" ? "BILLING DETAILS" : "PAYMENT DETAILS"}
           </h1>
-          <p className="mt-1.5 text-sm text-[#7A7568]">
-            Complete your purchase by providing your payment details.
-          </p>
-          <legend className="mt-4 text-lg font-bold tracking-wide text-[#1A1A1A]">
-            CHOOSE PAYMENT METHOD
-          </legend>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_500px]">
-          {/* Left column */}
-          <div className="flex flex-col gap-8">
-            <PaymentMethodList
-              selected={paymentMethod}
-              onChange={setPaymentMethod}
-            />
-            {/* {selectedMethod === "card" && ( */}
-            {/* <CardForm 
-            values={cardForm} 
-            onFieldChange={updateCardField}
-            />
-    
-            <SecurePaymentCard
-              total={ORDER_TOTALS.total}
-              isSubmitting={isSubmitting}
-              onPay={submitPayment}
-            /> */}
-            <FormProvider {...methods}>
-              <CardForm />
-
-              <SecurePaymentCard
-                total={totals.total}
-                isSubmitting={isSubmitting}
-                onPay={submitPayment}
-              />
-            </FormProvider>
-          </div>
+        <FormProvider {...methods}>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_500px]">
+            {/* Left column */}
+            <div className="flex flex-col gap-8">
+              {step === "billing" ? (
+                <>
+                  <BillingForm />
+                  <button
+                    type="button"
+                    onClick={goToPayment}
+                    className="h-12 w-full rounded-md bg-[#1A1A1A] text-sm font-bold uppercase tracking-wide text-white transition hover:bg-neutral-800"
+                  >
+                    Continue to Payment
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setStep("billing")}
+                    className="self-start text-sm font-medium text-[#9A843A] hover:underline"
+                  >
+                    ← Back to Billing
+                  </button>
+                  <PaymentMethodList
+                    selected={paymentMethod}
+                    onChange={setPaymentMethod}
+                  />
+                  <CardForm />
+                  <SecurePaymentCard
+                    total={totals.total}
+                    isSubmitting={isSubmitting}
+                    onPay={submitPayment}
+                  />
+                </>
+              )}
+            </div>
 
           {/* Right column */}
-          <div>
-            <OrderSummary
-              items={orderItems}
-              totals={totals}
-              couponCode={couponCode}
-              onCouponChange={setCouponCode}
-              onApplyCoupon={applyCoupon}
-              couponStatus={couponStatus}
-            />
+            <div>
+              <OrderSummary
+                items={orderItems}
+                totals={totals}
+                couponCode={couponCode}
+                onCouponChange={setCouponCode}
+                onApplyCoupon={applyCoupon}
+                couponStatus={couponStatus}
+              />
+            </div>
           </div>
-        </div>
+        </FormProvider>
 
         <div className="mt-10">
           <CheckoutTrustBadges />

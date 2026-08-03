@@ -33,7 +33,7 @@ export default function ConsultationBanner() {
               </p>
 
               <Link
-                href="/contact"
+                href="/book-appointment?service=Consultations"
                 className="
                   mt-6
                   inline-flex

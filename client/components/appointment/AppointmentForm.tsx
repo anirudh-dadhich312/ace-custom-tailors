@@ -1,8 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { useSearchParams } from "next/navigation";
+
+// useSearchParams must be inside a Suspense boundary; this tiny reader isolates
+// it so the rest of the form can render without bailing out of static gen.
+function ServicePreselect({ onResolve }: { onResolve: (s: string) => void }) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const s = searchParams.get("service");
+    if (s && SERVICES.includes(s)) onResolve(s);
+  }, [searchParams, onResolve]);
+  return null;
+}
 
 type FormValues = {
   fullName: string;
@@ -15,11 +27,25 @@ type FormValues = {
   message: string;
 };
 
+// Full list of services offered on the site.
+const SERVICES = [
+  "Custom Tailoring",
+  "Wedding Suits",
+  "Rentals",
+  "Alterations",
+  "Consultations",
+  "Women's Tailoring",
+  "Custom Shirts",
+  "Custom Shoes",
+  "Made to Measure",
+];
+
 export default function AppointmentForm() {
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<FormValues>();
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
@@ -66,6 +92,9 @@ export default function AppointmentForm() {
 
   return (
     <div className="w-full max-w-[500px] border border-[#D9D9D9] bg-white px-10 py-9 shadow-[0_8px_25px_rgba(0,0,0,0.12)]">
+      <Suspense fallback={null}>
+        <ServicePreselect onResolve={(s) => setValue("service", s)} />
+      </Suspense>
       {/* Heading */}
       <h2 className="mb-9 text-center text-[52px] font-black uppercase leading-none tracking-[-1px]">
         GET YOUR{" "}
@@ -176,12 +205,14 @@ export default function AppointmentForm() {
               className="appointment-input appearance-none pr-12 text-[#8D8D8D]"
             >
               <option value="" disabled>
-                Select a services
+                Select a service
               </option>
 
-              <option>Custom Suit</option>
-              <option>Wedding Suit</option>
-              <option>Alterations</option>
+              {SERVICES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
             </select>
 
             <ChevronDown

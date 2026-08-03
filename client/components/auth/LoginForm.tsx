@@ -193,7 +193,7 @@ export default function LoginForm() {
               </label>
 
               <Link
-                href="/contact"
+                href="/forgot-password"
                 className="text-[#867739]"
               >
                 Forgot Password?

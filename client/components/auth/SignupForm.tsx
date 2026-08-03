@@ -126,7 +126,8 @@ export default function SignupForm() {
 
                 <div className="relative mt-2">
                   <input
-                    {...register("firstName")}
+                    {...register("firstName", { required: true })}
+                    required
                     placeholder="Enter Your First Name"
                     className="w-full h-12 border rounded-md px-4 pr-10 outline-none focus:border-black"
                   />
@@ -143,7 +144,8 @@ export default function SignupForm() {
 
                 <div className="relative mt-2">
                   <input
-                    {...register("lastName")}
+                    {...register("lastName", { required: true })}
+                    required
                     placeholder="Enter Your Last Name"
                     className="w-full h-12 border rounded-md px-4 pr-10 outline-none focus:border-black"
                   />
@@ -167,7 +169,9 @@ export default function SignupForm() {
 
               <div className="relative mt-2">
                 <input
-                  {...register("email")}
+                  type="email"
+                  {...register("email", { required: true })}
+                  required
                   placeholder="Enter Your Email Address"
                   className="w-full h-12 border rounded-md px-4 pr-10 outline-none focus:border-black"
                 />
@@ -202,7 +206,8 @@ export default function SignupForm() {
 
                 <div className="relative">
                   <input
-                    {...register("phone")}
+                    {...register("phone", { required: true })}
+                    required
                     placeholder="Enter Your Phone Number"
                     className="w-full h-12 border rounded-md px-4 pr-10 outline-none focus:border-black"
                   />
@@ -225,7 +230,9 @@ export default function SignupForm() {
               <div className="relative mt-2">
                 <input
                   type="password"
-                  {...register("password")}
+                  {...register("password", { required: true, minLength: 6 })}
+                  required
+                  minLength={6}
                   placeholder="Create a password"
                   className="w-full h-12 border rounded-md px-4 pr-16 outline-none focus:border-black"
                 />
@@ -254,7 +261,8 @@ export default function SignupForm() {
               <div className="relative mt-2">
                 <input
                   type="password"
-                  {...register("confirmPassword")}
+                  {...register("confirmPassword", { required: true })}
+                  required
                   placeholder="Confirm Password"
                   className="w-full h-12 border rounded-md px-4 pr-16 outline-none focus:border-black"
                 />
@@ -274,7 +282,8 @@ export default function SignupForm() {
             <label className="flex items-start gap-3 text-sm text-gray-600">
               <input
                 type="checkbox"
-                {...register("agree")}
+                {...register("agree", { required: true })}
+                required
                 className="mt-1 accent-[#867739]"
               />
 

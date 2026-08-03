@@ -193,6 +193,7 @@ export default function Footer() {
                 <input
                   type="email"
                   placeholder="Enter Your Email"
+                  aria-label="Email address for newsletter"
                   {...register("email", {
                     required: "Email is required",
                     pattern: {
@@ -206,6 +207,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={subscribing}
+                  aria-label="Subscribe to newsletter"
                   className="flex h-11 w-14 items-center justify-center bg-gold text-white transition hover:bg-gold-dark disabled:opacity-60"
                 >
                   <ArrowRight size={18} />

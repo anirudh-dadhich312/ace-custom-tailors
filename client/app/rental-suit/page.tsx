@@ -6,6 +6,7 @@ import RentalCard from "@/components/rental-suit/Rental-Collection";
 import { featuredRentals } from "@/data/rental-suit";
 import Link from "next/link";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import { rentalFaqs } from "@/data/page-faqs";
 import RentalPackages from "@/components/rental-suit/Rental-Package";
 import RentalEnquiryForm from "@/components/rental/RentalEnquiryForm";
 import { rentalPackages, rentalPageConfig } from "@/data/rental-suit";
@@ -401,7 +402,7 @@ export default async function RentalSuitPage() {
         </section>
 
         {/* FAQ Section */}
-        <FaqAccordion />
+        <FaqAccordion faqs={rentalFaqs} />
         
       </main>
     </>

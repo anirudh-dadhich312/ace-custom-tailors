@@ -9,6 +9,11 @@ import FaqAccordion from "@/components/common/FaqAccordion";
 import RentalPackages from "@/components/rental-suit/Rental-Package";
 import RentalEnquiryForm from "@/components/rental/RentalEnquiryForm";
 import { rentalPackages, rentalPageConfig } from "@/data/rental-suit";
+import {
+  getRentalCategories,
+  getRentalItems,
+  getRentalPackages,
+} from "@/lib/strapi";
 
 const TRUST_BADGES = [
   {
@@ -61,7 +66,16 @@ const steps = [
   },
 ];
 
-export default function RentalSuitPage() {
+export default async function RentalSuitPage() {
+  // Live rental catalog from Strapi; fall back to the bundled static data.
+  const [cmsCategories, cmsItems, cmsPackages] = await Promise.all([
+    getRentalCategories(),
+    getRentalItems(),
+    getRentalPackages(),
+  ]);
+  const categories = cmsCategories.length > 0 ? cmsCategories : rentalCategories;
+  const items = cmsItems.length > 0 ? cmsItems : featuredRentals;
+  const packages = cmsPackages.length > 0 ? cmsPackages : rentalPackages;
   return (
     <>
       {/* Hero */}
@@ -150,7 +164,7 @@ export default function RentalSuitPage() {
             </h2>
 
             <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-              {rentalCategories.map((category) => (
+              {categories.map((category) => (
                 <RentalCategoryCard key={category.id} category={category} />
               ))}
             </div>
@@ -233,7 +247,7 @@ export default function RentalSuitPage() {
 
             {/* Cards */}
             <div className="mt-8 grid grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-              {featuredRentals.map((item) => (
+              {items.map((item) => (
                 <RentalCard key={item.id} item={item} />
               ))}
             </div>
@@ -286,8 +300,8 @@ export default function RentalSuitPage() {
         </section>
 
         {/* Rental Packages - Using the dynamic component */}
-        <RentalPackages 
-          packages={rentalPackages}
+        <RentalPackages
+          packages={packages}
           sectionTitle={rentalPageConfig.sectionTitle}
           sectionSubtitle={rentalPageConfig.sectionSubtitle}
           ctaText={rentalPageConfig.ctaText}

@@ -179,7 +179,7 @@ const filteredShirts =
         eyebrow="Women's Collection"
         title="Professional Style. Perfectly Tailored."
         discount="20%"
-        description="From evening elegance to everyday precision, our custom dresses are crafted with premium fabrics and expert craftsmanship for the perfect fit."
+        description="From boardroom to evening, our custom women's shirts are crafted with premium fabrics and expert tailoring for the perfect fit."
         buttonText="Book Free Consultation"
         buttonHref="/contact"
       />

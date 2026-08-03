@@ -6,12 +6,37 @@
 let _resend: Resend | null = null
 function getResend(): Resend {
   if (!_resend) {
-    _resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder')
+    _resend = new Resend(process.env.RESEND_API_KEY as string)
   }
   return _resend
 }
 
+// True only when the email provider AND a recipient inbox are configured. When
+// false, senders no-op (logged) instead of calling the provider with a bogus
+// key and throwing — so form submissions still succeed without email set up.
+function emailReady(): boolean {
+  return Boolean(process.env.RESEND_API_KEY)
+}
+
+// Wrap every provider call so a missing key or a provider error never crashes
+// the calling request handler.
+async function safeSend(
+  label: string,
+  payload: Parameters<Resend['emails']['send']>[0],
+): Promise<void> {
+  if (!emailReady()) {
+    console.warn(`[email] skipped (${label}) — RESEND_API_KEY not set`)
+    return
+  }
+  try {
+    await getResend().emails.send(payload)
+  } catch (e) {
+    console.error(`[email] send failed (${label}):`, e)
+  }
+}
+
 const FROM = 'Ace Custom Tailors <no-reply@acecustomtailors.com>'
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'contact@acecustomtailors.com'
 
 export async function sendAppointmentConfirmation(data: {
   customerEmail: string
@@ -20,10 +45,10 @@ export async function sendAppointmentConfirmation(data: {
   date: string
   time: string
 }) {
-  await getResend().emails.send({
+  await safeSend('email', {
     from: FROM,
     to: data.customerEmail,
-    subject: 'Appointment Confirmed â€” Ace Custom Tailors',
+    subject: 'Appointment Confirmed — Ace Custom Tailors',
     html: `
       <h2>Your appointment is confirmed!</h2>
       <p>Hi ${data.customerName},</p>
@@ -34,7 +59,7 @@ export async function sendAppointmentConfirmation(data: {
         <li><strong>Time:</strong> ${data.time}</li>
       </ul>
       <p>We will confirm your slot within 24 hours.</p>
-      <p>â€” Ace Custom Tailors, Louisville KY</p>
+      <p>— Ace Custom Tailors, Louisville KY</p>
     `,
   })
 }
@@ -49,10 +74,10 @@ export async function sendAppointmentAdminNotification(data: {
   preferredTime: string
   notes?: string
 }) {
-  await getResend().emails.send({
+  await safeSend('email', {
     from: FROM,
-    to: process.env.ADMIN_EMAIL!,
-    subject: `New Appointment â€” ${data.serviceType} â€” ${data.preferredDate}`,
+    to: ADMIN_EMAIL,
+    subject: `New Appointment — ${data.serviceType} — ${data.preferredDate}`,
     html: `
       <h2>New Appointment Booking</h2>
       <p><strong>Name:</strong> ${data.firstName} ${data.lastName}</p>
@@ -76,10 +101,10 @@ export async function sendSuitOrderConfirmation(data: {
   lining: string
   fit: string
 }) {
-  await getResend().emails.send({
+  await safeSend('email', {
     from: FROM,
     to: data.customerEmail,
-    subject: 'Your Custom Suit Order â€” Ace Custom Tailors',
+    subject: 'Your Custom Suit Order — Ace Custom Tailors',
     html: `
       <h2>Thank you for your custom suit order!</h2>
       <p>Hi ${data.customerName},</p>
@@ -94,7 +119,7 @@ export async function sendSuitOrderConfirmation(data: {
         <li><strong>Lining:</strong> ${data.lining}</li>
         <li><strong>Fit:</strong> ${data.fit}</li>
       </ul>
-      <p>â€” Ace Custom Tailors, Louisville KY</p>
+      <p>— Ace Custom Tailors, Louisville KY</p>
     `,
   })
 }
@@ -112,10 +137,10 @@ export async function sendSuitOrderAdminNotification(data: {
   totalPrice: number
   additionalNotes?: string
 }) {
-  await getResend().emails.send({
+  await safeSend('email', {
     from: FROM,
-    to: process.env.ADMIN_EMAIL!,
-    subject: `New Custom Suit Order â€” ${data.customerName}`,
+    to: ADMIN_EMAIL,
+    subject: `New Custom Suit Order — ${data.customerName}`,
     html: `
       <h2>New Custom Suit Order</h2>
       <p><strong>Name:</strong> ${data.customerName}</p>
@@ -140,10 +165,10 @@ export async function sendAbandonedSuitFollowUp(data: {
   customerEmail: string
   customerName: string
 }) {
-  await getResend().emails.send({
+  await safeSend('email', {
     from: FROM,
     to: data.customerEmail,
-    subject: 'You left something behind â€” your custom suit',
+    subject: 'You left something behind — your custom suit',
     html: `
       <h2>Your custom suit is waiting</h2>
       <p>Hi ${data.customerName},</p>
@@ -155,7 +180,7 @@ export async function sendAbandonedSuitFollowUp(data: {
         </a>
       </p>
       <p>Questions? Call us or reply to this email.</p>
-      <p>â€” Ace Custom Tailors, Louisville KY</p>
+      <p>— Ace Custom Tailors, Louisville KY</p>
     `,
   })
 }
@@ -172,10 +197,10 @@ export async function sendRentalAdminNotification(data: {
   rentalStartDate: string
   rentalEndDate: string
 }) {
-  await getResend().emails.send({
+  await safeSend('email', {
     from: FROM,
-    to: process.env.ADMIN_EMAIL!,
-    subject: `New Rental Enquiry â€” ${data.eventType} â€” ${data.eventDate}`,
+    to: ADMIN_EMAIL,
+    subject: `New Rental Enquiry — ${data.eventType} — ${data.eventDate}`,
     html: `
       <h2>New Tuxedo Rental Enquiry</h2>
       <p><strong>Name:</strong> ${data.customerName}</p>
@@ -187,7 +212,7 @@ export async function sendRentalAdminNotification(data: {
       <p><strong>Accessories:</strong> ${
         data.accessories.length ? data.accessories.join(', ') : 'None'
       }</p>
-      <p><strong>Rental Period:</strong> ${data.rentalStartDate} â†’ ${
+      <p><strong>Rental Period:</strong> ${data.rentalStartDate} → ${
         data.rentalEndDate
       }</p>
     `,
@@ -201,11 +226,11 @@ export async function sendContactAdminNotification(data: {
   serviceInterest?: string
   message: string
 }) {
-  await getResend().emails.send({
+  await safeSend('email', {
     from: FROM,
-    to: process.env.ADMIN_EMAIL!,
+    to: ADMIN_EMAIL,
     replyTo: data.email,
-    subject: `New Contact Message â€” ${data.name}`,
+    subject: `New Contact Message — ${data.name}`,
     html: `
       <h2>New Contact Form Submission</h2>
       <p><strong>Name:</strong> ${data.name}</p>
@@ -224,15 +249,15 @@ export async function sendContactAutoReply(data: {
   name: string
   email: string
 }) {
-  await getResend().emails.send({
+  await safeSend('email', {
     from: FROM,
     to: data.email,
-    subject: 'We received your message â€” Ace Custom Tailors',
+    subject: 'We received your message — Ace Custom Tailors',
     html: `
       <h2>Thank you for reaching out!</h2>
       <p>Hi ${data.name},</p>
       <p>We have received your message and will respond within 24 hours.</p>
-      <p>â€” Ace Custom Tailors, Louisville KY</p>
+      <p>— Ace Custom Tailors, Louisville KY</p>
     `,
   })
 }

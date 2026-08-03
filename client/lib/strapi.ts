@@ -394,6 +394,149 @@ export async function getTestimonialCards(): Promise<TestimonialCardData[]> {
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')
 
+// ---------------------------------------------------------------------------
+// Rental catalog (rental-category / rental-item / rental-package content-types)
+// Each returns the frontend's static shape so /rental-suit can swap with no UI
+// change; returns [] on error so the page falls back to its static data.
+// ---------------------------------------------------------------------------
+export async function getRentalCategories(): Promise<
+  { id: number; title: string; image: string }[]
+> {
+  try {
+    const res = await strapiGet(
+      'rental-categories?filters[isActive][$eq]=true&sort=displayOrder:asc&populate=image',
+      { revalidate: 60 },
+    )
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows
+      .map((r: any) => {
+        const a = r.attributes ?? r
+        const img = a.image?.data?.attributes?.url
+        return { id: r.id, title: a.title, image: img ? strapiMediaUrl(img) : '' }
+      })
+      .filter((c: any) => c.image && c.title)
+  } catch {
+    return []
+  }
+}
+
+export async function getRentalItems(): Promise<
+  { id: number; title: string; price: string; image: string }[]
+> {
+  try {
+    const res = await strapiGet(
+      'rental-items?filters[isActive][$eq]=true&sort=displayOrder:asc&populate=image',
+      { revalidate: 60 },
+    )
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows
+      .map((r: any) => {
+        const a = r.attributes ?? r
+        const img = a.image?.data?.attributes?.url
+        return {
+          id: r.id,
+          title: a.title,
+          price: a.rentalPrice != null ? `$${a.rentalPrice}` : '',
+          image: img ? strapiMediaUrl(img) : '',
+        }
+      })
+      .filter((i: any) => i.image && i.title)
+  } catch {
+    return []
+  }
+}
+
+export async function getRentalPackages(): Promise<
+  {
+    title: string
+    description: string
+    image: string
+    price: string
+    featured: boolean
+    features: string[]
+  }[]
+> {
+  try {
+    const res = await strapiGet(
+      'rental-packages?filters[isActive][$eq]=true&sort=displayOrder:asc&populate=image',
+      { revalidate: 60 },
+    )
+    const rows = Array.isArray(res?.data) ? res.data : []
+    return rows.map((r: any) => {
+      const a = r.attributes ?? r
+      const img = a.image?.data?.attributes?.url
+      return {
+        title: a.title,
+        description: a.description ?? '',
+        image: img ? strapiMediaUrl(img) : '',
+        price: a.price != null ? `$${a.price}` : '',
+        featured: Boolean(a.featured),
+        features: Array.isArray(a.features) ? a.features : [],
+      }
+    })
+  } catch {
+    return []
+  }
+}
+
+// Homepage hero slides (home-page single-type → repeatable sections.hero),
+// mapped to the HeroSlider's Slide shape. Returns [] on error → static fallback.
+export interface HomeSlide {
+  eyebrow?: string
+  titleStart: string
+  titleAccent: string
+  subtitle: string
+  primary: { label: string; href: string }
+  secondary?: { label: string; href: string }
+  image: string
+}
+
+export async function getHomeSlides(): Promise<HomeSlide[]> {
+  try {
+    const res = await strapiGet('home-page?populate[heroSlides][populate]=*', {
+      revalidate: 60,
+    })
+    const slides = res?.data?.attributes?.heroSlides
+    if (!Array.isArray(slides) || slides.length === 0) return []
+    return slides
+      .map((s: any) => {
+        const img = s.image?.data?.attributes?.url
+        return {
+          eyebrow: s.eyebrow || undefined,
+          titleStart: s.heading ?? '',
+          titleAccent: s.highlight ?? '',
+          subtitle: s.subheading ?? '',
+          primary: {
+            label: s.primaryCtaLabel ?? 'Learn More',
+            href: s.primaryCtaHref ?? '/',
+          },
+          secondary: s.secondaryCtaLabel
+            ? { label: s.secondaryCtaLabel, href: s.secondaryCtaHref ?? '/' }
+            : undefined,
+          image: img ? strapiMediaUrl(img) : '',
+        }
+      })
+      .filter((s: HomeSlide) => s.image && s.titleStart)
+  } catch {
+    return []
+  }
+}
+
+// Global FAQ list (Strapi single-type) mapped to the FaqAccordion {q,a} shape.
+// Returns undefined when empty so the accordion uses its built-in defaults.
+export async function getFaqs(): Promise<
+  { q: string; a: string }[] | undefined
+> {
+  try {
+    const res = await strapiGet('faq?populate=*', { revalidate: 300 })
+    const items = res?.data?.attributes?.items
+    if (!Array.isArray(items) || items.length === 0) return undefined
+    return items.map((i: any) => ({ q: i.question, a: i.answer }))
+  } catch {
+    return undefined
+  }
+}
+
 // Products in a group category (women-shirts/pants/skirts, wedding-suits),
 // mapped to the CollectionItem shape the women/wedding pages use. `category`
 // carries the sub-style slug (from productType) for client-side tab filtering.

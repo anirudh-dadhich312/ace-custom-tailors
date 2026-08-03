@@ -7,6 +7,13 @@ export const suitTypes = [
     activeIcon : "/images/wedding/shirt-white.png",
   },
   {
+    id: 7,
+    title: "Classic",
+    slug: "classic",
+    icon: "/images/wedding/shirt-black.png",
+    activeIcon : "/images/wedding/shirt-white.png",
+  },
+  {
     id: 2,
     title: "Tuxedo",
     slug: "tuxedo",

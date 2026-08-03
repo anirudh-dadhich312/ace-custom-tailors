@@ -68,23 +68,17 @@ export default async function WomentAlterations() {
       />
       <PageShell>
         <ContentWithImage
-          image="/images/womenAlterations/AlterationsAbout.png"
+          image={cms?.whyChooseUs?.image ?? "/images/womenAlterations/AlterationsAbout.png"}
           imageAlt="altertaionsabout"
-          eyebrow="ALTERATIONS"
-          title="Why Choose Us for Your Women's Alterations?"
-          description={[
+          eyebrow={cms?.whyChooseUs?.eyebrow ?? "ALTERATIONS"}
+          title={cms?.whyChooseUs?.title ?? "Why Choose Us for Your Women's Alterations?"}
+          description={cms?.whyChooseUs?.paragraphs && cms.whyChooseUs.paragraphs.length > 0 ? cms.whyChooseUs.paragraphs : [
             "Our skilled tailors provide expert bridesmaid and prom dress alterations for a wide variety of women's garments, ensuring a perfect fit and flawless look for every occasion. We understand the unique construction and fabrics of different clothing types and offer meticulous adjustments to help you look and feel your best.",
             "Every garment deserves a perfect fit. Our experienced tailors specialize in refining women's clothing with expert craftsmanship, delivering elegant alterations that enhance silhouette, comfort, and confidence for weddings, formal events, and everyday wear with exceptional attention to detail.",
           ]}
-          stats={[
-            {
-              number: "10K+",
-              label: "Happy Customers",
-            },
-            {
-              number: "23K+",
-              label: "Product Delivered",
-            },
+          stats={cms?.whyChooseUs?.stats && cms.whyChooseUs.stats.length > 0 ? cms.whyChooseUs.stats : [
+            { number: "10K+", label: "Happy Customers" },
+            { number: "23K+", label: "Product Delivered" },
           ]}
         />
 

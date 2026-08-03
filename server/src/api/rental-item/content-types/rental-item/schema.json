@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "rental_items",
+  "info": {
+    "singularName": "rental-item",
+    "pluralName": "rental-items",
+    "displayName": "Rental Item",
+    "description": "Featured rental collection items (tuxedos, suits, jackets)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "rentalPrice": {
+      "type": "decimal",
+      "required": true,
+      "default": 0
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "displayOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "isFeatured": {
+      "type": "boolean",
+      "default": true
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

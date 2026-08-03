@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { getFaqs } from '@/lib/strapi'
 
 interface Faq {
   q: string
@@ -39,12 +40,24 @@ const FAQS: Faq[] = [
   },
 ]
 
-export default function FaqAccordion({ faqs = FAQS }: FaqAccordionProps) {
+export default function FaqAccordion({ faqs }: FaqAccordionProps) {
   const [openLeft, setOpenLeft] = useState<number | null>(0)
   const [openRight, setOpenRight] = useState<number | null>(0)
 
-  const leftFaqs = faqs.slice(0, 3)
-  const rightFaqs = faqs.slice(3)
+  // When a page doesn't pass its own FAQs, pull the global CMS FAQ list
+  // (falls back to the built-in defaults if the CMS is empty/unreachable).
+  const [cmsFaqs, setCmsFaqs] = useState<Faq[] | null>(null)
+  useEffect(() => {
+    if (faqs) return
+    getFaqs().then((rows) => {
+      if (rows && rows.length) setCmsFaqs(rows)
+    })
+  }, [faqs])
+
+  const activeFaqs = faqs ?? cmsFaqs ?? FAQS
+
+  const leftFaqs = activeFaqs.slice(0, 3)
+  const rightFaqs = activeFaqs.slice(3)
 
   const RotatedSquare = ({ className }: { className?: string }) => (
     <div className={cn("bg-white px-4", className)}>

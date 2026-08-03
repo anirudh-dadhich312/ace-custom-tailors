@@ -50,12 +50,20 @@ const SLIDES: Slide[] = [
 
 const AUTOPLAY_MS = 6000
 
-export default function HeroSlider() {
+interface HeroSliderProps {
+  slides?: Slide[]
+}
+
+export default function HeroSlider({ slides }: HeroSliderProps) {
+  const SLIDE_DATA = slides && slides.length > 0 ? slides : SLIDES
   const [current, setCurrent] = useState(0)
 
-  const go = useCallback((i: number) => {
-    setCurrent((i + SLIDES.length) % SLIDES.length)
-  }, [])
+  const go = useCallback(
+    (i: number) => {
+      setCurrent((i + SLIDE_DATA.length) % SLIDE_DATA.length)
+    },
+    [SLIDE_DATA.length],
+  )
 
   useEffect(() => {
     const t = setInterval(() => go(current + 1), AUTOPLAY_MS)
@@ -64,7 +72,7 @@ export default function HeroSlider() {
 
   return (
     <section className="relative overflow-hidden bg-cream mb-16" aria-label="Hero">
-      {SLIDES.map((slide, i) => (
+      {SLIDE_DATA.map((slide, i) => (
         <div
           key={i}
           className={cn(
@@ -128,7 +136,7 @@ export default function HeroSlider() {
 
       {/* Dots */}
       <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-2">
-        {SLIDES.map((_, i) => (
+        {SLIDE_DATA.map((_, i) => (
           <button
             key={i}
             onClick={() => go(i)}

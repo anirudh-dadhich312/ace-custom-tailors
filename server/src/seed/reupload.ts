@@ -81,7 +81,7 @@ export async function reuploadImages(strapi: any) {
   if (pool.length) {
     const allProducts = await strapi.entityService.findMany(
       'api::product.product',
-      { fields: ['id'], populate: { images: true }, limit: -1 }
+      { fields: ['id'], populate: { images: true }, limit: 1000 }
     )
     let i = 0
     for (const p of allProducts) {
@@ -95,7 +95,7 @@ export async function reuploadImages(strapi: any) {
     }
     const cats = await strapi.entityService.findMany('api::category.category', {
       fields: ['id'],
-      limit: -1,
+      limit: 1000,
     })
     let ci = 0
     for (const c of cats) {

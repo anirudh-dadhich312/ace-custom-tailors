@@ -26,7 +26,8 @@ export async function POST(req: Request) {
     )
   }
 
-  // 1. Save as a lead inquiry in Strapi.
+  // 1. Save as a lead inquiry in Strapi. If this fails the submission is lost,
+  // so return an error instead of a false success.
   try {
     await strapiPost('lead-inquiries', {
       name: body.name,
@@ -38,6 +39,14 @@ export async function POST(req: Request) {
     })
   } catch (e) {
     console.error('Strapi lead save failed:', e)
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          'We could not submit your message right now. Please try again or call us.',
+      },
+      { status: 502 },
+    )
   }
 
   // 2. Notify admin + auto-reply.

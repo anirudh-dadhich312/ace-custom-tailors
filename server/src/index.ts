@@ -1,15 +1,18 @@
 import { seed } from './seed'
 
 // Permissions granted to the public (unauthenticated) role on boot.
-// Read-only for catalog content; create for form submissions; update for the
-// SMS-reminder flow that marks appointments as reminded.
+// Read-only for catalog/page content; create-only for form submissions.
 const PUBLIC_PERMISSIONS: Record<string, string[]> = {
   // Catalog — read only
   product: ['find', 'findOne'],
   category: ['find', 'findOne'],
   testimonial: ['find', 'findOne'],
   'wedding-package': ['find', 'findOne'],
+  'rental-category': ['find', 'findOne'],
+  'rental-item': ['find', 'findOne'],
+  'rental-package': ['find', 'findOne'],
   // Landing / page content — read only (single types)
+  'home-page': ['find'],
   'custom-suits-page': ['find'],
   'wedding-suits-page': ['find'],
   'custom-dresses-page': ['find'],
@@ -18,12 +21,11 @@ const PUBLIC_PERMISSIONS: Record<string, string[]> = {
   'about-page': ['find'],
   'contact-info': ['find'],
   faq: ['find'],
-  // Submissions — create only for the public. We do NOT expose find/findOne on
-  // order or appointment to the public role: those hold customer PII (names,
-  // emails, addresses) and were previously world-readable. Order history is
-  // read by the authenticated user via the JWT-scoped /my-account/orders query
-  // (granted to the authenticated role below); the SMS-reminder cron reads
-  // appointments server-side with the admin API token, not the public role.
+  // Submissions — create only for the public. find/findOne are NOT public on
+  // order/appointment (customer PII). Order reads are granted to the
+  // authenticated role and the order controller scopes them to the caller's own
+  // email (api/order/controllers). Appointments are read only server-side with
+  // the admin API token.
   appointment: ['create'],
   'suit-build-order': ['create'],
   'rental-order': ['create'],
@@ -66,10 +68,12 @@ const AUTHENTICATED_PLUGIN_ACTIONS = [
   'plugin::users-permissions.user.updateMe',
 ]
 
-// Authenticated users may read orders (their own history) + appointments.
+// Authenticated users may read ONLY their own orders (the order controller
+// scopes find/findOne to the caller's email — see api/order/controllers).
+// Appointments are NOT granted to the authenticated role: they hold PII and are
+// only read server-side (admin API token), so no user needs list access.
 const AUTHENTICATED_API_PERMISSIONS: Record<string, string[]> = {
   order: ['find', 'findOne'],
-  appointment: ['find', 'findOne'],
 }
 
 async function grantAuthenticatedPermissions(strapi: any) {
@@ -112,13 +116,18 @@ export default {
     try {
       await grantPublicPermissions(strapi)
     } catch (e) {
-      strapi.log.error(`[bootstrap] failed to set public permissions: ${e}`)
+      // Non-fatal (a crash would take the whole site down on Render's free
+      // tier) but this is CRITICAL — without public read grants the public API
+      // 403s everything. Log loudly so a broken deploy is obvious.
+      strapi.log.error(
+        `[bootstrap] CRITICAL: public permissions grant FAILED — public API reads will 403. ${e}`,
+      )
     }
     try {
       await grantAuthenticatedPermissions(strapi)
     } catch (e) {
       strapi.log.error(
-        `[bootstrap] failed to set authenticated permissions: ${e}`,
+        `[bootstrap] CRITICAL: authenticated permissions grant FAILED — order history will 403. ${e}`,
       )
     }
     try {
@@ -137,6 +146,30 @@ export default {
       await seedPageImages(strapi)
     } catch (e) {
       strapi.log.error(`[bootstrap] page image seed failed: ${e}`)
+    }
+    try {
+      const { seedWomen } = await import('./seed/womenSeed')
+      await seedWomen(strapi)
+    } catch (e) {
+      strapi.log.error(`[bootstrap] women seed failed: ${e}`)
+    }
+    try {
+      const { seedRental } = await import('./seed/rentalSeed')
+      await seedRental(strapi)
+    } catch (e) {
+      strapi.log.error(`[bootstrap] rental seed failed: ${e}`)
+    }
+    try {
+      const { seedHome } = await import('./seed/homeSeed')
+      await seedHome(strapi)
+    } catch (e) {
+      strapi.log.error(`[bootstrap] home seed failed: ${e}`)
+    }
+    try {
+      const { enrichFilters } = await import('./seed/enrichFilters')
+      await enrichFilters(strapi)
+    } catch (e) {
+      strapi.log.error(`[bootstrap] filter enrich failed: ${e}`)
     }
   },
 }

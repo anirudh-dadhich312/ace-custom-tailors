@@ -75,12 +75,17 @@ export default function ProductCard({
           </h3>
 
           <div className="mt-2 flex items-center gap-2">
-            <span className="text-sm text-red-400 line-through">
-              ${product.originalPrice.toFixed(2)}
-            </span>
-            <span className="text-sm font-semibold text-gold">
-              ${product.salePrice.toFixed(2)}
-            </span>
+            {product.originalPrice != null &&
+              product.originalPrice !== product.salePrice && (
+                <span className="text-sm text-red-400 line-through">
+                  ${Number(product.originalPrice).toFixed(2)}
+                </span>
+              )}
+            {product.salePrice != null && (
+              <span className="text-sm font-semibold text-gold">
+                ${Number(product.salePrice).toFixed(2)}
+              </span>
+            )}
           </div>
         </div>
 

@@ -23,10 +23,20 @@ export async function POST(req: Request) {
     )
   }
 
+  // Persist to Strapi. If this fails the enquiry is lost, so return an error
+  // rather than a false success.
   try {
     await strapiPost('rental-orders', body)
   } catch (e) {
     console.error('Strapi rental save failed:', e)
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          'We could not submit your rental enquiry right now. Please try again or call us.',
+      },
+      { status: 502 },
+    )
   }
 
   try {

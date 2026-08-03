@@ -172,7 +172,7 @@ export default function WomenTuxedoPage() {
         eyebrow="Women's Collection"
         title="Women's Tailored Tuxedos"
         discount="20%"
-        description="Discover premium made-to-measure skirts crafted for business, formal occasions, and everyday elegance. Designed with luxury fabrics and expert tailoring for a flawless fit."
+        description="Discover premium made-to-measure women's tuxedos crafted for galas, black-tie events, and formal occasions. Designed with luxury fabrics and expert tailoring for a flawless fit."
         buttonText="Book Free Consultation"
         buttonHref="/contact"
       />

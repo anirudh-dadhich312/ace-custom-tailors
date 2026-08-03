@@ -74,6 +74,13 @@ export const shirtTypes = [
         icon: "/images/wedding/shirt-black.png",
     activeIcon : "/images/wedding/shirt-white.png",
   },
+  {
+    id: 7,
+    title: "Business Shirts",
+    slug: "business-shirts",
+    icon: "/images/wedding/shirt-black.png",
+    activeIcon: "/images/wedding/shirt-white.png",
+  },
 ];
 
 export const pantTypes = [
@@ -153,8 +160,8 @@ export const skirtTypes = [
   },
   {
     id: 5,
-    title: "Maxi Skirts",
-    slug: "maxi-skirts",
+    title: "Pencil Skirts",
+    slug: "pencil-skirts",
  icon: "/images/womenhub/skirt-black.png",
     activeIcon: "/images/womenhub/skirt-white.png",
   },
@@ -162,6 +169,13 @@ export const skirtTypes = [
     id: 6,
     title: "Wrap Skirts",
     slug: "wrap-skirts",
+    icon: "/images/womenhub/skirt-black.png",
+    activeIcon: "/images/womenhub/skirt-white.png",
+  },
+  {
+    id: 7,
+    title: "Tailored Skirts",
+    slug: "tailored-skirts",
     icon: "/images/womenhub/skirt-black.png",
     activeIcon: "/images/womenhub/skirt-white.png",
   },
@@ -227,16 +241,16 @@ export const dressTypes = [
   },
   {
     id: 2,
-    title: "Classic Tuxedos",
-    slug: "classic-tuxedos",
+    title: "Classic Dresses",
+    slug: "classic-dresses",
     icon: "/images/womenhub/dress-black.png",
     activeIcon: "/images/womenhub/dress-white.png",
   },
   {
     id: 3,
-    title: "Double-Breasted",
-    slug: "double-breasted",
-     icon: "/images/womenhub/dress-black.png",
+    title: "Velvet Dresses",
+    slug: "velvet-dresses",
+    icon: "/images/womenhub/dress-black.png",
     activeIcon: "/images/womenhub/dress-white.png",
   },
   {
@@ -248,15 +262,15 @@ export const dressTypes = [
   },
   {
     id: 5,
-    title: "Shawl Collar",
-    slug: "shawl-collar",
+    title: "Double-Breasted",
+    slug: "double-breasted",
      icon: "/images/womenhub/dress-black.png",
     activeIcon: "/images/womenhub/dress-white.png",
   },
   {
     id: 6,
-    title: "Velvet Tuxedos",
-    slug: "velvet-tuxedos",
+    title: "Shawl Collar",
+    slug: "shawl-collar",
     icon: "/images/womenhub/dress-black.png",
     activeIcon: "/images/womenhub/dress-white.png",
   },

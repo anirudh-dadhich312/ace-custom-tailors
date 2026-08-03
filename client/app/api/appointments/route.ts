@@ -34,11 +34,20 @@ export async function POST(req: Request) {
     )
   }
 
-  // 1. Persist to Strapi (non-fatal if backend is unavailable).
+  // 1. Persist to Strapi. If this fails the booking is lost, so return an
+  // error rather than a false success.
   try {
     await strapiPost('appointments', body)
   } catch (e) {
     console.error('Strapi appointment save failed:', e)
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          'We could not book your appointment right now. Please try again or call us.',
+      },
+      { status: 502 },
+    )
   }
 
   // 2. Emails (non-fatal if Resend not configured).

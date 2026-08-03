@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getWeddingPackages } from "@/lib/strapi";
+import { getWeddingPackages, strapiMediaUrl } from "@/lib/strapi";
 import type { WeddingPackage } from "@/lib/types";
 import WeddingPackageCard from "@/components/wedding/WeddingPackageCard";
 import RentalCategoryCard from "@/components/rental-suit/Rental-Category";
@@ -90,6 +90,22 @@ export default async function WeddingPackagesPage() {
   // Mark the middle package as featured for visual emphasis.
   const featuredIndex = packages.length > 1 ? 1 : -1;
 
+  // Map the CMS wedding packages into the RentalPackages card shape so the
+  // client's editable packages drive this section; fall back to static.
+  const cmsPackages = packages.map((p, i) => {
+    const a = p.attributes;
+    const imgUrl = a.image?.data?.attributes?.url;
+    return {
+      title: a.name,
+      description: a.description ?? "",
+      image: imgUrl ? strapiMediaUrl(imgUrl) : "/images/wedding-packages/wedding-package-1.png",
+      price: a.pricePerPerson ? `$${a.pricePerPerson}` : undefined,
+      featured: i === featuredIndex,
+      features: Array.isArray(a.includes) ? a.includes : [],
+    };
+  });
+  const displayPackages = cmsPackages.length > 0 ? cmsPackages : rentalPackages;
+
   return (
     <>
      
@@ -120,7 +136,7 @@ export default async function WeddingPackagesPage() {
             </p>
 
             <Link
-              href="#rental-enquiry"
+              href="/book-appointment"
               className="mt-8 inline-flex h-[48px] items-center justify-center rounded-[4px] bg-[#9B8538] px-8 font-roboto text-[16px] font-medium text-white transition hover:bg-[#8A772F]"
             >
               Book Free Consultation
@@ -214,8 +230,8 @@ export default async function WeddingPackagesPage() {
           </div>
         </div>
       </section> */}
-     <RentalPackages 
-               packages={rentalPackages}
+     <RentalPackages
+               packages={displayPackages}
                sectionTitle={rentalPageConfig.sectionTitle}
                sectionSubtitle={rentalPageConfig.sectionSubtitle}
                ctaText={rentalPageConfig.ctaText}
@@ -319,7 +335,7 @@ export default async function WeddingPackagesPage() {
             </p>
 
             <Link
-              href="#rental-enquiry"
+              href="/book-appointment"
               className="mt-2 inline-flex h-[34px] items-center justify-center rounded-[4px] bg-[#9B8538] px-4 font-roboto text-[12px] font-medium text-white transition hover:bg-[#8A772F]"
             >
               Book Wedding Consultation

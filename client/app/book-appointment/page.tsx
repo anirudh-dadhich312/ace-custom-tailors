@@ -101,10 +101,10 @@ export default function BookAppointmentPage() {
                   />
 
                   <a
-                    href="mailto:contact@acecustomtailors.com"
+                    href="mailto:acecustomtailors@yahoo.com"
                     className="break-all font-roboto text-[16px] text-[#666] hover:text-[#9B8538] sm:text-[18px]"
                   >
-                    contact@acecustomtailors.com
+                    acecustomtailors@yahoo.com
                   </a>
                 </div>
 

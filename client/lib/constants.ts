@@ -89,7 +89,7 @@ export const EVENT_TYPES = [
 export const BUSINESS_INFO = {
   name: 'Ace Custom Tailors',
   address: '3042 Bardstown Rd, Louisville, KY 40205',
-  phone: '502-432-4366',
+  phone: '+1 (502) 432-4366',
   email: 'acecustomtailors@yahoo.com',
   hours: 'Mon-Sat: 9AM - 6PM',
   tagline:

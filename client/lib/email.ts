@@ -36,7 +36,7 @@ async function safeSend(
 }
 
 const FROM = 'Ace Custom Tailors <no-reply@acecustomtailors.com>'
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'contact@acecustomtailors.com'
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'acecustomtailors@yahoo.com'
 
 export async function sendAppointmentConfirmation(data: {
   customerEmail: string

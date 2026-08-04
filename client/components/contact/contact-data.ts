@@ -1,7 +1,7 @@
 export const CONTACT_INFO = [
   {
     title: "E-Mail",
-    value: "contact@acecustomtailors.com",
+    value: "acecustomtailors@yahoo.com",
     icon: "mail",
   },
   {

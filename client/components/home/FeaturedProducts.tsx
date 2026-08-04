@@ -30,7 +30,7 @@ export default async function FeaturedProducts() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5 lg:gap-6">
           {products.slice(0, 8).map((p) => (
             <ProductCard key={p.id} product={p as Product} />
           ))}

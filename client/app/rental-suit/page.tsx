@@ -1,4 +1,4 @@
-import Hero from "@/components/common/Hero";
+
 import Image from "next/image";
 import RentalCategoryCard from "@/components/rental-suit/Rental-Category";
 import { rentalCategories } from "@/data/rental-suit";
@@ -169,7 +169,7 @@ export default async function RentalSuitPage() {
               ))}
             </div>
 
-            <div className="mt-14 flex justify-center">
+            <div className="mt-14  justify-center hidden ">
               <Link
                 href="#rental-enquiry"
                 className="flex h-[44px] w-[180px] items-center justify-center rounded-[4px] border border-[#B8B8B8] bg-white font-roboto text-[18px] font-medium text-[#8A7A2F] transition hover:bg-[#8A7A2F] hover:text-white"

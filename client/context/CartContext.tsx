@@ -29,8 +29,11 @@ interface CartContextValue {
     product: Product,
     opts?: { size?: string; quantity?: number; fabric?: string; fit?: string },
   ) => void;
-  remove: (id: string) => void;
-  setQuantity: (id: string, quantity: number) => void;
+  // Operate on a specific cart LINE (by index) — the same product in different
+  // size/fabric/fit is a separate line, so keying on product.id alone would
+  // remove/adjust every variant at once.
+  remove: (index: number) => void;
+  setQuantity: (index: number, quantity: number) => void;
   clear: () => void;
 }
 
@@ -99,15 +102,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const remove = useCallback((id: string) => {
-    setLines((prev) => prev.filter((l) => l.product.id !== id));
+  const remove = useCallback((index: number) => {
+    setLines((prev) => prev.filter((_, i) => i !== index));
   }, []);
 
-  const setQuantity = useCallback((id: string, quantity: number) => {
+  const setQuantity = useCallback((index: number, quantity: number) => {
     setLines((prev) =>
       prev
-        .map((l) =>
-          l.product.id === id ? { ...l, quantity: Math.max(0, quantity) } : l,
+        .map((l, i) =>
+          i === index ? { ...l, quantity: Math.max(0, quantity) } : l,
         )
         .filter((l) => l.quantity > 0),
     );

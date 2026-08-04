@@ -39,9 +39,9 @@ export default function CartPage() {
           <div className="mt-8 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
             {/* Line items */}
             <div className="space-y-4">
-              {lines.map((line) => (
+              {lines.map((line, index) => (
                 <div
-                  key={`${line.product.id}-${line.size ?? ""}`}
+                  key={`${line.product.id}-${line.size ?? ""}-${line.fabric ?? ""}-${line.fit ?? ""}`}
                   className="flex gap-4 rounded-2xl border border-neutral-200 bg-white p-4"
                 >
                   <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-lg bg-neutral-100">
@@ -83,7 +83,7 @@ export default function CartPage() {
                         )}
                       </div>
                       <button
-                        onClick={() => remove(line.product.id)}
+                        onClick={() => remove(index)}
                         aria-label="Remove"
                         className="rounded-full p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-red-500"
                       >
@@ -96,7 +96,7 @@ export default function CartPage() {
                       <div className="flex items-center rounded-md border border-neutral-200">
                         <button
                           onClick={() =>
-                            setQuantity(line.product.id, line.quantity - 1)
+                            setQuantity(index, line.quantity - 1)
                           }
                           aria-label="Decrease quantity"
                           className="px-2 py-1.5 text-neutral-600 hover:text-gold"
@@ -108,7 +108,7 @@ export default function CartPage() {
                         </span>
                         <button
                           onClick={() =>
-                            setQuantity(line.product.id, line.quantity + 1)
+                            setQuantity(index, line.quantity + 1)
                           }
                           aria-label="Increase quantity"
                           className="px-2 py-1.5 text-neutral-600 hover:text-gold"

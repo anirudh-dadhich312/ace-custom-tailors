@@ -117,22 +117,14 @@ export default function ContactForm() {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-x-[61px] md:gap-y-6">
           <div>
             <label className="mb-2 block font-roboto text-[15px] font-semibold text-[#2C2C2C] lg:text-[16px]">
-              Gift Code*
+              Gift Code
             </label>
 
             <input
-              {...register("giftCode", {
-                required: "Gift Code is required",
-              })}
-              placeholder="Enter Gift Code"
+              {...register("giftCode")}
+              placeholder="Enter Gift Code (optional)"
               className="h-[52px] w-full rounded-[3px] border border-[#D8D8D8] px-4 text-[14px] outline-none placeholder:text-[#B5B5B5] focus:border-[#9A843A] md:w-[270px]"
             />
-
-            {errors.giftCode && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.giftCode.message}
-              </p>
-            )}
           </div>
 
           <div>

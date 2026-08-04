@@ -27,6 +27,7 @@ export default function PreferencesSection() {
     smsNotifications: true,
     promotions: true,
   });
+  const [prefError, setPrefError] = useState("");
 
   // Load preferences from the server; fall back to the local cache.
   useEffect(() => {
@@ -56,21 +57,26 @@ export default function PreferencesSection() {
     };
   }, [token]);
 
-  const toggle = (key: keyof Prefs) => {
-    setPreferences((prev) => {
-      const nextPrefs = { ...prev, [key]: !prev[key] };
-      // Persist to the server (merging with any existing profile prefs) and
-      // cache locally.
-      if (token) {
-        void updateMe(token, { preferences: nextPrefs });
-      }
+  const toggle = async (key: keyof Prefs) => {
+    setPrefError("");
+    const prevPrefs = preferences;
+    const nextPrefs = { ...preferences, [key]: !preferences[key] };
+    // Optimistic flip.
+    setPreferences(nextPrefs);
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(nextPrefs));
+    } catch {
+      /* ignore */
+    }
+    // Persist to the server; revert the toggle if the save fails.
+    if (token) {
       try {
-        localStorage.setItem(PREFS_KEY, JSON.stringify(nextPrefs));
+        await updateMe(token, { preferences: nextPrefs });
       } catch {
-        /* ignore */
+        setPreferences(prevPrefs);
+        setPrefError("Couldn't update your preference. Please try again.");
       }
-      return nextPrefs;
-    });
+    }
   };
 
   return (
@@ -107,6 +113,9 @@ export default function PreferencesSection() {
             onToggle={() => toggle("promotions")}
           />
         </div>
+        {prefError && (
+          <p className="px-5 py-3 text-sm text-red-600 sm:px-6">{prefError}</p>
+        )}
       </section>
     </div>
   );

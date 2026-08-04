@@ -107,7 +107,7 @@ export const rentalPageConfig: PageConfig = {
   sectionTitle: "Wedding Packages",
   sectionSubtitle: "Find the perfect suit for your special occasion",
   ctaText: "Select Package",
-  ctaLink: "#rental-enquiry",
+  ctaLink: "/book-appointment?service=Wedding Suits",
   showPrice: true,
   columns: 3,
   showBadge: true,

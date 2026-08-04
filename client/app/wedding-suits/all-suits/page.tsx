@@ -242,7 +242,7 @@ export default function WomenPantPage() {
         subtitle="Personalize every detail to create a wedding suit that matches your style and the occasion."
         features={customizationFeatures}
         buttonText="Start Customizing"
-        buttonHref="/contact"
+        buttonHref="/book-appointment?service=Wedding Suits"
       />
 
       <section className="py-12 sm:py-16 lg:py-20 bg-[#F6F6F6]">
@@ -390,7 +390,7 @@ export default function WomenPantPage() {
 
                 {/* Button */}
                 <Link
-                  href="/contact"
+                  href="/book-appointment?service=Wedding Suits"
                   className="
                     mt-5
                     inline-flex

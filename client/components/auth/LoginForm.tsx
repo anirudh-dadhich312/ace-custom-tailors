@@ -24,6 +24,7 @@ export default function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = async (data: LoginData) => {
     setLoading(true);
@@ -179,7 +180,7 @@ export default function LoginForm() {
               <div className="relative mt-2">
 
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   {...register("password", {
                     required: "Password is required",
                   })}
@@ -188,10 +189,14 @@ export default function LoginForm() {
                   className="w-full border rounded-md h-12 px-4 pr-10 outline-none focus:border-black"
                 />
 
-                <Eye
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   className="absolute right-3 top-3 text-gray-400"
-                  size={18}
-                />
+                >
+                  <Eye size={18} />
+                </button>
 
               </div>
               {errors.password && (

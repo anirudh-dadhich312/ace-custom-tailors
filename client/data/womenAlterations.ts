@@ -1,5 +1,5 @@
 export const AlterationsHero = {
-  backgroundImage: "/images/womenAlterations/Alterations (1).png",
+  backgroundImage: "/images/womenAlterations/AlterationsHero.png",
 
   title: "Love Your Clothes Again with Our Tailored Women's Alterations",
 

@@ -76,13 +76,19 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
       </h1>
 
       <div className="mt-2 flex items-center gap-3 text-lg">
-        <span className="text-amber-500" aria-hidden="true">
-          {"★".repeat(Math.round(product.rating))}
-          {"☆".repeat(5 - Math.round(product.rating))}
-        </span>
-        <span className="text-neutral-500">
-          {product.rating} ({product.reviewCount} Reviews)
-        </span>
+        {/* Only show the rating strip when there are real reviews — never a
+            fabricated star count on a product with 0 reviews. */}
+        {product.reviewCount > 0 && (
+          <>
+            <span className="text-amber-500" aria-hidden="true">
+              {"★".repeat(Math.round(product.rating))}
+              {"☆".repeat(5 - Math.round(product.rating))}
+            </span>
+            <span className="text-neutral-500">
+              {product.rating} ({product.reviewCount} Reviews)
+            </span>
+          </>
+        )}
         <a
           href="/contact"
           className="text-neutral-500 underline underline-offset-2 hover:text-gold"
@@ -93,18 +99,18 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
 
       <div className="mt-4 flex items-center gap-3">
         <span className="text-2xl font-semibold text-neutral-900">
-          ${product.price.toFixed(2)}
+          ${Number(product.price ?? 0).toFixed(2)}
         </span>
         {discountPct !== null && (
           <span className="rounded-sm bg-[#DDA905E5] px-3 py-1 text-sm font-semibold text-white">
-            You Saved ${(product.compareAtPrice! - product.price).toFixed(0)} (
+            You Saved ${(Number(product.compareAtPrice) - Number(product.price ?? 0)).toFixed(0)} (
             {discountPct}%)
           </span>
         )}
       </div>
       {product.compareAtPrice && (
         <p className="text-sm text-neutral-400 line-through">
-          ${product.compareAtPrice.toFixed(2)}
+          ${Number(product.compareAtPrice).toFixed(2)}
         </p>
       )}
 

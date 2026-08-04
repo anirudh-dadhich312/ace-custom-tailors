@@ -35,6 +35,9 @@ export default function AddressSection() {
   const [isEditing, setIsEditing] = useState(false);
   const [showNewAddressForm, setShowNewAddressForm] = useState(false);
   const [address, setAddress] = useState<Address>(emptyAddress);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const [fieldError, setFieldError] = useState("");
 
   // Load the saved address from the server (first entry of the addresses
   // array); fall back to the local cache when offline.
@@ -68,15 +71,36 @@ export default function AddressSection() {
   };
 
   const handleSave = async () => {
+    setSaveError("");
+    setFieldError("");
+
+    // Minimal required-field validation.
+    if (!address.name.trim() || !address.line1.trim() || !address.city.trim() || !address.postalCode.trim()) {
+      setFieldError("Please fill in name, address line 1, city and postal code.");
+      return;
+    }
+    if (address.phone && !/^\+?[0-9]{7,15}$/.test(address.phone)) {
+      setFieldError("Enter a valid phone number (digits only).");
+      return;
+    }
+
+    setSaving(true);
     // Persist as the first (primary) address on the user; cache locally too.
     if (token) {
-      await updateMe(token, { addresses: [address] });
+      try {
+        await updateMe(token, { addresses: [address] });
+      } catch {
+        setSaveError("Couldn't save your address. Please try again.");
+        setSaving(false);
+        return;
+      }
     }
     try {
       localStorage.setItem(ADDRESS_KEY, JSON.stringify(address));
     } catch {
       /* ignore */
     }
+    setSaving(false);
     setIsEditing(false);
     setShowNewAddressForm(false);
   };
@@ -97,9 +121,10 @@ export default function AddressSection() {
       }
       setIsEditing(true);
     }}
-    className="ml-auto flex shrink-0 items-center gap-1 text-[14px] font-medium text-[#222] sm:text-[15px]"
+    disabled={saving}
+    className="ml-auto flex shrink-0 items-center gap-1 text-[14px] font-medium text-[#222] disabled:opacity-60 sm:text-[15px]"
   >
-    {isEditing || showNewAddressForm ? "Save" : "Edit"}
+    {isEditing || showNewAddressForm ? (saving ? "Saving…" : "Save") : "Edit"}
     <Pencil
       size={13}
       className="text-[#9B8538]"
@@ -221,6 +246,14 @@ export default function AddressSection() {
                 />
               </label>
             </div>
+            {fieldError && (
+              <p className="text-sm text-red-600">{fieldError}</p>
+            )}
+            {saveError && (
+              <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">
+                {saveError}
+              </p>
+            )}
           </div>
         )}
       </section>

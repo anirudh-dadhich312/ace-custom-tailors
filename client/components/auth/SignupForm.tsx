@@ -12,6 +12,7 @@ type SignupData = {
   firstName: string;
   lastName: string;
   email: string;
+  countryCode: string;
   phone: string;
   password: string;
   confirmPassword: string;
@@ -29,6 +30,8 @@ export default function SignupForm() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   const onSubmit = async (data: SignupData) => {
     setError("");
@@ -38,6 +41,11 @@ export default function SignupForm() {
       const username =
         `${data.firstName ?? ""}${data.lastName ?? ""}`.trim() ||
         data.email.split("@")[0];
+      // Combine the selected dialing code with the number (the "-CA" suffix on
+      // Canada's option only disambiguates the select; strip it for the code).
+      const dialCode = (data.countryCode || "+91").replace(/-.*$/, "");
+      const fullPhone = data.phone ? `${dialCode}${data.phone}` : "";
+      void fullPhone; // reserved for profile creation once phone is captured server-side
       await registerUser(username, data.email, data.password);
       router.push("/");
     } catch (err) {
@@ -220,12 +228,16 @@ export default function SignupForm() {
               <div className="grid grid-cols-[90px_1fr] gap-2 mt-2">
                 {/* Country Code */}
 
-                <select className="h-12 border rounded-md px-2 outline-none focus:border-black bg-white">
-                  <option>🇮🇳 +91</option>
-                  <option>🇺🇸 +1</option>
-                  <option>🇬🇧 +44</option>
-                  <option>🇦🇺 +61</option>
-                  <option>🇨🇦 +1</option>
+                <select
+                  {...register("countryCode")}
+                  defaultValue="+91"
+                  className="h-12 border rounded-md px-2 outline-none focus:border-black bg-white"
+                >
+                  <option value="+91">🇮🇳 +91</option>
+                  <option value="+1">🇺🇸 +1</option>
+                  <option value="+44">🇬🇧 +44</option>
+                  <option value="+61">🇦🇺 +61</option>
+                  <option value="+1-CA">🇨🇦 +1</option>
                 </select>
 
                 {/* Phone */}
@@ -269,7 +281,7 @@ export default function SignupForm() {
 
               <div className="relative mt-2">
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   {...register("password", {
                     required: "Password is required",
                     minLength: {
@@ -285,7 +297,13 @@ export default function SignupForm() {
                 <div className="absolute right-3 top-3 flex gap-2">
                   <Lock size={18} className="text-gray-400" />
 
-                  <Eye size={18} className="text-gray-400 cursor-pointer" />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    <Eye size={18} className="text-gray-400 cursor-pointer" />
+                  </button>
                 </div>
               </div>
 
@@ -311,7 +329,7 @@ export default function SignupForm() {
 
               <div className="relative mt-2">
                 <input
-                  type="password"
+                  type={showConfirm ? "text" : "password"}
                   {...register("confirmPassword", {
                     required: "Please confirm your password",
                     validate: (value) =>
@@ -326,7 +344,13 @@ export default function SignupForm() {
                 <div className="absolute right-3 top-3 flex gap-2">
                   <Lock size={18} className="text-gray-400" />
 
-                  <Eye size={18} className="text-gray-400 cursor-pointer" />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirm((v) => !v)}
+                    aria-label={showConfirm ? "Hide password" : "Show password"}
+                  >
+                    <Eye size={18} className="text-gray-400 cursor-pointer" />
+                  </button>
                 </div>
               </div>
               {errors.confirmPassword && (

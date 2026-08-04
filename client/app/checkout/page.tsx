@@ -56,6 +56,7 @@ const CheckoutPage = () => {
   const [couponStatus, setCouponStatus] = useState<CouponStatus>("idle");
   const [discount, setDiscount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>("card");
   const [step, setStep] = useState<"billing" | "payment">("billing");
   const methods = useForm<CardData>({
@@ -154,14 +155,15 @@ const CheckoutPage = () => {
 
   const submitPayment = methods.handleSubmit(async (data) => {
     setIsSubmitting(true);
+    setSubmitError("");
 
     const orderNumber = `ACE-${Date.now().toString().slice(-8)}`;
     try {
-      // Persist the order to Strapi (non-fatal: still confirm on failure so the
-      // demo flow never dead-ends).
+      // Persist the order to Strapi. The order MUST be recorded before we
+      // confirm — a failed save can never show a success screen.
       const strapiUrl =
         process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
-      await fetch(`${strapiUrl}/api/orders`, {
+      const res = await fetch(`${strapiUrl}/api/orders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -199,13 +201,22 @@ const CheckoutPage = () => {
             orderStatus: "placed",
           },
         }),
-      }).catch(() => {
-        /* non-fatal — proceed to confirmation regardless */
       });
+
+      if (!res.ok) {
+        throw new Error(
+          "We couldn't place your order. Your card was not charged — please try again.",
+        );
+      }
 
       clearCart();
       router.push(`/shop/order-confirmed?order=${orderNumber}`);
-    } finally {
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong placing your order. Please try again.",
+      );
       setIsSubmitting(false);
     }
   });
@@ -268,6 +279,11 @@ const CheckoutPage = () => {
                     onChange={setPaymentMethod}
                   />
                   <CardForm />
+                  {submitError && (
+                    <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">
+                      {submitError}
+                    </p>
+                  )}
                   <SecurePaymentCard
                     total={totals.total}
                     isSubmitting={isSubmitting}

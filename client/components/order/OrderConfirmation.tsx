@@ -313,9 +313,9 @@ function OrderConfirmationInner() {
             <div className="p-8">
               {/* Products */}
               <div className="space-y-6">
-                {view.products.map((product) => (
+                {view.products.map((product, i) => (
                   <div
-                    key={product.id}
+                    key={`${product.id}-${product.size ?? ""}-${i}`}
                     className="flex justify-between items-start"
                   >
                     <div className="flex gap-4">

@@ -53,8 +53,11 @@ export default function OrderSummary({
       </div>
 
       <div className="flex flex-col gap-5">
-        {items.map((item) => (
-          <OrderItem key={item.id} item={item} />
+        {items.map((item, i) => (
+          <OrderItem
+            key={`${item.id}-${item.size}-${item.fabric}-${item.fit ?? ""}-${i}`}
+            item={item}
+          />
         ))}
       </div>
 

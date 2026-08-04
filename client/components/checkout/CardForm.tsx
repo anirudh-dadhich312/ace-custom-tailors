@@ -23,9 +23,11 @@ export default function CardForm() {
     setValue,
     watch,
   } = useFormContext<CardData>();
-  const cardNumber = watch("cardNumber");
-  const expiryDate = watch("expiryDate");
-  const cvv = watch("cvv");
+  // Coerce to "" so these stay controlled from first render (watch is undefined
+  // initially without defaultValues → React uncontrolled→controlled warning).
+  const cardNumber = watch("cardNumber") ?? "";
+  const expiryDate = watch("expiryDate") ?? "";
+  const cvv = watch("cvv") ?? "";
   return (
     <section className="w-full">
       <h2 className="mb-4 text-lg font-bold tracking-wide text-[#1A1A1A]">

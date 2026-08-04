@@ -43,7 +43,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setLines(JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        // Guard against wrong-shape cached data ({}, null, old schema) — a
+        // non-array would make .reduce/.map throw at render.
+        if (Array.isArray(parsed)) setLines(parsed);
+      }
     } catch {
       /* ignore */
     }

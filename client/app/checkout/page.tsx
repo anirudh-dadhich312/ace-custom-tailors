@@ -126,6 +126,7 @@ const CheckoutPage = () => {
     if (cartLines.length === 0) return ORDER_ITEMS;
     return cartLines.map((l) => ({
       id: l.product.id,
+      slug: l.product.slug,
       name: l.product.name,
       fabric: l.product.category ?? "",
       size: l.size ?? "-",

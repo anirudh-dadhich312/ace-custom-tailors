@@ -6,7 +6,7 @@ export const CONTACT_INFO = [
   },
   {
     title: "Phone Number",
-    value: "+502 432 43 66",
+    value: "+1 (502) 432-4366",
     icon: "phone",
   },
   {

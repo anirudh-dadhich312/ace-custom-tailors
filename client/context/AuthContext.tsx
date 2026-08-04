@@ -50,7 +50,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setState(JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        // Only accept a well-formed session — both user AND token must be
+        // present, else `isAuthenticated` could be true with a null user and
+        // crash pages that read user.email.
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          parsed.user &&
+          typeof parsed.token === "string"
+        ) {
+          setState({ user: parsed.user, token: parsed.token });
+        }
+      }
     } catch {
       /* ignore */
     } finally {

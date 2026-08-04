@@ -4,6 +4,7 @@ import {
   sendSuitOrderConfirmation,
   sendSuitOrderAdminNotification,
 } from '@/lib/email'
+import { missingRequired, invalidEmail } from '@/lib/validation'
 
 const REQUIRED = [
   'customerName',
@@ -14,6 +15,21 @@ const REQUIRED = [
   'buttons',
   'lining',
   'fit',
+] as const
+
+// Client-settable fields only — never `status`/`totalPrice` (server-controlled).
+const ALLOWED = [
+  'customerName',
+  'customerEmail',
+  'customerPhone',
+  'fabric',
+  'style',
+  'lapel',
+  'buttons',
+  'lining',
+  'fit',
+  'measurements',
+  'additionalNotes',
 ] as const
 
 export async function POST(req: Request) {
@@ -27,19 +43,28 @@ export async function POST(req: Request) {
     )
   }
 
-  const missing = REQUIRED.filter((k) => !body[k])
+  const missing = missingRequired(body, REQUIRED)
   if (missing.length) {
     return NextResponse.json(
       { success: false, message: `Missing fields: ${missing.join(', ')}` },
       { status: 400 }
     )
   }
+  const emailErr = invalidEmail(body.customerEmail)
+  if (emailErr) {
+    return NextResponse.json(
+      { success: false, message: emailErr },
+      { status: 400 }
+    )
+  }
 
-  // 1. Persist to Strapi. This must succeed — a lost order can never report
-  // success (mirrors contact/appointments/rental).
+  // 1. Persist to Strapi with an explicit allow-list. This must succeed — a
+  // lost order can never report success (mirrors contact/appointments/rental).
   let orderId: string | number | null = null
   try {
-    const res = await strapiPost('suit-build-orders', body)
+    const safe: Record<string, unknown> = {}
+    for (const k of ALLOWED) if (k in body) safe[k] = body[k]
+    const res = await strapiPost('suit-build-orders', safe)
     orderId = res?.data?.id ?? null
   } catch (e) {
     console.error('Strapi suit order save failed:', e)

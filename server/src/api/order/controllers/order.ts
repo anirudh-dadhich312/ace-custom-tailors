@@ -27,17 +27,61 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
     if (items.length === 0) {
       return ctx.badRequest('An order must contain at least one item.')
     }
+    if (items.length > 100) {
+      return ctx.badRequest('Too many line items.')
+    }
 
-    // Recompute subtotal from line items; reject non-numeric/negative prices.
+    // Rebuild each line item from the AUTHORITATIVE server-side product price
+    // (looked up by slug). The client's `price` is never trusted — that was the
+    // hole that let a $0.01 order through. Only slug/qty/size/fabric/fit are
+    // taken from the client.
+    const safeItems: any[] = []
     let subtotal = 0
     for (const item of items) {
-      const price = Number(item?.price)
-      const qty = Number(item?.qty ?? item?.quantity ?? 1)
-      if (!Number.isFinite(price) || price < 0 || !Number.isFinite(qty) || qty < 0) {
-        return ctx.badRequest('Invalid item price or quantity.')
+      const slug = typeof item?.slug === 'string' ? item.slug : null
+      const qty = Math.floor(Number(item?.qty ?? item?.quantity ?? 1))
+      if (!Number.isFinite(qty) || qty < 1 || qty > 100) {
+        return ctx.badRequest('Invalid item quantity.')
       }
-      subtotal += price * qty
+
+      let product: any = null
+      if (slug) {
+        const found = await strapi.entityService.findMany(
+          'api::product.product',
+          {
+            filters: { slug },
+            publicationState: 'live',
+            limit: 1,
+          } as any,
+        )
+        product = Array.isArray(found) ? found[0] : null
+      }
+      if (!product) {
+        return ctx.badRequest(
+          `Product not found for one of the items (slug: ${slug ?? 'missing'}).`,
+        )
+      }
+
+      // Prefer a genuine sale price only when it's lower than the list price.
+      const list = Number(product.price ?? 0)
+      const sale = Number(product.salePrice ?? 0)
+      const unit = sale > 0 && sale < list ? sale : list
+      if (!Number.isFinite(unit) || unit < 0) {
+        return ctx.badRequest('Invalid product price.')
+      }
+
+      subtotal += unit * qty
+      safeItems.push({
+        slug: product.slug,
+        name: product.name,
+        price: unit,
+        qty,
+        size: typeof item?.size === 'string' ? item.size : undefined,
+        fabric: typeof item?.fabric === 'string' ? item.fabric : undefined,
+        fit: typeof item?.fit === 'string' ? item.fit : undefined,
+      })
     }
+
     subtotal = Math.round(subtotal * 100) / 100
     const tax = Math.round(subtotal * TAX_RATE * 100) / 100
     const shippingFee = 0
@@ -52,7 +96,7 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
         customerPhone: body.customerPhone,
         shippingAddress: body.shippingAddress,
         billingAddress: body.billingAddress,
-        items,
+        items: safeItems,
         subtotal,
         tax,
         shippingFee,

@@ -24,12 +24,15 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
   const router = useRouter();
   const { add: addToCart } = useCart();
 
-  const discountPct = product.compareAtPrice
+  const rawDiscountPct = product.compareAtPrice
     ? Math.round(
         ((product.compareAtPrice - product.price) / product.compareAtPrice) *
           100,
       )
-    : null;
+    : 0;
+  // Only treat it as a discount when the saving is genuinely positive — avoids
+  // a "You Saved $0 (0%)" badge when compareAtPrice <= price.
+  const discountPct = rawDiscountPct > 0 ? rawDiscountPct : null;
 
   // Map the rich detail-page product to the flat cart/shop shape.
   const toCartProduct = (): ShopProduct => ({

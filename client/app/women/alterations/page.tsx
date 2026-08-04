@@ -16,17 +16,17 @@ import WomensAlterationServices from "@/components/womenAlterations/WomensAltera
 import AlterationServiceCard from "@/components/womenAlterations/AlterationServiceCard";
 import { getLandingPage } from "@/lib/strapi";
 export const metadata: Metadata = {
-  title: "Custom Made Suits | Bespoke Elegance",
+  title: "Women's Clothing Alterations | Ace Custom Tailors Louisville KY",
   description:
-    "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    "Expert women's clothing alterations — hems, tailoring, resizing and repairs. Visit Ace Custom Tailors in Louisville, KY.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/custom-made-suits",
+    canonical: "https://www.acecustomtailors.com/women/alterations",
   },
   openGraph: {
-    title: "Custom Made Suits | Bespoke Elegance | Ace Custom Tailors",
+    title: "Women's Clothing Alterations | Ace Custom Tailors",
     description:
-      "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
-    url: "https://www.acecustomtailors.com/custom-made-suits",
+      "Expert women's clothing alterations — hems, tailoring, resizing and repairs. Visit Ace Custom Tailors in Louisville, KY.",
+    url: "https://www.acecustomtailors.com/women/alterations",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

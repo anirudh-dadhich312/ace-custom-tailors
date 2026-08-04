@@ -1,8 +1,25 @@
 import { NextResponse } from 'next/server'
 import { strapiPost } from '@/lib/strapi'
 import { sendRentalAdminNotification } from '@/lib/email'
+import { missingRequired, invalidEmail } from '@/lib/validation'
 
 const REQUIRED = ['customerName', 'customerEmail'] as const
+
+// Only these fields are client-settable — never the workflow `status`.
+const ALLOWED = [
+  'customerName',
+  'customerEmail',
+  'customerPhone',
+  'eventDate',
+  'eventType',
+  'tuxedoStyle',
+  'shirtStyle',
+  'accessories',
+  'measurements',
+  'rentalStartDate',
+  'rentalEndDate',
+  'notes',
+] as const
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>
@@ -15,18 +32,27 @@ export async function POST(req: Request) {
     )
   }
 
-  const missing = REQUIRED.filter((k) => !body[k])
+  const missing = missingRequired(body, REQUIRED)
   if (missing.length) {
     return NextResponse.json(
       { success: false, message: `Missing fields: ${missing.join(', ')}` },
       { status: 400 }
     )
   }
+  const emailErr = invalidEmail(body.customerEmail)
+  if (emailErr) {
+    return NextResponse.json(
+      { success: false, message: emailErr },
+      { status: 400 }
+    )
+  }
 
-  // Persist to Strapi. If this fails the enquiry is lost, so return an error
-  // rather than a false success.
+  // Persist to Strapi with an explicit allow-list. If this fails the enquiry is
+  // lost, so return an error rather than a false success.
   try {
-    await strapiPost('rental-orders', body)
+    const safe: Record<string, unknown> = {}
+    for (const k of ALLOWED) if (k in body) safe[k] = body[k]
+    await strapiPost('rental-orders', safe)
   } catch (e) {
     console.error('Strapi rental save failed:', e)
     return NextResponse.json(

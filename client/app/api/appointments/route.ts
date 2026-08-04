@@ -4,6 +4,7 @@ import {
   sendAppointmentConfirmation,
   sendAppointmentAdminNotification,
 } from '@/lib/email'
+import { missingRequired, invalidEmail } from '@/lib/validation'
 
 const REQUIRED = [
   'firstName',
@@ -26,18 +27,35 @@ export async function POST(req: Request) {
     )
   }
 
-  const missing = REQUIRED.filter((k) => !body[k])
+  const missing = missingRequired(body, REQUIRED)
   if (missing.length) {
     return NextResponse.json(
       { success: false, message: `Missing fields: ${missing.join(', ')}` },
       { status: 400 }
     )
   }
+  const emailErr = invalidEmail(body.email)
+  if (emailErr) {
+    return NextResponse.json(
+      { success: false, message: emailErr },
+      { status: 400 }
+    )
+  }
 
-  // 1. Persist to Strapi. If this fails the booking is lost, so return an
-  // error rather than a false success.
+  // 1. Persist to Strapi with an explicit allow-list (no client-set workflow
+  // fields like status/smsReminderSent). If this fails the booking is lost, so
+  // return an error rather than a false success.
   try {
-    await strapiPost('appointments', body)
+    await strapiPost('appointments', {
+      firstName: body.firstName,
+      lastName: body.lastName,
+      email: body.email,
+      phone: body.phone,
+      serviceType: body.serviceType,
+      preferredDate: body.preferredDate,
+      preferredTime: body.preferredTime,
+      notes: body.notes,
+    })
   } catch (e) {
     console.error('Strapi appointment save failed:', e)
     return NextResponse.json(

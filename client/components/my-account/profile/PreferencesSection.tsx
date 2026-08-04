@@ -59,21 +59,25 @@ export default function PreferencesSection() {
 
   const toggle = async (key: keyof Prefs) => {
     setPrefError("");
-    const prevPrefs = preferences;
-    const nextPrefs = { ...preferences, [key]: !preferences[key] };
-    // Optimistic flip.
-    setPreferences(nextPrefs);
+    // Optimistic flip via functional update so rapid multi-key toggles don't
+    // clobber each other. Capture the resulting prefs to persist.
+    let nextPrefs: Prefs = preferences;
+    setPreferences((prev) => {
+      nextPrefs = { ...prev, [key]: !prev[key] };
+      return nextPrefs;
+    });
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify(nextPrefs));
     } catch {
       /* ignore */
     }
-    // Persist to the server; revert the toggle if the save fails.
+    // Persist to the server; revert just THIS key on failure (functional update
+    // preserves any other key the user flipped meanwhile).
     if (token) {
       try {
         await updateMe(token, { preferences: nextPrefs });
       } catch {
-        setPreferences(prevPrefs);
+        setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));
         setPrefError("Couldn't update your preference. Please try again.");
       }
     }

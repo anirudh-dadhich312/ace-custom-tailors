@@ -36,6 +36,7 @@ interface AuthContextValue {
     username: string,
     email: string,
     password: string,
+    phone?: string,
   ) => Promise<void>;
   logout: () => void;
 }
@@ -86,7 +87,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const register = useCallback(
-    async (username: string, email: string, password: string) => {
+    async (
+      username: string,
+      email: string,
+      password: string,
+      phone?: string,
+    ) => {
       const res = await fetch(`${STRAPI_URL}/api/auth/local/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -99,6 +105,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         );
       }
       persist({ user: data.user, token: data.jwt });
+      // Persist the phone to the new user's profile (best-effort — never block
+      // account creation on it).
+      if (phone && data?.jwt) {
+        try {
+          await fetch(`${STRAPI_URL}/api/users/me`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${data.jwt}`,
+            },
+            body: JSON.stringify({ phone }),
+          });
+        } catch {
+          /* ignore — phone can be added later from the profile page */
+        }
+      }
     },
     [persist],
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Product, ProductSelection } from "@/app/shop/[slug]/types";
 import type { Product as ShopProduct } from "@/types/shop";
@@ -18,9 +18,9 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
     fit: product.fits[1]?.type ?? product.fits[0]?.type ?? "modern",
     quantity: 1,
   });
-  const [isAdding, setIsAdding] = useState(false);
   const [added, setAdded] = useState(false);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
+  const buyingRef = useRef(false);
   const router = useRouter();
   const { add: addToCart } = useCart();
 
@@ -57,14 +57,15 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
   };
 
   function handleAddToCart() {
-    setIsAdding(true);
     addToCart(toCartProduct(), cartOpts());
     setAdded(true);
-    setIsAdding(false);
     setTimeout(() => setAdded(false), 2000);
   }
 
   function handleBuyNow() {
+    // Guard against a double-click adding the item twice before navigation.
+    if (buyingRef.current) return;
+    buyingRef.current = true;
     addToCart(toCartProduct(), cartOpts());
     router.push("/checkout");
   }
@@ -271,10 +272,9 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
         <button
           type="button"
           onClick={handleAddToCart}
-          disabled={isAdding}
           className="rounded-md border border-neutral-300 py-3 text-sm  lg:text-xl font-semibold text-neutral-900 transition hover:border-neutral-500 disabled:opacity-50"
         >
-          {added ? "✓ Added to Cart" : isAdding ? "Adding..." : "Add to Cart"}
+          {added ? "✓ Added to Cart" : "Add to Cart"}
         </button>
         <button
           type="button"

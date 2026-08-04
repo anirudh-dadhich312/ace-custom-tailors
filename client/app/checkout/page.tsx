@@ -17,6 +17,23 @@ import Link from "next/link";
 
 type CouponStatus = "idle" | "applied" | "invalid";
 
+const COUPONS: Record<string, { type: "percent" | "fixed"; value: number }> = {
+  ACE10: { type: "percent", value: 10 },
+  ACE20: { type: "percent", value: 20 },
+  WELCOME50: { type: "fixed", value: 50 },
+};
+
+// Discount for a coupon against a given subtotal, clamped to the subtotal.
+function computeDiscount(code: string, subtotal: number): number {
+  const rule = COUPONS[code];
+  if (!rule) return 0;
+  const raw =
+    rule.type === "percent"
+      ? Math.round(subtotal * (rule.value / 100) * 100) / 100
+      : rule.value;
+  return Math.min(raw, subtotal);
+}
+
 export type CardData = {
   cardNumber: string;
   cardHolderName: string;
@@ -54,7 +71,9 @@ const BILLING_REQUIRED: (keyof CardData)[] = [
 const CheckoutPage = () => {
   const [couponCode, setCouponCode] = useState("");
   const [couponStatus, setCouponStatus] = useState<CouponStatus>("idle");
-  const [discount, setDiscount] = useState(0);
+  // Store the applied coupon CODE, not a frozen dollar amount — the discount is
+  // derived from the live subtotal so it stays correct as the cart changes.
+  const [appliedCoupon, setAppliedCoupon] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>("card");
@@ -116,6 +135,17 @@ const CheckoutPage = () => {
     }));
   }, [cartLines]);
 
+  // Live subtotal, then a discount derived from the applied coupon against THAT
+  // subtotal — so the discount tracks cart changes instead of freezing.
+  const rawSubtotal = useMemo(
+    () => orderItems.reduce((sum, i) => sum + i.price * i.qty, 0),
+    [orderItems],
+  );
+  const discount = useMemo(
+    () => (appliedCoupon ? computeDiscount(appliedCoupon, rawSubtotal) : 0),
+    [appliedCoupon, rawSubtotal],
+  );
+
   const totals = useMemo(
     () =>
       calculateTotals({
@@ -126,41 +156,35 @@ const CheckoutPage = () => {
       }),
     [discount, orderItems],
   );
-  // Real coupon rules computed against the current subtotal.
+
   const applyCoupon = () => {
     const code = couponCode.trim().toUpperCase();
     if (!code) return;
-
-    const COUPONS: Record<string, { type: "percent" | "fixed"; value: number }> = {
-      ACE10: { type: "percent", value: 10 },
-      ACE20: { type: "percent", value: 20 },
-      WELCOME50: { type: "fixed", value: 50 },
-    };
-
-    const rule = COUPONS[code];
-    if (!rule) {
-      setDiscount(0);
+    if (!COUPONS[code]) {
+      setAppliedCoupon("");
       setCouponStatus("invalid");
       return;
     }
-
-    const computed =
-      rule.type === "percent"
-        ? Math.round(totals.subtotal * (rule.value / 100) * 100) / 100
-        : rule.value;
-    // Never discount more than the subtotal.
-    setDiscount(Math.min(computed, totals.subtotal));
+    setAppliedCoupon(code);
     setCouponStatus("applied");
   };
 
   const submitPayment = methods.handleSubmit(async (data) => {
+    // Never place an order for the sample/demo items — require a real cart.
+    if (cartLines.length === 0) {
+      setSubmitError(
+        "Your cart is empty. Add items before placing an order.",
+      );
+      return;
+    }
     setIsSubmitting(true);
     setSubmitError("");
 
-    const orderNumber = `ACE-${Date.now().toString().slice(-8)}`;
     try {
       // Persist the order to Strapi. The order MUST be recorded before we
-      // confirm — a failed save can never show a success screen.
+      // confirm — a failed save can never show a success screen. Note: the
+      // server recomputes subtotal/tax/total, forces paymentStatus, and mints
+      // the orderNumber — we don't send (and can't be trusted for) those.
       const strapiUrl =
         process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
       const res = await fetch(`${strapiUrl}/api/orders`, {
@@ -168,7 +192,6 @@ const CheckoutPage = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           data: {
-            orderNumber,
             // From the billing step (prefilled from the logged-in user).
             customerName:
               data.billingName || user?.username || "Guest",
@@ -192,13 +215,7 @@ const CheckoutPage = () => {
               country: data.billingCountry,
             },
             items: orderItems,
-            subtotal: totals.subtotal,
-            shippingFee: 0,
-            tax: totals.tax,
-            total: totals.total,
             paymentMethod,
-            paymentStatus: "paid",
-            orderStatus: "placed",
           },
         }),
       });
@@ -207,6 +224,40 @@ const CheckoutPage = () => {
         throw new Error(
           "We couldn't place your order. Your card was not charged — please try again.",
         );
+      }
+
+      // Use the server-generated order number for the confirmation.
+      const created = await res.json().catch(() => null);
+      const orderNumber: string =
+        created?.data?.attributes?.orderNumber ||
+        created?.data?.orderNumber ||
+        `ACE-${Date.now().toString().slice(-8)}`;
+
+      // Stash the real order so the confirmation page shows THIS order (not a
+      // hardcoded sample). Keyed by order number; read once on confirmation.
+      try {
+        sessionStorage.setItem(
+          `ace_order_${orderNumber}`,
+          JSON.stringify({
+            orderNumber,
+            email: data.billingEmail || user?.email || "",
+            items: orderItems.map((i) => ({
+              id: i.id,
+              name: i.name,
+              size: i.size,
+              qty: i.qty,
+              price: i.price,
+              image: i.image,
+            })),
+            subtotal: totals.subtotal,
+            discount,
+            shipping: 0,
+            tax: totals.tax,
+            total: totals.total,
+          }),
+        );
+      } catch {
+        /* ignore storage errors */
       }
 
       clearCart();
@@ -269,14 +320,20 @@ const CheckoutPage = () => {
                 <>
                   <button
                     type="button"
-                    onClick={() => setStep("billing")}
+                    onClick={() => {
+                      setSubmitError("");
+                      setStep("billing");
+                    }}
                     className="self-start text-sm font-medium text-[#9A843A] hover:underline"
                   >
                     ← Back to Billing
                   </button>
                   <PaymentMethodList
                     selected={paymentMethod}
-                    onChange={setPaymentMethod}
+                    onChange={(m) => {
+                      setSubmitError("");
+                      setPaymentMethod(m);
+                    }}
                   />
                   <CardForm />
                   {submitError && (

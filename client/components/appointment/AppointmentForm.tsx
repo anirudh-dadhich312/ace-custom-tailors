@@ -27,7 +27,9 @@ type FormValues = {
   message: string;
 };
 
-// Full list of services offered on the site.
+// Full list of services offered on the site (UI labels). Each maps to a
+// serviceType value the Strapi `appointment` schema accepts — the enum is
+// [consultation, fitting, alteration, rental, measurement, wedding-consultation].
 const SERVICES = [
   "Custom Tailoring",
   "Wedding Suits",
@@ -39,6 +41,19 @@ const SERVICES = [
   "Custom Shoes",
   "Made to Measure",
 ];
+
+// Map the friendly UI label to a valid `serviceType` enum value.
+const SERVICE_TYPE_MAP: Record<string, string> = {
+  "Custom Tailoring": "consultation",
+  "Wedding Suits": "wedding-consultation",
+  Rentals: "rental",
+  Alterations: "alteration",
+  Consultations: "consultation",
+  "Women's Tailoring": "consultation",
+  "Custom Shirts": "measurement",
+  "Custom Shoes": "measurement",
+  "Made to Measure": "measurement",
+};
 
 export default function AppointmentForm() {
   const {
@@ -64,10 +79,15 @@ export default function AppointmentForm() {
       lastName,
       email: data.email,
       phone: data.phone,
-      serviceType: data.service,
+      // Backend enum-safe value; keep the friendly label in notes for the team.
+      serviceType: SERVICE_TYPE_MAP[data.service] ?? "consultation",
       preferredDate: data.date,
       preferredTime: data.time,
-      notes: [data.suburb ? `Suburb/Postcode: ${data.suburb}` : "", data.message]
+      notes: [
+        `Service requested: ${data.service}`,
+        data.suburb ? `Suburb/Postcode: ${data.suburb}` : "",
+        data.message,
+      ]
         .filter(Boolean)
         .join("\n"),
     };
@@ -133,10 +153,15 @@ export default function AppointmentForm() {
           </label>
 
           <input
-            {...register("suburb")}
+            {...register("suburb", {
+              required: "Suburb or postcode is required",
+            })}
             placeholder="Enter your suburb or postcode"
             className="appointment-input"
           />
+          {errors.suburb && (
+            <p className="mt-1 text-xs text-red-500">{errors.suburb.message}</p>
+          )}
         </div>
 
         {/* Phone + Email */}

@@ -45,8 +45,7 @@ export default function SignupForm() {
       // Canada's option only disambiguates the select; strip it for the code).
       const dialCode = (data.countryCode || "+91").replace(/-.*$/, "");
       const fullPhone = data.phone ? `${dialCode}${data.phone}` : "";
-      void fullPhone; // reserved for profile creation once phone is captured server-side
-      await registerUser(username, data.email, data.password);
+      await registerUser(username, data.email, data.password, fullPhone);
       router.push("/");
     } catch (err) {
       setError(

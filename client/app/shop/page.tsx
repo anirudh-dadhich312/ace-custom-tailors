@@ -86,9 +86,16 @@ const ShopPage = () => {
     Math.ceil(filteredProducts.length / PAGE_SIZE),
   );
 
+  // Clamp so a shrinking list (filter/search/live-swap) never strands the user
+  // on a now-empty page.
+  const page = Math.min(currentPage, totalPages);
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+
   const paginatedProducts = filteredProducts.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE,
+    (page - 1) * PAGE_SIZE,
+    page * PAGE_SIZE,
   );
 
   const handleFilterChange = (next: FilterState) => {
@@ -253,7 +260,7 @@ const ShopPage = () => {
               </div>
 
               <Pagination
-                currentPage={currentPage}
+                currentPage={page}
                 totalPages={totalPages}
                 onPageChange={setCurrentPage}
               />

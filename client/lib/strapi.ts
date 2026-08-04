@@ -312,7 +312,7 @@ export function strapiMediaUrl(url: string | undefined | null): string {
 // ---------------------------------------------------------------------------
 
 export const getProducts = (params = '') =>
-  strapiGet(`products?populate=*&${params}`)
+  strapiGet(`products?populate=*&pagination[pageSize]=100&${params}`)
 
 export const getProductBySlug = (slug: string) =>
   strapiGet(`products?filters[slug][$eq]=${slug}&populate=*`)
@@ -348,7 +348,7 @@ export async function getCategoryTiles(): Promise<CategoryTile[]> {
 }
 
 export const getFeaturedProducts = () =>
-  strapiGet('products?filters[isFeatured][$eq]=true&populate=*')
+  strapiGet('products?filters[isFeatured][$eq]=true&populate=*&pagination[pageSize]=100')
 
 export const getTestimonials = () =>
   strapiGet('testimonials?filters[isApproved][$eq]=true&sort=displayOrder:asc')

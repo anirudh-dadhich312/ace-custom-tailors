@@ -65,12 +65,14 @@ export default function OrderSummary({
             {formatCurrency(totals.subtotal)}
           </span>
         </div>
-        <div className="flex items-center justify-between text-[#1A1A1A]">
-          <span>Discount</span>
-          <span className="font-medium text-green-700">
-            {formatCurrency(totals.discount)}
-          </span>
-        </div>
+        {totals.discount > 0 && (
+          <div className="flex items-center justify-between text-[#1A1A1A]">
+            <span>Discount</span>
+            <span className="font-medium text-green-700">
+              -{formatCurrency(totals.discount)}
+            </span>
+          </div>
+        )}
         <div className="flex items-center justify-between text-[#1A1A1A]">
           <span>Shipping</span>
           <span className="font-medium text-green-700">

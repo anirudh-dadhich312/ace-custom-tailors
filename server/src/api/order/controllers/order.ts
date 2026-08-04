@@ -2,6 +2,26 @@ import { factories } from '@strapi/strapi'
 
 const TAX_RATE = 0.08
 
+// Server-authoritative coupon rules (must mirror the client's checkout list).
+// The client can only send a CODE; the discount is computed here so the stored
+// total always matches what the customer is charged.
+const COUPONS: Record<string, { type: 'percent' | 'fixed'; value: number }> = {
+  ACE10: { type: 'percent', value: 10 },
+  ACE20: { type: 'percent', value: 20 },
+  WELCOME50: { type: 'fixed', value: 50 },
+}
+
+function computeDiscount(code: string | null, subtotal: number): number {
+  if (!code) return 0
+  const rule = COUPONS[code.trim().toUpperCase()]
+  if (!rule) return 0
+  const raw =
+    rule.type === 'percent'
+      ? Math.round(subtotal * (rule.value / 100) * 100) / 100
+      : rule.value
+  return Math.min(raw, subtotal) // never discount below zero
+}
+
 // Generate a collision-resistant order number server-side (not from the client
 // clock). Avoids the race where two client-generated numbers collide.
 function makeOrderNumber(): string {
@@ -83,9 +103,16 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
     }
 
     subtotal = Math.round(subtotal * 100) / 100
-    const tax = Math.round(subtotal * TAX_RATE * 100) / 100
+    // Apply the coupon server-side (client sends only the code). Tax is charged
+    // on the discounted amount, matching the checkout summary.
+    const rawCode =
+      typeof body.couponCode === 'string' ? body.couponCode : null
+    const discount = computeDiscount(rawCode, subtotal)
+    const appliedCode = discount > 0 ? rawCode!.trim().toUpperCase() : null
+    const taxable = Math.max(subtotal - discount, 0)
+    const tax = Math.round(taxable * TAX_RATE * 100) / 100
     const shippingFee = 0
-    const total = Math.round((subtotal + tax + shippingFee) * 100) / 100
+    const total = Math.round((taxable + tax + shippingFee) * 100) / 100
 
     // Rebuild the payload from scratch — only these fields are client-settable.
     ctx.request.body = {
@@ -98,6 +125,8 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
         billingAddress: body.billingAddress,
         items: safeItems,
         subtotal,
+        couponCode: appliedCode,
+        discount,
         tax,
         shippingFee,
         total,

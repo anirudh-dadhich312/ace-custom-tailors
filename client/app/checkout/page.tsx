@@ -217,6 +217,8 @@ const CheckoutPage = () => {
             },
             items: orderItems,
             paymentMethod,
+            // Server validates the code and computes the discount itself.
+            couponCode: appliedCoupon || undefined,
           },
         }),
       });

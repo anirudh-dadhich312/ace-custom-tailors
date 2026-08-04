@@ -200,7 +200,7 @@ export default function WomenHub() {
               subtitle="Design every detail of your custom garment with premium fabrics, personalized styling, and expert craftsmanship."
               features={customizationFeatures}
               buttonText="Book Free Consultation"
-              buttonHref="/contact"
+              buttonHref="/book-appointment?service=Women's Tailoring"
             />
 
 
@@ -289,7 +289,7 @@ export default function WomenHub() {
            
           ]}
           buttonLabel="Book Consultation"
-          buttonHref="/contact"
+          buttonHref="/book-appointment?service=Women's Tailoring"
         />
       </section>
 

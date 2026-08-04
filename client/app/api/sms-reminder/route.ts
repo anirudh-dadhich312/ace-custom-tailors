@@ -22,17 +22,23 @@ interface StrapiAppointment {
   }
 }
 
-// Called daily by Vercel Cron. Protect with CRON_SECRET.
+// Called daily by Vercel Cron. Protected by CRON_SECRET. Fails CLOSED: if the
+// secret isn't configured the endpoint refuses to run rather than exposing an
+// unauthenticated SMS-trigger (spam / cost / reminder-suppression) to the world.
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET
-  if (secret) {
-    const auth = req.headers.get('authorization')
-    if (auth !== `Bearer ${secret}`) {
-      return NextResponse.json(
-        { success: false, message: 'Unauthorized' },
-        { status: 401 }
-      )
-    }
+  if (!secret) {
+    return NextResponse.json(
+      { success: false, message: 'CRON_SECRET is not configured.' },
+      { status: 503 }
+    )
+  }
+  const auth = req.headers.get('authorization')
+  if (auth !== `Bearer ${secret}`) {
+    return NextResponse.json(
+      { success: false, message: 'Unauthorized' },
+      { status: 401 }
+    )
   }
 
   const date = tomorrowISO()

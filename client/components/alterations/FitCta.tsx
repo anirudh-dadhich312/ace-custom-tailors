@@ -30,7 +30,7 @@ export default function FitCta({ fitCta }: any) {
               {fitCta.paragraph}
             </p>
 
-            <Link href="/contact">
+            <Link href="/book-appointment?service=Alterations">
               <button className="mt-4 h-[40px] rounded-sm bg-[#A58A36] px-5 font-roboto text-[12px] font-medium text-white transition hover:bg-[#8f7730] sm:mt-5 sm:h-[44px] sm:rounded-none sm:px-6 sm:text-[13px] md:mt-6 md:h-[48px] md:px-7 md:text-[14px] lg:text-[15px]">
                 {fitCta.ctaLabel}
               </button>

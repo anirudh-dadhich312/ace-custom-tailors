@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { weddingFaqs } from "@/data/page-faqs";
 import { Container, PageShell, Section } from "@/components/layout/page";
 import WhyChooseUs from "@/components/common/WhyChooseUs/WhyChooseUs";
 import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
@@ -152,7 +153,7 @@ export default async function WeddingSuits() {
          sectionClassName = "py-16"
          />
         <CTASection />
-        <FaqAccordion faqs={cmsFaqs} />
+        <FaqAccordion faqs={cmsFaqs ?? weddingFaqs} />
       </PageShell>
     </>
   );

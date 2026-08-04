@@ -48,6 +48,7 @@ export default function Footer() {
   });
   const [subscribed, setSubscribed] = useState(false);
   const [subscribing, setSubscribing] = useState(false);
+  const [subscribeError, setSubscribeError] = useState("");
   const [contact, setContact] = useState<ContactInfo | null>(null);
 
   useEffect(() => {
@@ -73,9 +74,10 @@ export default function Footer() {
 
   const onSubmit = async (data: any) => {
     setSubscribing(true);
+    setSubscribeError("");
     try {
       // Record the subscription as a lead via the contact endpoint.
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -85,11 +87,11 @@ export default function Footer() {
           message: "Newsletter subscription from footer.",
         }),
       });
+      if (!res.ok) throw new Error("subscribe failed");
       setSubscribed(true);
       reset();
     } catch {
-      // Non-fatal — still show success so the UX isn't blocked.
-      setSubscribed(true);
+      setSubscribeError("Couldn't subscribe right now. Please try again.");
     } finally {
       setSubscribing(false);
     }
@@ -193,6 +195,7 @@ export default function Footer() {
                 <input
                   type="email"
                   placeholder="Enter Your Email"
+                  aria-label="Email address for newsletter"
                   {...register("email", {
                     required: "Email is required",
                     pattern: {
@@ -206,6 +209,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={subscribing}
+                  aria-label="Subscribe to newsletter"
                   className="flex h-11 w-14 items-center justify-center bg-gold text-white transition hover:bg-gold-dark disabled:opacity-60"
                 >
                   <ArrowRight size={18} />
@@ -221,6 +225,9 @@ export default function Footer() {
                 <p className="mt-2 text-xs text-green-400">
                   Thanks for subscribing! We&rsquo;ll be in touch.
                 </p>
+              )}
+              {subscribeError && (
+                <p className="mt-2 text-xs text-red-400">{subscribeError}</p>
               )}
             </form>
           </div>

@@ -27,6 +27,7 @@ export default function PreferencesSection() {
     smsNotifications: true,
     promotions: true,
   });
+  const [prefError, setPrefError] = useState("");
 
   // Load preferences from the server; fall back to the local cache.
   useEffect(() => {
@@ -56,21 +57,30 @@ export default function PreferencesSection() {
     };
   }, [token]);
 
-  const toggle = (key: keyof Prefs) => {
+  const toggle = async (key: keyof Prefs) => {
+    setPrefError("");
+    // Optimistic flip via functional update so rapid multi-key toggles don't
+    // clobber each other. Capture the resulting prefs to persist.
+    let nextPrefs: Prefs = preferences;
     setPreferences((prev) => {
-      const nextPrefs = { ...prev, [key]: !prev[key] };
-      // Persist to the server (merging with any existing profile prefs) and
-      // cache locally.
-      if (token) {
-        void updateMe(token, { preferences: nextPrefs });
-      }
-      try {
-        localStorage.setItem(PREFS_KEY, JSON.stringify(nextPrefs));
-      } catch {
-        /* ignore */
-      }
+      nextPrefs = { ...prev, [key]: !prev[key] };
       return nextPrefs;
     });
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(nextPrefs));
+    } catch {
+      /* ignore */
+    }
+    // Persist to the server; revert just THIS key on failure (functional update
+    // preserves any other key the user flipped meanwhile).
+    if (token) {
+      try {
+        await updateMe(token, { preferences: nextPrefs });
+      } catch {
+        setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));
+        setPrefError("Couldn't update your preference. Please try again.");
+      }
+    }
   };
 
   return (
@@ -107,6 +117,9 @@ export default function PreferencesSection() {
             onToggle={() => toggle("promotions")}
           />
         </div>
+        {prefError && (
+          <p className="px-5 py-3 text-sm text-red-600 sm:px-6">{prefError}</p>
+        )}
       </section>
     </div>
   );

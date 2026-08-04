@@ -174,7 +174,7 @@ export default function WomenTuxedoPage() {
         discount="20%"
         description="Discover premium made-to-measure women's tuxedos crafted for galas, black-tie events, and formal occasions. Designed with luxury fabrics and expert tailoring for a flawless fit."
         buttonText="Book Free Consultation"
-        buttonHref="/contact"
+        buttonHref="/book-appointment?service=Women's Tailoring"
       />
 
       <SuitCollection
@@ -232,7 +232,7 @@ export default function WomenTuxedoPage() {
         subtitle="Personalize every detail and create a tuxedo that reflects your personality, occasion, and style."
         features={customizationFeatures}
         buttonText="Start Customizing"
-        buttonHref="/contact"
+        buttonHref="/book-appointment?service=Women's Tailoring"
       />
 
       <section className="py-12 sm:py-16 lg:py-20 bg-[#F6F6F6]">
@@ -378,7 +378,7 @@ export default function WomenTuxedoPage() {
 
                 {/* Button */}
                 <Link
-                  href="/contact"
+                  href="/book-appointment?service=Women's Tailoring"
                   className="
                     mt-5
                     inline-flex

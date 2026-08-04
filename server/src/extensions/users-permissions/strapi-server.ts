@@ -15,6 +15,11 @@ const EDITABLE_FIELDS = [
   'measurements',
 ] as const;
 
+// These are unbounded json columns — cap their serialized size so a client
+// can't PUT multi-MB blobs to bloat the DB (cheap storage-exhaustion).
+const JSON_FIELDS = ['addresses', 'preferences', 'measurements'] as const;
+const MAX_JSON_BYTES = 16 * 1024; // 16 KB per field is ample for profile data.
+
 export default (plugin: any) => {
   // Custom controller action: update the authenticated user's own profile.
   plugin.controllers.user.updateMe = async (ctx: any) => {
@@ -27,6 +32,21 @@ export default (plugin: any) => {
     const data: Record<string, unknown> = {};
     for (const key of EDITABLE_FIELDS) {
       if (key in body) data[key] = body[key];
+    }
+
+    // Reject oversized JSON payloads before writing.
+    for (const key of JSON_FIELDS) {
+      if (key in data) {
+        let size = 0;
+        try {
+          size = Buffer.byteLength(JSON.stringify(data[key] ?? null), 'utf8');
+        } catch {
+          return ctx.badRequest(`Invalid ${key} payload.`);
+        }
+        if (size > MAX_JSON_BYTES) {
+          return ctx.badRequest(`${key} is too large.`);
+        }
+      }
     }
 
     const updated = await strapi

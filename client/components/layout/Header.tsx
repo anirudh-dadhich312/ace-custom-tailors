@@ -106,6 +106,7 @@ export default function Header() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search products"
                   placeholder="What are you looking for?"
                   className="w-full rounded-full border border-gray-200 bg-gray-50 px-5 py-2.5 pr-12 text-sm outline-none transition-colors placeholder:text-ink/40 focus:border-gold focus:bg-white focus:shadow-sm"
                 />

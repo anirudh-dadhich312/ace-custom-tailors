@@ -116,37 +116,37 @@ export const consultationBanner = {
 export const galleryImages = [
   {
     id: 1,
-    src: "/images/custom-made/no_image.jpg",
+    src: "/images/custom-made/Rectangle 2764.png",
     alt: "Customer wearing custom suit",
     className: "left",
   },
   {
     id: 2,
-    src: "/images/custom-made/no_image.jpg",
+    src: "/images/custom-made/hero/hero-banner.png",
     alt: "Tailor working",
     className: "top",
   },
   {
     id: 3,
-    src: "/images/custom-made/no_image.jpg",
+    src: "/images/custom-made/Rectangle 2785.png",
     alt: "Senior tailor",
     className: "small",
   },
   {
     id: 4,
-    src: "/images/custom-made/no_image.jpg",
+    src: "/images/custom-made/fabrics/Rectangle 2753.png",
     alt: "Suit collar",
     className: "bottomLeft",
   },
   {
     id: 5,
-    src: "/images/custom-made/no_image.jpg",
+    src: "/images/custom-made/Rectangle 2786.png",
     alt: "Tailor fitting",
     className: "bottom",
   },
   {
     id: 6,
-    src: "/images/custom-made/no_image.jpg",
+    src: "/images/custom-made/fabrics/Rectangle 2754.png",
     alt: "Suit display",
     className: "right",
   },
@@ -187,10 +187,10 @@ export const testimonials = [
   },
   {
     id: 5,
-    name: "Sidney J.",
+    name: "Marcus W.",
     location: "Louisville, KY",
-    image: "/images/testimonials/Ellipse 647.png",
+    image: "/images/testimonials/Ellipse 644.png",
     review:
-      "This place is awesome! The place is quaint and hospitable. Also, it has been in business for over 40 years! The quality of work was amazing. I highly recommend this place!",
+      "Harry tailored my wedding suit and it fit like a glove. The attention to detail on the lapels and the fit through the shoulders was exactly what I wanted. Worth every penny.",
   },
 ];

@@ -14,6 +14,11 @@ export default function ProductGallery({
 }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
+  // A Strapi product with no media maps to images: [] — never pass an empty/
+  // undefined src to next/image (it throws). Fall back to the placeholder.
+  const gallery = images && images.length > 0 ? images : ["/images/no_image.jpg"];
+  const mainSrc = gallery[activeIndex] ?? gallery[0];
+
   return (
     <div className="grid gap-4 lg:grid-cols-[120px_1fr]">
     {/* Thumbnails */}
@@ -34,7 +39,7 @@ export default function ProductGallery({
 >
   {/* thumbnails */}
 
-      {images.map((src, index) => (
+      {gallery.map((src, index) => (
         <button
           key={`${src}-${index}`}
           onClick={() => setActiveIndex(index)}
@@ -70,7 +75,7 @@ export default function ProductGallery({
   "
 >
       <Image
-        src={images[activeIndex]}
+        src={mainSrc}
         alt={productName}
         fill
         className="object-cover object-top"

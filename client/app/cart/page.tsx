@@ -8,8 +8,10 @@ import { useCart } from "@/context/CartContext";
 export default function CartPage() {
   const { lines, subtotal, setQuantity, remove, clear } = useCart();
 
-  const shipping = subtotal > 200 || subtotal === 0 ? 0 : 15;
-  const total = subtotal + shipping;
+  // Mirror the checkout math (free shipping + 8% tax) so the total shown here
+  // matches what the customer actually pays on the checkout page.
+  const tax = Math.round(subtotal * 0.08 * 100) / 100;
+  const total = subtotal + tax;
 
   return (
     <main className="bg-[#F9F9F9] py-10 lg:py-14">
@@ -141,9 +143,11 @@ export default function CartPage() {
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-neutral-600">Shipping</dt>
-                  <dd className="font-medium">
-                    {shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}
-                  </dd>
+                  <dd className="font-medium">Free</dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-neutral-600">Tax (8%)</dt>
+                  <dd className="font-medium">${tax.toFixed(2)}</dd>
                 </div>
                 <div className="flex justify-between border-t border-neutral-200 pt-3 text-base">
                   <dt className="font-semibold text-ink">Total</dt>

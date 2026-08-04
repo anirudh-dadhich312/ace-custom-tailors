@@ -11,8 +11,10 @@ import AddressSection from "@/components/my-account/profile/AddressSection";
 import PreferencesSection from "@/components/my-account/profile/PreferencesSection";
 
 import { SlidersHorizontal, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
 
 const TRUST_BADGES = [
@@ -40,6 +42,28 @@ const TRUST_BADGES = [
 
 export default function ProfilePage() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { isAuthenticated, hydrated } = useAuth();
+  const router = useRouter();
+
+  // Guard: redirect guests to sign-in once the session has hydrated.
+  useEffect(() => {
+    if (hydrated && !isAuthenticated) router.replace("/sign-in");
+  }, [hydrated, isAuthenticated, router]);
+
+  if (!hydrated) {
+    return (
+      <main className="container-site py-20 text-center">
+        <p className="text-neutral-500">Loading…</p>
+      </main>
+    );
+  }
+  if (!isAuthenticated) {
+    return (
+      <main className="container-site py-20 text-center">
+        <p className="text-neutral-500">Redirecting to sign in…</p>
+      </main>
+    );
+  }
 
   return (
     <main className="bg-[#F8F8F8] py-10">

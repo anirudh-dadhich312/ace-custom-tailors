@@ -1,8 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { useSearchParams } from "next/navigation";
+
+// useSearchParams must be inside a Suspense boundary; this tiny reader isolates
+// it so the rest of the form can render without bailing out of static gen.
+function ServicePreselect({ onResolve }: { onResolve: (s: string) => void }) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const s = searchParams.get("service");
+    if (s && SERVICES.includes(s)) onResolve(s);
+  }, [searchParams, onResolve]);
+  return null;
+}
 
 type FormValues = {
   fullName: string;
@@ -15,11 +27,40 @@ type FormValues = {
   message: string;
 };
 
+// Full list of services offered on the site (UI labels). Each maps to a
+// serviceType value the Strapi `appointment` schema accepts — the enum is
+// [consultation, fitting, alteration, rental, measurement, wedding-consultation].
+const SERVICES = [
+  "Custom Tailoring",
+  "Wedding Suits",
+  "Rentals",
+  "Alterations",
+  "Consultations",
+  "Women's Tailoring",
+  "Custom Shirts",
+  "Custom Shoes",
+  "Made to Measure",
+];
+
+// Map the friendly UI label to a valid `serviceType` enum value.
+const SERVICE_TYPE_MAP: Record<string, string> = {
+  "Custom Tailoring": "consultation",
+  "Wedding Suits": "wedding-consultation",
+  Rentals: "rental",
+  Alterations: "alteration",
+  Consultations: "consultation",
+  "Women's Tailoring": "consultation",
+  "Custom Shirts": "measurement",
+  "Custom Shoes": "measurement",
+  "Made to Measure": "measurement",
+};
+
 export default function AppointmentForm() {
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<FormValues>();
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
@@ -38,10 +79,15 @@ export default function AppointmentForm() {
       lastName,
       email: data.email,
       phone: data.phone,
-      serviceType: data.service,
+      // Backend enum-safe value; keep the friendly label in notes for the team.
+      serviceType: SERVICE_TYPE_MAP[data.service] ?? "consultation",
       preferredDate: data.date,
       preferredTime: data.time,
-      notes: [data.suburb ? `Suburb/Postcode: ${data.suburb}` : "", data.message]
+      notes: [
+        `Service requested: ${data.service}`,
+        data.suburb ? `Suburb/Postcode: ${data.suburb}` : "",
+        data.message,
+      ]
         .filter(Boolean)
         .join("\n"),
     };
@@ -66,6 +112,9 @@ export default function AppointmentForm() {
 
   return (
     <div className="w-full max-w-[500px] border border-[#D9D9D9] bg-white px-10 py-9 shadow-[0_8px_25px_rgba(0,0,0,0.12)]">
+      <Suspense fallback={null}>
+        <ServicePreselect onResolve={(s) => setValue("service", s)} />
+      </Suspense>
       {/* Heading */}
       <h2 className="mb-9 text-center text-[52px] font-black uppercase leading-none tracking-[-1px]">
         GET YOUR{" "}
@@ -104,10 +153,15 @@ export default function AppointmentForm() {
           </label>
 
           <input
-            {...register("suburb")}
+            {...register("suburb", {
+              required: "Suburb or postcode is required",
+            })}
             placeholder="Enter your suburb or postcode"
             className="appointment-input"
           />
+          {errors.suburb && (
+            <p className="mt-1 text-xs text-red-500">{errors.suburb.message}</p>
+          )}
         </div>
 
         {/* Phone + Email */}
@@ -118,10 +172,24 @@ export default function AppointmentForm() {
             </label>
 
             <input
-              {...register("phone")}
-              placeholder="Your Phone Number"
+              type="tel"
+              inputMode="tel"
+              maxLength={20}
+              {...register("phone", {
+                required: "Phone number is required",
+                pattern: {
+                  value: /^\+?[0-9]{7,15}$/,
+                  message: "Enter a valid phone number (digits only)",
+                },
+              })}
+              placeholder="Your phone number"
               className="appointment-input"
             />
+            {errors.phone && (
+              <p className="mt-1 text-sm text-red-600">
+                {errors.phone.message}
+              </p>
+            )}
           </div>
 
           <div>
@@ -130,10 +198,22 @@ export default function AppointmentForm() {
             </label>
 
             <input
-              {...register("email")}
+              type="email"
+              {...register("email", {
+                required: "Email is required",
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: "Enter a valid email address",
+                },
+              })}
               placeholder="Your Email Address"
               className="appointment-input"
             />
+            {errors.email && (
+              <p className="mt-1 text-sm text-red-600">
+                {errors.email.message}
+              </p>
+            )}
           </div>
         </div>
 
@@ -145,17 +225,19 @@ export default function AppointmentForm() {
 
           <div className="relative">
             <select
-              {...register("service")}
+              {...register("service", { required: "Please select a service" })}
               defaultValue=""
               className="appointment-input appearance-none pr-12 text-[#8D8D8D]"
             >
               <option value="" disabled>
-                Select a services
+                Select a service
               </option>
 
-              <option>Custom Suit</option>
-              <option>Wedding Suit</option>
-              <option>Alterations</option>
+              {SERVICES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
             </select>
 
             <ChevronDown
@@ -164,6 +246,11 @@ export default function AppointmentForm() {
               className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[#222]"
             />
           </div>
+          {errors.service && (
+            <p className="mt-1 text-sm text-red-600">
+              {errors.service.message}
+            </p>
+          )}
         </div>
 
         {/* Date */}
@@ -173,11 +260,13 @@ export default function AppointmentForm() {
           </label>
 
           <input
-            type="text"
-            placeholder="Select date"
-            {...register("date")}
+            type="date"
+            {...register("date", { required: "Preferred date is required" })}
             className="appointment-input"
           />
+          {errors.date && (
+            <p className="mt-1 text-sm text-red-600">{errors.date.message}</p>
+          )}
         </div>
 
         {/* Time */}
@@ -187,11 +276,13 @@ export default function AppointmentForm() {
           </label>
 
           <input
-            type="text"
-            placeholder="Select time"
-            {...register("time")}
+            type="time"
+            {...register("time", { required: "Preferred time is required" })}
             className="appointment-input"
           />
+          {errors.time && (
+            <p className="mt-1 text-sm text-red-600">{errors.time.message}</p>
+          )}
         </div>
 
         {/* Additional Information */}

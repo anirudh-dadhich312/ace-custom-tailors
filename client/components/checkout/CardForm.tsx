@@ -113,11 +113,19 @@ export default function CardForm() {
             <div className="relative mt-2">
               <input
                 {...register("expiryDate", {
-                  // required: "Expiry date is required",
-                  // pattern: {
-                  // //   value: /^(0[1-9]|1[0-2]) \/ \d{2}$/,
-                  //   message: "Use MM / YY",
-                  // },
+                  required: "Expiry date is required",
+                  validate: (value) => {
+                    const m = /^(0[1-9]|1[0-2])\s*\/\s*(\d{2})$/.exec(
+                      value ?? "",
+                    );
+                    if (!m) return "Use MM / YY";
+                    const month = Number(m[1]);
+                    const year = 2000 + Number(m[2]);
+                    const now = new Date();
+                    // Valid through the last day of the expiry month.
+                    const expiry = new Date(year, month, 0, 23, 59, 59);
+                    return expiry >= now || "Card has expired";
+                  },
                 })}
                 value={expiryDate}
                 onChange={(e) =>

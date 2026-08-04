@@ -35,13 +35,22 @@ export async function POST(req: Request) {
     )
   }
 
-  // 1. Persist to Strapi.
+  // 1. Persist to Strapi. This must succeed — a lost order can never report
+  // success (mirrors contact/appointments/rental).
   let orderId: string | number | null = null
   try {
     const res = await strapiPost('suit-build-orders', body)
     orderId = res?.data?.id ?? null
   } catch (e) {
     console.error('Strapi suit order save failed:', e)
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          'We could not save your suit order. Please try again or contact us.',
+      },
+      { status: 502 }
+    )
   }
 
   // 2. Emails.

@@ -128,7 +128,9 @@ const CheckoutPage = () => {
       id: l.product.id,
       slug: l.product.slug,
       name: l.product.name,
-      fabric: l.product.category ?? "",
+      // The customer's actual selections (fall back to category only if none).
+      fabric: l.fabric ?? l.product.category ?? "",
+      fit: l.fit ?? undefined,
       size: l.size ?? "-",
       qty: l.quantity,
       price: l.product.salePrice,

@@ -43,6 +43,7 @@ export interface OrderItem {
   slug?: string;
   name: string;
   fabric: string;
+  fit?: string;
   size: string;
   qty: number;
   price: number;

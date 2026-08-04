@@ -432,7 +432,7 @@ export const PRODUCTS: Product[] = [
   
     {
       id: "suit-10",
-      slug: "grey-office-suit",
+      slug: "slate-grey-business-suit",
       category: "Business Suit",
       name: "Grey Office Suit",
       price: 289,
@@ -477,7 +477,7 @@ export const PRODUCTS: Product[] = [
   
     {
       id: "suit-11",
-      slug: "luxury-groom-suit",
+      slug: "champagne-wedding-suit",
       category: "Wedding Suit",
       name: "Luxury Groom Suit",
       price: 429,
@@ -522,7 +522,7 @@ export const PRODUCTS: Product[] = [
   
     {
       id: "suit-12",
-      slug: "signature-linen-blazer",
+      slug: "tailored-green-blazer",
       category: "Blazer",
       name: "Signature Linen Blazer",
       price: 289,

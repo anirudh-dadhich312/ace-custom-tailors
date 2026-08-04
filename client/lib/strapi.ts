@@ -773,8 +773,12 @@ export function mapStrapiProduct(entity: any): ShopProduct {
     a.images?.data?.[0]?.attributes?.url ??
     a.images?.[0]?.url ??
     ''
-  const original = Number(a.compareAtPrice ?? a.price ?? 0)
-  const sale = Number(a.salePrice ?? a.price ?? 0)
+  const list = Number(a.price ?? 0)
+  const rawSale = Number(a.salePrice ?? a.price ?? 0)
+  // Only treat salePrice as the sale when it's genuinely below list — matches
+  // the server's charged-unit logic so the displayed price can never exceed it.
+  const sale = rawSale > 0 && rawSale < list ? rawSale : list
+  const original = Number(a.compareAtPrice ?? list ?? 0)
   return {
     id: String(entity?.id ?? a.slug ?? ''),
     slug: a.slug,

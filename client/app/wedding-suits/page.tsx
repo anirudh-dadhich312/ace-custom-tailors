@@ -26,17 +26,17 @@ const allison = Allison({
   weight: "400",
 });
 export const metadata: Metadata = {
-  title: "Custom Made Suits | Bespoke Elegance",
+  title: "Wedding Suits & Tuxedos | Ace Custom Tailors Louisville KY",
   description:
-    "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    "Custom wedding suits and tuxedos for grooms and groomsmen, tailored for your big day. Book a consultation with Ace Custom Tailors in Louisville, KY.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/custom-made-suits",
+    canonical: "https://www.acecustomtailors.com/wedding-suits",
   },
   openGraph: {
-    title: "Custom Made Suits | Bespoke Elegance | Ace Custom Tailors",
+    title: "Wedding Suits & Tuxedos | Ace Custom Tailors",
     description:
-      "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
-    url: "https://www.acecustomtailors.com/custom-made-suits",
+      "Custom wedding suits and tuxedos for grooms and groomsmen, tailored for your big day. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    url: "https://www.acecustomtailors.com/wedding-suits",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

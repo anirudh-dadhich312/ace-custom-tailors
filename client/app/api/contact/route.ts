@@ -4,6 +4,7 @@ import {
   sendContactAdminNotification,
   sendContactAutoReply,
 } from '@/lib/email'
+import { missingRequired, invalidEmail } from '@/lib/validation'
 
 const REQUIRED = ['name', 'email', 'message'] as const
 
@@ -18,10 +19,17 @@ export async function POST(req: Request) {
     )
   }
 
-  const missing = REQUIRED.filter((k) => !body[k])
+  const missing = missingRequired(body, REQUIRED)
   if (missing.length) {
     return NextResponse.json(
       { success: false, message: `Missing fields: ${missing.join(', ')}` },
+      { status: 400 }
+    )
+  }
+  const emailErr = invalidEmail(body.email)
+  if (emailErr) {
+    return NextResponse.json(
+      { success: false, message: emailErr },
       { status: 400 }
     )
   }

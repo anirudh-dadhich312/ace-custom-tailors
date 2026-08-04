@@ -53,8 +53,11 @@ export default function OrderSummary({
       </div>
 
       <div className="flex flex-col gap-5">
-        {items.map((item) => (
-          <OrderItem key={item.id} item={item} />
+        {items.map((item, i) => (
+          <OrderItem
+            key={`${item.id}-${item.size}-${item.fabric}-${item.fit ?? ""}-${i}`}
+            item={item}
+          />
         ))}
       </div>
 
@@ -65,12 +68,14 @@ export default function OrderSummary({
             {formatCurrency(totals.subtotal)}
           </span>
         </div>
-        <div className="flex items-center justify-between text-[#1A1A1A]">
-          <span>Discount</span>
-          <span className="font-medium text-green-700">
-            {formatCurrency(totals.discount)}
-          </span>
-        </div>
+        {totals.discount > 0 && (
+          <div className="flex items-center justify-between text-[#1A1A1A]">
+            <span>Discount</span>
+            <span className="font-medium text-green-700">
+              -{formatCurrency(totals.discount)}
+            </span>
+          </div>
+        )}
         <div className="flex items-center justify-between text-[#1A1A1A]">
           <span>Shipping</span>
           <span className="font-medium text-green-700">

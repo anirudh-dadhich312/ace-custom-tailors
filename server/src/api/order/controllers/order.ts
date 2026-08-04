@@ -2,6 +2,26 @@ import { factories } from '@strapi/strapi'
 
 const TAX_RATE = 0.08
 
+// Server-authoritative coupon rules (must mirror the client's checkout list).
+// The client can only send a CODE; the discount is computed here so the stored
+// total always matches what the customer is charged.
+const COUPONS: Record<string, { type: 'percent' | 'fixed'; value: number }> = {
+  ACE10: { type: 'percent', value: 10 },
+  ACE20: { type: 'percent', value: 20 },
+  WELCOME50: { type: 'fixed', value: 50 },
+}
+
+function computeDiscount(code: string | null, subtotal: number): number {
+  if (!code) return 0
+  const rule = COUPONS[code.trim().toUpperCase()]
+  if (!rule) return 0
+  const raw =
+    rule.type === 'percent'
+      ? Math.round(subtotal * (rule.value / 100) * 100) / 100
+      : rule.value
+  return Math.min(raw, subtotal) // never discount below zero
+}
+
 // Generate a collision-resistant order number server-side (not from the client
 // clock). Avoids the race where two client-generated numbers collide.
 function makeOrderNumber(): string {
@@ -27,21 +47,72 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
     if (items.length === 0) {
       return ctx.badRequest('An order must contain at least one item.')
     }
+    if (items.length > 100) {
+      return ctx.badRequest('Too many line items.')
+    }
 
-    // Recompute subtotal from line items; reject non-numeric/negative prices.
+    // Rebuild each line item from the AUTHORITATIVE server-side product price
+    // (looked up by slug). The client's `price` is never trusted — that was the
+    // hole that let a $0.01 order through. Only slug/qty/size/fabric/fit are
+    // taken from the client.
+    const safeItems: any[] = []
     let subtotal = 0
     for (const item of items) {
-      const price = Number(item?.price)
-      const qty = Number(item?.qty ?? item?.quantity ?? 1)
-      if (!Number.isFinite(price) || price < 0 || !Number.isFinite(qty) || qty < 0) {
-        return ctx.badRequest('Invalid item price or quantity.')
+      const slug = typeof item?.slug === 'string' ? item.slug : null
+      const qty = Math.floor(Number(item?.qty ?? item?.quantity ?? 1))
+      if (!Number.isFinite(qty) || qty < 1 || qty > 100) {
+        return ctx.badRequest('Invalid item quantity.')
       }
-      subtotal += price * qty
+
+      let product: any = null
+      if (slug) {
+        const found = await strapi.entityService.findMany(
+          'api::product.product',
+          {
+            filters: { slug },
+            publicationState: 'live',
+            limit: 1,
+          } as any,
+        )
+        product = Array.isArray(found) ? found[0] : null
+      }
+      if (!product) {
+        return ctx.badRequest(
+          `Product not found for one of the items (slug: ${slug ?? 'missing'}).`,
+        )
+      }
+
+      // Prefer a genuine sale price only when it's lower than the list price.
+      const list = Number(product.price ?? 0)
+      const sale = Number(product.salePrice ?? 0)
+      const unit = sale > 0 && sale < list ? sale : list
+      if (!Number.isFinite(unit) || unit < 0) {
+        return ctx.badRequest('Invalid product price.')
+      }
+
+      subtotal += unit * qty
+      safeItems.push({
+        slug: product.slug,
+        name: product.name,
+        price: unit,
+        qty,
+        size: typeof item?.size === 'string' ? item.size : undefined,
+        fabric: typeof item?.fabric === 'string' ? item.fabric : undefined,
+        fit: typeof item?.fit === 'string' ? item.fit : undefined,
+      })
     }
+
     subtotal = Math.round(subtotal * 100) / 100
-    const tax = Math.round(subtotal * TAX_RATE * 100) / 100
+    // Apply the coupon server-side (client sends only the code). Tax is charged
+    // on the discounted amount, matching the checkout summary.
+    const rawCode =
+      typeof body.couponCode === 'string' ? body.couponCode : null
+    const discount = computeDiscount(rawCode, subtotal)
+    const appliedCode = discount > 0 ? rawCode!.trim().toUpperCase() : null
+    const taxable = Math.max(subtotal - discount, 0)
+    const tax = Math.round(taxable * TAX_RATE * 100) / 100
     const shippingFee = 0
-    const total = Math.round((subtotal + tax + shippingFee) * 100) / 100
+    const total = Math.round((taxable + tax + shippingFee) * 100) / 100
 
     // Rebuild the payload from scratch — only these fields are client-settable.
     ctx.request.body = {
@@ -52,8 +123,10 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
         customerPhone: body.customerPhone,
         shippingAddress: body.shippingAddress,
         billingAddress: body.billingAddress,
-        items,
+        items: safeItems,
         subtotal,
+        couponCode: appliedCode,
+        discount,
         tax,
         shippingFee,
         total,

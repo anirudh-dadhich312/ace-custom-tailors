@@ -32,7 +32,13 @@ export function formatPrice(value: number): string {
   }).format(value)
 }
 
-// Today's date as a yyyy-mm-dd string, for date-input min attributes.
+// Today's LOCAL date as a yyyy-mm-dd string, for date-input min attributes.
+// Uses local date parts (not toISOString, which is UTC and rolls to "tomorrow"
+// on US evenings, wrongly blocking today in the date picker).
 export function todayISO(): string {
-  return new Date().toISOString().split('T')[0]
+  const d = new Date()
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
 }

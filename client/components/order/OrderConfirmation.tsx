@@ -52,10 +52,10 @@ type StoredOrder = {
 // (number, email, items, totals) is merged in from the checkout snapshot.
 const order = {
   orderNumber: "ACE1979876",
-  orderDate: "Aug 13, 2026",
-  deliveryDate: "Aug 10 - Aug 15, 2026",
+  orderDate: "",
+  deliveryDate: "",
   tailor: "Custom Tailored",
-  email: "karthi@email.com",
+  email: "your email",
   subtotal: 483,
   discount: 89,
   shipping: 0,
@@ -121,16 +121,35 @@ export default function OrderConfirmation() {
 function OrderConfirmationInner() {
   const searchParams = useSearchParams();
   const [real, setReal] = useState<StoredOrder | null>(null);
+  // Computed on the client after mount (avoids SSR/CSR date mismatch).
+  const [dates, setDates] = useState({ orderDate: "", deliveryDate: "" });
 
   useEffect(() => {
     const num = searchParams.get("order");
-    if (!num) return;
-    try {
-      const stored = sessionStorage.getItem(`ace_order_${num}`);
-      if (stored) setReal(JSON.parse(stored));
-    } catch {
-      /* ignore */
+    if (num) {
+      try {
+        const stored = sessionStorage.getItem(`ace_order_${num}`);
+        if (stored) setReal(JSON.parse(stored));
+      } catch {
+        /* ignore */
+      }
     }
+    // Real order date (today) + an estimated 7–10 business-day delivery window.
+    const fmt = (d: Date) =>
+      d.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+    const now = new Date();
+    const from = new Date(now);
+    from.setDate(from.getDate() + 7);
+    const to = new Date(now);
+    to.setDate(to.getDate() + 10);
+    setDates({
+      orderDate: fmt(now),
+      deliveryDate: `${fmt(from)} - ${fmt(to)}`,
+    });
   }, [searchParams]);
 
   // Merge real order data over the static presentation defaults.
@@ -138,6 +157,8 @@ function OrderConfirmationInner() {
     ? {
         ...order,
         orderNumber: real.orderNumber,
+        orderDate: dates.orderDate,
+        deliveryDate: dates.deliveryDate,
         email: real.email || order.email,
         subtotal: real.subtotal,
         discount: real.discount,
@@ -149,6 +170,8 @@ function OrderConfirmationInner() {
       }
     : {
         ...order,
+        orderDate: dates.orderDate,
+        deliveryDate: dates.deliveryDate,
         // No snapshot (e.g. direct visit / refresh): at least show the real
         // order number from the URL instead of a fabricated one.
         orderNumber: searchParams.get("order") || order.orderNumber,
@@ -290,9 +313,9 @@ function OrderConfirmationInner() {
             <div className="p-8">
               {/* Products */}
               <div className="space-y-6">
-                {view.products.map((product) => (
+                {view.products.map((product, i) => (
                   <div
-                    key={product.id}
+                    key={`${product.id}-${product.size ?? ""}-${i}`}
                     className="flex justify-between items-start"
                   >
                     <div className="flex gap-4">
@@ -332,14 +355,16 @@ function OrderConfirmationInner() {
                     ${view.subtotal.toFixed(2)}
                   </span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">
-                    Discount
-                  </span>
-                  <span className="text-green-600 font-semibold">
-                    -${view.discount.toFixed(2)}
-                  </span>
-                </div>
+                {view.discount > 0 && (
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">
+                      Discount
+                    </span>
+                    <span className="text-green-600 font-semibold">
+                      -${view.discount.toFixed(2)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-gray-600">
                     Shipping

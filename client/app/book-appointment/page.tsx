@@ -120,7 +120,7 @@ export default function BookAppointmentPage() {
                     href="tel:+15024324366"
                     className="font-roboto text-[16px] text-[#666] hover:text-[#9B8538] sm:text-[18px]"
                   >
-                    +502 432 43 66
+                    +1 (502) 432-4366
                   </a>
                 </div>
               </div>

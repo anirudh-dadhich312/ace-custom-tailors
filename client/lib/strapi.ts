@@ -315,7 +315,9 @@ export const getProducts = (params = '') =>
   strapiGet(`products?populate=*&pagination[pageSize]=100&${params}`)
 
 export const getProductBySlug = (slug: string) =>
-  strapiGet(`products?filters[slug][$eq]=${slug}&populate=*`)
+  strapiGet(
+    `products?filters[slug][$eq]=${encodeURIComponent(slug)}&populate=*`,
+  )
 
 export const getCategories = () =>
   strapiGet('categories?sort=displayOrder:asc&populate=*')
@@ -771,14 +773,19 @@ export function mapStrapiProduct(entity: any): ShopProduct {
     a.images?.data?.[0]?.attributes?.url ??
     a.images?.[0]?.url ??
     ''
-  const original = Number(a.compareAtPrice ?? a.price ?? 0)
-  const sale = Number(a.salePrice ?? a.price ?? 0)
+  const list = Number(a.price ?? 0)
+  const rawSale = Number(a.salePrice ?? a.price ?? 0)
+  // Only treat salePrice as the sale when it's genuinely below list — matches
+  // the server's charged-unit logic so the displayed price can never exceed it.
+  const sale = rawSale > 0 && rawSale < list ? rawSale : list
+  const original = Number(a.compareAtPrice ?? list ?? 0)
   return {
-    id: String(entity?.id ?? a.slug),
+    id: String(entity?.id ?? a.slug ?? ''),
     slug: a.slug,
     category: a.productType ?? a.category?.data?.attributes?.name ?? 'Suit',
     name: a.name,
-    image: strapiMediaUrl(imgUrl),
+    // Never emit an empty src — next/image throws on "". Fall back to placeholder.
+    image: strapiMediaUrl(imgUrl) || '/images/no_image.jpg',
     originalPrice: original || sale,
     salePrice: sale,
     isFavorite: false,
@@ -795,7 +802,7 @@ export async function getShopProducts(): Promise<ShopProduct[]> {
       'products?filters[isActive][$eq]=true&populate=*&pagination[pageSize]=100',
       { revalidate: 60 }
     )
-    return (res?.data ?? []).map(mapStrapiProduct)
+    return (res?.data ?? []).map(mapStrapiProduct).filter((p: ShopProduct) => p.name && p.slug)
   } catch {
     return []
   }
@@ -808,7 +815,7 @@ export async function getFeaturedShopProducts(): Promise<ShopProduct[]> {
       'products?filters[isFeatured][$eq]=true&filters[isActive][$eq]=true&populate=*&pagination[pageSize]=8',
       { revalidate: 60 }
     )
-    return (res?.data ?? []).map(mapStrapiProduct)
+    return (res?.data ?? []).map(mapStrapiProduct).filter((p: ShopProduct) => p.name && p.slug)
   } catch {
     return []
   }
@@ -827,7 +834,7 @@ export async function searchProducts(query: string): Promise<ShopProduct[]> {
         `&populate=*&pagination[pageSize]=50`,
       { revalidate: 0 }
     )
-    return (res?.data ?? []).map(mapStrapiProduct)
+    return (res?.data ?? []).map(mapStrapiProduct).filter((p: ShopProduct) => p.name && p.slug)
   } catch {
     return []
   }
@@ -840,14 +847,25 @@ export async function searchProducts(query: string): Promise<ShopProduct[]> {
 // Maps a fully-populated Strapi product entity to the detail-page Product shape.
 export function mapStrapiProductDetail(entity: any): any {
   const a = entity?.attributes ?? entity ?? {}
-  const imgs: string[] = (a.images?.data ?? a.images ?? [])
+  const imgsRaw = a.images?.data ?? a.images ?? []
+  const imgs: string[] = (Array.isArray(imgsRaw) ? imgsRaw : [])
     .map((m: any) => strapiMediaUrl(m?.attributes?.url ?? m?.url))
     .filter(Boolean)
-  const swatches = (a.fabricSwatches ?? []).map((s: any, i: number) => ({
-    id: String(s.name ?? i).toLowerCase().replace(/\s+/g, '-'),
-    name: s.name ?? 'Fabric',
-    swatchUrl: strapiMediaUrl(s.image?.data?.attributes?.url ?? s.image?.url),
-  }))
+  // fabricSwatches may arrive as a bare array, a { data: [...] } relation, or be
+  // absent — normalise to an array and skip null items so .map can't crash.
+  const swatchesRaw = a.fabricSwatches?.data ?? a.fabricSwatches ?? []
+  const swatches = (Array.isArray(swatchesRaw) ? swatchesRaw : [])
+    .filter(Boolean)
+    .map((s: any, i: number) => {
+      const sa = s?.attributes ?? s ?? {}
+      return {
+        id: String(sa.name ?? i).toLowerCase().replace(/\s+/g, '-'),
+        name: sa.name ?? 'Fabric',
+        swatchUrl: strapiMediaUrl(
+          sa.image?.data?.attributes?.url ?? sa.image?.url,
+        ),
+      }
+    })
   const fits = (Array.isArray(a.fits) ? a.fits : []).map((f: any) => {
     const label = typeof f === 'string' ? f : f.label ?? 'Fit'
     const type = label.toLowerCase().includes('slim')

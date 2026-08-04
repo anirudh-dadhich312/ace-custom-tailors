@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 const WishlistCTA = () => {
   return (
@@ -31,9 +32,12 @@ const WishlistCTA = () => {
               craft the perfect fit for you.
             </p>
 
-            <button className="mt-8 rounded bg-gold-hero px-8 py-3 font-roboto text-base font-medium text-white transition-colors duration-300 hover:bg-[#85722d]">
+            <Link
+              href="/book-appointment"
+              className="mt-8 inline-block rounded bg-gold-hero px-8 py-3 font-roboto text-base font-medium text-white transition-colors duration-300 hover:bg-[#85722d]"
+            >
               Book Free Consultation
-            </button>
+            </Link>
           </div>
         </div>
       </div>

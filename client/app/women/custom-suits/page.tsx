@@ -15,17 +15,17 @@ import SplitBanner from "@/components/common/SplitBanner";
 import { getLandingPage, getCategoryTiles } from "@/lib/strapi";
 
 export const metadata: Metadata = {
-  title: "Custom Made Suits | Bespoke Elegance",
+  title: "Women's Custom Suits & Dresses | Ace Custom Tailors Louisville KY",
   description:
-    "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    "Made-to-measure women's suits and dresses tailored to define your style. Book a consultation with Ace Custom Tailors in Louisville, KY.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/custom-made-suits",
+    canonical: "https://www.acecustomtailors.com/women/custom-suits",
   },
   openGraph: {
-    title: "Custom Made Suits | Bespoke Elegance | Ace Custom Tailors",
+    title: "Women's Custom Suits & Dresses | Ace Custom Tailors",
     description:
-      "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
-    url: "https://www.acecustomtailors.com/custom-made-suits",
+      "Made-to-measure women's suits and dresses tailored to define your style. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    url: "https://www.acecustomtailors.com/women/custom-suits",
     siteName: "Ace Custom Tailors",
     type: "website",
   },
@@ -54,7 +54,7 @@ export default async function CustomSuits() {
       : undefined;
   const heroTitle = cms?.hero?.heading
     ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`
-    : "Custom Dresses TO DEFINE\nYOUR STYLE";
+    : "Custom Dresses\nTO DEFINE YOUR STYLE";
   return (
     <>
       {/* <Hero {...measureHero} /> */}

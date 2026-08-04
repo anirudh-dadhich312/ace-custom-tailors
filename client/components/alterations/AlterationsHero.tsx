@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { heroContent } from "@/lib/alterations-data";
-import { Container } from "postcss";
 import Link from "next/link";
 
 export default function AlterationsHero() {

@@ -39,8 +39,11 @@ export interface PaymentMethod {
 
 export interface OrderItem {
   id: string;
+  // Product slug — the server looks up the authoritative price by this.
+  slug?: string;
   name: string;
   fabric: string;
+  fit?: string;
   size: string;
   qty: number;
   price: number;

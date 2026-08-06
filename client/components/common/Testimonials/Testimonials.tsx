@@ -68,6 +68,7 @@ const Testimonials = (
 
             <button
               onClick={scrollPrev}
+              aria-label="Previous testimonial"
               className="absolute -left-[10px] top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center border border-gold bg-white transition rounded-full text-gold hover:bg-gold hover:text-white"
               // className="relative flex h-12 w-12 items-center justify-center shrink-0"
             >
@@ -107,6 +108,7 @@ const Testimonials = (
 
             <button
               onClick={scrollNext}
+              aria-label="Next testimonial"
               // className="absolute -right-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-gold bg-white transition hover:bg-gold hover:text-white"
               className="absolute -right-[10px] top-1/2 z-20 flex h-8 w-8  -translate-y-1/2 items-center justify-center border border-gold bg-white transition rounded-full text-gold hover:bg-gold hover:text-white"
             >

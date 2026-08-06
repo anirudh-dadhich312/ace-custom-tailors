@@ -2,11 +2,16 @@ import { NextResponse } from 'next/server'
 import { strapiGet, strapiPut } from '@/lib/strapi'
 import { sendAppointmentReminder } from '@/lib/sms'
 
-// Returns tomorrow's date as yyyy-mm-dd (server timezone).
+// Returns tomorrow's LOCAL date as yyyy-mm-dd. Uses local date parts (not
+// toISOString/UTC) so it matches how appointment dates are stored and doesn't
+// drift by a day across the UTC boundary.
 function tomorrowISO(): string {
   const d = new Date()
   d.setDate(d.getDate() + 1)
-  return d.toISOString().split('T')[0]
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
 }
 
 interface StrapiAppointment {
@@ -22,17 +27,23 @@ interface StrapiAppointment {
   }
 }
 
-// Called daily by Vercel Cron. Protect with CRON_SECRET.
+// Called daily by Vercel Cron. Protected by CRON_SECRET. Fails CLOSED: if the
+// secret isn't configured the endpoint refuses to run rather than exposing an
+// unauthenticated SMS-trigger (spam / cost / reminder-suppression) to the world.
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET
-  if (secret) {
-    const auth = req.headers.get('authorization')
-    if (auth !== `Bearer ${secret}`) {
-      return NextResponse.json(
-        { success: false, message: 'Unauthorized' },
-        { status: 401 }
-      )
-    }
+  if (!secret) {
+    return NextResponse.json(
+      { success: false, message: 'CRON_SECRET is not configured.' },
+      { status: 503 }
+    )
+  }
+  const auth = req.headers.get('authorization')
+  if (auth !== `Bearer ${secret}`) {
+    return NextResponse.json(
+      { success: false, message: 'Unauthorized' },
+      { status: 401 }
+    )
   }
 
   const date = tomorrowISO()
@@ -53,8 +64,12 @@ export async function GET(req: Request) {
 
   let sent = 0
   for (const appt of appointments) {
-    const a = appt.attributes
+    // Handle both the v4 nested (`attributes`) and flattened entity shapes.
+    const a = appt.attributes ?? appt
     try {
+      // Claim the reminder FIRST so a send-succeeded-but-flag-failed case can't
+      // resend a duplicate SMS on the next run. If the claim fails, skip.
+      await strapiPut(`appointments/${appt.id}`, { smsReminderSent: true })
       await sendAppointmentReminder({
         phone: a.phone,
         customerName: a.firstName,
@@ -62,7 +77,6 @@ export async function GET(req: Request) {
         date: a.preferredDate,
         time: a.preferredTime,
       })
-      await strapiPut(`appointments/${appt.id}`, { smsReminderSent: true })
       sent++
     } catch (e) {
       console.error(`SMS reminder failed for appointment ${appt.id}:`, e)

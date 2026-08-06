@@ -5,7 +5,7 @@ import ProductCard from "@/components/shop/ProductCard";
 import Pagination from "@/components/shop/Pagination";
 import WishlistBanner from "@/components/wishlist/wishlistBanner";
 import WishlistSidebar from "@/components/wishlist/WishlistSidebar";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useWishlist } from "@/context/WishlistContext";
 import Link from "next/link";
 import WishlistCTA from "@/components/wishlist/WishlistCTA";
@@ -17,9 +17,14 @@ const WishlistPage = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { items: wishlistItems } = useWishlist();
   const totalPages = Math.max(1, Math.ceil(wishlistItems.length / PAGE_SIZE));
+  // Clamp so removing items on a later page never traps the user on a blank page.
+  const page = Math.min(currentPage, totalPages);
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
   const pagedItems = wishlistItems.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE,
+    (page - 1) * PAGE_SIZE,
+    page * PAGE_SIZE,
   );
 
   // Real category breakdown derived from the actual wishlist contents.
@@ -123,7 +128,7 @@ const WishlistPage = () => {
                 {totalPages > 1 && (
                   <div className="mt-10 flex justify-center">
                     <Pagination
-                      currentPage={currentPage}
+                      currentPage={page}
                       totalPages={totalPages}
                       onPageChange={setCurrentPage}
                     />

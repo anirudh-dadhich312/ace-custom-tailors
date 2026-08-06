@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Check,
   Calendar,
@@ -26,12 +28,34 @@ const sahitya = Sahitya({
   subsets: ["latin"],
   weight: ["400", "700"],
 });
+type OrderProduct = {
+  id: number | string;
+  name: string;
+  size: number | string;
+  qty: number;
+  price: number;
+  image: string;
+};
+
+type StoredOrder = {
+  orderNumber: string;
+  email: string;
+  items: OrderProduct[];
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  tax: number;
+  total: number;
+};
+
+// Static presentation defaults (dates/tailor/timeline). Real order data
+// (number, email, items, totals) is merged in from the checkout snapshot.
 const order = {
   orderNumber: "ACE1979876",
-  orderDate: "Aug 13, 2026",
-  deliveryDate: "Aug 10 - Aug 15, 2026",
+  orderDate: "",
+  deliveryDate: "",
   tailor: "Custom Tailored",
-  email: "karthi@email.com",
+  email: "your email",
   subtotal: 483,
   discount: 89,
   shipping: 0,
@@ -88,6 +112,72 @@ const order = {
 };
 export default function OrderConfirmation() {
   return (
+    <Suspense fallback={null}>
+      <OrderConfirmationInner />
+    </Suspense>
+  );
+}
+
+function OrderConfirmationInner() {
+  const searchParams = useSearchParams();
+  const [real, setReal] = useState<StoredOrder | null>(null);
+  // Computed on the client after mount (avoids SSR/CSR date mismatch).
+  const [dates, setDates] = useState({ orderDate: "", deliveryDate: "" });
+
+  useEffect(() => {
+    const num = searchParams.get("order");
+    if (num) {
+      try {
+        const stored = sessionStorage.getItem(`ace_order_${num}`);
+        if (stored) setReal(JSON.parse(stored));
+      } catch {
+        /* ignore */
+      }
+    }
+    // Real order date (today) + an estimated 7–10 business-day delivery window.
+    const fmt = (d: Date) =>
+      d.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+    const now = new Date();
+    const from = new Date(now);
+    from.setDate(from.getDate() + 7);
+    const to = new Date(now);
+    to.setDate(to.getDate() + 10);
+    setDates({
+      orderDate: fmt(now),
+      deliveryDate: `${fmt(from)} - ${fmt(to)}`,
+    });
+  }, [searchParams]);
+
+  // Merge real order data over the static presentation defaults.
+  const view = real
+    ? {
+        ...order,
+        orderNumber: real.orderNumber,
+        orderDate: dates.orderDate,
+        deliveryDate: dates.deliveryDate,
+        email: real.email || order.email,
+        subtotal: real.subtotal,
+        discount: real.discount,
+        shipping: real.shipping,
+        tax: real.tax,
+        total: real.total,
+        products:
+          real.items && real.items.length > 0 ? real.items : order.products,
+      }
+    : {
+        ...order,
+        orderDate: dates.orderDate,
+        deliveryDate: dates.deliveryDate,
+        // No snapshot (e.g. direct visit / refresh): at least show the real
+        // order number from the URL instead of a fabricated one.
+        orderNumber: searchParams.get("order") || order.orderNumber,
+      };
+
+  return (
     <div className="bg-[#f7f7f7] min-h-screen py-12">
       <div className="container-site mx-auto px-5">
         {/* ==============================
@@ -116,7 +206,7 @@ export default function OrderConfirmation() {
             Order Number
           </p>
           <h2 className="text-[32px] text-[#2c2c2c] font-bold mt-2">
-            #{order.orderNumber}
+            #{view.orderNumber}
           </h2>
         </div>
                 {/* ==============================
@@ -133,7 +223,7 @@ export default function OrderConfirmation() {
                 Order Date
               </p>
               <p className="text-[#141414] mt-2 text-xs">
-                {order.orderDate}
+                {view.orderDate}
               </p>
             </div>
             <div className="text-center p-8 border-b lg:border-b-0 lg:border-r">
@@ -145,7 +235,7 @@ export default function OrderConfirmation() {
                 Estimated Delivery
               </p>
               <p className="text-[#141414] mt-2 text-xs">
-                {order.deliveryDate}
+                {view.deliveryDate}
               </p>
             </div>
             <div className="text-center p-8 border-b lg:border-b-0 lg:border-r">
@@ -157,7 +247,7 @@ export default function OrderConfirmation() {
                 Made To Measure
               </p>
               <p className="text-[#141414] mt-2 text-xs">
-                {order.tailor}
+                {view.tailor}
               </p>
             </div>
             <div className="text-center p-8">
@@ -169,7 +259,7 @@ export default function OrderConfirmation() {
                 Confirmation Sent To
               </p>
               <p className="text-[#141414] mt-2 text-xs break-all">
-                {order.email}
+                {view.email}
               </p>
             </div>
           </div>
@@ -183,7 +273,7 @@ export default function OrderConfirmation() {
                     LEFT TIMELINE
             ======================= */}
             <div className="p-8 border-r">
-              {order.timeline.map((item, index) => {
+              {view.timeline.map((item, index) => {
                 const icons = [
                   <CircleCheckBig key={index} size={20} />,
                   <Scissors key={index} size={20} />,
@@ -197,7 +287,7 @@ export default function OrderConfirmation() {
                     className="flex gap-5 relative pb-10 last:pb-0"
                   >
                     {/* Vertical Line */}
-                    {index !== order.timeline.length - 1 && (
+                    {index !== view.timeline.length - 1 && (
                       <div className="absolute left-[18px] top-10 h-full border-l border-dashed border-gray-300"></div>
                     )}
                     {/* Icon */}
@@ -223,9 +313,9 @@ export default function OrderConfirmation() {
             <div className="p-8">
               {/* Products */}
               <div className="space-y-6">
-                {order.products.map((product) => (
+                {view.products.map((product, i) => (
                   <div
-                    key={product.id}
+                    key={`${product.id}-${product.size ?? ""}-${i}`}
                     className="flex justify-between items-start"
                   >
                     <div className="flex gap-4">
@@ -262,17 +352,19 @@ export default function OrderConfirmation() {
                     Subtotal
                   </span>
                   <span>
-                    ${order.subtotal.toFixed(2)}
+                    ${view.subtotal.toFixed(2)}
                   </span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">
-                    Discount
-                  </span>
-                  <span className="text-green-600 font-semibold">
-                    -${order.discount.toFixed(2)}
-                  </span>
-                </div>
+                {view.discount > 0 && (
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">
+                      Discount
+                    </span>
+                    <span className="text-green-600 font-semibold">
+                      -${view.discount.toFixed(2)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-gray-600">
                     Shipping
@@ -286,7 +378,7 @@ export default function OrderConfirmation() {
                     Tax (8%)
                   </span>
                   <span>
-                    ${order.tax.toFixed(2)}
+                    ${view.tax.toFixed(2)}
                   </span>
                 </div>
                 <div className="border-t pt-5 mt-5">
@@ -295,7 +387,7 @@ export default function OrderConfirmation() {
                       Total
                     </h2>
                     <h2 className="text-2xl font-bold">
-                      ${order.total.toFixed(2)}
+                      ${view.total.toFixed(2)}
                     </h2>
                   </div>
                 </div>

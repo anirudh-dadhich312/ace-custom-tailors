@@ -42,6 +42,13 @@
       "type": "decimal",
       "default": 0
     },
+    "couponCode": {
+      "type": "string"
+    },
+    "discount": {
+      "type": "decimal",
+      "default": 0
+    },
     "shippingFee": {
       "type": "decimal",
       "default": 0

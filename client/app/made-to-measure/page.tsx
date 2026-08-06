@@ -27,17 +27,17 @@ const allison = Allison({
   weight: "400",
 });
 export const metadata: Metadata = {
-  title: "Custom Made Suits | Bespoke Elegance",
+  title: "Made to Measure Suits | Ace Custom Tailors Louisville KY",
   description:
-    "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    "Made-to-measure suits tailored to your exact fit, without the wait. Book a consultation with Ace Custom Tailors in Louisville, KY.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/custom-made-suits",
+    canonical: "https://www.acecustomtailors.com/made-to-measure",
   },
   openGraph: {
-    title: "Custom Made Suits | Bespoke Elegance | Ace Custom Tailors",
+    title: "Made to Measure Suits | Ace Custom Tailors",
     description:
-      "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
-    url: "https://www.acecustomtailors.com/custom-made-suits",
+      "Made-to-measure suits tailored to your exact fit, without the wait. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    url: "https://www.acecustomtailors.com/made-to-measure",
     siteName: "Ace Custom Tailors",
     type: "website",
   },
@@ -91,7 +91,7 @@ export default async function MadeToMeasure() {
 
   const heroTitle = cms?.hero?.heading
     ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`
-    : "Tailored Precision\nON Without the Wait";
+    : "Tailored Precision\nWithout the Wait";
 
   return (
     <>

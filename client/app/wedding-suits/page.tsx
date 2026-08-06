@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { weddingFaqs } from "@/data/page-faqs";
 import { Container, PageShell, Section } from "@/components/layout/page";
 import WhyChooseUs from "@/components/common/WhyChooseUs/WhyChooseUs";
 import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
@@ -23,17 +24,17 @@ const allison = Allison({
   weight: "400",
 });
 export const metadata: Metadata = {
-  title: "Custom Made Suits | Bespoke Elegance",
+  title: "Wedding Suits & Tuxedos | Ace Custom Tailors Louisville KY",
   description:
-    "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    "Custom wedding suits and tuxedos for grooms and groomsmen, tailored for your big day. Book a consultation with Ace Custom Tailors in Louisville, KY.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/custom-made-suits",
+    canonical: "https://www.acecustomtailors.com/wedding-suits",
   },
   openGraph: {
-    title: "Custom Made Suits | Bespoke Elegance | Ace Custom Tailors",
+    title: "Wedding Suits & Tuxedos | Ace Custom Tailors",
     description:
-      "Experience bespoke elegance with our tailor-made suits crafted from the world's finest materials. Book a consultation with Ace Custom Tailors in Louisville, KY.",
-    url: "https://www.acecustomtailors.com/custom-made-suits",
+      "Custom wedding suits and tuxedos for grooms and groomsmen, tailored for your big day. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    url: "https://www.acecustomtailors.com/wedding-suits",
     siteName: "Ace Custom Tailors",
     type: "website",
   },
@@ -164,7 +165,7 @@ export default async function WeddingSuits() {
         />
         <Testimonials sectionClassName="py-16" />
         <CTASection />
-        <FaqAccordion faqs={cmsFaqs} />
+        <FaqAccordion faqs={cmsFaqs ?? weddingFaqs} />
       </PageShell>
     </>
   );

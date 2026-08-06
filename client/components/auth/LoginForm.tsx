@@ -15,11 +15,16 @@ type LoginData = {
 };
 
 export default function LoginForm() {
-  const { register, handleSubmit } = useForm<LoginData>();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginData>();
   const { login } = useAuth();
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = async (data: LoginData) => {
     setLoading(true);
@@ -137,7 +142,15 @@ export default function LoginForm() {
               <div className="relative mt-2">
 
                 <input
-                  {...register("email")}
+                  type="email"
+                  {...register("email", {
+                    required: "Email is required",
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: "Enter a valid email address",
+                    },
+                  })}
+                  aria-invalid={errors.email ? "true" : "false"}
                   placeholder="Enter Your Email Address"
                   className="w-full border rounded-md h-12 px-4 pr-10 outline-none focus:border-black"
                 />
@@ -148,6 +161,11 @@ export default function LoginForm() {
                 />
 
               </div>
+              {errors.email && (
+                <p className="mt-1 text-sm text-red-600">
+                  {errors.email.message}
+                </p>
+              )}
 
             </div>
 
@@ -162,18 +180,30 @@ export default function LoginForm() {
               <div className="relative mt-2">
 
                 <input
-                  type="password"
-                  {...register("password")}
+                  type={showPassword ? "text" : "password"}
+                  {...register("password", {
+                    required: "Password is required",
+                  })}
+                  aria-invalid={errors.password ? "true" : "false"}
                   placeholder="Enter Your Password"
                   className="w-full border rounded-md h-12 px-4 pr-10 outline-none focus:border-black"
                 />
 
-                <Eye
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   className="absolute right-3 top-3 text-gray-400"
-                  size={18}
-                />
+                >
+                  <Eye size={18} />
+                </button>
 
               </div>
+              {errors.password && (
+                <p className="mt-1 text-sm text-red-600">
+                  {errors.password.message}
+                </p>
+              )}
 
             </div>
 
@@ -193,7 +223,7 @@ export default function LoginForm() {
               </label>
 
               <Link
-                href="/contact"
+                href="/forgot-password"
                 className="text-[#867739]"
               >
                 Forgot Password?

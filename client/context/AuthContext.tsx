@@ -36,6 +36,7 @@ interface AuthContextValue {
     username: string,
     email: string,
     password: string,
+    phone?: string,
   ) => Promise<void>;
   logout: () => void;
 }
@@ -49,7 +50,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setState(JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        // Only accept a well-formed session — both user AND token must be
+        // present, else `isAuthenticated` could be true with a null user and
+        // crash pages that read user.email.
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          parsed.user &&
+          typeof parsed.token === "string"
+        ) {
+          setState({ user: parsed.user, token: parsed.token });
+        }
+      }
     } catch {
       /* ignore */
     } finally {
@@ -86,7 +100,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const register = useCallback(
-    async (username: string, email: string, password: string) => {
+    async (
+      username: string,
+      email: string,
+      password: string,
+      phone?: string,
+    ) => {
       const res = await fetch(`${STRAPI_URL}/api/auth/local/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -99,6 +118,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         );
       }
       persist({ user: data.user, token: data.jwt });
+      // Persist the phone to the new user's profile (best-effort — never block
+      // account creation on it).
+      if (phone && data?.jwt) {
+        try {
+          await fetch(`${STRAPI_URL}/api/users/me`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${data.jwt}`,
+            },
+            body: JSON.stringify({ phone }),
+          });
+        } catch {
+          /* ignore — phone can be added later from the profile page */
+        }
+      }
     },
     [persist],
   );

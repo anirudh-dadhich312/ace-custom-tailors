@@ -1,7 +1,25 @@
+import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactInfo from "@/components/contact/ContactInfo";
 import FindUsSection from "@/components/contact/FindUs";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "Contact Us | Ace Custom Tailors Louisville KY",
+  description:
+    "Get in touch with Ace Custom Tailors in Louisville, KY. Visit us at 3042 Bardstown Rd, call +1 (502) 432-4366, or send us a message.",
+  alternates: {
+    canonical: "https://www.acecustomtailors.com/contact",
+  },
+  openGraph: {
+    title: "Contact Us | Ace Custom Tailors",
+    description:
+      "Get in touch with Ace Custom Tailors in Louisville, KY. Visit us at 3042 Bardstown Rd or call +1 (502) 432-4366.",
+    url: "https://www.acecustomtailors.com/contact",
+    siteName: "Ace Custom Tailors",
+    type: "website",
+  },
+};
 
 export default function ContactHero() {
   return (

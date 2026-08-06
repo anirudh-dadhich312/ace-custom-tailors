@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Product, ProductSelection } from "@/app/shop/[slug]/types";
 import type { Product as ShopProduct } from "@/types/shop";
@@ -18,17 +18,21 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
     fit: product.fits[1]?.type ?? product.fits[0]?.type ?? "modern",
     quantity: 1,
   });
-  const [isAdding, setIsAdding] = useState(false);
   const [added, setAdded] = useState(false);
+  const [showSizeGuide, setShowSizeGuide] = useState(false);
+  const buyingRef = useRef(false);
   const router = useRouter();
   const { add: addToCart } = useCart();
 
-  const discountPct = product.compareAtPrice
+  const rawDiscountPct = product.compareAtPrice
     ? Math.round(
         ((product.compareAtPrice - product.price) / product.compareAtPrice) *
           100,
       )
-    : null;
+    : 0;
+  // Only treat it as a discount when the saving is genuinely positive — avoids
+  // a "You Saved $0 (0%)" badge when compareAtPrice <= price.
+  const discountPct = rawDiscountPct > 0 ? rawDiscountPct : null;
 
   // Map the rich detail-page product to the flat cart/shop shape.
   const toCartProduct = (): ShopProduct => ({
@@ -56,14 +60,15 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
   };
 
   function handleAddToCart() {
-    setIsAdding(true);
     addToCart(toCartProduct(), cartOpts());
     setAdded(true);
-    setIsAdding(false);
     setTimeout(() => setAdded(false), 2000);
   }
 
   function handleBuyNow() {
+    // Guard against a double-click adding the item twice before navigation.
+    if (buyingRef.current) return;
+    buyingRef.current = true;
     addToCart(toCartProduct(), cartOpts());
     router.push("/checkout");
   }
@@ -75,16 +80,22 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
       </h1>
 
       <div className="mt-2 flex items-center gap-3 text-lg">
-        <span className="text-amber-500" aria-hidden="true">
-          {"★".repeat(Math.round(product.rating))}
-          {"☆".repeat(5 - Math.round(product.rating))}
-        </span>
-        <span className="text-neutral-500">
-          {product.rating} ({product.reviewCount} Reviews)
-        </span>
+        {/* Only show the rating strip when there are real reviews — never a
+            fabricated star count on a product with 0 reviews. */}
+        {product.reviewCount > 0 && (
+          <>
+            <span className="text-amber-500" aria-hidden="true">
+              {"★".repeat(Math.round(product.rating))}
+              {"☆".repeat(5 - Math.round(product.rating))}
+            </span>
+            <span className="text-neutral-500">
+              {product.rating} ({product.reviewCount} Reviews)
+            </span>
+          </>
+        )}
         <a
-          href="#ask"
-          className="text-neutral-500 underline underline-offset-2"
+          href="/contact"
+          className="text-neutral-500 underline underline-offset-2 hover:text-gold"
         >
           Ask a Question
         </a>
@@ -92,18 +103,18 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
 
       <div className="mt-4 flex items-center gap-3">
         <span className="text-2xl font-semibold text-neutral-900">
-          ${product.price.toFixed(2)}
+          ${Number(product.price ?? 0).toFixed(2)}
         </span>
         {discountPct !== null && (
           <span className="rounded-sm bg-[#DDA905E5] px-3 py-1 text-sm font-semibold text-white">
-            You Saved ${(product.compareAtPrice! - product.price).toFixed(0)} (
+            You Saved ${(Number(product.compareAtPrice) - Number(product.price ?? 0)).toFixed(0)} (
             {discountPct}%)
           </span>
         )}
       </div>
       {product.compareAtPrice && (
         <p className="text-sm text-neutral-400 line-through">
-          ${product.compareAtPrice.toFixed(2)}
+          ${Number(product.compareAtPrice).toFixed(2)}
         </p>
       )}
 
@@ -157,13 +168,54 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
           <legend className="text-lg font-semibold uppercase tracking-wide text-neutral-900">
             Size
           </legend>
-          <a
-            href="#size-guide"
-            className="text-sm underline underline-offset-2"
+          <button
+            type="button"
+            onClick={() => setShowSizeGuide((v) => !v)}
+            className="text-sm underline underline-offset-2 hover:text-gold"
           >
-            Size Guide
-          </a>
+            {showSizeGuide ? "Hide Size Guide" : "Size Guide"}
+          </button>
         </div>
+
+        {showSizeGuide && (
+          <div className="mt-3 overflow-x-auto rounded-md border border-neutral-200 bg-neutral-50 p-3">
+            <table className="w-full min-w-[420px] text-left text-xs">
+              <thead>
+                <tr className="border-b border-neutral-200 text-neutral-500">
+                  <th className="py-2 pr-4">Size</th>
+                  <th className="py-2 pr-4">Chest (in)</th>
+                  <th className="py-2 pr-4">Waist (in)</th>
+                  <th className="py-2 pr-4">Sleeve (in)</th>
+                </tr>
+              </thead>
+              <tbody className="text-neutral-700">
+                {[
+                  ["38", "38", "32", "24"],
+                  ["40", "40", "34", "24.5"],
+                  ["42", "42", "36", "25"],
+                  ["44", "44", "38", "25.5"],
+                  ["46", "46", "40", "26"],
+                  ["48", "48", "42", "26.5"],
+                ].map((row) => (
+                  <tr key={row[0]} className="border-b border-neutral-100 last:border-0">
+                    {row.map((cell, i) => (
+                      <td key={i} className="py-1.5 pr-4">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-2 text-[11px] text-neutral-500">
+              Measurements are approximate. For a bespoke fit,{" "}
+              <a href="/book-appointment" className="underline hover:text-gold">
+                book a fitting
+              </a>
+              .
+            </p>
+          </div>
+        )}
         <div className="mt-3 flex flex-wrap gap-2">
           {product.sizes.map((size) => (
             <button
@@ -223,10 +275,9 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
         <button
           type="button"
           onClick={handleAddToCart}
-          disabled={isAdding}
           className="rounded-md border border-neutral-300 py-3 text-sm  lg:text-xl font-semibold text-neutral-900 transition hover:border-neutral-500 disabled:opacity-50"
         >
-          {added ? "✓ Added to Cart" : isAdding ? "Adding..." : "Add to Cart"}
+          {added ? "✓ Added to Cart" : "Add to Cart"}
         </button>
         <button
           type="button"

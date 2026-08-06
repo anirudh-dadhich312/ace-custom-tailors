@@ -181,7 +181,7 @@ const filteredShirts =
         discount="20%"
         description="From boardroom to evening, our custom women's shirts are crafted with premium fabrics and expert tailoring for the perfect fit."
         buttonText="Book Free Consultation"
-        buttonHref="/contact"
+        buttonHref="/book-appointment?service=Women's Tailoring"
       />
 
       <SuitCollection
@@ -240,7 +240,7 @@ const filteredShirts =
         subtitle="Personalize every detail to match your style, profession, and personality."
         features={customizationFeatures}
         buttonText="Start Customizing"
-        buttonHref="/contact"
+        buttonHref="/book-appointment?service=Women's Tailoring"
       />
 
       <section className="py-12 sm:py-16 lg:py-20 bg-[#F6F6F6]">
@@ -385,7 +385,7 @@ Book a complimentary consultation with our tailoring specialists and experience 
 
                 {/* Button */}
                 <Link
-                  href="/contact"
+                  href="/book-appointment?service=Women's Tailoring"
                   className="
                     mt-5
                     inline-flex

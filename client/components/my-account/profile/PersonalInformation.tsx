@@ -26,7 +26,15 @@ export default function PersonalInformation() {
   const { user, token } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [saved, setSaved] = useState(false);
-  const { register, handleSubmit, reset, watch, setValue } = useForm<FormValues>({
+  const [saveError, setSaveError] = useState("");
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    setValue,
+    formState: { errors },
+  } = useForm<FormValues>({
     defaultValues: useMemo(
       () => ({
         firstName: user?.username || "",
@@ -76,17 +84,24 @@ export default function PersonalInformation() {
   }, [user, token, reset]);
 
   const onSubmit = async (data: FormValues) => {
+    setSaveError("");
     // Save to the server (cross-device) and cache locally as a fallback.
     if (token) {
-      // Note: notification `preferences` are owned by PreferencesSection, so we
-      // don't write that field here (avoids clobbering the toggles).
-      await updateMe(token, {
-        firstName: data.firstName,
-        lastName: data.lastName,
-        phone: data.phone,
-        dateOfBirth: data.dob || undefined,
-        gender: data.gender || undefined,
-      });
+      try {
+        // Note: notification `preferences` are owned by PreferencesSection, so
+        // we don't write that field here (avoids clobbering the toggles).
+        await updateMe(token, {
+          firstName: data.firstName,
+          lastName: data.lastName,
+          phone: data.phone,
+          dateOfBirth: data.dob || undefined,
+          gender: data.gender || undefined,
+        });
+      } catch {
+        // Keep the form in edit mode so the user can retry; don't claim success.
+        setSaveError("Couldn't save your changes. Please try again.");
+        return;
+      }
     }
     try {
       localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
@@ -137,20 +152,33 @@ export default function PersonalInformation() {
             <Input
               label="Full Name*"
               placeholder="Ace Custom Tailors"
-              register={register("firstName")}
+              register={register("firstName", {
+                required: "First name is required",
+              })}
+              error={errors.firstName?.message}
               disabled={!isEditing}
             />
             <Input
               label="Last Name*"
               placeholder="Enter last name"
-              register={register("lastName")}
+              register={register("lastName", {
+                required: "Last name is required",
+              })}
+              error={errors.lastName?.message}
               disabled={!isEditing}
             />
             <Input
               label="Email Address"
               type="email"
-              placeholder="contact@acecustomtailors.com"
-              register={register("email")}
+              placeholder="acecustomtailors@yahoo.com"
+              register={register("email", {
+                required: "Email is required",
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: "Enter a valid email",
+                },
+              })}
+              error={errors.email?.message}
               disabled={!isEditing}
             />
             <PhoneInput
@@ -188,6 +216,11 @@ export default function PersonalInformation() {
               disabled={!isEditing}
             />
           </div>
+          {saveError && (
+            <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">
+              {saveError}
+            </p>
+          )}
         </form>
       </section>
     </div>
@@ -200,9 +233,17 @@ type InputProps = {
   register: UseFormRegisterReturn;
   type?: string;
   disabled?: boolean;
+  error?: string;
 };
 
-function Input({ label, placeholder, register, type = "text", disabled = false }: InputProps) {
+function Input({
+  label,
+  placeholder,
+  register,
+  type = "text",
+  disabled = false,
+  error,
+}: InputProps) {
   return (
     <div>
       <label className="mb-2 block text-[13px] font-semibold text-[#363636] sm:text-[14px] lg:text-[15px]">
@@ -214,11 +255,11 @@ function Input({ label, placeholder, register, type = "text", disabled = false }
         type={type}
         placeholder={placeholder}
         disabled={disabled}
-        className="
+        aria-invalid={error ? "true" : "false"}
+        className={`
 h-[42px]
 w-full
 border
-border-[#DDDDDD]
 px-3
 text-[13px]
 text-[#555]
@@ -228,8 +269,10 @@ disabled:cursor-not-allowed
 disabled:bg-[#F7F7F7]
 sm:h-[44px]
 sm:text-[14px]
-"
+${error ? "border-red-500" : "border-[#DDDDDD]"}
+`}
       />
+      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
     </div>
   );
 }

@@ -10,6 +10,8 @@ export default function GalleryGrid({
   title,
   images,
 }: GalleryGridProps) {
+  // Never pass an empty/undefined src to next/image — fall back per slot.
+  const at = (i: number) => images?.[i] || "/images/no_image.jpg";
   return (
     <Section className="bg-white py-20">
       <div className="mx-auto max-w-[1096px]">
@@ -29,7 +31,7 @@ export default function GalleryGrid({
           {/* Left */}
           <div className="col-span-2 row-span-2">
             <Image
-              src={images[0]}
+              src={at(0)}
               alt=""
               width={180}
               height={320}
@@ -40,7 +42,7 @@ export default function GalleryGrid({
           {/* Top Center */}
           <div className="col-span-5">
             <Image
-              src={images[1]}
+              src={at(1)}
               alt=""
               width={470}
               height={210}
@@ -51,7 +53,7 @@ export default function GalleryGrid({
           {/* Top Right Small */}
           <div className="col-span-2">
             <Image
-              src={images[2]}
+              src={at(2)}
               alt=""
               width={180}
               height={210}
@@ -62,7 +64,7 @@ export default function GalleryGrid({
           {/* Right Large */}
           <div className="col-span-3 row-span-2">
             <Image
-              src={images[3]}
+              src={at(3)}
               alt=""
               width={260}
               height={330}
@@ -73,7 +75,7 @@ export default function GalleryGrid({
           {/* Bottom Small */}
           <div className="col-span-2">
             <Image
-              src={images[4]}
+              src={at(4)}
               alt=""
               width={180}
               height={150}
@@ -84,7 +86,7 @@ export default function GalleryGrid({
           {/* Bottom Large */}
           <div className="col-span-5">
             <Image
-              src={images[5]}
+              src={at(5)}
               alt=""
               width={470}
               height={210}

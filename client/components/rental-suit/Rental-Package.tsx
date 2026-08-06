@@ -39,7 +39,10 @@ export default function RentalPackages({
   };
 
   return (
-    <section className={`py-12 sm:py-16 lg:py-20 bg-${bgColor}`}>
+    <section
+      className="py-12 sm:py-16 lg:py-20"
+      style={{ backgroundColor: bgColor }}
+    >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0">
         {/* Heading */}
         <div className="text-center">

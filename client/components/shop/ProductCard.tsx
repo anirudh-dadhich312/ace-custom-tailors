@@ -11,12 +11,14 @@ interface ProductCardProps {
   product: Product;
   onQuickAdd?: (product: Product) => void;
   onToggleFavorite?: (product: Product) => void;
+    baseRoute?: string;  
 }
 
 export default function ProductCard({
   product,
   onQuickAdd,
   onToggleFavorite,
+   baseRoute = "/shop",
 }: ProductCardProps) {
   const router = useRouter();
   const { isInWishlist, toggle } = useWishlist();
@@ -92,8 +94,7 @@ export default function ProductCard({
         <button
           type="button"
           onClick={() => {
-            // console.log(product?.slug)
-            router.push(`/shop/${product?.slug}`);
+             router.push(`${baseRoute}/${product.slug}`);
           }}
           className="mt-4 w-full rounded-t-none bg-[#7C6B29] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#665824]"
         >

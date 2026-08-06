@@ -10,6 +10,7 @@ interface ProductFiltersProps {
   products: Product[]; // live products — filter options are derived from these
   minPrice?: number;
   maxPrice?: number;
+  allLabel?: string;
 }
 
 const emptyFilters = (minPrice: number, maxPrice: number): FilterState => ({
@@ -38,6 +39,7 @@ export default function ProductFilters({
   products,
   minPrice = 29,
   maxPrice = 1000,
+  allLabel = "All Suits",
 }: ProductFiltersProps) {
   // --- Derive filter options from the live product set --------------------
   const categoryCounts = new Map<string, number>();
@@ -55,7 +57,7 @@ export default function ProductFilters({
   }
 
   const categories = [
-    { id: "all", label: "All Suits", count: products.length },
+    { id: "all", label: allLabel, count: products.length },
     ...Array.from(categoryCounts.entries()).map(([label, count]) => ({
       id: label,
       label,

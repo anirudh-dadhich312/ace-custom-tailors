@@ -42,7 +42,7 @@ export const products: Product[] = [
   {
     id: "acc-1",
     category: "Silk Ties",
-    name: "Navy Silk Tie",
+    name: "Navy Silk Tie  ",
     slug: "silk-tie-navy",
     image: "/images/accessories/silk-tie-navy.png",
     originalPrice: 69,

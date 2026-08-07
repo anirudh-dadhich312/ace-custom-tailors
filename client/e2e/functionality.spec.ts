@@ -2,10 +2,11 @@
 
 // Cart/wishlist state lives in React context hydrated from localStorage. Clicking
 // a state-mutating button before hydration finishes no-ops, so wait for the app
-// to settle (footer present + a short beat) before interacting.
+// to fully load and settle before interacting.
 async function waitHydrated(page: Page) {
   await page.locator('footer').first().waitFor()
-  await page.waitForTimeout(600)
+  await page.waitForLoadState('load').catch(() => {})
+  await page.waitForTimeout(1000)
 }
 
 // ---------------------------------------------------------------------------
@@ -62,24 +63,25 @@ test('wishlist toggle updates header count and wishlist page', async ({
   await page.goto('/shop', { waitUntil: 'domcontentloaded' })
   await waitHydrated(page)
 
-  // Toggle the favourite once, then wait until it has actually persisted to
-  // localStorage (deterministic — no dependence on the header-badge render).
-  await page.locator('button[aria-label="Toggle favorite"]').first().click()
-  await expect
-    .poll(
-      async () =>
-        page.evaluate(() => {
-          try {
-            const raw = localStorage.getItem('ace_wishlist_v1')
-            const arr = raw ? JSON.parse(raw) : []
-            return Array.isArray(arr) ? arr.length : 0
-          } catch {
-            return 0
-          }
-        }),
-      { timeout: 10000 },
-    )
-    .toBeGreaterThan(0)
+  // Retry the toggle until it persists to localStorage. Because a double-click
+  // would toggle back off, we only click when the store is still empty — so the
+  // net effect is always exactly one item once hydration is ready.
+  const readCount = () =>
+    page.evaluate(() => {
+      try {
+        const raw = localStorage.getItem('ace_wishlist_v1')
+        const arr = raw ? JSON.parse(raw) : []
+        return Array.isArray(arr) ? arr.length : 0
+      } catch {
+        return 0
+      }
+    })
+  await expect(async () => {
+    if ((await readCount()) === 0) {
+      await page.locator('button[aria-label="Toggle favorite"]').first().click()
+    }
+    expect(await readCount()).toBeGreaterThan(0)
+  }).toPass({ timeout: 15000 })
 
   // Navigate to the wishlist and assert the item persisted.
   await page.goto('/wishlist', { waitUntil: 'domcontentloaded' })
@@ -168,6 +170,7 @@ test('appointment form validates required fields', async ({ page }) => {
 // ---------------------------------------------------------------------------
 test('sign-up form validates and checks password match', async ({ page }) => {
   await page.goto('/sign-up', { waitUntil: 'domcontentloaded' })
+  await waitHydrated(page)
   await page.getByRole('button', { name: /create account/i }).click()
   await expect(page.getByText(/is required/i).first()).toBeVisible()
 

@@ -12,6 +12,9 @@ interface BrowseByColorProps {
   title?: string;
   colors: ColorItem[];
   defaultSelected?: number;
+  // When `selectedName` is provided the component is controlled (used as a
+  // filter); otherwise it manages its own highlight state.
+  selectedName?: string | null;
   onColorChange?: (color: ColorItem) => void;
 }
 
@@ -19,12 +22,17 @@ export default function BrowseByColor({
   title = "BROWSE BY COLOUR",
   colors,
   defaultSelected = 1,
+  selectedName,
   onColorChange,
 }: BrowseByColorProps) {
   const [selected, setSelected] = useState(defaultSelected);
+  const isControlled = selectedName !== undefined;
+
+  const isActive = (item: ColorItem) =>
+    isControlled ? selectedName === item.name : selected === item.id;
 
   const handleSelect = (item: ColorItem) => {
-    setSelected(item.id);
+    if (!isControlled) setSelected(item.id);
     onColorChange?.(item);
   };
 
@@ -48,19 +56,39 @@ export default function BrowseByColor({
                 key={item.id}
                 onClick={() => handleSelect(item)}
                 aria-label={item.name}
+                aria-pressed={isActive(item)}
+                title={item.name}
                 className={`flex h-[84px] w-[84px] items-center justify-center rounded-full transition-all duration-200 ${
-                  selected === item.id
-                    ? "scale-105"
-                    : "hover:scale-105"
+                  isActive(item) ? "scale-105" : "hover:scale-105"
                 }`}
               >
                 <span
-                  className="block h-[74px] w-[74px] rounded-full border-2 border-[#d8d7d7]"
+                  className={`block h-[74px] w-[74px] rounded-full border-2 ${
+                    isActive(item)
+                      ? "border-[#9B8538] ring-2 ring-[#9B8538] ring-offset-2"
+                      : "border-[#d8d7d7]"
+                  }`}
                   style={{ backgroundColor: item.color }}
                 />
               </button>
             ))}
           </div>
+
+          {isControlled && selectedName && (
+            <div className="mt-6 text-center">
+              <button
+                type="button"
+                onClick={() =>
+                  onColorChange?.(
+                    colors.find((c) => c.name === selectedName) ?? colors[0],
+                  )
+                }
+                className="text-sm font-medium text-[#9B8538] underline underline-offset-2"
+              >
+                Clear colour filter ({selectedName})
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

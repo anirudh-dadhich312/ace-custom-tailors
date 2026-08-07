@@ -35,6 +35,25 @@ export default function BuilderWizard() {
   const isLast = step === BUILDER_STEPS.length - 1
   const canAdvance = isStepComplete(current.id, state)
 
+  // Advance to the next step. When leaving the customer-info step, record a
+  // "draft" so the abandoned-suit follow-up can re-engage if they don't submit.
+  const advance = () => {
+    if (!canAdvance) return
+    if (current.id === 'info' && state.customerEmail) {
+      // Best-effort beacon — never blocks the UI.
+      fetch('/api/suit-draft', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerEmail: state.customerEmail,
+          customerName: state.customerName,
+        }),
+        keepalive: true,
+      }).catch(() => {})
+    }
+    setStep((s) => s + 1)
+  }
+
   const stepProps = { state, update }
 
   const renderStep = () => {
@@ -209,7 +228,7 @@ export default function BuilderWizard() {
             </button>
           ) : (
             <button
-              onClick={() => canAdvance && setStep((s) => s + 1)}
+              onClick={advance}
               disabled={!canAdvance}
               className="rounded-btn bg-gold px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold-dark disabled:cursor-not-allowed disabled:opacity-40"
             >

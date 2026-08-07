@@ -1,9 +1,14 @@
+// Each suit carries a `color` (matches a BrowseByColour swatch name) and a
+// `weddingType` (Formal / Destination / Traditional / Informal) so the wedding
+// page can filter by both, per the client brief.
 export const allSuits = [
   {
     id: 1,
     slug: "classic-navy-suit",
     title: "Classic Navy Suit",
     category: "classic",
+    color: "Navy",
+    weddingType: "Formal",
     price: "799",
     image: "/images/wedding/classic/navy.png",
   },
@@ -12,6 +17,8 @@ export const allSuits = [
     slug: "classic-black-suit",
     title: "Classic Black Suit",
     category: "tuxedo",
+    color: "Black",
+    weddingType: "Formal",
     price: "799",
     image: "/images/wedding/classic/black.png",
   },
@@ -20,6 +27,8 @@ export const allSuits = [
     slug: "classic-charcoal-suit",
     title: "Classic Charcoal Suit",
     category: "three-piece",
+    color: "Grey",
+    weddingType: "Traditional",
     price: "799",
     image: "/images/wedding/classic/charcoal.png",
   },
@@ -28,6 +37,8 @@ export const allSuits = [
     slug: "classic-light-grey-suit",
     title: "Classic Light Grey Suit",
     category: "double-breasted",
+    color: "Grey",
+    weddingType: "Informal",
     price: "799",
     image: "/images/wedding/classic/light-grey.png",
   },
@@ -36,6 +47,8 @@ export const allSuits = [
     slug: "classic-brown-suit",
     title: "Classic Brown Suit",
     category: "slim-fit",
+    color: "Brown",
+    weddingType: "Destination",
     price: "799",
     image: "/images/wedding/classic/brown.png",
   },
@@ -44,6 +57,8 @@ export const allSuits = [
     slug: "classic-beige-suit",
     title: "Classic Beige Suit",
     category: "linen",
+    color: "Beige",
+    weddingType: "Destination",
     price: "799",
     image: "/images/wedding/classic/beige.png",
   },
@@ -52,6 +67,8 @@ export const allSuits = [
     slug: "classic-midnight-blue-suit",
     title: "Classic Midnight Blue Suit",
     category: "classic",
+    color: "Royal Blue",
+    weddingType: "Traditional",
     price: "799",
     image: "/images/wedding/classic/midnight-blue.png",
   },
@@ -60,6 +77,8 @@ export const allSuits = [
     slug: "classic-olive-green-suit",
     title: "Classic Olive Green Suit",
     category: "tuxedo",
+    color: "Olive",
+    weddingType: "Destination",
     price: "799",
     image: "/images/wedding/classic/olive.png",
   },
@@ -68,6 +87,8 @@ export const allSuits = [
     slug: "classic-steel-grey-suit",
     title: "Classic Steel Grey Suit",
     category: "three-piece",
+    color: "Grey",
+    weddingType: "Formal",
     price: "799",
     image: "/images/wedding/classic/steel-grey.png",
   },
@@ -76,9 +97,21 @@ export const allSuits = [
     slug: "classic-wine-suit",
     title: "Classic Wine Suit",
     category: "double-breasted",
+    color: "Brown",
+    weddingType: "Informal",
     price: "799",
     image: "/images/wedding/classic/wine.png",
   },
+];
+
+// Wedding-type filter options (per the proposal: Formal / Destination /
+// Informal / Traditional). "all" shows everything.
+export const weddingTypes = [
+  { id: "all", label: "All Weddings" },
+  { id: "Formal", label: "Formal" },
+  { id: "Destination", label: "Destination" },
+  { id: "Traditional", label: "Traditional" },
+  { id: "Informal", label: "Informal" },
 ];
 
 

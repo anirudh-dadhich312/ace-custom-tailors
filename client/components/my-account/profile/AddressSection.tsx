@@ -86,10 +86,10 @@ export default function AddressSection() {
 
     setSaving(true);
     // Persist as the first (primary) address on the user; cache locally too.
+    // updateMe returns null on failure (no throw), so check the result.
     if (token) {
-      try {
-        await updateMe(token, { addresses: [address] });
-      } catch {
+      const result = await updateMe(token, { addresses: [address] });
+      if (!result) {
         setSaveError("Couldn't save your address. Please try again.");
         setSaving(false);
         return;

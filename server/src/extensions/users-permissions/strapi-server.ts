@@ -13,12 +13,18 @@ const EDITABLE_FIELDS = [
   'addresses',
   'preferences',
   'measurements',
+  'cart',
 ] as const;
 
 // These are unbounded json columns — cap their serialized size so a client
 // can't PUT multi-MB blobs to bloat the DB (cheap storage-exhaustion).
-const JSON_FIELDS = ['addresses', 'preferences', 'measurements'] as const;
-const MAX_JSON_BYTES = 16 * 1024; // 16 KB per field is ample for profile data.
+const JSON_FIELDS = [
+  'addresses',
+  'preferences',
+  'measurements',
+  'cart',
+] as const;
+const MAX_JSON_BYTES = 64 * 1024; // 64 KB — cart can hold more lines than a profile field.
 
 export default (plugin: any) => {
   // Custom controller action: update the authenticated user's own profile.

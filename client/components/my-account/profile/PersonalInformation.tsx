@@ -87,17 +87,17 @@ export default function PersonalInformation() {
     setSaveError("");
     // Save to the server (cross-device) and cache locally as a fallback.
     if (token) {
-      try {
-        // Note: notification `preferences` are owned by PreferencesSection, so
-        // we don't write that field here (avoids clobbering the toggles).
-        await updateMe(token, {
-          firstName: data.firstName,
-          lastName: data.lastName,
-          phone: data.phone,
-          dateOfBirth: data.dob || undefined,
-          gender: data.gender || undefined,
-        });
-      } catch {
+      // Note: notification `preferences` are owned by PreferencesSection, so
+      // we don't write that field here (avoids clobbering the toggles).
+      // updateMe returns null on failure (it doesn't throw), so check the result.
+      const result = await updateMe(token, {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        phone: data.phone,
+        dateOfBirth: data.dob || undefined,
+        gender: data.gender || undefined,
+      });
+      if (!result) {
         // Keep the form in edit mode so the user can retry; don't claim success.
         setSaveError("Couldn't save your changes. Please try again.");
         return;

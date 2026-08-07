@@ -5,12 +5,14 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 import { Section, Container } from "@/components/layout/page";
 
 interface Category {
   src: string;
   label: string;
+  href?: string;
 }
 
 interface ShopByCategoryProps {
@@ -112,25 +114,36 @@ const ShopByCategory = ({
             {/* Embla */}
             <div ref={emblaRef} className="overflow-hidden">
               <div className="-ml-4 flex sm:-ml-6">
-                {displayCategories.map((category, index) => (
-                  <div
-                    key={`${category.src}-${index}`}
-                    className="min-w-0 flex-[0_0_78%] pl-4 xs:flex-[0_0_58%] sm:flex-[0_0_42%] sm:pl-6 md:flex-[0_0_32%] lg:flex-[0_0_23.5%]"
-                  >
-                    <div className="relative aspect-[4/5] w-full overflow-hidden ">
+                {displayCategories.map((category, index) => {
+                  const tile = (
+                    <div className="group relative aspect-[4/5] w-full overflow-hidden">
                       <Image
                         src={category.src}
                         alt={category.label}
                         fill
                         sizes="(max-width: 768px) 60vw, 23vw"
-                        className="object-cover"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       <span className="absolute bottom-0 right-0 rounded-md bg-black/40 px-3 py-2 text-end text-sm font-semibold uppercase tracking-wide text-white backdrop-blur-[1px] lg:text-lg">
                         {category.label}
                       </span>
                     </div>
-                  </div>
-                ))}
+                  );
+                  return (
+                    <div
+                      key={`${category.src}-${index}`}
+                      className="min-w-0 flex-[0_0_78%] pl-4 xs:flex-[0_0_58%] sm:flex-[0_0_42%] sm:pl-6 md:flex-[0_0_32%] lg:flex-[0_0_23.5%]"
+                    >
+                      {category.href ? (
+                        <Link href={category.href} aria-label={category.label}>
+                          {tile}
+                        </Link>
+                      ) : (
+                        tile
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

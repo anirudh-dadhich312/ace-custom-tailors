@@ -35,19 +35,19 @@ export default function BookAppointmentPage() {
           subtitle="Experience personalized tailoring with trusted custom suit specialists"
           primaryButton={{
             text: "Schedule Your Fitting Today",
-            href: "/contact",
+            href: "#appointment-form",
           }}
           textColor="text-white"
           subtitleColor="text-white"
         />
 
-        {/* Floating Form */}
+        {/* Floating Form (desktop) */}
         <div className="absolute right-0 top-20 z-30 hidden w-full max-w-[500px] xl:right-16 xl:block">
           <AppointmentForm />
         </div>
       </div>
 
-      <section className="bg-[#F7F7F7] pb-28 pt-20">
+      <section id="appointment-form" className="scroll-mt-24 bg-[#F7F7F7] pb-28 pt-20">
         <div className="mx-auto max-w-[1320px] px-4 xl:px-0">
           <div className="grid grid-cols-1 justify-items-center gap-32 sm:grid-cols-2 xl:grid-cols-4 xl:pr-[450px]">
             {features.map((feature) => (

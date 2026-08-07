@@ -613,6 +613,65 @@ import {
   getStrapiRelated,
 } from "@/lib/strapi";
 
+// The curated wedding suits (shown on /wedding-suits/all-suits) link to
+// /shop/[slug]. Ensure every one of those slugs resolves to a detail page even
+// when Strapi is unreachable — otherwise the "View Details" link 404s.
+const WEDDING_SUIT_DETAILS: {
+  slug: string;
+  name: string;
+  fabric: { id: string; name: string };
+  image: string;
+}[] = [
+  { slug: "classic-navy-suit", name: "Classic Navy Suit", fabric: { id: "navy", name: "Navy" }, image: "/images/wedding/classic/navy.png" },
+  { slug: "classic-black-suit", name: "Classic Black Suit", fabric: { id: "black", name: "Black" }, image: "/images/wedding/classic/black.png" },
+  { slug: "classic-charcoal-suit", name: "Classic Charcoal Suit", fabric: { id: "charcoal", name: "Charcoal" }, image: "/images/wedding/classic/charcoal.png" },
+  { slug: "classic-light-grey-suit", name: "Classic Light Grey Suit", fabric: { id: "grey", name: "Light Grey" }, image: "/images/wedding/classic/light-grey.png" },
+  { slug: "classic-brown-suit", name: "Classic Brown Suit", fabric: { id: "brown", name: "Brown" }, image: "/images/wedding/classic/brown.png" },
+  { slug: "classic-beige-suit", name: "Classic Beige Suit", fabric: { id: "beige", name: "Beige" }, image: "/images/wedding/classic/beige.png" },
+  { slug: "classic-midnight-blue-suit", name: "Classic Midnight Blue Suit", fabric: { id: "royal-blue", name: "Midnight Blue" }, image: "/images/wedding/classic/midnight-blue.png" },
+  { slug: "classic-olive-green-suit", name: "Classic Olive Green Suit", fabric: { id: "olive", name: "Olive" }, image: "/images/wedding/classic/olive.png" },
+  { slug: "classic-steel-grey-suit", name: "Classic Steel Grey Suit", fabric: { id: "grey", name: "Steel Grey" }, image: "/images/wedding/classic/steel-grey.png" },
+  { slug: "classic-wine-suit", name: "Classic Wine Suit", fabric: { id: "wine", name: "Wine" }, image: "/images/wedding/classic/wine.png" },
+];
+
+for (const w of WEDDING_SUIT_DETAILS) {
+  if (PRODUCTS.some((p) => p.slug === w.slug)) continue;
+  PRODUCTS.push({
+    id: w.slug,
+    slug: w.slug,
+    category: "Wedding Suit",
+    name: w.name,
+    price: 799,
+    compareAtPrice: 899,
+    rating: 4.8,
+    reviewCount: 64,
+    description:
+      "A handcrafted wedding suit tailored from premium fabric for a flawless fit on your special day.",
+    images: Array(4).fill(w.image),
+    fabricLabel: "Premium Wool Blend",
+    fabrics: [
+      { id: w.fabric.id, name: w.fabric.name, swatchUrl: w.image },
+      { id: "black", name: "Black", swatchUrl: "/images/custom-made/fabrics/Rectangle 2754.png" },
+      { id: "navy", name: "Navy", swatchUrl: "/images/custom-made/fabrics/Rectangle 2755.png" },
+    ],
+    sizes: ["38", "40", "42", "44", "46", "48", "50", "52"].map((label) => ({
+      label,
+      available: true,
+    })),
+    fits: [
+      { type: "slim", label: "Slim Fit" },
+      { type: "modern", label: "Modern Fit" },
+      { type: "classic", label: "Classic Fit" },
+    ],
+    sections: [
+      { id: "description", title: "Description", content: "Handcrafted wedding suit with a refined silhouette and premium construction." },
+      { id: "fabric", title: "Fabric", content: "Premium wool blend with a soft finish and comfortable drape." },
+      { id: "instruction", title: "Instruction", content: "Dry clean only. Store on a broad wooden hanger." },
+      { id: "shipping", title: "Shipping", content: "Ships within 7–10 business days worldwide." },
+    ],
+  } as Product);
+}
+
 export async function getProduct(slug: string): Promise<Product | null> {
   // Prefer live Strapi data; fall back to the bundled static product so the
   // page still renders if the CMS is unreachable or the slug isn't in Strapi.

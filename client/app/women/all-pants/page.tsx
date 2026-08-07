@@ -184,6 +184,7 @@ export default function WomenPantPage() {
       />
 
       <SuitCollection
+      heading="BROWSE BY PANT TYPE"
         title="Pants"
         total={filteredPants.length}
         suits={filteredPants}

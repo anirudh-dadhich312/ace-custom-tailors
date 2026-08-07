@@ -29,7 +29,7 @@ export default function Hero({
   return (
     <Section className="relative  overflow-hidden" aria-label={title}>
       <div
-        className="relative h-[280px] sm:h-[360px] md:h-[480px] lg:h-[70vh] w-full inset-0 bg-cover bg-top"
+        className="relative h-[380px] sm:h-[360px] md:h-[480px] lg:h-[70vh] w-full inset-0 bg-cover bg-top"
         style={{ backgroundImage: `url(${backgroundImage})` }}
       >
         <div className="absolute inset-0 pb-2 ">
@@ -50,7 +50,7 @@ export default function Hero({
 
                 <Link
                   href={primaryButton.href}
-                  className="mt-10 inline-flex h-[48px] items-center justify-center rounded-[4px] bg-gold px-8 font-roboto text-[16px] font-medium text-white transition hover:bg-[#8f7a2e]"
+                  className="mt-10 inline-flex h-[48px] items-center justify-center rounded-[4px] bg-gold px-8 font-roboto text-[16px] font-medium text-white transition hover:bg-[#8f7a2e] text-nowrap"
                 >
                   {primaryButton.text}
                 </Link>

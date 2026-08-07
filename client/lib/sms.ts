@@ -22,20 +22,22 @@ function smsReady(): boolean {
   )
 }
 
+// Returns true only when a message was genuinely handed to Twilio, so callers
+// can report an accurate "sent" count instead of counting skips/failures.
 export async function sendAppointmentReminder(data: {
   phone: string
   customerName: string
   serviceType: string
   date: string
   time: string
-}) {
+}): Promise<boolean> {
   if (!smsReady()) {
     console.warn('[sms] skipped — Twilio env vars not set')
-    return
+    return false
   }
   if (!data.phone) {
     console.warn('[sms] skipped — no recipient phone')
-    return
+    return false
   }
   try {
     await getClient().messages.create({
@@ -43,7 +45,9 @@ export async function sendAppointmentReminder(data: {
       from: process.env.TWILIO_PHONE_NUMBER as string,
       to: data.phone,
     })
+    return true
   } catch (e) {
     console.error('[sms] send failed:', e)
+    return false
   }
 }

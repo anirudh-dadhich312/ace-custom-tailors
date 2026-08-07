@@ -241,9 +241,10 @@ export default async function Aboutus() {
                   width={187}
                   height={72}
                   className="absolute pointer-events-none select-none
-                  right-[-13%] -top-10 h-[56px] w-[52px]
+                  right-[-35%] -top-10 h-[56px] w-[52px]
                   sm:right-[-30%] sm:-top-12 sm:h-[72px] sm:w-[66px]
-                  lg:right-[-55%] lg:-top-12 lg:h-[90px] lg:w-[83px]"
+                  lg:right-[-55%] lg:-top-12 lg:h-[90px] lg:w-[83px]
+                  z-10"
                 />
               </div>
 

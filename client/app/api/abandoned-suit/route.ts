@@ -60,14 +60,20 @@ export async function GET(req: Request) {
     const a = draft.attributes ?? draft
     const email: string = a.email
     const name: string = a.name || 'there'
+    const draftCreatedAt: string | undefined = a.createdAt
     if (!email) continue
 
     try {
-      // Did they actually complete a suit order? If so, skip the email.
+      // Converted = they completed a suit order AT OR AFTER this draft was
+      // started (an order from before the draft is a different, older purchase
+      // and must not suppress this follow-up).
       let converted = false
       const orderRes = await fetch(
         `${STRAPI_URL}/api/suit-build-orders?` +
           `filters[customerEmail][$eq]=${encodeURIComponent(email)}` +
+          (draftCreatedAt
+            ? `&filters[createdAt][$gte]=${encodeURIComponent(draftCreatedAt)}`
+            : '') +
           `&pagination[pageSize]=1`,
         { headers: { ...authHeader() }, cache: 'no-store' },
       )
@@ -76,12 +82,22 @@ export async function GET(req: Request) {
         converted = Array.isArray(j?.data) && j.data.length > 0
       }
 
-      // Mark the lead as handled FIRST so a mid-run failure can't double-send.
-      await fetch(`${STRAPI_URL}/api/lead-inquiries/${draft.id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', ...authHeader() },
-        body: JSON.stringify({ data: { status: 'contacted' } }),
-      })
+      // Claim the lead FIRST. If the claim fails, DO NOT send — otherwise the
+      // lead stays "new" and the next daily run would re-send the same email.
+      const claim = await fetch(
+        `${STRAPI_URL}/api/lead-inquiries/${draft.id}`,
+        {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', ...authHeader() },
+          body: JSON.stringify({ data: { status: 'contacted' } }),
+        },
+      )
+      if (!claim.ok) {
+        console.error(
+          `Abandoned-suit: could not claim lead ${draft.id} (${claim.status}); skipping to avoid a duplicate send.`,
+        )
+        continue
+      }
 
       if (!converted) {
         await sendAbandonedSuitFollowUp({

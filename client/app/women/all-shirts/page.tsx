@@ -185,6 +185,7 @@ const filteredShirts =
       />
 
       <SuitCollection
+      heading="Browse By shirt Type"
         title="Shirts"
         total={filteredShirts.length}
         suits={filteredShirts}

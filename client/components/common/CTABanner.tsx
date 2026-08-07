@@ -19,7 +19,7 @@ const CTABanner = ({
   subtitle,
   description,
   buttonText,
-  buttonHref = "/contact",
+  buttonHref = "/book-appointment",
   image,
   imageAlt = "CTA Image",
   className = "", 

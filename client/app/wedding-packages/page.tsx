@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getWeddingPackages, strapiMediaUrl } from "@/lib/strapi";
 import type { WeddingPackage } from "@/lib/types";
-import WeddingPackageCard from "@/components/wedding/WeddingPackageCard";
 import RentalCategoryCard from "@/components/rental-suit/Rental-Category";
-import { featuredRentals } from "@/data/wedding-packages";
 import { rentalCategories } from "@/data/wedding-packages";
 import RentalPackages from "@/components/rental-suit/Rental-Package";
 import Image from "next/image";
@@ -109,41 +107,47 @@ export default async function WeddingPackagesPage() {
   return (
     <>
      
-      <section
-        className="relative h-[420px] sm:h-[520px] md:h-[620px] lg:h-[720px]"
-        aria-label="Premium Tuxedo Rentals for Every Occasion"
+ <section
+  className="relative h-[420px] sm:h-[520px] md:h-[620px] lg:h-[720px]"
+  aria-label="Premium Tuxedo Rentals for Every Occasion"
+>
+  {/* Background */}
+  <div
+    className="absolute inset-0 bg-cover bg-center"
+    style={{
+      backgroundImage:
+        "url('/images/wedding-packages/wedding-packages-hero.png')",
+    }}
+  />
+
+  {/* White Overlay */}
+  <div className="absolute inset-0 bg-white/55 lg:bg-white/20" />
+
+  {/* Content */}
+  <div className="relative mx-auto flex h-full max-w-[1280px] items-center px-6 sm:px-8 lg:px-0">
+    <div className="max-w-[760px] text-left lg:max-w-[650px] lg:text-left">
+      <h1 className="font-bebas text-[34px] leading-[36px] text-[#141414] sm:text-[48px] sm:leading-[50px] md:text-[60px] md:leading-[60px] lg:text-[72px] lg:leading-[72px]">
+        Wedding Packages Crafted
+        <br />
+        for Your Perfect Day
+      </h1>
+
+      <p className="mx-auto mt-5 max-w-[620px] font-roboto text-[14px] leading-6 text-[#585858] sm:text-[15px] sm:leading-7 md:text-[16px] md:leading-8 lg:mx-0 lg:text-[18px] lg:leading-[32px]">
+        Celebrate your special day with custom-tailored wedding attire for the
+        bride, groom, bridesmaids, and groomsmen. Our wedding packages combine
+        premium craftsmanship, coordinated styling, and personalized fittings
+        to create a flawless look for every member of your wedding party.
+      </p>
+
+      <Link
+        href="/book-appointment"
+        className="mt-8 inline-flex h-[46px] items-center justify-center rounded-[4px] bg-[#9B8538] px-6 text-[15px] font-medium text-white transition hover:bg-[#8A772F] sm:h-[48px] sm:px-8 sm:text-[16px]"
       >
-        {/* Background */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url('/images/wedding-packages/wedding-packages-hero.png')",
-          }}
-        />
-
-
-        {/* Content */}
-        <div className="relative mx-auto flex h-full max-w-[1280px] items-center px-5 sm:px-8 lg:px-0">
-          <div className="w-full max-w-[760px] lg:max-w-[650px]">
-            <h1 className="font-bebas text-[42px] leading-[44px] text-[#141414] sm:text-[54px] sm:leading-[56px] md:text-[68px] md:leading-[68px] lg:text-[72px] lg:leading-[72px]">
-              Wedding Packages Crafted 
-              <br />
-             for Your Perfect Day
-            </h1>
-
-            <p className="mt-5 max-w-[620px] font-roboto text-[15px] leading-7 text-[#585858] sm:text-[16px] sm:leading-8 lg:text-[18px] lg:leading-[32px]">
-              Celebrate your special day with custom-tailored wedding attire for the bride, groom, bridesmaids, and groomsmen. Our wedding packages combine premium craftsmanship, coordinated styling, and personalized fittings to create a flawless look for every member of your wedding party.
-            </p>
-
-            <Link
-              href="/book-appointment"
-              className="mt-8 inline-flex h-[48px] items-center justify-center rounded-[4px] bg-[#9B8538] px-8 font-roboto text-[16px] font-medium text-white transition hover:bg-[#8A772F]"
-            >
-              Book Free Consultation
-            </Link>
-          </div>
-        </div>
-      </section>
+        Book Free Consultation
+      </Link>
+    </div>
+  </div>
+</section>
       <section className="py-8 mt-10">
               <div className="mx-auto w-[92%] max-w-[1280px]">
                 <h2 className=" text-center font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
@@ -331,7 +335,7 @@ export default async function WeddingPackagesPage() {
             </h2>
 
             <p className="mt-5 max-w-[620px] font-roboto text-[12px]  text-[#797979] ">
-              From the bride and groom to bridesmaids and groomsmen, we'll ensure everyone looks <br/>exceptional on your special day.
+              From the bride and groom to bridesmaids and groomsmen, we&apos;ll ensure everyone looks <br/>exceptional on your special day.
             </p>
 
             <Link

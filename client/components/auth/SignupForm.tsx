@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
-import { Mail, Eye, Phone, Lock, User } from "lucide-react";
+import { Mail, Eye, EyeOff, Phone, Lock, User } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 type SignupData = {
@@ -301,7 +301,11 @@ export default function SignupForm() {
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
-                    <Eye size={18} className="text-gray-400 cursor-pointer" />
+                    {showPassword ? (
+                      <EyeOff size={18} className="text-gray-400 cursor-pointer" />
+                    ) : (
+                      <Eye size={18} className="text-gray-400 cursor-pointer" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -348,7 +352,11 @@ export default function SignupForm() {
                     onClick={() => setShowConfirm((v) => !v)}
                     aria-label={showConfirm ? "Hide password" : "Show password"}
                   >
-                    <Eye size={18} className="text-gray-400 cursor-pointer" />
+                    {showConfirm ? (
+                      <EyeOff size={18} className="text-gray-400 cursor-pointer" />
+                    ) : (
+                      <Eye size={18} className="text-gray-400 cursor-pointer" />
+                    )}
                   </button>
                 </div>
               </div>

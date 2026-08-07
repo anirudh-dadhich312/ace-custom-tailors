@@ -4,12 +4,15 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   useCallback,
   useMemo,
   type ReactNode,
 } from "react";
 import type { Product } from "@/types/shop";
+import { useAuth } from "@/context/AuthContext";
+import { getMe, updateMe } from "@/lib/strapi";
 
 const STORAGE_KEY = "ace_cart_v1";
 
@@ -39,33 +42,120 @@ interface CartContextValue {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
+function safeArray(v: unknown): CartLine[] {
+  return Array.isArray(v) ? (v as CartLine[]) : [];
+}
+
+// Merge two carts, combining quantities for identical product+size+fabric+fit.
+function mergeCarts(a: CartLine[], b: CartLine[]): CartLine[] {
+  const out: CartLine[] = a.map((l) => ({ ...l }));
+  for (const line of b) {
+    const idx = out.findIndex(
+      (l) =>
+        l.product.id === line.product.id &&
+        l.size === line.size &&
+        l.fabric === line.fabric &&
+        l.fit === line.fit,
+    );
+    if (idx >= 0) out[idx] = { ...out[idx], quantity: out[idx].quantity + line.quantity };
+    else out.push({ ...line });
+  }
+  return out;
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
+  const { token, isAuthenticated, hydrated: authHydrated } = useAuth();
   const [lines, setLines] = useState<CartLine[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        // Guard against wrong-shape cached data ({}, null, old schema) — a
-        // non-array would make .reduce/.map throw at render.
-        if (Array.isArray(parsed)) setLines(parsed);
-      }
-    } catch {
-      /* ignore */
-    }
-    setHydrated(true);
-  }, []);
+  // Tracks the auth state we last loaded a cart for, so we only run the
+  // login-merge / logout-switch once per transition.
+  const loadedForToken = useRef<string | null | undefined>(undefined);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const readLocal = (): CartLine[] => {
+    try {
+      return safeArray(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    } catch {
+      return [];
+    }
+  };
+
+  // Initial + auth-transition load. Guest → localStorage. Logged-in → merge the
+  // guest cart into the server cart (once), then use the server cart.
+  useEffect(() => {
+    if (!authHydrated) return;
+    // Only act when the effective identity changes.
+    if (loadedForToken.current === (token ?? null)) return;
+    // Mark the identity as "loading" (a value that matches neither the old nor
+    // new token) so the persist effect stays blocked until the correct cart is
+    // in state — this prevents leaking the previous identity's lines.
+    loadedForToken.current = "__loading__";
+
+    let active = true;
+    (async () => {
+      if (isAuthenticated && token) {
+        const guest = readLocal();
+        let serverCart: CartLine[] = [];
+        try {
+          const me = await getMe(token);
+          serverCart = safeArray((me as { cart?: unknown } | null)?.cart);
+        } catch {
+          serverCart = [];
+        }
+        const merged = mergeCarts(serverCart, guest);
+        if (!active) return;
+        setLines(merged);
+        setHydrated(true);
+        loadedForToken.current = token; // now safe to persist
+        // Persist the merged cart to the server and clear the guest cart.
+        try {
+          await updateMe(token, { cart: merged });
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {
+          /* keep local as a fallback if the save fails */
+        }
+      } else {
+        // Guest (or just logged out): start from the guest localStorage cart.
+        // (On logout the guest storage was cleared at login, so an ex-user's
+        // items never linger here.)
+        if (!active) return;
+        setLines(readLocal());
+        setHydrated(true);
+        loadedForToken.current = null; // now safe to persist as guest
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [authHydrated, isAuthenticated, token]);
+
+  // Persist on every change. Logged-in → debounced server save. Guest → local.
   useEffect(() => {
     if (!hydrated) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
-    } catch {
-      /* ignore */
+    // Guard against an identity transition (login/logout): the load effect
+    // hasn't re-loaded the correct cart yet, so `lines` still holds the PREVIOUS
+    // identity's items. Writing them now would leak the ex-user's cart into the
+    // guest localStorage (or vice-versa). Only persist once the loaded identity
+    // matches the current one.
+    if (loadedForToken.current !== (token ?? null)) return;
+
+    if (isAuthenticated && token) {
+      if (saveTimer.current) clearTimeout(saveTimer.current);
+      saveTimer.current = setTimeout(() => {
+        updateMe(token, { cart: lines }).catch(() => {
+          /* transient — next change retries */
+        });
+      }, 600);
+    } else {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+      } catch {
+        /* ignore */
+      }
     }
-  }, [lines, hydrated]);
+  }, [lines, hydrated, isAuthenticated, token]);
 
   const add = useCallback(
     (

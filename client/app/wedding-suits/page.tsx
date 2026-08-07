@@ -18,7 +18,7 @@ import ImageSection from "@/components/common/ImageSection";
 import CTABanner from "@/components/common/CTABanner";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import ShopByCategory from "@/components/common/ShopByCateg";
-import { getLandingPage, getCategoryTiles } from "@/lib/strapi";
+import { getLandingPage } from "@/lib/strapi";
 const allison = Allison({
   subsets: ["latin"],
   weight: "400",
@@ -39,25 +39,36 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+// Wedding-specific browse tiles. Each deep-links to the wedding browse view
+// pre-filtered by that wedding type (Formal / Destination / Informal /
+// Traditional), so the "Shop by Category" strip is a real, working flow.
 const categories = [
-  { src: "/images/categories/wedding (3).png", label: "Formal weddings" },
+  {
+    src: "/images/categories/wedding (3).png",
+    label: "Formal Weddings",
+    href: "/wedding-suits/all-suits?type=Formal",
+  },
   {
     src: "/images/categories/wedding (2).png",
-    label: "Destination wedding",
+    label: "Destination Wedding",
+    href: "/wedding-suits/all-suits?type=Destination",
   },
-  { src: "/images/categories/wedding (1).png", label: "Informal wedding" },
+  {
+    src: "/images/categories/wedding (1).png",
+    label: "Informal Wedding",
+    href: "/wedding-suits/all-suits?type=Informal",
+  },
   {
     src: "/images/categories/wedding (4).png",
-    label: "Traditional wedding",
+    label: "Traditional Wedding",
+    href: "/wedding-suits/all-suits?type=Traditional",
   },
-
-  { src: "/images/categories/wedding (3).png", label: "Formal weddings" },
 ];
 export default async function WeddingSuits() {
   // CMS content (Strapi single-type), every field falling back to static.
   const cms = await getLandingPage("wedding-suits-page");
-  const cmsCategories = await getCategoryTiles();
-  const shopCategories = cmsCategories.length > 0 ? cmsCategories : categories;
+  // Use the wedding-specific browse tiles (not the generic site categories).
+  const shopCategories = categories;
   const cmsFaqs =
     cms?.faqs && cms.faqs.length > 0
       ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
@@ -111,7 +122,7 @@ export default async function WeddingSuits() {
                 ]
           }
         />
-        <ShopByCategory title="Shop by Category" categories={shopCategories} />
+        <ShopByCategory title="Browse Weddings by Type" categories={shopCategories} />
         <WhyChooseUs {...weddingWhyChooseUs} />
         <ProcessTimeline />
         {/* promise */}

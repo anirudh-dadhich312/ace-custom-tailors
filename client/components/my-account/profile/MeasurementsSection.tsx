@@ -82,10 +82,10 @@ export default function MeasurementsSection() {
       if (v && v.trim()) clean[f.key] = v.trim();
     }
 
+    // updateMe returns null on failure (no throw), so check the result.
     if (token) {
-      try {
-        await updateMe(token, { measurements: clean });
-      } catch {
+      const result = await updateMe(token, { measurements: clean });
+      if (!result) {
         setSaveError("Couldn't save your measurements. Please try again.");
         setSaving(false);
         return;

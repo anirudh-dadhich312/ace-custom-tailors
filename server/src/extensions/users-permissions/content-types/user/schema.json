@@ -90,6 +90,9 @@
     },
     "measurements": {
       "type": "json"
+    },
+    "cart": {
+      "type": "json"
     }
   }
 }

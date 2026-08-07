@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useCart } from "@/context/CartContext";
-import { User, Heart, ShoppingBag, LogOut } from "lucide-react";
+import { User, Heart, ShoppingBag, LogOut, Package, Ruler } from "lucide-react";
 
 export default function AccountPage() {
   const { user, isAuthenticated, hydrated, logout } = useAuth();
@@ -99,10 +99,27 @@ export default function AccountPage() {
               </span>
             </Link>
 
-            <div className="rounded-2xl border border-dashed border-neutral-300 bg-white p-6 text-sm text-neutral-500 sm:col-span-2">
-              Order history & saved measurements are coming soon. Your
-              appointments and enquiries are recorded with our team.
-            </div>
+            <Link
+              href="/my-account/orders"
+              className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-md"
+            >
+              <div className="flex items-center gap-3">
+                <Package className="h-6 w-6 text-gold" />
+                <span className="font-medium text-ink">Order History</span>
+              </div>
+              <span className="text-sm font-medium text-neutral-400">View →</span>
+            </Link>
+
+            <Link
+              href="/my-account/profile"
+              className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-md"
+            >
+              <div className="flex items-center gap-3">
+                <Ruler className="h-6 w-6 text-gold" />
+                <span className="font-medium text-ink">Saved Measurements</span>
+              </div>
+              <span className="text-sm font-medium text-neutral-400">Manage →</span>
+            </Link>
           </div>
         </div>
       </div>

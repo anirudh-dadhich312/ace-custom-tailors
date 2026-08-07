@@ -21,6 +21,7 @@ import Hero from "@/components/common/Hero";
 import { Allison } from "next/font/google";
 import { FitCta } from "@/components/alterations";
 import ServiceHighlights from "@/components/common/ServiceHighlights";
+import SuitReferenceForm from "@/components/made-to-measure/SuitReferenceForm";
 import { getLandingPage } from "@/lib/strapi";
 const allison = Allison({
   subsets: ["latin"],
@@ -148,6 +149,7 @@ export default async function MadeToMeasure() {
             }))}
         />
         <FitCta fitCta={fitCta} />
+        <SuitReferenceForm />
         <Section className="bg-white py-12">
           <Container>
             <div className="mx-auto max-w-6xl text-center">

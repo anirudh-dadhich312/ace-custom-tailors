@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import PromoBanner from '@/components/home/PromoBanner'
 import TawkChat from '@/components/chat/TawkChat'
+import ClickToCall from '@/components/common/ClickToCall'
 import { WishlistProvider } from '@/context/WishlistContext'
 import { CartProvider } from '@/context/CartContext'
 import { AuthProvider } from '@/context/AuthContext'
@@ -73,6 +74,11 @@ export const metadata: Metadata = {
   },
   description:
     'Expert custom tailoring in Louisville, KY. Bespoke suits, shirts, and pants crafted to your exact measurements with premium fabrics and master craftsmanship.',
+  // Google Search Console site verification. Set GOOGLE_SITE_VERIFICATION to the
+  // code Google provides; renders <meta name="google-site-verification">.
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
 }
 
 export default function RootLayout({
@@ -92,6 +98,7 @@ export default function RootLayout({
               <Header />
               <main>{children}</main>
               <Footer />
+              <ClickToCall />
               <TawkChat />
             </CartProvider>
           </WishlistProvider>

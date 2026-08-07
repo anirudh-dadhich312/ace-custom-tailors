@@ -1,5 +1,6 @@
 import {
   SUIT_FABRICS,
+  SUIT_COLORS,
   SUIT_STYLES,
   SUIT_LAPELS,
   SUIT_BUTTONS,
@@ -19,6 +20,7 @@ function labelOf(
 
 export default function StepReview({ state }: StepProps) {
   const rows = [
+    { label: 'Colour', value: labelOf(SUIT_COLORS, state.fabricColor) },
     { label: 'Fabric', value: labelOf(SUIT_FABRICS, state.fabric) },
     { label: 'Style', value: labelOf(SUIT_STYLES, state.style) },
     { label: 'Lapel', value: labelOf(SUIT_LAPELS, state.lapel) },

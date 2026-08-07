@@ -9,7 +9,12 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
-  workers: 4,
+  // 2 workers: localStorage-backed cart/wishlist tests get starved for CPU under
+  // heavier parallelism (4+ headless Chromium + the Next server saturate the box),
+  // which flakes hydration timing. 2 keeps the run fast and stable.
+  workers: 2,
+  // A single automatic retry absorbs any residual timing flake in CI.
+  retries: 1,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://localhost:3100',

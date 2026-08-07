@@ -8,6 +8,7 @@ import CategoryMosaic from "@/components/home/CategoryMosaic";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import VisitUsInPerson from "@/components/home/VisitUsInPerson";
 import Testimonials from "@/components/common/Testimonials/Testimonials";
+import GoogleReviews from "@/components/home/GoogleReviews";
 import FaqAccordion from "@/components/common/FaqAccordion";
 
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
@@ -41,6 +42,7 @@ export default async function Home() {
       <CategoryMosaic />
       <FeaturedProducts />
       <Testimonials />
+      <GoogleReviews />
       <FaqAccordion />
       
       <SchemaMarkup type="localBusiness" />

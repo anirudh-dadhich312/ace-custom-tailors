@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
-import { Mail, Eye } from "lucide-react";
+import { Mail, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 type LoginData = {
@@ -195,7 +195,7 @@ export default function LoginForm() {
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   className="absolute right-3 top-3 text-gray-400"
                 >
-                  <Eye size={18} />
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
 
               </div>

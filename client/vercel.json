@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/sms-reminder",
+      "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/abandoned-suit",
+      "schedule": "0 15 * * *"
+    }
+  ]
+}

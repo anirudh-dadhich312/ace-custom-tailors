@@ -89,7 +89,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${roboto.variable} ${inter.variable} ${prompt.variable} ${playfair.variable} ${bellefair.variable} ${bebasNeue.variable} font-sans text-ink antialiased`}
+        className={`${roboto.variable} ${inter.variable} ${prompt.variable} ${playfair.variable} ${bellefair.variable} ${bebasNeue.variable} font-sans text-ink antialiased selection:bg-sand selection:text-black`}
       >
         <AuthProvider>
           <WishlistProvider>

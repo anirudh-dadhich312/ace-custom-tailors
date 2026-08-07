@@ -40,7 +40,7 @@ export const products: Product[] = [
   {
     id: "suit-1",
     category: "Formal Suit",
-    name: "Modern Burgundy Suit",
+    name: "Modern Burgundy Suit ",
     slug: "modern-burgundy-suit",
     image: "/images/shop/Rectangle 2843.png",
     originalPrice: 399,

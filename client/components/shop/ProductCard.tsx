@@ -11,28 +11,35 @@ interface ProductCardProps {
   product: Product;
   onQuickAdd?: (product: Product) => void;
   onToggleFavorite?: (product: Product) => void;
+  baseRoute?: string;
 }
 
 export default function ProductCard({
   product,
   onQuickAdd,
   onToggleFavorite,
+  baseRoute = "/shop",
 }: ProductCardProps) {
   const router = useRouter();
   const { isInWishlist, toggle } = useWishlist();
   const { add: addToCart } = useCart();
+
   const isFavorite = isInWishlist(product.id);
+
   const handleFavorite = () => {
     toggle(product);
     onToggleFavorite?.(product);
   };
+
   const handleQuickAdd = () => {
     addToCart(product);
     onQuickAdd?.(product);
   };
+
   return (
-    <div className="group overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-shadow hover:shadow-lg">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-100">
+    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-shadow hover:shadow-lg">
+      {/* Image */}
+      <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-neutral-100">
         <Image
           src={product.image || "/images/no_image.jpg"}
           alt={product.name}
@@ -41,6 +48,7 @@ export default function ProductCard({
           className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
 
+        {/* Wishlist */}
         <button
           type="button"
           aria-label="Toggle favorite"
@@ -49,11 +57,14 @@ export default function ProductCard({
         >
           <Heart
             className={`h-4 w-4 ${
-              isFavorite ? "fill-[#7C6B29] text-[#7C6B29]" : "text-neutral-600"
+              isFavorite
+                ? "fill-[#7C6B29] text-[#7C6B29]"
+                : "text-neutral-600"
             }`}
           />
         </button>
 
+        {/* Add to cart */}
         <button
           type="button"
           aria-label="Add to cart"
@@ -65,11 +76,13 @@ export default function ProductCard({
         </button>
       </div>
 
-      <div className="">
+      {/* Content */}
+      <div className="flex flex-1 flex-col">
         <div className="p-4">
           <p className="text-xs font-normal uppercase tracking-wide text-black">
             {product.category}
           </p>
+
           <h3 className="mt-1 text-sm font-semibold text-black">
             {product.name}
           </h3>
@@ -81,6 +94,7 @@ export default function ProductCard({
                   ${Number(product.originalPrice).toFixed(2)}
                 </span>
               )}
+
             {product.salePrice != null && (
               <span className="text-sm font-semibold text-gold">
                 ${Number(product.salePrice).toFixed(2)}
@@ -89,13 +103,13 @@ export default function ProductCard({
           </div>
         </div>
 
+        {/* Fixed bottom button */}
         <button
           type="button"
           onClick={() => {
-            // console.log(product?.slug)
-            router.push(`/shop/${product?.slug}`);
+            router.push(`${baseRoute}/${product.slug}`);
           }}
-          className="mt-4 w-full rounded-t-none bg-[#7C6B29] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#665824]"
+          className="mt-auto w-full rounded-t-none bg-[#7C6B29] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#665824]"
         >
           View Details
         </button>

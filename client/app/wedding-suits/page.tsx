@@ -4,14 +4,12 @@ import { weddingFaqs } from "@/data/page-faqs";
 import { Container, PageShell, Section } from "@/components/layout/page";
 import WhyChooseUs from "@/components/common/WhyChooseUs/WhyChooseUs";
 import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
-import Gallery from "@/components/common/Gallery/Gallery";
 import Testimonials from "@/components/common/Testimonials/Testimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import Hero from "@/components/common/Hero";
 import {
   consultationBanner,
-  weddingHero,
   weddingWhyChooseUs,
 } from "@/data/weddingSuits";
 import Image from "next/image";
@@ -71,9 +69,14 @@ export default async function WeddingSuits() {
     <>
       {/* <Hero {...weddingHero} /> */}
       <Hero
-        backgroundImage={cms?.hero?.backgroundImage ?? "/images/wedding/wedingSuitHero.png"}
+        backgroundImage={
+          cms?.hero?.backgroundImage ?? "/images/wedding/wedingSuitHero.png"
+        }
         title={heroTitle}
-        subtitle={cms?.hero?.subheading ?? "Tailored to Perfection, Crafted for Memories"}
+        subtitle={
+          cms?.hero?.subheading ??
+          "Tailored to Perfection, Crafted for Memories"
+        }
         primaryButton={{
           text: cms?.hero?.primaryCtaLabel ?? "Schedule Your Fitting Today",
           href: cms?.hero?.primaryCtaHref ?? "/book-appointment",
@@ -86,16 +89,27 @@ export default async function WeddingSuits() {
           image={cms?.intro?.image ?? "/images/wedding/Rectangle 2747.png"}
           imageAlt="Wedding Suit"
           eyebrow={cms?.intro?.eyebrow ?? "WEDDING SUITS"}
-          title={cms?.intro?.title ?? "Elevate Your Wedding Day with a Suit Tailored Just for You"}
-          description={cms?.intro?.paragraphs && cms.intro.paragraphs.length > 0 ? cms.intro.paragraphs : [
-            "At Ace Custom Tailors, your wedding suit isn’t just clothing—it’s a statement of who you are. Our custom wedding suits are meticulously handcrafted from the world's most luxurious fabrics, ensuring you walk down the aisle with confidence and style. Recognized among the finest tailors in Lexington and Louisville, Ace Custom Tailors brings unmatched craftsmanship to every wedding. Whether you envision a classic black tuxedo, a modern velvet jacket, or a suit that matches the theme of your wedding, we are dedicated to bringing your vision to life.",
+          title={
+            cms?.intro?.title ??
+            "Elevate Your Wedding Day with a Suit Tailored Just for You"
+          }
+          description={
+            cms?.intro?.paragraphs && cms.intro.paragraphs.length > 0
+              ? cms.intro.paragraphs
+              : [
+                  "At Ace Custom Tailors, your wedding suit isn’t just clothing—it’s a statement of who you are. Our custom wedding suits are meticulously handcrafted from the world's most luxurious fabrics, ensuring you walk down the aisle with confidence and style. Recognized among the finest tailors in Lexington and Louisville, Ace Custom Tailors brings unmatched craftsmanship to every wedding. Whether you envision a classic black tuxedo, a modern velvet jacket, or a suit that matches the theme of your wedding, we are dedicated to bringing your vision to life.",
 
-            "With every stitch, we ensure that your suit not only fits perfectly but also enhances the significance of your special day. Because at Ace, we believe that every groom deserves to feel as exceptional as he looks — from your perfectly tailored suit to your custom made shoes, every detail of your wedding look is crafted just for you.",
-          ]}
-          stats={cms?.intro?.stats && cms.intro.stats.length > 0 ? cms.intro.stats : [
-            { number: "10K+", label: "Happy Customers" },
-            { number: "23K+", label: "Product Delivered" },
-          ]}
+                  "With every stitch, we ensure that your suit not only fits perfectly but also enhances the significance of your special day. Because at Ace, we believe that every groom deserves to feel as exceptional as he looks — from your perfectly tailored suit to your custom made shoes, every detail of your wedding look is crafted just for you.",
+                ]
+          }
+          stats={
+            cms?.intro?.stats && cms.intro.stats.length > 0
+              ? cms.intro.stats
+              : [
+                  { number: "10K+", label: "Happy Customers" },
+                  { number: "23K+", label: "Product Delivered" },
+                ]
+          }
         />
         <ShopByCategory title="Shop by Category" categories={shopCategories} />
         <WhyChooseUs {...weddingWhyChooseUs} />
@@ -116,7 +130,7 @@ export default async function WeddingSuits() {
                   alt="promise heart"
                   width={187}
                   height={72}
-                  className="absolute pointer-events-none select-none left-40 -top-20"
+                  className="absolute pointer-events-none select-none left-32 -top-20"
                 />
               </div>
 
@@ -149,9 +163,7 @@ export default async function WeddingSuits() {
           // height={520}
           // priority
         />
-        <Testimonials 
-         sectionClassName = "py-16"
-         />
+        <Testimonials sectionClassName="py-16" />
         <CTASection />
         <FaqAccordion faqs={cmsFaqs ?? weddingFaqs} />
       </PageShell>

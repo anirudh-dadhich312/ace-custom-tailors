@@ -97,7 +97,13 @@ export default function WomenHub() {
   ];
 
   // Temporary/local rental categories and card component
-  const rentalCategories = [
+  type RentalCategory = {
+    id: string;
+    title: string;
+    image: string;
+  };
+
+  const rentalCategories: RentalCategory[] = [
     { id: "1", title: "Bridal", image: "/images/womenhub/bridal.png" },
     { id: "2", title: "Reception", image: "/images/womenhub/reception.png" },
     { id: "3", title: "Mehendi", image: "/images/womenhub/mehendi.png" },
@@ -105,7 +111,7 @@ export default function WomenHub() {
     { id: "5", title: "Engagement", image: "/images/womenhub/engagement.png" },
   ];
 
-  const RentalCategoryCard = ({ category }: { category: any }) => (
+  const RentalCategoryCard = ({ category }: { category: RentalCategory }) => (
     <div className="flex flex-col items-center text-center">
       <div className="h-[200px] w-full relative overflow-hidden rounded-md">
         <Image src={category.image} alt={category.title} fill className="object-cover" />
@@ -122,7 +128,7 @@ export default function WomenHub() {
         subtitle="Discover premium made-to-measure clothing, expertly crafted with luxury fabrics and personalized tailoring for the perfect fit.."
         primaryButton={{
           text: "Explore Collection",
-          href: "#women-categories",
+          href: "/shop",
         }}
         textColor="text-black"
         subtitleColor="text-black"

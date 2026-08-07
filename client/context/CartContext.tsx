@@ -87,7 +87,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!authHydrated) return;
     // Only act when the effective identity changes.
     if (loadedForToken.current === (token ?? null)) return;
-    loadedForToken.current = token ?? null;
+    // Mark the identity as "loading" (a value that matches neither the old nor
+    // new token) so the persist effect stays blocked until the correct cart is
+    // in state — this prevents leaking the previous identity's lines.
+    loadedForToken.current = "__loading__";
 
     let active = true;
     (async () => {
@@ -104,6 +107,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (!active) return;
         setLines(merged);
         setHydrated(true);
+        loadedForToken.current = token; // now safe to persist
         // Persist the merged cart to the server and clear the guest cart.
         try {
           await updateMe(token, { cart: merged });
@@ -112,10 +116,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
           /* keep local as a fallback if the save fails */
         }
       } else {
-        // Guest (or just logged out): use the localStorage cart.
+        // Guest (or just logged out): start from the guest localStorage cart.
+        // (On logout the guest storage was cleared at login, so an ex-user's
+        // items never linger here.)
         if (!active) return;
         setLines(readLocal());
         setHydrated(true);
+        loadedForToken.current = null; // now safe to persist as guest
       }
     })();
 
@@ -127,6 +134,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Persist on every change. Logged-in → debounced server save. Guest → local.
   useEffect(() => {
     if (!hydrated) return;
+    // Guard against an identity transition (login/logout): the load effect
+    // hasn't re-loaded the correct cart yet, so `lines` still holds the PREVIOUS
+    // identity's items. Writing them now would leak the ex-user's cart into the
+    // guest localStorage (or vice-versa). Only persist once the loaded identity
+    // matches the current one.
+    if (loadedForToken.current !== (token ?? null)) return;
+
     if (isAuthenticated && token) {
       if (saveTimer.current) clearTimeout(saveTimer.current);
       saveTimer.current = setTimeout(() => {

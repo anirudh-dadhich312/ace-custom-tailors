@@ -2,10 +2,22 @@ import { BUSINESS_INFO, CANONICAL_URL } from '@/lib/constants'
 import type { Product } from '@/lib/types'
 import { strapiMediaUrl } from '@/lib/strapi'
 
+export interface ReviewItem {
+  author: string
+  rating: number
+  text: string
+}
+
 type SchemaProps =
   | { type: 'localBusiness' }
   | { type: 'product'; product: Product }
   | { type: 'breadcrumb'; items: { name: string; url: string }[] }
+  | {
+      type: 'reviews'
+      reviews: ReviewItem[]
+      ratingValue: number
+      reviewCount: number
+    }
 
 function JsonLd({ data }: { data: object }) {
   return (
@@ -65,6 +77,35 @@ export default function SchemaMarkup(props: SchemaProps) {
               : 'https://schema.org/OutOfStock',
             url: `${CANONICAL_URL}/shop/${a.slug}`,
           },
+        }}
+      />
+    )
+  }
+
+  if (props.type === 'reviews') {
+    return (
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ClothingStore',
+          name: BUSINESS_INFO.name,
+          url: CANONICAL_URL,
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: props.ratingValue,
+            reviewCount: props.reviewCount,
+            bestRating: 5,
+          },
+          review: props.reviews.map((r) => ({
+            '@type': 'Review',
+            author: { '@type': 'Person', name: r.author },
+            reviewRating: {
+              '@type': 'Rating',
+              ratingValue: r.rating,
+              bestRating: 5,
+            },
+            reviewBody: r.text,
+          })),
         }}
       />
     )

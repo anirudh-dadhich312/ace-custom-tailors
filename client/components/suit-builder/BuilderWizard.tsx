@@ -64,6 +64,7 @@ export default function BuilderWizard() {
         customerName: state.customerName,
         customerEmail: state.customerEmail,
         customerPhone: state.customerPhone || undefined,
+        fabricColor: state.fabricColor,
         fabric: state.fabric,
         style: state.style,
         lapel: state.lapel,

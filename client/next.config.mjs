@@ -1,3 +1,5 @@
+import { REDIRECTS } from './lib/redirects.mjs'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Lint is enforced in CI, not as a deploy gate — don't fail production
@@ -8,7 +10,6 @@ const nextConfig = {
   images: {
     remotePatterns: [
       { protocol: 'http', hostname: 'localhost', port: '1337' },
-      { protocol: 'https', hostname: 'your-strapi-domain.com' },
       { protocol: 'https', hostname: 'www.acecustomtailors.com' },
       // Strapi backend hosted on Render (any *.onrender.com subdomain).
       { protocol: 'https', hostname: '*.onrender.com' },
@@ -17,11 +18,9 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return [
-      // Preserve all existing URLs — no SEO loss.
-      // Add any changed URLs here as 301 redirects, e.g.:
-      // { source: '/old-url', destination: '/new-url', permanent: true },
-    ]
+    // 301 redirect map for legacy URLs preserved from the old site.
+    // See docs/redirect-map.md — extend as the old-site URL export is finalised.
+    return REDIRECTS
   },
 }
 

@@ -46,6 +46,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   { label: 'Alterations', href: '/alterations' },
   { label: 'Shop', href: '/shop' },
+  { label: 'Locations', href: '/locations' },
   { label: 'Contact', href: '/contact' },
   { label: 'About', href: '/about' },
 ]
@@ -66,6 +67,7 @@ export const QUICK_LINKS: NavChild[] = [
   { label: 'Build Your Suit', href: '/build-your-suit' },
   { label: 'Wedding Packages', href: '/wedding-packages' },
   { label: 'Book Appointment', href: '/book-appointment' },
+  { label: 'Locations', href: '/locations' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]

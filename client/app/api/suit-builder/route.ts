@@ -22,6 +22,7 @@ const ALLOWED = [
   'customerName',
   'customerEmail',
   'customerPhone',
+  'fabricColor',
   'fabric',
   'style',
   'lapel',
@@ -79,12 +80,17 @@ export async function POST(req: Request) {
   }
 
   // 2. Emails.
+  // Combine the chosen colour shade with the fabric type for the emails.
+  const fabricLabel = body.fabricColor
+    ? `${String(body.fabricColor)} — ${String(body.fabric)}`
+    : String(body.fabric)
+
   try {
     await Promise.allSettled([
       sendSuitOrderConfirmation({
         customerEmail: String(body.customerEmail),
         customerName: String(body.customerName),
-        fabric: String(body.fabric),
+        fabric: fabricLabel,
         style: String(body.style),
         lapel: String(body.lapel),
         buttons: String(body.buttons),
@@ -97,7 +103,7 @@ export async function POST(req: Request) {
         customerPhone: body.customerPhone
           ? String(body.customerPhone)
           : undefined,
-        fabric: String(body.fabric),
+        fabric: fabricLabel,
         style: String(body.style),
         lapel: String(body.lapel),
         buttons: String(body.buttons),

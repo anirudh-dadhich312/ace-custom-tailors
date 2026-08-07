@@ -195,7 +195,7 @@ export default function WomenPantPage() {
         subtitle="Discover our handcrafted collection of classic wedding suits, tailored with premium fabrics for timeless style, comfort, and confidence on your special day."
         primaryButton={{
           text: "Book Free Consultation",
-          href: "/contact",
+          href: "/book-appointment?service=Wedding Suits",
         }}
         textColor="text-black"
         subtitleColor="text-black"

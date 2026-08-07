@@ -122,13 +122,15 @@ export default function WomenHub() {
         subtitle="Discover premium made-to-measure clothing, expertly crafted with luxury fabrics and personalized tailoring for the perfect fit.."
         primaryButton={{
           text: "Explore Collection",
-          href: "/contact",
+          href: "#women-categories",
         }}
         textColor="text-black"
         subtitleColor="text-black"
       />
 
-      <WomenCategories />
+      <div id="women-categories" className="scroll-mt-24">
+        <WomenCategories />
+      </div>
 
       <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-4">

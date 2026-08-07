@@ -642,6 +642,7 @@ export interface MeProfile {
   addresses?: any
   preferences?: any
   measurements?: any
+  cart?: any
 }
 
 export async function getMe(token: string): Promise<MeProfile | null> {

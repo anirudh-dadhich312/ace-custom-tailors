@@ -13,6 +13,31 @@ const STRAPI_URL =
   process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
 const STORAGE_KEY = "ace_auth_v1";
 
+// The backend (Render free tier) can cold-start and take up to ~60s on the first
+// request after idle. Give auth requests a generous timeout and a clear message
+// so a slow wake-up doesn't read as a broken login/signup.
+async function authFetch(
+  url: string,
+  init: RequestInit,
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 65_000);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") {
+      throw new Error(
+        "The server is taking longer than usual to respond (it may be waking up). Please try again in a moment.",
+      );
+    }
+    throw new Error(
+      "We couldn't reach the server. Please check your connection and try again.",
+    );
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export interface AuthUser {
   id: number;
   username: string;
@@ -83,12 +108,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (identifier: string, password: string) => {
-      const res = await fetch(`${STRAPI_URL}/api/auth/local`, {
+      const res = await authFetch(`${STRAPI_URL}/api/auth/local`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ identifier, password }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(
           data?.error?.message || "Invalid email or password.",
@@ -106,13 +131,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password: string,
       phone?: string,
     ) => {
-      const res = await fetch(`${STRAPI_URL}/api/auth/local/register`, {
+      const res = await authFetch(`${STRAPI_URL}/api/auth/local/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, email, password }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        // Surface Strapi's real message (e.g. "Email is already taken") so the
+        // user sees a genuine conflict, not a generic failure.
         throw new Error(
           data?.error?.message || "Could not create your account.",
         );

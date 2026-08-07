@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { PageShell } from "@/components/layout/page";
 import AccountSidebar from "@/components/my-account/AccountSidebar";
 import { useAuth } from "@/context/AuthContext";
-import { SlidersHorizontal, X } from "lucide-react";
+import { SlidersHorizontal, X, Eye, EyeOff } from "lucide-react";
 
 const STRAPI_URL =
   process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
@@ -21,6 +21,11 @@ export default function ChangePasswordPage() {
     "idle",
   );
   const [message, setMessage] = useState("");
+  const [show, setShow] = useState({
+    current: false,
+    next: false,
+    confirm: false,
+  });
 
   useEffect(() => {
     if (hydrated && !isAuthenticated) router.replace("/sign-in");
@@ -71,7 +76,18 @@ export default function ChangePasswordPage() {
   }
 
   const inputCls =
-    "mt-1 w-full rounded-md border border-neutral-300 px-4 py-2.5 text-sm outline-none focus:border-[#9B8538]";
+    "mt-1 w-full rounded-md border border-neutral-300 px-4 py-2.5 pr-11 text-sm outline-none focus:border-[#9B8538]";
+
+  const toggleBtn = (field: "current" | "next" | "confirm") => (
+    <button
+      type="button"
+      onClick={() => setShow((s) => ({ ...s, [field]: !s[field] }))}
+      aria-label={show[field] ? "Hide password" : "Show password"}
+      className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600"
+    >
+      {show[field] ? <EyeOff size={18} /> : <Eye size={18} />}
+    </button>
+  );
 
   return (
     <main className="bg-[#F8F8F8] py-10">
@@ -122,37 +138,46 @@ export default function ChangePasswordPage() {
                   <label className="text-sm font-medium text-neutral-700">
                     Current Password
                   </label>
-                  <input
-                    type="password"
-                    required
-                    value={current}
-                    onChange={(e) => setCurrent(e.target.value)}
-                    className={inputCls}
-                  />
+                  <div className="relative">
+                    <input
+                      type={show.current ? "text" : "password"}
+                      required
+                      value={current}
+                      onChange={(e) => setCurrent(e.target.value)}
+                      className={inputCls}
+                    />
+                    {toggleBtn("current")}
+                  </div>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-neutral-700">
                     New Password
                   </label>
-                  <input
-                    type="password"
-                    required
-                    value={next}
-                    onChange={(e) => setNext(e.target.value)}
-                    className={inputCls}
-                  />
+                  <div className="relative">
+                    <input
+                      type={show.next ? "text" : "password"}
+                      required
+                      value={next}
+                      onChange={(e) => setNext(e.target.value)}
+                      className={inputCls}
+                    />
+                    {toggleBtn("next")}
+                  </div>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-neutral-700">
                     Confirm New Password
                   </label>
-                  <input
-                    type="password"
-                    required
-                    value={confirm}
-                    onChange={(e) => setConfirm(e.target.value)}
-                    className={inputCls}
-                  />
+                  <div className="relative">
+                    <input
+                      type={show.confirm ? "text" : "password"}
+                      required
+                      value={confirm}
+                      onChange={(e) => setConfirm(e.target.value)}
+                      className={inputCls}
+                    />
+                    {toggleBtn("confirm")}
+                  </div>
                 </div>
 
                 {message && (

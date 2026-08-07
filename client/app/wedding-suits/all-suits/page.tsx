@@ -77,6 +77,15 @@ export default function WomenPantPage() {
   const [selectedType, setSelectedType] = useState("all");
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
+  // Pre-select the wedding type from a ?type= deep link (e.g. the wedding
+  // landing page's category tiles), so the tile lands on a filtered view.
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get("type");
+    if (type && weddingTypes.some((t) => t.id === type)) {
+      setSelectedType(type);
+    }
+  }, []);
+
   // Live products from Strapi (wedding-suits category), limited to the suit
   // sub-styles these tabs use; fall back to static.
   const SUIT_STYLES = [

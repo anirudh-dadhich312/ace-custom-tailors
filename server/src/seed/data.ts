@@ -493,7 +493,7 @@ export const contactInfo = {
   city: 'Louisville',
   state: 'KY',
   postalCode: '40205',
-  phone: '502-432-4366',
+  phone: '+1 (502) 432-4366',
   email: 'acecustomtailors@yahoo.com',
   hours: 'Mon-Sat: 9AM - 6PM',
   mapEmbedUrl:

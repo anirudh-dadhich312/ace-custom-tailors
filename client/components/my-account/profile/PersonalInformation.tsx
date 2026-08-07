@@ -170,7 +170,7 @@ export default function PersonalInformation() {
             <Input
               label="Email Address"
               type="email"
-              placeholder="contact@acecustomtailors.com"
+              placeholder="acecustomtailors@yahoo.com"
               register={register("email", {
                 required: "Email is required",
                 pattern: {

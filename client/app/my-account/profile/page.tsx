@@ -8,6 +8,7 @@ import AccountSidebar from "@/components/my-account/AccountSidebar";
 import ProfileHeader from "@/components/my-account/profile/ProfileHeader";
 import PersonalInformation from "@/components/my-account/profile/PersonalInformation";
 import AddressSection from "@/components/my-account/profile/AddressSection";
+import MeasurementsSection from "@/components/my-account/profile/MeasurementsSection";
 import PreferencesSection from "@/components/my-account/profile/PreferencesSection";
 
 import { SlidersHorizontal, X } from "lucide-react";
@@ -122,6 +123,8 @@ export default function ProfilePage() {
             <PersonalInformation />
 
             <AddressSection />
+
+            <MeasurementsSection />
 
             <PreferencesSection />
           </div>

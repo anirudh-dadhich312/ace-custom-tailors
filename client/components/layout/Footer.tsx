@@ -249,7 +249,10 @@ export default function Footer() {
             {phone && (
               <li className="flex items-start gap-2">
                 <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-bright" />
-                <a href={`tel:${phone}`} className="hover:text-gold-bright">
+                <a
+                  href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+                  className="hover:text-gold-bright"
+                >
                   {phone}
                 </a>
               </li>

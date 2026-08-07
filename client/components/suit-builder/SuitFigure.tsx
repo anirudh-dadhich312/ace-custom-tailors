@@ -20,8 +20,37 @@ const FABRIC_COLORS: Record<string, { base: string; shade: string }> = {
 
 const DEFAULT_COLOR = { base: '#B7A98C', shade: '#9c8f74' }
 
+// The customer's chosen colour shade (from SUIT_COLORS) drives the jacket tint.
+const COLOR_HEX: Record<string, string> = {
+  navy: '#2A3B55',
+  charcoal: '#36393D',
+  black: '#1A1A1A',
+  grey: '#8A8F98',
+  blue: '#3E5C8A',
+  tan: '#C8A97E',
+  brown: '#6B4A32',
+  green: '#3F5A44',
+  burgundy: '#5C2A34',
+  beige: '#D8C7A8',
+}
+
+// Darken a #rrggbb hex by a factor for outlines/shading.
+function darken(hex: string, factor = 0.78): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex)
+  if (!m) return hex
+  const n = parseInt(m[1], 16)
+  const r = Math.round(((n >> 16) & 0xff) * factor)
+  const g = Math.round(((n >> 8) & 0xff) * factor)
+  const b = Math.round((n & 0xff) * factor)
+  return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`
+}
+
 export default function SuitFigure({ state }: { state: BuilderState }) {
-  const color = (state.fabric && FABRIC_COLORS[state.fabric]) || DEFAULT_COLOR
+  // Prefer the chosen colour shade; fall back to fabric-derived colour.
+  const colorHex = state.fabricColor ? COLOR_HEX[state.fabricColor] : undefined
+  const color = colorHex
+    ? { base: colorHex, shade: darken(colorHex) }
+    : (state.fabric && FABRIC_COLORS[state.fabric]) || DEFAULT_COLOR
   const isDouble = state.style === 'double-breasted'
   const lapel = state.lapel ?? 'notch'
   const fit = state.fit ?? 'regular'

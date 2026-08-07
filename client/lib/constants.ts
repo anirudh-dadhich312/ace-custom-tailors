@@ -16,6 +16,20 @@ export const SUIT_FABRICS = [
   },
 ] as const
 
+// Colour shade is chosen FIRST (per client feedback), then the fabric type.
+export const SUIT_COLORS = [
+  { id: 'navy', label: 'Navy', hex: '#2A3B55' },
+  { id: 'charcoal', label: 'Charcoal', hex: '#36393D' },
+  { id: 'black', label: 'Black', hex: '#1A1A1A' },
+  { id: 'grey', label: 'Grey', hex: '#8A8F98' },
+  { id: 'blue', label: 'Blue', hex: '#3E5C8A' },
+  { id: 'tan', label: 'Tan', hex: '#C8A97E' },
+  { id: 'brown', label: 'Brown', hex: '#6B4A32' },
+  { id: 'green', label: 'Green', hex: '#3F5A44' },
+  { id: 'burgundy', label: 'Burgundy', hex: '#5C2A34' },
+  { id: 'beige', label: 'Beige / Linen', hex: '#D8C7A8' },
+] as const
+
 export const SUIT_STYLES = [
   { id: 'single-breasted', label: 'Single Breasted' },
   { id: 'double-breasted', label: 'Double Breasted' },
@@ -89,7 +103,7 @@ export const EVENT_TYPES = [
 export const BUSINESS_INFO = {
   name: 'Ace Custom Tailors',
   address: '3042 Bardstown Rd, Louisville, KY 40205',
-  phone: '502-432-4366',
+  phone: '+1 (502) 432-4366',
   email: 'acecustomtailors@yahoo.com',
   hours: 'Mon-Sat: 9AM - 6PM',
   tagline:
@@ -99,6 +113,30 @@ export const BUSINESS_INFO = {
     facebook: '',
   },
 } as const
+
+// Physical store locations. A list so more can be added later (CMS-drivable).
+export const STORE_LOCATIONS = [
+  {
+    id: 'louisville-bardstown',
+    name: 'Ace Custom Tailors — Louisville',
+    address: '3042 Bardstown Rd',
+    city: 'Louisville',
+    state: 'KY',
+    postalCode: '40205',
+    phone: '+1 (502) 432-4366',
+    email: 'acecustomtailors@yahoo.com',
+    hours: [
+      { day: 'Monday – Friday', time: '10:00 AM – 7:00 PM' },
+      { day: 'Saturday', time: '10:00 AM – 6:00 PM' },
+      { day: 'Sunday', time: 'Closed' },
+    ],
+    // Google Maps embed + directions links.
+    mapEmbedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3134.8572523424154!2d-85.67656022343796!3d38.213210686782524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88690b6886d5367d%3A0x178aefde698e38aa!2s3042%20Bardstown%20Rd%2C%20Louisville%2C%20KY%2040205%2C%20USA!5e0!3m2!1sen!2sin!4v1784194338970!5m2!1sen!2sin',
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=3042+Bardstown+Rd,+Louisville,+KY+40205',
+  },
+] as const
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.acecustomtailors.com'

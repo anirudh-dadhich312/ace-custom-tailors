@@ -20,6 +20,7 @@ const STATIC_ROUTES = [
   "/wedding-packages",
   "/about",
   "/contact",
+  "/locations",
   "/checkout",
   "/cart",
   "/wishlist",

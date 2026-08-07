@@ -1,5 +1,6 @@
 import {
   SUIT_FABRICS,
+  SUIT_COLORS,
   SUIT_STYLES,
   SUIT_LAPELS,
   SUIT_BUTTONS,
@@ -33,7 +34,15 @@ function labelOf(
 }
 
 export default function SuitPreview({ state }: SuitPreviewProps) {
+  const colorOpt = state.fabricColor
+    ? SUIT_COLORS.find((c) => c.id === state.fabricColor)
+    : undefined
   const rows = [
+    {
+      label: 'Colour',
+      value: colorOpt?.label ?? null,
+      swatch: colorOpt?.hex,
+    },
     {
       label: 'Fabric',
       value: labelOf(SUIT_FABRICS, state.fabric),
@@ -52,7 +61,7 @@ export default function SuitPreview({ state }: SuitPreviewProps) {
 
       {/* Live suit visual — reflects the current selections. */}
       <div className="mt-4 flex aspect-[3/4] items-center justify-center rounded-lg bg-gradient-to-b from-cream to-sand p-4">
-        {state.fabric ? (
+        {state.fabricColor || state.fabric ? (
           <SuitFigure state={state} />
         ) : (
           <div className="flex flex-col items-center gap-2 text-center">
@@ -64,7 +73,7 @@ export default function SuitPreview({ state }: SuitPreviewProps) {
               <path d="M16 3l-4 3-4-3-5 3v15h18V6l-5-3zm-4 5.5L15 6l3 1.8V19H6V7.8L9 6l3 2.5z" />
             </svg>
             <span className="text-xs text-ink/40">
-              Pick a fabric to preview your suit
+              Pick a colour to preview your suit
             </span>
           </div>
         )}

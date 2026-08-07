@@ -8,6 +8,7 @@ import type {
 } from './types'
 
 export interface BuilderState {
+  fabricColor: string | null
   fabric: string | null
   style: SuitStyle | null
   lapel: SuitLapel | null
@@ -22,6 +23,7 @@ export interface BuilderState {
 }
 
 export const INITIAL_BUILDER_STATE: BuilderState = {
+  fabricColor: null,
   fabric: null,
   style: null,
   lapel: null,
@@ -83,7 +85,7 @@ export function isStepComplete(
 ): boolean {
   switch (stepId) {
     case 'fabric':
-      return !!state.fabric
+      return !!state.fabricColor && !!state.fabric
     case 'style':
       return !!state.style
     case 'details':

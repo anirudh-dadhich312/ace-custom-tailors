@@ -11,7 +11,11 @@ import FeatureShowcase from "@/components/common/FeatureShowcase";
 import { useEffect, useState } from "react";
 import { getCollectionByCategory } from "@/lib/strapi";
 import { suitTypes } from "@/data/wedding-suits-data";
-import { allSuits, suitColors } from "@/data/wedding-suits/all-suits";
+import {
+  allSuits,
+  suitColors,
+  weddingTypes,
+} from "@/data/wedding-suits/all-suits";
 
 type RentalCategory = {
   id: string | number;
@@ -69,6 +73,9 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
 
 export default function WomenPantPage() {
   const [selectedTab, setSelectedTab] = useState("all-suits");
+  // Browse-by wedding-type and browse-by-colour filters (client brief).
+  const [selectedType, setSelectedType] = useState("all");
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
   // Live products from Strapi (wedding-suits category), limited to the suit
   // sub-styles these tabs use; fall back to static.
@@ -88,10 +95,17 @@ export default function WomenPantPage() {
     });
   }, []);
 
-  const filteredSuits =
-    selectedTab === "all-suits"
-      ? suits
-      : suits.filter((item) => item.category === selectedTab);
+  const filteredSuits = suits.filter((item) => {
+    const matchesTab =
+      selectedTab === "all-suits" || item.category === selectedTab;
+    const matchesType =
+      selectedType === "all" ||
+      (item as { weddingType?: string }).weddingType === selectedType;
+    const matchesColor =
+      !selectedColor ||
+      (item as { color?: string }).color === selectedColor;
+    return matchesTab && matchesType && matchesColor;
+  });
 
   const steps = [
     {
@@ -187,6 +201,32 @@ export default function WomenPantPage() {
         subtitleColor="text-black"
       />
 
+      {/* Browse by wedding type */}
+      <section className="pt-10">
+        <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
+          <h2 className="text-center font-bebas text-[28px] leading-none text-[#171717] sm:text-[34px] lg:text-[40px]">
+            Browse by Wedding Type
+          </h2>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            {weddingTypes.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setSelectedType(t.id)}
+                aria-pressed={selectedType === t.id}
+                className={`rounded-full border px-5 py-2 text-sm font-medium transition-colors ${
+                  selectedType === t.id
+                    ? "border-[#9B8538] bg-[#9B8538] text-white"
+                    : "border-neutral-300 text-[#333] hover:border-[#9B8538] hover:text-[#9B8538]"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <SuitCollection
         title="Suits"
         total={filteredSuits.length}
@@ -196,7 +236,13 @@ export default function WomenPantPage() {
         onTabChange={setSelectedTab}
       />
 
-      <BrowseByColor colors={suitColors} />
+      <BrowseByColor
+        colors={suitColors}
+        selectedName={selectedColor}
+        onColorChange={(c) =>
+          setSelectedColor((prev) => (prev === c.name ? null : c.name))
+        }
+      />
 
       <section className="py-8 mt-10">
         <div className="mx-auto w-[92%] max-w-[1280px]">

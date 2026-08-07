@@ -11,9 +11,7 @@ export default function WomenCategories() {
         {/* Heading */}
         <div className="text-center">
           <h2 className="font-bebas text-[38px] leading-none text-[#171717] lg:text-[48px]">
-            <h2 className="font-bebas text-[48px]">
-              EXPLORE WOMEN&apos;S CATEGORIES
-            </h2>{" "}
+            EXPLORE WOMEN&apos;S CATEGORIES
           </h2>
 
           <div className="mx-auto mt-3 h-[2px] w-[150px] bg-[#9B8538]" />

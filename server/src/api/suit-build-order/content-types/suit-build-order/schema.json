@@ -23,6 +23,9 @@
     "customerPhone": {
       "type": "string"
     },
+    "fabricColor": {
+      "type": "string"
+    },
     "fabric": {
       "type": "string",
       "required": true

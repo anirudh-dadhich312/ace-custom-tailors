@@ -115,30 +115,43 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
     const total = Math.round((taxable + tax + shippingFee) * 100) / 100
 
     // Rebuild the payload from scratch — only these fields are client-settable.
-    ctx.request.body = {
-      data: {
-        orderNumber: makeOrderNumber(),
-        customerName: body.customerName,
-        customerEmail: body.customerEmail,
-        customerPhone: body.customerPhone,
-        shippingAddress: body.shippingAddress,
-        billingAddress: body.billingAddress,
-        items: safeItems,
-        subtotal,
-        couponCode: appliedCode,
-        discount,
-        tax,
-        shippingFee,
-        total,
-        paymentMethod: body.paymentMethod,
-        // Server-controlled: never trust the client for these.
-        paymentStatus: 'pending',
-        orderStatus: 'placed',
-        notes: body.notes,
-      },
+    const baseData = {
+      customerName: body.customerName,
+      customerEmail: body.customerEmail,
+      customerPhone: body.customerPhone,
+      shippingAddress: body.shippingAddress,
+      billingAddress: body.billingAddress,
+      items: safeItems,
+      subtotal,
+      couponCode: appliedCode,
+      discount,
+      tax,
+      shippingFee,
+      total,
+      paymentMethod: body.paymentMethod,
+      // Server-controlled: never trust the client for these.
+      paymentStatus: 'pending',
+      orderStatus: 'placed',
+      notes: body.notes,
     }
 
-    return super.create(ctx)
+    // Retry once with a fresh order number on the (astronomically rare) unique
+    // collision, so a duplicate orderNumber never 500s the customer's checkout.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      ctx.request.body = {
+        data: { ...baseData, orderNumber: makeOrderNumber() },
+      }
+      try {
+        return await super.create(ctx)
+      } catch (err: any) {
+        const msg = String(err?.message ?? '').toLowerCase()
+        const isDup =
+          attempt === 0 &&
+          (msg.includes('unique') || msg.includes('duplicate'))
+        if (!isDup) throw err
+        // else loop once more with a new order number
+      }
+    }
   },
 
   async find(ctx) {

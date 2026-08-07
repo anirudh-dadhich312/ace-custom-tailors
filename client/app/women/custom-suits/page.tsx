@@ -109,8 +109,8 @@ export default async function CustomSuits() {
             "Have a specific dress design in mind but don't have a pattern? No Problem.",
             "Simply send us a picture of your dream custom made dresses and suits. Our expert tailors will review it and let you know if it can be custom-made for you.",
           ]}
-          // buttonLabel="Get Started"
-          // buttonHref="/contact"
+          buttonLabel="Send Your Reference"
+          buttonHref="/made-to-measure"
         />
       </Section>
       <PageShell>

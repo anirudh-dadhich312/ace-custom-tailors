@@ -63,6 +63,7 @@ export async function GET(req: Request) {
   }
 
   let sent = 0
+  let failed = 0
   for (const appt of appointments) {
     // Handle both the v4 nested (`attributes`) and flattened entity shapes.
     const a = appt.attributes ?? appt
@@ -70,18 +71,21 @@ export async function GET(req: Request) {
       // Claim the reminder FIRST so a send-succeeded-but-flag-failed case can't
       // resend a duplicate SMS on the next run. If the claim fails, skip.
       await strapiPut(`appointments/${appt.id}`, { smsReminderSent: true })
-      await sendAppointmentReminder({
+      const ok = await sendAppointmentReminder({
         phone: a.phone,
         customerName: a.firstName,
         serviceType: a.serviceType,
         date: a.preferredDate,
         time: a.preferredTime,
       })
-      sent++
+      // Count only genuine sends — a Twilio failure is not "sent".
+      if (ok) sent++
+      else failed++
     } catch (e) {
+      failed++
       console.error(`SMS reminder failed for appointment ${appt.id}:`, e)
     }
   }
 
-  return NextResponse.json({ success: true, sent })
+  return NextResponse.json({ success: true, sent, failed })
 }

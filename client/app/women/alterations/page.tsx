@@ -130,8 +130,8 @@ export default async function WomentAlterations() {
           paragraphs={[
             "Transform your favorite garments. contact us for a flawless fit today.",
           ]}
-          // buttonLabel="Get Started"
-          // buttonHref="/contact"
+          buttonLabel="Book a Fitting"
+          buttonHref="/book-appointment?service=Alterations"
         />
       </Section>
       <PageShell>

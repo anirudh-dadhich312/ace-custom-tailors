@@ -20,6 +20,11 @@ test("checkout order summary has quantity stepper and remove", async ({
   await page.goto("/checkout", { waitUntil: "domcontentloaded" });
   await waitHydrated(page);
 
+  // There's a way back to the cart.
+  const backToCart = page.getByRole("link", { name: /back to cart/i });
+  await expect(backToCart).toBeVisible();
+  await expect(backToCart).toHaveAttribute("href", "/cart");
+
   // Summary shows the item with editable controls.
   await expect(page.getByText("ORDERS SUMMARY")).toBeVisible();
   const inc = page.locator('button[aria-label="Increase quantity"]').first();

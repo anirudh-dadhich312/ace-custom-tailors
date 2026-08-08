@@ -320,6 +320,14 @@ const CheckoutPage = () => {
       {/* <CheckoutStepper currentStep="payment" /> */}
 
       <main className="mx-auto max-w-7xl px-6 py-10 sm:px-10">
+        {/* Back to cart */}
+        <Link
+          href="/cart"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#7A7568] transition-colors hover:text-[#1A1A1A]"
+        >
+          <span aria-hidden>←</span> Back to Cart
+        </Link>
+
         {/* Step indicator */}
         <div className="mb-8">
           <div className="flex items-center gap-3 text-sm font-semibold">

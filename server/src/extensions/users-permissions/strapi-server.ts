@@ -8,6 +8,8 @@ const EDITABLE_FIELDS = [
   'firstName',
   'lastName',
   'phone',
+  'altPhone',
+  'preferredContact',
   'dateOfBirth',
   'gender',
   'addresses',

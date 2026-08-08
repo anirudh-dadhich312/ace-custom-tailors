@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { getOrdersByEmail } from "@/lib/strapi";
+import { getOrdersByEmail, getMe } from "@/lib/strapi";
 
 export default function ProfileHeader() {
   const { user, token } = useAuth();
@@ -16,6 +16,7 @@ export default function ProfileHeader() {
   const email = user?.email || "—";
   const initial = displayName.charAt(0).toUpperCase();
   const [orderCount, setOrderCount] = useState<number | null>(null);
+  const [phone, setPhone] = useState<string>("");
 
   // Real order count for the logged-in user.
   useEffect(() => {
@@ -28,6 +29,18 @@ export default function ProfileHeader() {
       active = false;
     };
   }, [user, token]);
+
+  // Show the user's real phone number if they've saved one.
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    getMe(token).then((me) => {
+      if (active && me?.phone) setPhone(me.phone);
+    });
+    return () => {
+      active = false;
+    };
+  }, [token]);
 
   return (
     <section className="border border-[#E6E6E6] bg-white">
@@ -53,9 +66,13 @@ export default function ProfileHeader() {
             <div className="mt-2 flex items-center gap-2">
               <Phone size={15} className="text-[#B0B0B0]" />
 
-              <span className="text-[14px] text-[#8B8B8B]">
-                Add your phone number
-              </span>
+              {phone ? (
+                <span className="text-[14px] text-[#8B8B8B]">{phone}</span>
+              ) : (
+                <span className="text-[14px] text-[#8B8B8B]">
+                  Add your phone number below
+                </span>
+              )}
             </div>
           </div>
         </div>

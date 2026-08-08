@@ -94,6 +94,8 @@ export default function PersonalInformation() {
         firstName: data.firstName,
         lastName: data.lastName,
         phone: data.phone,
+        altPhone: data.altPhone || undefined,
+        preferredContact: data.preferredContact || undefined,
         dateOfBirth: data.dob || undefined,
         gender: data.gender || undefined,
       });
@@ -183,14 +185,14 @@ export default function PersonalInformation() {
             />
             <PhoneInput
               label="Alternative Phone (Optional)"
-              placeholder="+91 98765 43210"
+              placeholder="+1 (502) 555-0123"
               value={watch("altPhone")}
               onChange={(v: string) => setValue("altPhone", v)}
               disabled={!isEditing}
             />
             <PhoneInput
               label="Phone Number"
-              placeholder="+91 98765 43210"
+              placeholder="+1 (502) 555-0123"
               value={watch("phone")}
               onChange={(v: string) => setValue("phone", v)}
               disabled={!isEditing}
@@ -298,7 +300,7 @@ function PhoneInput({
       </label>
 
       <PhoneInputLib
-        country="in"
+        country="us"
         enableSearch
         value={value}
         onChange={onChange}

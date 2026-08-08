@@ -210,6 +210,8 @@ export default function WomenPantPage() {
         subtitleColor="text-black"
       />
 
+      {/* --- Filters grouped together, above the results --- */}
+
       {/* Browse by wedding type */}
       <section className="pt-10">
         <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
@@ -236,22 +238,24 @@ export default function WomenPantPage() {
         </div>
       </section>
 
-      <SuitCollection
-      heading="BROWSE BY SUIT TYPE"
-        title="Suits"
-        total={filteredSuits.length}
-        suits={filteredSuits}
-        tabs={suitTypes}
-        activeTab={selectedTab}
-        onTabChange={setSelectedTab}
-      />
-
+      {/* Browse by colour — grouped with the other filters, above the grid */}
       <BrowseByColor
         colors={suitColors}
         selectedName={selectedColor}
         onColorChange={(c) =>
           setSelectedColor((prev) => (prev === c.name ? null : c.name))
         }
+      />
+
+      {/* Suit-type tabs + the filtered product grid (results) */}
+      <SuitCollection
+        heading="BROWSE BY SUIT TYPE"
+        title="Suits"
+        total={filteredSuits.length}
+        suits={filteredSuits}
+        tabs={suitTypes}
+        activeTab={selectedTab}
+        onTabChange={setSelectedTab}
       />
 
       <section className="py-8 mt-10">

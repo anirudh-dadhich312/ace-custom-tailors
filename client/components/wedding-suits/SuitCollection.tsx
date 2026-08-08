@@ -55,19 +55,30 @@ export default function SuitCollection({
         )}
 
         <p className="mt-10 font-roboto text-[15px] text-[#555]">
-          Showing 1–{suits.length} of {total} {title}
+          Showing {suits.length} {suits.length === 1 ? title.replace(/s$/, "") : title}
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {suits.map((item) => (
-            <SuitCard
-              key={item.id}
-              item={item}
-              productBaseRoute={productBaseRoute}
-              buttonText={buttonText}
-            />
-          ))}
-        </div>
+        {suits.length === 0 ? (
+          <div className="mt-8 rounded-lg border border-dashed border-neutral-300 bg-[#FAFAFA] px-6 py-14 text-center">
+            <p className="text-lg font-semibold text-neutral-800">
+              No {title.toLowerCase()} match these filters
+            </p>
+            <p className="mt-2 text-sm text-neutral-500">
+              Try a different wedding type, suit type, or colour.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {suits.map((item) => (
+              <SuitCard
+                key={item.id}
+                item={item}
+                productBaseRoute={productBaseRoute}
+                buttonText={buttonText}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

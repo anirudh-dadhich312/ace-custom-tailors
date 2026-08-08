@@ -42,7 +42,7 @@ const FALLBACK: Testimonial[] = [
       location: 'Louisville, KY',
       rating: 5,
       reviewText:
-        'This place is awesome! The place is quaint and hospitable. Also, it has been in business for over 40 years! The quality of work was amazing (more than I expected to say the least)! I highly recommend this place!',
+        'This place is awesome! The place is quaint and hospitable. Also, it has been in business for over 25 years! The quality of work was amazing (more than I expected to say the least)! I highly recommend this place!',
       displayOrder: 3,
       source: 'Google',
     },

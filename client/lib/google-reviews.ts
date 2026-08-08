@@ -44,7 +44,7 @@ const FALLBACK: GoogleReview[] = [
   {
     author: 'Sidney J.',
     rating: 5,
-    text: 'This place is awesome! Quaint and hospitable, and it has been in business for over 40 years. The quality of work was amazing. I highly recommend this place!',
+    text: 'This place is awesome! Quaint and hospitable, and it has been in business for over 25 years. The quality of work was amazing. I highly recommend this place!',
     relativeTime: '4 months ago',
   },
   {

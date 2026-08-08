@@ -31,7 +31,7 @@ export const sidebarItems: SidebarItem[] = [
   },
   {
     title: "Wishlist",
-    href: "/wishlist",
+    href: "/my-account/wishlist",
     icon: Heart,
   },
   {

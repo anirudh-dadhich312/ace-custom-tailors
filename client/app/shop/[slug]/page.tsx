@@ -66,6 +66,15 @@ export default async function ProductDetailsPage({ params }: ProductPageProps) {
             <ProductGallery
               images={product.images}
               productName={product.name}
+              wishlistProduct={{
+                id: product.id,
+                slug: product.slug,
+                category: product.category,
+                name: product.name,
+                image: product.images?.[0] ?? "",
+                originalPrice: product.compareAtPrice ?? product.price,
+                salePrice: product.price,
+              }}
             />
             <ProductOptions product={product} />
           </Container>

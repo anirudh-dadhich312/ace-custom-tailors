@@ -70,8 +70,7 @@ export default function HomeCategory() {
                   src={cat.image}
                   alt={cat.label}
                   fill
-                  sizes="96px"
-                  className="object-cover transition-transform duration-300 group-hover:scale-110"
+                  className="object-cover transition-transform duration-300 group-hover:scale-110 object-top"
                 />
               </span>
               <span className="text-sm font-medium text-ink">{cat.label}</span>

@@ -63,7 +63,7 @@ export default function FindUsSection() {
                     </h4>
 
                     <p className="mt-1 font-roboto text-[15px] text-[#707070]">
-                      10am - 5pm
+                      10am - 4pm
                     </p>
                   </div>
                 </div>

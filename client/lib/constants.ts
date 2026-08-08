@@ -126,8 +126,8 @@ export const STORE_LOCATIONS = [
     phone: '+1 (502) 432-4366',
     email: 'acecustomtailors@yahoo.com',
     hours: [
-      { day: 'Monday – Friday', time: '10:00 AM – 7:00 PM' },
-      { day: 'Saturday', time: '10:00 AM – 6:00 PM' },
+      { day: 'Monday – Friday', time: '10:00 AM – 6:00 PM' },
+      { day: 'Saturday', time: '10:00 AM – 4:00 PM' },
       { day: 'Sunday', time: 'Closed' },
     ],
     // Google Maps embed + directions links.

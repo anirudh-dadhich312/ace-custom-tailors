@@ -139,7 +139,7 @@ export default function BookAppointmentPage() {
                   </span>
 
                   <span className="font-roboto text-[16px] text-[#555] lg:text-[20px]">
-                    10:00 AM - 7:00 PM
+                    10:00 AM - 6:00 PM
                   </span>
                 </div>
 
@@ -149,7 +149,7 @@ export default function BookAppointmentPage() {
                   </span>
 
                   <span className="font-roboto text-[16px] text-[#555] lg:text-[20px]">
-                    10:00 AM - 6:00 PM
+                    10:00 AM - 4:00 PM
                   </span>
                 </div>
 

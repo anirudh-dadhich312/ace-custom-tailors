@@ -47,7 +47,10 @@ export default function AccountPage() {
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           {/* Profile card */}
           <div className="rounded-2xl border border-neutral-200 bg-white p-6 lg:col-span-1">
-            <div className="flex items-center gap-4">
+            <div
+              onClick={() => router.push("/my-account/profile")}
+              className="flex cursor-pointer items-center gap-4"
+            >
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold/10 text-gold">
                 <User className="h-7 w-7" />
               </span>

@@ -107,7 +107,7 @@ export const BUSINESS_INFO = {
   email: 'acecustomtailors@yahoo.com',
   hours: 'Mon-Sat: 9AM - 6PM',
   tagline:
-    'Ace Custom Tailors specializes in bespoke tailoring, premium alterations, and custom-fit designs. With over 40 years of craftsmanship, we ensure impeccable quality and a perfect fit for every client.',
+    'Ace Custom Tailors specializes in bespoke tailoring, premium alterations, and custom-fit designs. With over25 years of craftsmanship, we ensure impeccable quality and a perfect fit for every client.',
   social: {
     instagram: '',
     facebook: '',

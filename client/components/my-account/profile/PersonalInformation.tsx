@@ -150,7 +150,7 @@ export default function PersonalInformation() {
           <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-x-16">
             {" "}   
             <Input
-              label="Full Name*"
+              label="First Name*"
               placeholder="Ace Custom Tailors"
               register={register("firstName", {
                 required: "First name is required",

@@ -16,6 +16,24 @@ const MIN_PRICE = 29;
 const MAX_PRICE = 1000;
 const PAGE_SIZE = 12;
 
+// Colours in the catalog are stored as hex values, but deep-links (e.g. from the
+// wedding page) arrive as human names like "Navy". This maps a name → the hex(es)
+// it could be, so a `?color=Navy` link can select the matching swatch. Kept in
+// sync with ProductFilters' HEX_LABELS (the inverse direction).
+const COLOR_NAME_TO_HEX: Record<string, string[]> = {
+  black: ["#1a1a1a", "#111111", "#050507"],
+  navy: ["#0f172a", "#1f2a44", "#1a237e"],
+  "royal blue": ["#17148d"],
+  brown: ["#3a2f2a", "#764634"],
+  grey: ["#6b7280", "#9798a3"],
+  gray: ["#6b7280", "#9798a3"],
+  maroon: ["#5a2e2e"],
+  burgundy: ["#5c2a34", "#5a2e2e"],
+  wine: ["#5c2a34"],
+  beige: ["#f0d9b0"],
+  olive: ["#5c7530"],
+};
+
 const ShopPage = () => {
   // Live products from Strapi; fall back to the bundled static list so the page
   // always renders (empty API, offline backend, etc.).
@@ -42,6 +60,66 @@ const ShopPage = () => {
     colors: [],
     patterns: [],
   });
+
+  // Apply deep-link filters from the URL once (e.g. the wedding page links here
+  // with ?category=Wedding+Suit&color=Navy&q=tuxedo). We validate category/color
+  // against the real catalog so a link never sets a filter that has no products;
+  // an unmatched value simply falls through to the empty-state below. Runs after
+  // products load so matching happens against the live set, not the fallback.
+  const appliedUrlFilters = React.useRef(false);
+  useEffect(() => {
+    if (appliedUrlFilters.current) return;
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (!params.toString()) {
+      appliedUrlFilters.current = true;
+      return;
+    }
+    appliedUrlFilters.current = true;
+
+    const q = params.get("q");
+    if (q) setSearch(q);
+
+    setFilters((prev) => {
+      const next: FilterState = { ...prev };
+
+      // Category: match the catalog's own category labels case-insensitively.
+      const catParam = params.get("category");
+      if (catParam) {
+        const match = allProducts.find(
+          (p) => p.category?.toLowerCase() === catParam.toLowerCase(),
+        );
+        if (match) next.category = match.category;
+      }
+
+      // Colour: names come in ("Navy"); catalog stores hex. Select the hex(es)
+      // that both map to the name AND actually exist on a product.
+      const colorParam = params.get("color");
+      if (colorParam) {
+        const wanted = COLOR_NAME_TO_HEX[colorParam.toLowerCase()] ?? [];
+        const available = new Set<string>();
+        allProducts.forEach((p) =>
+          (p.colors ?? []).forEach((c) => available.add(c.toLowerCase())),
+        );
+        const hexes = wanted.filter((h) => available.has(h));
+        // Fall back to matching the raw value (in case colours are stored as
+        // names, not hex, in some products).
+        if (hexes.length) {
+          next.colors = allProducts
+            .flatMap((p) => p.colors ?? [])
+            .filter((c) => hexes.includes(c.toLowerCase()));
+          next.colors = Array.from(new Set(next.colors));
+        } else if (available.has(colorParam.toLowerCase())) {
+          const raw = allProducts
+            .flatMap((p) => p.colors ?? [])
+            .find((c) => c.toLowerCase() === colorParam.toLowerCase());
+          if (raw) next.colors = [raw];
+        }
+      }
+
+      return next;
+    });
+  }, [allProducts]);
 
   const filteredProducts = useMemo(() => {
     return allProducts.filter((product) => {
@@ -253,17 +331,58 @@ const ShopPage = () => {
 
             {/* Products */}
             <div className="flex-1">
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                {paginatedProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
+              {filteredProducts.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-neutral-300 bg-[#FAFAFA] px-6 py-16 text-center">
+                  <h3 className="font-bebas text-3xl text-[#171717]">
+                    No suits match your filters
+                  </h3>
+                  <p className="mx-auto mt-3 max-w-md font-roboto text-sm text-neutral-500">
+                    We couldn&apos;t find a ready piece for this exact
+                    combination — but as a custom tailor, we can make it. Adjust
+                    your filters, or book a consultation and we&apos;ll craft it
+                    to your measurements.
+                  </p>
+                  <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearch("");
+                        handleFilterChange({
+                          category: "all",
+                          priceMin: MIN_PRICE,
+                          priceMax: MAX_PRICE,
+                          sizes: [],
+                          colors: [],
+                          patterns: [],
+                        });
+                      }}
+                      className="rounded-lg border border-neutral-300 px-6 py-3 text-sm font-medium text-neutral-700 transition-colors hover:border-[#7C6B29] hover:text-[#7C6B29]"
+                    >
+                      Clear all filters
+                    </button>
+                    <a
+                      href="/book-appointment"
+                      className="rounded-lg bg-[#7C6B29] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#6a5c23]"
+                    >
+                      Book a Consultation
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                    {paginatedProducts.map((product) => (
+                      <ProductCard key={product.id} product={product} />
+                    ))}
+                  </div>
 
-              <Pagination
-                currentPage={page}
-                totalPages={totalPages}
-                onPageChange={setCurrentPage}
-              />
+                  <Pagination
+                    currentPage={page}
+                    totalPages={totalPages}
+                    onPageChange={setCurrentPage}
+                  />
+                </>
+              )}
             </div>
           </div>
         </div>

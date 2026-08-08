@@ -72,11 +72,12 @@ export default function PreferencesSection() {
       /* ignore */
     }
     // Persist to the server; revert just THIS key on failure (functional update
-    // preserves any other key the user flipped meanwhile).
+    // preserves any other key the user flipped meanwhile). updateMe returns null
+    // on failure (it doesn't throw), so check the result — a try/catch alone
+    // would never fire and would silently show a failed save as successful.
     if (token) {
-      try {
-        await updateMe(token, { preferences: nextPrefs });
-      } catch {
+      const res = await updateMe(token, { preferences: nextPrefs });
+      if (!res) {
         setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));
         setPrefError("Couldn't update your preference. Please try again.");
       }

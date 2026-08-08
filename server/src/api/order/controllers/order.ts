@@ -152,6 +152,9 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
         // else loop once more with a new order number
       }
     }
+    // Unreachable in practice (the loop always returns or throws), but guard the
+    // control flow so create() can never resolve to undefined.
+    throw new Error('Could not create the order. Please try again.')
   },
 
   async find(ctx) {

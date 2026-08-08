@@ -862,9 +862,10 @@ export function mapStrapiProductDetail(entity: any): any {
       return {
         id: String(sa.name ?? i).toLowerCase().replace(/\s+/g, '-'),
         name: sa.name ?? 'Fabric',
-        swatchUrl: strapiMediaUrl(
-          sa.image?.data?.attributes?.url ?? sa.image?.url,
-        ),
+        // Never emit an empty src — next/image throws on "". Fall back to placeholder.
+        swatchUrl:
+          strapiMediaUrl(sa.image?.data?.attributes?.url ?? sa.image?.url) ||
+          '/images/no_image.jpg',
       }
     })
   const fits = (Array.isArray(a.fits) ? a.fits : []).map((f: any) => {

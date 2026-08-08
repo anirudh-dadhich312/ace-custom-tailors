@@ -2,6 +2,7 @@ import Hero from "@/components/common/Hero";
 import WomenCategories from "@/components/womenhub/Categories";
 import RentalCard from "@/components/rental-suit/Rental-Collection";
 import Image from "next/image";
+import Link from "next/link";
 import { featuredCollection } from "@/data/womenhub";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
 import SplitBanner from "@/components/common/SplitBanner";
@@ -96,22 +97,64 @@ export default function WomenHub() {
     },
   ];
 
-  // Temporary/local rental categories and card component
+  // Wedding-occasion inspiration tiles (US-market occasions). Images use the
+  // existing women's-wear photos and can be swapped by the client via the CMS.
+  // Each tile books a women's-tailoring consultation for that occasion.
   const rentalCategories = [
-    { id: "1", title: "Bridal", image: "/images/womenhub/bridal.png" },
-    { id: "2", title: "Reception", image: "/images/womenhub/reception.png" },
-    { id: "3", title: "Mehendi", image: "/images/womenhub/mehendi.png" },
-    { id: "4", title: "Sangeet", image: "/images/womenhub/sangeet.png" },
-    { id: "5", title: "Engagement", image: "/images/womenhub/engagement.png" },
+    {
+      id: "1",
+      title: "Bridal",
+      image: "/images/womenhub/ivory-tailored-dress.png",
+      href: "/book-appointment?service=Women's Tailoring",
+    },
+    {
+      id: "2",
+      title: "Reception",
+      image: "/images/womenhub/dress-black.png",
+      href: "/book-appointment?service=Women's Tailoring",
+    },
+    {
+      id: "3",
+      title: "Engagement",
+      image: "/images/womenhub/dress-white.png",
+      href: "/book-appointment?service=Women's Tailoring",
+    },
+    {
+      id: "4",
+      title: "Rehearsal Dinner",
+      image: "/images/womenhub/featured-collection.png",
+      href: "/book-appointment?service=Women's Tailoring",
+    },
+    {
+      id: "5",
+      title: "Bridesmaids",
+      image: "/images/womenhub/dresses.png",
+      href: "/book-appointment?service=Women's Tailoring",
+    },
   ];
 
-  const RentalCategoryCard = ({ category }: { category: any }) => (
-    <div className="flex flex-col items-center text-center">
+  const RentalCategoryCard = ({
+    category,
+  }: {
+    category: { title: string; image: string; href: string };
+  }) => (
+    <Link
+      href={category.href}
+      aria-label={`${category.title} — book a consultation`}
+      className="group flex flex-col items-center text-center"
+    >
       <div className="h-[200px] w-full relative overflow-hidden rounded-md">
-        <Image src={category.image} alt={category.title} fill className="object-cover" />
+        <Image
+          src={category.image}
+          alt={category.title}
+          fill
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
       </div>
-      <h3 className="mt-3 font-roboto text-[16px] font-semibold">{category.title}</h3>
-    </div>
+      <h3 className="mt-3 font-roboto text-[16px] font-semibold group-hover:text-[#9B8538]">
+        {category.title}
+      </h3>
+    </Link>
   );
 
   return (
@@ -122,7 +165,7 @@ export default function WomenHub() {
         subtitle="Discover premium made-to-measure clothing, expertly crafted with luxury fabrics and personalized tailoring for the perfect fit.."
         primaryButton={{
           text: "Explore Collection",
-          href: "#women-categories",
+          href: "/shop",
         }}
         textColor="text-black"
         subtitleColor="text-black"

@@ -19,19 +19,28 @@ const PAGE_SIZE = 12;
 // Colours in the catalog are stored as hex values, but deep-links (e.g. from the
 // wedding page) arrive as human names like "Navy". This maps a name → the hex(es)
 // it could be, so a `?color=Navy` link can select the matching swatch. Kept in
-// sync with ProductFilters' HEX_LABELS (the inverse direction).
+// sync with ProductFilters' HEX_LABELS (the inverse direction). The catalog's
+// actual palette is listed first for each name; older/alternate hexes follow so
+// static fallback data still resolves.
 const COLOR_NAME_TO_HEX: Record<string, string[]> = {
-  black: ["#1a1a1a", "#111111", "#050507"],
-  navy: ["#0f172a", "#1f2a44", "#1a237e"],
-  "royal blue": ["#17148d"],
-  brown: ["#3a2f2a", "#764634"],
+  black: ["#111111", "#1a1a1a", "#050507"],
+  navy: ["#1f2a44", "#0f172a", "#1a237e"],
+  blue: ["#1f2a44", "#17148d"],
+  "royal blue": ["#1f2a44", "#17148d"],
+  brown: ["#8a5a2b", "#3a2f2a", "#764634"],
+  tan: ["#8a5a2b"],
+  camel: ["#8a5a2b"],
   grey: ["#6b7280", "#9798a3"],
   gray: ["#6b7280", "#9798a3"],
+  charcoal: ["#6b7280"],
   maroon: ["#5a2e2e"],
-  burgundy: ["#5c2a34", "#5a2e2e"],
-  wine: ["#5c2a34"],
-  beige: ["#f0d9b0"],
-  olive: ["#5c7530"],
+  burgundy: ["#5a2e2e", "#5c2a34"],
+  wine: ["#5a2e2e", "#5c2a34"],
+  beige: ["#f5f2ea", "#f0d9b0"],
+  cream: ["#f5f2ea"],
+  ivory: ["#f5f2ea"],
+  olive: ["#3f5a3a", "#5c7530"],
+  green: ["#3f5a3a", "#5c7530"],
 };
 
 const ShopPage = () => {
@@ -61,65 +70,99 @@ const ShopPage = () => {
     patterns: [],
   });
 
-  // Apply deep-link filters from the URL once (e.g. the wedding page links here
-  // with ?category=Wedding+Suit&color=Navy&q=tuxedo). We validate category/color
-  // against the real catalog so a link never sets a filter that has no products;
-  // an unmatched value simply falls through to the empty-state below. Runs after
-  // products load so matching happens against the live set, not the fallback.
-  const appliedUrlFilters = React.useRef(false);
+  // Deep-link filters from the URL (e.g. the wedding page links here with
+  // ?category=Wedding+Suit&color=Navy&q=tuxedo). Parse the raw params once on
+  // mount; the actual colour/category resolution happens in the effect below
+  // once products are available.
+  const [urlParams, setUrlParams] = useState<{
+    category?: string;
+    color?: string;
+  } | null>(null);
+  const urlFiltersResolved = React.useRef(false);
+  const userTouchedFilters = React.useRef(false);
   useEffect(() => {
-    if (appliedUrlFilters.current) return;
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     if (!params.toString()) {
-      appliedUrlFilters.current = true;
+      urlFiltersResolved.current = true;
       return;
     }
-    appliedUrlFilters.current = true;
-
     const q = params.get("q");
     if (q) setSearch(q);
-
-    setFilters((prev) => {
-      const next: FilterState = { ...prev };
-
-      // Category: match the catalog's own category labels case-insensitively.
-      const catParam = params.get("category");
-      if (catParam) {
-        const match = allProducts.find(
-          (p) => p.category?.toLowerCase() === catParam.toLowerCase(),
-        );
-        if (match) next.category = match.category;
-      }
-
-      // Colour: names come in ("Navy"); catalog stores hex. Select the hex(es)
-      // that both map to the name AND actually exist on a product.
-      const colorParam = params.get("color");
-      if (colorParam) {
-        const wanted = COLOR_NAME_TO_HEX[colorParam.toLowerCase()] ?? [];
-        const available = new Set<string>();
-        allProducts.forEach((p) =>
-          (p.colors ?? []).forEach((c) => available.add(c.toLowerCase())),
-        );
-        const hexes = wanted.filter((h) => available.has(h));
-        // Fall back to matching the raw value (in case colours are stored as
-        // names, not hex, in some products).
-        if (hexes.length) {
-          next.colors = allProducts
-            .flatMap((p) => p.colors ?? [])
-            .filter((c) => hexes.includes(c.toLowerCase()));
-          next.colors = Array.from(new Set(next.colors));
-        } else if (available.has(colorParam.toLowerCase())) {
-          const raw = allProducts
-            .flatMap((p) => p.colors ?? [])
-            .find((c) => c.toLowerCase() === colorParam.toLowerCase());
-          if (raw) next.colors = [raw];
-        }
-      }
-
-      return next;
+    setUrlParams({
+      category: params.get("category") ?? undefined,
+      color: params.get("color") ?? undefined,
     });
-  }, [allProducts]);
+  }, []);
+
+  // Resolve the parsed params into concrete filters. Colours arrive as names
+  // ("Navy") but the catalog stores hex, and category labels vary — so we match
+  // against the live product set. This RE-RUNS as products load (static fallback
+  // → live catalog) and only marks itself done once it has matched or the live
+  // catalog has arrived, so a link isn't silently dropped against the fallback.
+  // Skips entirely if the user has already touched the filters manually.
+  useEffect(() => {
+    if (urlFiltersResolved.current || userTouchedFilters.current) return;
+    if (!urlParams) return;
+
+    const catParam = urlParams.category;
+    const colorParam = urlParams.color;
+
+    // Build lowercase colour index from the current product set.
+    const available = new Set<string>();
+    allProducts.forEach((p) =>
+      (p.colors ?? []).forEach((c) => available.add(c.toLowerCase())),
+    );
+
+    let matchedCategory: string | undefined;
+    if (catParam) {
+      const m = allProducts.find(
+        (p) => p.category?.toLowerCase() === catParam.toLowerCase(),
+      );
+      matchedCategory = m?.category;
+    }
+
+    let matchedColors: string[] = [];
+    if (colorParam) {
+      const wanted = COLOR_NAME_TO_HEX[colorParam.toLowerCase()] ?? [];
+      const hexes = wanted.filter((h) => available.has(h));
+      if (hexes.length) {
+        matchedColors = Array.from(
+          new Set(
+            allProducts
+              .flatMap((p) => p.colors ?? [])
+              .filter((c) => hexes.includes(c.toLowerCase())),
+          ),
+        );
+      } else if (available.has(colorParam.toLowerCase())) {
+        // Some products may store colours as names, not hex.
+        const raw = allProducts
+          .flatMap((p) => p.colors ?? [])
+          .find((c) => c.toLowerCase() === colorParam.toLowerCase());
+        if (raw) matchedColors = [raw];
+      }
+    }
+
+    const wantedCat = Boolean(catParam);
+    const wantedColor = Boolean(colorParam);
+    const catDone = !wantedCat || Boolean(matchedCategory);
+    const colorDone = !wantedColor || matchedColors.length > 0;
+
+    if (matchedCategory || matchedColors.length) {
+      setFilters((prev) => ({
+        ...prev,
+        ...(matchedCategory ? { category: matchedCategory } : {}),
+        ...(matchedColors.length ? { colors: matchedColors } : {}),
+      }));
+    }
+
+    // Consider resolution complete once everything requested is matched, OR the
+    // live catalog has loaded (so we stop retrying against data that will never
+    // contain the value — the empty-state then handles a genuine no-match).
+    if ((catDone && colorDone) || allProducts !== staticProducts) {
+      urlFiltersResolved.current = true;
+    }
+  }, [urlParams, allProducts]);
 
   const filteredProducts = useMemo(() => {
     return allProducts.filter((product) => {
@@ -177,6 +220,9 @@ const ShopPage = () => {
   );
 
   const handleFilterChange = (next: FilterState) => {
+    // A manual filter change takes over from any pending URL-deep-link resolution.
+    userTouchedFilters.current = true;
+    urlFiltersResolved.current = true;
     setFilters(next);
     setCurrentPage(1);
   };

@@ -23,13 +23,31 @@ export async function strapiGet(
 }
 
 export async function strapiPost(endpoint: string, data: unknown) {
+  const body = JSON.stringify({ data })
   const res = await fetch(`${STRAPI_URL}/api/${endpoint}`, {
     method: 'POST',
     headers: authHeaders(),
-    body: JSON.stringify({ data }),
+    body,
   })
-  if (!res.ok) throw new Error(`Strapi POST failed: ${endpoint} (${res.status})`)
-  return res.json()
+  if (res.ok) return res.json()
+
+  // Public form submissions (contact / rental / suit-build) are also permitted
+  // for the Public role in Strapi. If the API token's role happens to lack
+  // `create` on this collection (401/403) — a common permission-drift footgun —
+  // retry once WITHOUT the token so a genuinely-public create still succeeds,
+  // rather than losing the customer's submission.
+  if ((res.status === 401 || res.status === 403) && STRAPI_TOKEN) {
+    const retry = await fetch(`${STRAPI_URL}/api/${endpoint}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+    })
+    if (retry.ok) return retry.json()
+    throw new Error(
+      `Strapi POST failed: ${endpoint} (${res.status}; public retry ${retry.status})`,
+    )
+  }
+  throw new Error(`Strapi POST failed: ${endpoint} (${res.status})`)
 }
 
 export async function strapiPut(endpoint: string, data: unknown) {

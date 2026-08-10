@@ -10,6 +10,7 @@ import ProductCard from "@/components/shop/ProductCard";
 import { products } from "@/data/shop";
 import { Product } from "@/types/shop";
 import { getProduct, getRelatedProducts } from "./data";
+import { PRODUCT_SEO } from "@/data/product-seo";
 import FaqAccordion from "@/components/common/FaqAccordion";
 
 interface ProductPageProps {
@@ -19,10 +20,21 @@ interface ProductPageProps {
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
+  // Per-product SEO overrides (from the SEO audit) win over CMS-derived values.
+  const seo = PRODUCT_SEO[params.slug];
+  if (seo) {
+    return {
+      // `absolute` bypasses the root "%s | Ace Custom Tailors" template so the
+      // exact audited title (which already ends in the suffix) isn't doubled.
+      title: { absolute: seo.title },
+      description: seo.description,
+    };
+  }
+
   const product = await getProduct(params.slug);
   if (!product) return {};
   return {
-    title: `${product.name} | Ace Custom Tailors`,
+    title: product.name,
     description: product.description,
   };
 }
@@ -53,6 +65,11 @@ const TRUST_BADGES = [
 export default async function ProductDetailsPage({ params }: ProductPageProps) {
   const product = await getProduct(params.slug);
   if (!product) notFound();
+
+  // Apply an SEO display-name override when the CMS value is wrong (e.g. the
+  // "xyz" placeholder on champagne-wedding-suit) so the on-page H1 is correct.
+  const seoName = PRODUCT_SEO[params.slug]?.name;
+  if (seoName) product.name = seoName;
 
   const relatedProducts = await getRelatedProducts(
     product.category,

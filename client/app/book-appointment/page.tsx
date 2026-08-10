@@ -9,16 +9,16 @@ import { MapPin, Mail, Phone } from "lucide-react";
 import FaqAccordion from "@/components/common/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: "Book an Appointment | Ace Custom Tailors Louisville KY",
+  title: { absolute: "Book a Tailoring Fitting Appointment | Ace Custom Tailors" },
   description:
-    "Book a consultation, fitting, or alteration appointment with Ace Custom Tailors in Louisville, KY. Expert bespoke tailoring, made-to-measure suits, and wedding attire.",
+    "Book a fitting appointment with Ace Custom Tailors in Louisville KY for bespoke suits, made to measure shirts, wedding attire or alterations. Slots fill fast.",
   alternates: {
     canonical: "https://www.acecustomtailors.com/book-appointment",
   },
   openGraph: {
-    title: "Book an Appointment | Ace Custom Tailors",
+    title: "Book a Tailoring Fitting Appointment | Ace Custom Tailors",
     description:
-      "Schedule your consultation, fitting, or alteration with Ace Custom Tailors in Louisville, KY.",
+      "Book a fitting appointment with Ace Custom Tailors in Louisville KY for bespoke suits, made to measure shirts, wedding attire or alterations. Slots fill fast.",
     url: "https://www.acecustomtailors.com/book-appointment",
     siteName: "Ace Custom Tailors",
     type: "website",

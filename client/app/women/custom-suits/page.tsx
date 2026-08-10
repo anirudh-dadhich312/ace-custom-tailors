@@ -15,16 +15,16 @@ import SplitBanner from "@/components/common/SplitBanner";
 import { getLandingPage, getCategoryTiles } from "@/lib/strapi";
 
 export const metadata: Metadata = {
-  title: "Women's Custom Suits & Dresses | Ace Custom Tailors Louisville KY",
+  title: { absolute: "Women's Custom Suits Louisville KY | Ace Custom Tailors" },
   description:
-    "Made-to-measure women's suits and dresses tailored to define your style. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    "Women's custom suits and dresses cut to your measurements in Louisville KY, with fabric, lapel and lining choices guided by a tailor at every fitting stage.",
   alternates: {
     canonical: "https://www.acecustomtailors.com/women/custom-suits",
   },
   openGraph: {
-    title: "Women's Custom Suits & Dresses | Ace Custom Tailors",
+    title: "Women's Custom Suits Louisville KY | Ace Custom Tailors",
     description:
-      "Made-to-measure women's suits and dresses tailored to define your style. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+      "Women's custom suits and dresses cut to your measurements in Louisville KY, with fabric, lapel and lining choices guided by a tailor at every fitting stage.",
     url: "https://www.acecustomtailors.com/women/custom-suits",
     siteName: "Ace Custom Tailors",
     type: "website",

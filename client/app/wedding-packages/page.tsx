@@ -60,16 +60,16 @@ const steps = [
 ];
 
 export const metadata: Metadata = {
-  title: "Wedding Packages | Group & Groomsmen Tailoring | Ace Custom Tailors",
+  title: { absolute: "Wedding Packages for Groomsmen | Ace Custom Tailors" },
   description:
-    "Coordinated wedding tailoring packages for grooms and groomsmen in Louisville, KY. Group rates, premium fabrics, and priority fittings.",
+    "Wedding packages for grooms and groomsmen in Louisville KY, with coordinated fabrics, group pricing and priority fittings so the whole party is ready on time.",
   alternates: {
     canonical: "https://www.acecustomtailors.com/wedding-packages",
   },
   openGraph: {
-    title: "Wedding Packages | Ace Custom Tailors",
+    title: "Wedding Packages for Groomsmen | Ace Custom Tailors",
     description:
-      "Coordinated wedding tailoring packages for grooms and groomsmen.",
+      "Wedding packages for grooms and groomsmen in Louisville KY, with coordinated fabrics, group pricing and priority fittings so the whole party is ready on time.",
     url: "https://www.acecustomtailors.com/wedding-packages",
     siteName: "Ace Custom Tailors",
     type: "website",

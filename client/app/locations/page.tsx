@@ -5,16 +5,16 @@ import { STORE_LOCATIONS } from "@/lib/constants";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 
 export const metadata: Metadata = {
-  title: "Store Locations | Ace Custom Tailors Louisville KY",
+  title: { absolute: "Store Location and Hours Louisville | Ace Custom Tailors" },
   description:
-    "Visit Ace Custom Tailors in Louisville, KY. Find our address, store hours, phone number and directions. Walk in or book an appointment.",
+    "Ace Custom Tailors is located at 3042 Bardstown Rd in Louisville KY. Store hours, directions, parking and phone details are listed here for walk in visits.",
   alternates: {
     canonical: "https://www.acecustomtailors.com/locations",
   },
   openGraph: {
-    title: "Store Locations | Ace Custom Tailors",
+    title: "Store Location and Hours Louisville | Ace Custom Tailors",
     description:
-      "Visit Ace Custom Tailors in Louisville, KY. Address, hours, phone and directions.",
+      "Ace Custom Tailors is located at 3042 Bardstown Rd in Louisville KY. Store hours, directions, parking and phone details are listed here for walk in visits.",
     url: "https://www.acecustomtailors.com/locations",
     siteName: "Ace Custom Tailors",
     type: "website",

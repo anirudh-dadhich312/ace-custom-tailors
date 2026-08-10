@@ -28,16 +28,16 @@ const allison = Allison({
   weight: "400",
 });
 export const metadata: Metadata = {
-  title: "Made to Measure Suits | Ace Custom Tailors Louisville KY",
+  title: { absolute: "Made to Measure Suits Louisville KY | Ace Custom Tailors" },
   description:
-    "Made-to-measure suits tailored to your exact fit, without the wait. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+    "Made to measure suits shaped to your posture and proportions, cut from cloth you choose and ready in weeks at Ace Custom Tailors in Louisville KY. Book now.",
   alternates: {
     canonical: "https://www.acecustomtailors.com/made-to-measure",
   },
   openGraph: {
-    title: "Made to Measure Suits | Ace Custom Tailors",
+    title: "Made to Measure Suits Louisville KY | Ace Custom Tailors",
     description:
-      "Made-to-measure suits tailored to your exact fit, without the wait. Book a consultation with Ace Custom Tailors in Louisville, KY.",
+      "Made to measure suits shaped to your posture and proportions, cut from cloth you choose and ready in weeks at Ace Custom Tailors in Louisville KY. Book now.",
     url: "https://www.acecustomtailors.com/made-to-measure",
     siteName: "Ace Custom Tailors",
     type: "website",

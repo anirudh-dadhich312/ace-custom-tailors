@@ -15,9 +15,18 @@ import { fitCta, serviceHighlights } from "@/lib/alterations-data";
 import { getLandingPage } from "@/lib/strapi";
 
 export const metadata = {
-  title: "Alterations | Ace Custom Tailors",
+  title: { absolute: "Clothing Alterations Louisville KY | Ace Custom Tailors" },
   description:
-    "Masterful alterations for a flawless fit. Explore our tailoring services for men and women.",
+    "Clothing alterations in Louisville KY for men and women, covering hems, taper work, sleeve length, waist adjustments and repairs on suits, shirts and dresses.",
+  alternates: { canonical: "https://www.acecustomtailors.com/alterations" },
+  openGraph: {
+    title: "Clothing Alterations Louisville KY | Ace Custom Tailors",
+    description:
+      "Clothing alterations in Louisville KY for men and women, covering hems, taper work, sleeve length, waist adjustments and repairs on suits, shirts and dresses.",
+    url: "https://www.acecustomtailors.com/alterations",
+    siteName: "Ace Custom Tailors",
+    type: "website",
+  },
 };
 
 const heroContent = {

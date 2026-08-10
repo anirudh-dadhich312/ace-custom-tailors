@@ -122,9 +122,13 @@ export default function ProfilePage() {
 
             <PersonalInformation />
 
-            <AddressSection />
+            <div id="addresses" className="scroll-mt-28">
+              <AddressSection />
+            </div>
 
-            <MeasurementsSection />
+            <div id="measurements" className="scroll-mt-28">
+              <MeasurementsSection />
+            </div>
 
             <PreferencesSection />
           </div>

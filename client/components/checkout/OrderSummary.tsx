@@ -12,6 +12,10 @@ interface OrderSummaryProps {
   onCouponChange: (value: string) => void;
   onApplyCoupon: () => void;
   couponStatus: "idle" | "applied" | "invalid";
+  // Line editing (quantity / remove) — only wired for a real cart.
+  editable?: boolean;
+  onSetQuantity?: (index: number, quantity: number) => void;
+  onRemove?: (index: number) => void;
 }
 
 const PERKS = [
@@ -42,6 +46,9 @@ export default function OrderSummary({
   onCouponChange,
   onApplyCoupon,
   couponStatus,
+  editable = false,
+  onSetQuantity,
+  onRemove,
 }: OrderSummaryProps) {
   return (
     <aside className="w-full rounded-md bg-[#7D702B1F] p-6 min-h-full">
@@ -57,6 +64,10 @@ export default function OrderSummary({
           <OrderItem
             key={`${item.id}-${item.size}-${item.fabric}-${item.fit ?? ""}-${i}`}
             item={item}
+            editable={editable}
+            onIncrease={() => onSetQuantity?.(i, item.qty + 1)}
+            onDecrease={() => onSetQuantity?.(i, item.qty - 1)}
+            onRemove={() => onRemove?.(i)}
           />
         ))}
       </div>

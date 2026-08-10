@@ -116,6 +116,37 @@ export default function WomenPantPage() {
     return matchesTab && matchesType && matchesColor;
   });
 
+  // Deep-link the current curated selection into the full /shop catalog, so the
+  // shopper can always jump from these highlights to every matching product
+  // (the real 80-item catalog, one filter engine — no dead-ends). /shop reads
+  // ?category / ?color / ?q and validates them against the live catalog.
+  const shopHref = (() => {
+    const params = new URLSearchParams();
+    params.set("category", "Wedding Suit");
+    if (selectedColor) params.set("color", selectedColor);
+    // Suit type (tab) and wedding type become a free-text search the shop runs
+    // against product name / type.
+    const terms: string[] = [];
+    if (selectedTab && selectedTab !== "all-suits") {
+      terms.push(selectedTab.replace(/-/g, " "));
+    }
+    if (selectedType && selectedType !== "all") terms.push(selectedType);
+    if (terms.length) params.set("q", terms.join(" "));
+    return `/shop?${params.toString()}`;
+  })();
+
+  // Human summary of the active selection for the CTA label.
+  const shopCtaLabel = (() => {
+    const bits: string[] = [];
+    if (selectedColor) bits.push(selectedColor);
+    if (selectedTab && selectedTab !== "all-suits")
+      bits.push(selectedTab.replace(/-/g, " "));
+    const noun = bits.length
+      ? `${bits.join(" ")} wedding suits`
+      : "wedding suits";
+    return `See all ${noun} in Shop`;
+  })();
+
   const steps = [
     {
       title: "Consultation",
@@ -210,6 +241,8 @@ export default function WomenPantPage() {
         subtitleColor="text-black"
       />
 
+      {/* --- Filters grouped together, above the results --- */}
+
       {/* Browse by wedding type */}
       <section className="pt-10">
         <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
@@ -236,22 +269,35 @@ export default function WomenPantPage() {
         </div>
       </section>
 
-      <SuitCollection
-      heading="BROWSE BY SUIT TYPE"
-        title="Suits"
-        total={filteredSuits.length}
-        suits={filteredSuits}
-        tabs={suitTypes}
-        activeTab={selectedTab}
-        onTabChange={setSelectedTab}
-      />
-
+      {/* Browse by colour — grouped with the other filters, above the grid */}
       <BrowseByColor
         colors={suitColors}
         selectedName={selectedColor}
         onColorChange={(c) =>
           setSelectedColor((prev) => (prev === c.name ? null : c.name))
         }
+      />
+
+      {/* Jump from these curated highlights to the full catalog, pre-filtered. */}
+      <div className="mx-auto mt-8 flex max-w-[1280px] justify-center px-4">
+        <Link
+          href={shopHref}
+          className="inline-flex items-center gap-2 rounded-full border border-[#9B8538] px-7 py-3 font-roboto text-[15px] font-semibold text-[#8F7B2F] transition-colors hover:bg-[#9B8538] hover:text-white"
+        >
+          {shopCtaLabel}
+          <span aria-hidden>→</span>
+        </Link>
+      </div>
+
+      {/* Suit-type tabs + the filtered product grid (results) */}
+      <SuitCollection
+        heading="BROWSE BY SUIT TYPE"
+        title="Suits"
+        total={filteredSuits.length}
+        suits={filteredSuits}
+        tabs={suitTypes}
+        activeTab={selectedTab}
+        onTabChange={setSelectedTab}
       />
 
       <section className="py-8 mt-10">

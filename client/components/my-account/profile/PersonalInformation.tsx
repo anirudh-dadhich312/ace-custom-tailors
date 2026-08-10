@@ -94,6 +94,8 @@ export default function PersonalInformation() {
         firstName: data.firstName,
         lastName: data.lastName,
         phone: data.phone,
+        altPhone: data.altPhone || undefined,
+        preferredContact: data.preferredContact || undefined,
         dateOfBirth: data.dob || undefined,
         gender: data.gender || undefined,
       });
@@ -150,49 +152,49 @@ export default function PersonalInformation() {
           <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-x-16">
             {" "}   
             <Input
-              label="Full Name*"
-              placeholder="Ace Custom Tailors"
+              label="First Name*"
+              placeholder="First name"
               register={register("firstName", {
                 required: "First name is required",
               })}
               error={errors.firstName?.message}
               disabled={!isEditing}
             />
+            {/* Last name is optional — a required last name previously blocked
+                the whole form (incl. saving the phone) for single-name users. */}
             <Input
-              label="Last Name*"
+              label="Last Name"
               placeholder="Enter last name"
-              register={register("lastName", {
-                required: "Last name is required",
-              })}
+              register={register("lastName")}
               error={errors.lastName?.message}
               disabled={!isEditing}
             />
+            {/* Email is shown for reference but not editable here (changing it
+                needs re-verification) — not required so it can't block save. */}
             <Input
               label="Email Address"
               type="email"
               placeholder="acecustomtailors@yahoo.com"
-              register={register("email", {
-                required: "Email is required",
-                pattern: {
-                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                  message: "Enter a valid email",
-                },
-              })}
+              register={register("email")}
               error={errors.email?.message}
-              disabled={!isEditing}
+              disabled
             />
             <PhoneInput
               label="Alternative Phone (Optional)"
-              placeholder="+91 98765 43210"
-              value={watch("altPhone")}
-              onChange={(v: string) => setValue("altPhone", v)}
+              placeholder="+1 (502) 555-0123"
+              value={watch("altPhone") ?? ""}
+              onChange={(v: string) =>
+                setValue("altPhone", v, { shouldDirty: true })
+              }
               disabled={!isEditing}
             />
             <PhoneInput
               label="Phone Number"
-              placeholder="+91 98765 43210"
-              value={watch("phone")}
-              onChange={(v: string) => setValue("phone", v)}
+              placeholder="+1 (502) 555-0123"
+              value={watch("phone") ?? ""}
+              onChange={(v: string) =>
+                setValue("phone", v, { shouldDirty: true })
+              }
               disabled={!isEditing}
             />
             <SelectInput
@@ -298,7 +300,7 @@ function PhoneInput({
       </label>
 
       <PhoneInputLib
-        country="in"
+        country="us"
         enableSearch
         value={value}
         onChange={onChange}

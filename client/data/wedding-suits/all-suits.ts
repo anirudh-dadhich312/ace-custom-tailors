@@ -97,7 +97,7 @@ export const allSuits = [
     slug: "classic-wine-suit",
     title: "Classic Wine Suit",
     category: "double-breasted",
-    color: "Brown",
+    color: "Burgundy",
     weddingType: "Informal",
     price: "799",
     image: "/images/wedding/classic/wine.png",
@@ -117,13 +117,15 @@ export const weddingTypes = [
 
 
 
+// Colours actually represented in the wedding suits above — so no swatch is a
+// dead filter that returns zero results.
 export const suitColors = [
   { id: 1, name: "Black", color: "#050507" },
-  { id: 2, name: "Royal Blue", color: "#17148D" },
-  { id: 3, name: "Grey", color: "#9798A3" },
-  { id: 4, name: "Navy", color: "#1A237E" },
+  { id: 2, name: "Navy", color: "#1A237E" },
+  { id: 3, name: "Royal Blue", color: "#17148D" },
+  { id: 4, name: "Grey", color: "#9798A3" },
   { id: 5, name: "Brown", color: "#764634" },
-  { id: 6, name: "Beige", color: "#F0D9B0" },
-  { id: 7, name: "White", color: "#FFFFFF" },
+  { id: 6, name: "Burgundy", color: "#5C2A34" },
+  { id: 7, name: "Beige", color: "#F0D9B0" },
   { id: 8, name: "Olive", color: "#5C7530" },
 ];

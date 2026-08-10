@@ -1,6 +1,15 @@
 import { Star } from "lucide-react";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import { getGoogleReviews } from "@/lib/google-reviews";
+import ReviewsCarousel, { type CarouselReview } from "./ReviewsCarousel";
+
+// Fallback avatars for reviews without a Google profile photo (cycled).
+const FALLBACK_AVATARS = [
+  "/images/testimonials/Ellipse 644.png",
+  "/images/testimonials/Ellipse 645.png",
+  "/images/testimonials/Ellipse 646.png",
+  "/images/testimonials/Ellipse 647.png",
+];
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -21,9 +30,17 @@ function Stars({ rating }: { rating: number }) {
 }
 
 // Server component: fetches reviews (live Google Places when configured, else a
-// curated fallback) and renders a Google-style reviews section + Review schema.
+// curated fallback), renders them in the Testimonials carousel design with a
+// Google-branded header + aggregate rating, and emits Review schema for SEO.
 export default async function GoogleReviews() {
   const { reviews, rating, total, live } = await getGoogleReviews();
+
+  const carouselReviews: CarouselReview[] = reviews.map((r, i) => ({
+    review: r.text,
+    name: r.author,
+    location: r.relativeTime || "Google Review",
+    image: r.profilePhoto || FALLBACK_AVATARS[i % FALLBACK_AVATARS.length],
+  }));
 
   return (
     <section className="bg-white py-16 lg:py-20">
@@ -39,11 +56,21 @@ export default async function GoogleReviews() {
       />
 
       <div className="container-site">
-        {/* Header */}
+        {/* Header — Google branding + aggregate rating */}
         <div className="flex flex-col items-center text-center">
-          <div className="flex items-center gap-2">
-            {/* Google "G" wordmark in brand colors */}
-            <span className="text-2xl font-bold tracking-tight">
+          <div className="mb-3 flex flex-col items-center">
+            <p className="font-roboto text-[20px] font-medium uppercase text-gold">
+              Testimonials
+            </p>
+            <span className="mt-3 h-[2px] w-[90px] rounded-full bg-gold" />
+          </div>
+
+          <h2 className="font-bebas text-3xl font-medium uppercase tracking-normal text-[#191612] lg:text-[36px] lg:leading-[55px]">
+            Our Happy Customer&apos;s Lovable Words
+          </h2>
+
+          <div className="mt-5 flex items-center gap-3">
+            <span className="text-lg font-bold tracking-tight">
               <span style={{ color: "#4285F4" }}>G</span>
               <span style={{ color: "#EA4335" }}>o</span>
               <span style={{ color: "#FBBC04" }}>o</span>
@@ -51,60 +78,21 @@ export default async function GoogleReviews() {
               <span style={{ color: "#34A853" }}>l</span>
               <span style={{ color: "#EA4335" }}>e</span>
             </span>
-            <span className="text-2xl font-semibold text-[#1A1A1A]">
-              Reviews
-            </span>
-          </div>
-
-          <div className="mt-4 flex items-center gap-3">
-            <span className="text-3xl font-bold text-[#1A1A1A]">
+            <span className="text-lg font-bold text-[#1A1A1A]">
               {rating.toFixed(1)}
             </span>
-            <div>
-              <Stars rating={rating} />
-              <p className="mt-1 text-xs text-[#6B6B6B]">
-                Based on {total}
-                {live ? "" : "+"} reviews
-              </p>
-            </div>
+            <Stars rating={rating} />
+            <span className="text-xs text-[#6B6B6B]">
+              Based on {total}
+              {live ? "" : "+"} reviews
+            </span>
           </div>
         </div>
 
-        {/* Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {reviews.slice(0, 6).map((r, i) => (
-            <article
-              key={`${r.author}-${i}`}
-              className="flex flex-col rounded-2xl border border-neutral-200 bg-[#FAFAFA] p-6"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#9B8538] text-sm font-semibold text-white">
-                    {r.author.charAt(0).toUpperCase()}
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-[#1A1A1A]">
-                      {r.author}
-                    </p>
-                    {r.relativeTime && (
-                      <p className="text-xs text-[#9B9B9B]">{r.relativeTime}</p>
-                    )}
-                  </div>
-                </div>
-                {/* Google glyph */}
-                <span className="text-lg font-bold">
-                  <span style={{ color: "#4285F4" }}>G</span>
-                </span>
-              </div>
-              <div className="mt-3">
-                <Stars rating={r.rating} />
-              </div>
-              <p className="mt-3 text-sm leading-6 text-[#555]">{r.text}</p>
-            </article>
-          ))}
-        </div>
+        {/* Reviews in the Testimonials carousel design */}
+        <ReviewsCarousel reviews={carouselReviews} />
 
-        <div className="mt-10 text-center">
+        <div className="mt-12 text-center">
           <a
             href="https://www.google.com/search?q=Ace+Custom+Tailors+Louisville+KY+reviews"
             target="_blank"

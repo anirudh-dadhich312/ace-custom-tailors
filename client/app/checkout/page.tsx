@@ -102,8 +102,22 @@ const CheckoutPage = () => {
     },
   });
   const router = useRouter();
-  const { lines: cartLines, clear: clearCart } = useCart();
+  const {
+    lines: cartLines,
+    clear: clearCart,
+    setQuantity: setCartQuantity,
+    remove: removeCartLine,
+  } = useCart();
   const { user } = useAuth();
+
+  // Track whether the cart was ever non-empty during this checkout session, so
+  // that emptying it (via the new remove/quantity controls) shows a proper
+  // empty state instead of silently falling back to the sample preview items.
+  const [hadItems, setHadItems] = useState(false);
+  useEffect(() => {
+    if (cartLines.length > 0) setHadItems(true);
+  }, [cartLines.length]);
+  const cartEmptied = hadItems && cartLines.length === 0;
 
   // Prefill billing name/email from the logged-in user.
   useEffect(() => {
@@ -277,11 +291,43 @@ const CheckoutPage = () => {
     }
   });
 
+  // If the customer removed everything at checkout, prompt them back to the shop
+  // rather than showing the sample-preview items.
+  if (cartEmptied) {
+    return (
+      <div className="min-h-screen bg-white">
+        <main className="mx-auto max-w-2xl px-6 py-24 text-center">
+          <h1 className="text-2xl font-bold text-[#1A1A1A]">
+            Your cart is empty
+          </h1>
+          <p className="mt-3 text-[#6B6B6B]">
+            You&rsquo;ve removed all items from your order. Add something to
+            continue to checkout.
+          </p>
+          <Link
+            href="/shop"
+            className="mt-8 inline-block rounded-md bg-[#7C6B29] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#665824]"
+          >
+            Continue Shopping
+          </Link>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-white">
       {/* <CheckoutStepper currentStep="payment" /> */}
 
       <main className="mx-auto max-w-7xl px-6 py-10 sm:px-10">
+        {/* Back to cart */}
+        <Link
+          href="/cart"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#7A7568] transition-colors hover:text-[#1A1A1A]"
+        >
+          <span aria-hidden>←</span> Back to Cart
+        </Link>
+
         {/* Step indicator */}
         <div className="mb-8">
           <div className="flex items-center gap-3 text-sm font-semibold">
@@ -364,6 +410,11 @@ const CheckoutPage = () => {
                 onCouponChange={setCouponCode}
                 onApplyCoupon={applyCoupon}
                 couponStatus={couponStatus}
+                // Editable only for a real cart (not the sample fallback). The
+                // orderItems map is 1:1 with cartLines by index.
+                editable={cartLines.length > 0}
+                onSetQuantity={setCartQuantity}
+                onRemove={removeCartLine}
               />
             </div>
           </div>

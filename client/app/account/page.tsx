@@ -77,7 +77,7 @@ export default function AccountPage() {
           {/* Quick links */}
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
             <Link
-              href="/wishlist"
+              href="/my-account/wishlist"
               className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-md"
             >
               <div className="flex items-center gap-3">

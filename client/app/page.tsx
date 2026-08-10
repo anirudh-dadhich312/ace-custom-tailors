@@ -7,7 +7,6 @@ import WhyChooseUs from "@/components/home/WhyChooseUs";
 import CategoryMosaic from "@/components/home/CategoryMosaic";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import VisitUsInPerson from "@/components/home/VisitUsInPerson";
-import Testimonials from "@/components/common/Testimonials/Testimonials";
 import GoogleReviews from "@/components/home/GoogleReviews";
 import FaqAccordion from "@/components/common/FaqAccordion";
 
@@ -41,7 +40,6 @@ export default async function Home() {
       <WhyChooseUs />
       <CategoryMosaic />
       <FeaturedProducts />
-      <Testimonials />
       <GoogleReviews />
       <FaqAccordion />
       

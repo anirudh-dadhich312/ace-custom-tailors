@@ -4,7 +4,6 @@ import {
   Heart,
   Ruler,
   MapPin,
-  CreditCard,
   Lock,
   LogOut,
 } from "lucide-react";
@@ -32,23 +31,18 @@ export const sidebarItems: SidebarItem[] = [
   },
   {
     title: "Wishlist",
-    href: "/wishlist",
+    href: "/my-account/wishlist",
     icon: Heart,
   },
   {
     title: "My Measurements",
-    href: "/my-account/profile",
+    href: "/my-account/profile#measurements",
     icon: Ruler,
   },
   {
     title: "Saved Addresses",
-    href: "/my-account/profile",
+    href: "/my-account/profile#addresses",
     icon: MapPin,
-  },
-  {
-    title: "Payment Methods",
-    href: "/my-account/profile",
-    icon: CreditCard,
   },
   {
     title: "Change Password",

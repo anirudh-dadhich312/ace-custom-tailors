@@ -32,7 +32,21 @@ export default function ProductCard({
   };
 
   const handleQuickAdd = () => {
-    addToCart(product);
+    // Quick-add from the grid: store a CLEAN cart product — strip the
+    // sizes/colors/pattern filter arrays that would otherwise bloat the cart —
+    // and default to the first available size, so the line is a real variant
+    // rather than an unconfigured product. Colour/fabric is chosen on the detail
+    // page (the grid's `colors` are hex swatches, not customer-facing names).
+    const cartProduct: Product = {
+      id: product.id,
+      slug: product.slug,
+      category: product.category,
+      name: product.name,
+      image: product.image,
+      originalPrice: product.originalPrice,
+      salePrice: product.salePrice,
+    };
+    addToCart(cartProduct, { size: product.sizes?.[0] });
     onQuickAdd?.(product);
   };
 

@@ -4,7 +4,7 @@ import { weddingFaqs } from "@/data/page-faqs";
 import { Container, PageShell, Section } from "@/components/layout/page";
 import WhyChooseUs from "@/components/common/WhyChooseUs/WhyChooseUs";
 import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
-import Testimonials from "@/components/common/Testimonials/Testimonials";
+import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import Hero from "@/components/common/Hero";

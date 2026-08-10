@@ -370,46 +370,10 @@ export async function getCategoryTiles(): Promise<CategoryTile[]> {
 export const getFeaturedProducts = () =>
   strapiGet('products?filters[isFeatured][$eq]=true&populate=*&pagination[pageSize]=100')
 
-export const getTestimonials = () =>
-  strapiGet('testimonials?filters[isApproved][$eq]=true&sort=displayOrder:asc')
-
-// Approved testimonials mapped to the carousel card shape. The testimonial
-// content-type has no image field, so a default avatar is supplied.
-export interface TestimonialCardData {
-  id: number
-  review: string
-  name: string
-  location: string
-  image: string
-}
-
-// Real avatar images that exist in public/; the testimonial content-type has
-// no image field, so we cycle these across the CMS testimonials.
-const TESTIMONIAL_AVATARS = [
-  '/images/testimonials/Ellipse 644.png',
-  '/images/testimonials/Ellipse 645.png',
-  '/images/testimonials/Ellipse 646.png',
-  '/images/testimonials/Ellipse 647.png',
-]
-
-export async function getTestimonialCards(): Promise<TestimonialCardData[]> {
-  try {
-    const res = await getTestimonials()
-    const rows = Array.isArray(res?.data) ? res.data : []
-    return rows.map((r: any, i: number) => {
-      const a = r.attributes ?? r
-      return {
-        id: r.id,
-        review: a.reviewText,
-        name: a.customerName,
-        location: a.location || '',
-        image: TESTIMONIAL_AVATARS[i % TESTIMONIAL_AVATARS.length],
-      }
-    })
-  } catch {
-    return []
-  }
-}
+// Note: testimonials are now sourced from Google reviews (lib/google-reviews.ts
+// → lib/review-cards.ts), not Strapi. The Strapi `testimonial` content-type and
+// its getTestimonials/getTestimonialCards helpers were removed to avoid a
+// CMS section that looked editable but never reached the site.
 
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')

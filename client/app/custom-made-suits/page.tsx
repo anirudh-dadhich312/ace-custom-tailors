@@ -4,7 +4,7 @@ import FabricCollection from "@/components/custom-made-suits/FabricCollection";
 import WhyChooseUs from "@/components/common/WhyChooseUs/WhyChooseUs";
 import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline";
 import Gallery from "@/components/common/Gallery/Gallery";
-import Testimonials from "@/components/common/Testimonials/Testimonials";
+import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import ImageSection from "@/components/common/ImageSection";

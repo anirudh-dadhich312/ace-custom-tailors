@@ -9,7 +9,7 @@ import ContentWithImage from "@/components/common/ContentWithImage";
 import Hero from "@/components/common/Hero";
 import ImageSection from "@/components/common/ImageSection";
 import ServiceHighlights from "@/components/common/ServiceHighlights";
-import Testimonials from "@/components/common/Testimonials/Testimonials";
+import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import { PageShell } from "@/components/layout/page";
 import { fitCta, serviceHighlights } from "@/lib/alterations-data";
 import { getLandingPage } from "@/lib/strapi";

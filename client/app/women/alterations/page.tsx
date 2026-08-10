@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageShell, Section } from "@/components/layout/page";
-import Testimonials from "@/components/common/Testimonials/Testimonials";
+import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import ImageSection from "@/components/common/ImageSection";
 import ContentWithImage from "@/components/common/ContentWithImage";

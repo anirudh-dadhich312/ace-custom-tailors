@@ -5,7 +5,7 @@ export const womenCategories = [
     description:
       "Elegant custom dresses tailored for weddings, formal events, and special occasions.",
     image: "/images/womenhub/dresses.png",
-    href: "/women/custom-suits",
+    href: "/women/all-dresses",
   },
   {
     id: 2,
@@ -37,6 +37,6 @@ export const womenCategories = [
     description:
       "Luxury tuxedos designed for bold, confident, and timeless sophistication.",
     image: "/images/womenhub/tuxedos.png",
-    href: "/women/custom-suits",
+    href: "/women/all-tuxedos",
   },
 ];

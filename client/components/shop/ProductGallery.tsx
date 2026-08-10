@@ -2,17 +2,28 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { Heart } from "lucide-react";
+import type { Product } from "@/types/shop";
+import { useWishlist } from "@/context/WishlistContext";
 
 interface ProductGalleryProps {
   images: string[];
   productName: string;
+  // Full product record for the wishlist toggle — the heart is hidden when
+  // this isn't provided, since toggling requires more than just the images.
+  wishlistProduct?: Product;
 }
 
 export default function ProductGallery({
   images,
   productName,
+  wishlistProduct,
 }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const { isInWishlist, toggle } = useWishlist();
+  const isFavorite = wishlistProduct
+    ? isInWishlist(wishlistProduct.id)
+    : false;
 
   // A Strapi product with no media maps to images: [] — never pass an empty/
   // undefined src to next/image (it throws). Fall back to the placeholder.
@@ -80,6 +91,22 @@ export default function ProductGallery({
         fill
         className="object-cover object-top"
       />
+
+      {wishlistProduct && (
+        <button
+          type="button"
+          aria-label={isFavorite ? "Remove from wishlist" : "Add to wishlist"}
+          aria-pressed={isFavorite}
+          onClick={() => toggle(wishlistProduct)}
+          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-sm transition-colors hover:bg-white"
+        >
+          <Heart
+            className={`h-5 w-5 ${
+              isFavorite ? "fill-[#7C6B29] text-[#7C6B29]" : "text-neutral-600"
+            }`}
+          />
+        </button>
+      )}
     </div>
   </div>
   );

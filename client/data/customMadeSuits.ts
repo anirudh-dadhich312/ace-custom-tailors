@@ -183,7 +183,7 @@ export const testimonials = [
     location: "Louisville, KY",
     image: "/images/testimonials/Ellipse 647.png",
     review:
-      "This place is awesome! The place is quaint and hospitable. Also, it has been in business for over 40 years! The quality of work was amazing. I highly recommend this place!",
+      "This place is awesome! The place is quaint and hospitable. Also, it has been in business for over 25 years! The quality of work was amazing. I highly recommend this place!",
   },
   {
     id: 5,

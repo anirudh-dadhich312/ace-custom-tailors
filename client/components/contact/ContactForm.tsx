@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Mail, ChevronDown, Phone } from "lucide-react";
@@ -56,13 +56,16 @@ export default function ContactForm() {
       }
       setStatus("success");
       setStatusMsg(
-        result.message || "Message sent! We'll get back to you within 24 hours.",
+        result.message ||
+          "Message sent! We'll get back to you within 24 hours.",
       );
       reset();
     } catch (err) {
       setStatus("error");
       setStatusMsg(
-        err instanceof Error ? err.message : "Something went wrong. Please try again.",
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
       );
     }
   };
@@ -74,10 +77,7 @@ export default function ContactForm() {
         <span className="absolute -left-[5px] top-0 h-[8px] w-[8px] rotate-45 bg-[#9A843A]" />
       </div>
 
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="space-y-5"
-      >
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {/* Row 1 */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-x-[61px] md:gap-y-6">
           <div>
@@ -174,8 +174,7 @@ export default function ContactForm() {
               {...register("email", {
                 required: "Email is required",
                 pattern: {
-                  value:
-                    /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                  value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
                   message: "Enter a valid email",
                 },
               })}
@@ -190,9 +189,7 @@ export default function ContactForm() {
           </div>
 
           {errors.email && (
-            <p className="mt-1 text-sm text-red-500">
-              {errors.email.message}
-            </p>
+            <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
           )}
         </div>
 
@@ -243,21 +240,18 @@ export default function ContactForm() {
 
           <span>
             I agree to the{" "}
-            <span className="text-[#9A843A]">
+            <Link href="/terms" className="text-[#9A843A] cursor-pointer">
               Terms & Conditions
-            </span>{" "}
+            </Link>{" "}
             and{" "}
-            <span className="text-[#9A843A]">
+            <Link href="/privacy-policy" className="text-[#9A843A] cursor-pointer">
               Privacy Policy
-            </span>
-            .
-          </span>
+            </Link>
+       </span>
         </label>
 
         {errors.agree && (
-          <p className="text-sm text-red-500">
-            {errors.agree.message}
-          </p>
+          <p className="text-sm text-red-500">{errors.agree.message}</p>
         )}
 
         {/* Status message */}

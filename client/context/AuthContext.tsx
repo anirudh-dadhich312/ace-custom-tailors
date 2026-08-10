@@ -62,6 +62,7 @@ interface AuthContextValue {
     email: string,
     password: string,
     phone?: string,
+    profile?: { firstName?: string; lastName?: string },
   ) => Promise<void>;
   logout: () => void;
 }
@@ -130,24 +131,59 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email: string,
       password: string,
       phone?: string,
+      profile?: { firstName?: string; lastName?: string },
     ) => {
-      const res = await authFetch(`${STRAPI_URL}/api/auth/local/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, email, password }),
-      });
-      const data = await res.json().catch(() => ({}));
+      // Strapi enforces a UNIQUE username. The caller's username is derived from
+      // the user's name, so two people with the same name (or an email whose
+      // local-part matches an existing username) would collide even with a fresh
+      // email — surfacing a misleading "Email or Username are already taken".
+      // Retry with an increasingly disambiguated username so a username clash
+      // never blocks a genuinely new email; a real EMAIL conflict still surfaces.
+      const attempt = async (uname: string) => {
+        const res = await authFetch(
+          `${STRAPI_URL}/api/auth/local/register`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: uname, email, password }),
+          },
+        );
+        const data = await res.json().catch(() => ({}));
+        return { res, data };
+      };
+
+      const isUsernameTaken = (data: any) =>
+        typeof data?.error?.message === "string" &&
+        /username/i.test(data.error.message) &&
+        /taken/i.test(data.error.message);
+      // Strapi returns a combined "Email or Username are already taken" for
+      // both cases. Only the email is guaranteed-unique here, so if the FIRST
+      // attempt (name-based username) fails, retry with unique usernames; if
+      // those keep failing, the conflict is genuinely the email.
+      let { res, data } = await attempt(username);
+      for (let i = 0; !res.ok && i < 3; i++) {
+        const suffix = Math.random().toString(36).slice(2, 7);
+        ({ res, data } = await attempt(`${username}-${suffix}`.toLowerCase()));
+      }
+
       if (!res.ok) {
-        // Surface Strapi's real message (e.g. "Email is already taken") so the
-        // user sees a genuine conflict, not a generic failure.
+        // After retries, a remaining conflict is the email (or another genuine
+        // error). Give a clear, email-specific message for the common case.
+        const raw = data?.error?.message || "Could not create your account.";
         throw new Error(
-          data?.error?.message || "Could not create your account.",
+          isUsernameTaken(data) || /taken/i.test(raw)
+            ? "An account with this email already exists. Try signing in instead."
+            : raw,
         );
       }
       persist({ user: data.user, token: data.jwt });
-      // Persist the phone to the new user's profile (best-effort — never block
+      // Persist name + phone to the new user's profile (best-effort — never block
       // account creation on it).
-      if (phone && data?.jwt) {
+      const profilePatch: Record<string, unknown> = {};
+      if (phone) profilePatch.phone = phone;
+      if (profile?.firstName) profilePatch.firstName = profile.firstName;
+      if (profile?.lastName) profilePatch.lastName = profile.lastName;
+      if (Object.keys(profilePatch).length && data?.jwt) {
         try {
           await fetch(`${STRAPI_URL}/api/users/me`, {
             method: "PUT",
@@ -155,10 +191,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               "Content-Type": "application/json",
               Authorization: `Bearer ${data.jwt}`,
             },
-            body: JSON.stringify({ phone }),
+            body: JSON.stringify(profilePatch),
           });
         } catch {
-          /* ignore — phone can be added later from the profile page */
+          /* ignore — details can be added later from the profile page */
         }
       }
     },

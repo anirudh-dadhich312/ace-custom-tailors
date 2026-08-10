@@ -37,15 +37,23 @@ export default function SignupForm() {
     setError("");
     setLoading(true);
     try {
-      // Strapi requires a username — build one from the name (fallback: email).
+      // Strapi requires a unique username — build one from the name (fallback:
+      // email local-part). If it collides, registerUser transparently retries
+      // with a disambiguated username, so a name clash never blocks signup.
       const username =
-        `${data.firstName ?? ""}${data.lastName ?? ""}`.trim() ||
+        `${data.firstName ?? ""}${data.lastName ?? ""}`
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9._-]/g, "") ||
         data.email.split("@")[0];
       // Combine the selected dialing code with the number (the "-CA" suffix on
       // Canada's option only disambiguates the select; strip it for the code).
       const dialCode = (data.countryCode || "+91").replace(/-.*$/, "");
       const fullPhone = data.phone ? `${dialCode}${data.phone}` : "";
-      await registerUser(username, data.email, data.password, fullPhone);
+      await registerUser(username, data.email, data.password, fullPhone, {
+        firstName: data.firstName?.trim(),
+        lastName: data.lastName?.trim(),
+      });
       router.push("/");
     } catch (err) {
       setError(

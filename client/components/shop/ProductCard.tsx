@@ -34,9 +34,11 @@ export default function ProductCard({
   const handleQuickAdd = () => {
     // Quick-add from the grid: store a CLEAN cart product — strip the
     // sizes/colors/pattern filter arrays that would otherwise bloat the cart —
-    // and default to the first available size, so the line is a real variant
-    // rather than an unconfigured product. Colour/fabric is chosen on the detail
-    // page (the grid's `colors` are hex swatches, not customer-facing names).
+    // and default to a complete variant so the line is real rather than
+    // unconfigured. Colour/fabric is chosen on the detail page (the grid's
+    // `colors` are hex swatches, not customer-facing names), but size and fit
+    // are defaulted here to match the detail page's initial selection ("Modern
+    // Fit") — previously fit was left blank, so quick-added lines had no fit.
     const cartProduct: Product = {
       id: product.id,
       slug: product.slug,
@@ -46,7 +48,10 @@ export default function ProductCard({
       originalPrice: product.originalPrice,
       salePrice: product.salePrice,
     };
-    addToCart(cartProduct, { size: product.sizes?.[0] });
+    addToCart(cartProduct, {
+      size: product.sizes?.[0],
+      fit: "Modern Fit",
+    });
     onQuickAdd?.(product);
   };
 

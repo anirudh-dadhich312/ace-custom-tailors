@@ -21,6 +21,45 @@ test("wedding page links to /shop pre-filtered", async ({ page }) => {
   expect(href).toContain("category=Wedding");
 });
 
+// A ?color= deep-link must actually select the matching swatch (the colour
+// names map to the catalog's hex values). Regression: Beige (#f5f2ea) wasn't
+// selected. We stub the products API with a beige product so the assertion is
+// deterministic and doesn't depend on the live (cold-starting) backend.
+test("shop deep-link selects the colour swatch", async ({ page }) => {
+  await page.route("**/api/products**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        data: [
+          {
+            id: 1,
+            attributes: {
+              slug: "beige-wedding-tuxedo",
+              name: "Beige Wedding Tuxedo",
+              productType: "Wedding Suit",
+              price: 499,
+              salePrice: 379,
+              colors: ["#f5f2ea", "#111111"],
+              sizes: ["40", "42"],
+              images: { data: [] },
+            },
+          },
+        ],
+        meta: {},
+      }),
+    });
+  });
+
+  await page.goto("/shop?color=Beige", { waitUntil: "domcontentloaded" });
+  await waitHydrated(page);
+
+  // The Beige swatch is present and in the selected (ring) state from the link.
+  const beige = page.locator('button[aria-label="Beige"]').first();
+  await expect(beige).toBeVisible();
+  await expect(beige).toHaveClass(/ring-2/);
+});
+
 // A ?q= that matches nothing must land on the friendly empty state (with a
 // consultation CTA), not a blank grid.
 test("shop shows empty state + consultation CTA on no matches", async ({

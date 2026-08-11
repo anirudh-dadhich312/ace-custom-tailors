@@ -149,7 +149,7 @@ export const testimonialsContent = {
     {
       id: "t3",
       quote:
-        "This place is awesome! The place is quaint and hospitable. Also, it has been in business for over25 years! The quality of work was amazing (more than I expected to say the least) I highly recommend this place!",
+        "This place is awesome! The place is quaint and hospitable. Also, it has been in business for over 25 years! The quality of work was amazing (more than I expected to say the least) I highly recommend this place!",
       name: "Elena Ruiz",
       location: "Louisville, KY",
       avatar:

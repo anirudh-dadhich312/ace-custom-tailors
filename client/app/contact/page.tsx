@@ -5,16 +5,16 @@ import FindUsSection from "@/components/contact/FindUs";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Ace Custom Tailors Louisville KY",
+  title: { absolute: "Contact Our Louisville KY Tailor Shop | Ace Custom Tailors" },
   description:
-    "Get in touch with Ace Custom Tailors in Louisville, KY. Visit us at 3042 Bardstown Rd, call +1 (502) 432-4366, or send us a message.",
+    "Contact Ace Custom Tailors in Louisville KY. Visit 3042 Bardstown Rd, call +1 502 432 4366, or send a message and our team will reply the same working day.",
   alternates: {
     canonical: "https://www.acecustomtailors.com/contact",
   },
   openGraph: {
-    title: "Contact Us | Ace Custom Tailors",
+    title: "Contact Our Louisville KY Tailor Shop | Ace Custom Tailors",
     description:
-      "Get in touch with Ace Custom Tailors in Louisville, KY. Visit us at 3042 Bardstown Rd or call +1 (502) 432-4366.",
+      "Contact Ace Custom Tailors in Louisville KY. Visit 3042 Bardstown Rd, call +1 502 432 4366, or send a message and our team will reply the same working day.",
     url: "https://www.acecustomtailors.com/contact",
     siteName: "Ace Custom Tailors",
     type: "website",

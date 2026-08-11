@@ -107,7 +107,7 @@ export const BUSINESS_INFO = {
   email: 'acecustomtailors@yahoo.com',
   hours: 'Mon-Sat: 9AM - 6PM',
   tagline:
-    'Ace Custom Tailors specializes in bespoke tailoring, premium alterations, and custom-fit designs. With over25 years of craftsmanship, we ensure impeccable quality and a perfect fit for every client.',
+    'Ace Custom Tailors specializes in bespoke tailoring, premium alterations, and custom-fit designs. With over 25 years of craftsmanship, we ensure impeccable quality and a perfect fit for every client.',
   social: {
     instagram: '',
     facebook: '',
@@ -126,8 +126,8 @@ export const STORE_LOCATIONS = [
     phone: '+1 (502) 432-4366',
     email: 'acecustomtailors@yahoo.com',
     hours: [
-      { day: 'Monday – Friday', time: '10:00 AM – 7:00 PM' },
-      { day: 'Saturday', time: '10:00 AM – 6:00 PM' },
+      { day: 'Monday – Friday', time: '10:00 AM – 6:00 PM' },
+      { day: 'Saturday', time: '10:00 AM – 4:00 PM' },
       { day: 'Sunday', time: 'Closed' },
     ],
     // Google Maps embed + directions links.

@@ -22,15 +22,27 @@ const emptyFilters = (minPrice: number, maxPrice: number): FilterState => ({
   patterns: [],
 });
 
-// Small human label for a hex value (falls back to the hex itself).
+// Small human label for a hex value (falls back to the hex itself). Covers the
+// live catalog palette so swatch tooltips/labels read as colour names.
 const HEX_LABELS: Record<string, string> = {
   "#1a1a1a": "Black",
   "#111111": "Black",
+  "#050507": "Black",
   "#0f172a": "Navy",
   "#1f2a44": "Navy",
+  "#1a237e": "Navy",
+  "#17148d": "Royal Blue",
   "#3a2f2a": "Brown",
+  "#8a5a2b": "Brown",
+  "#764634": "Brown",
   "#6b7280": "Grey",
+  "#9798a3": "Grey",
   "#5a2e2e": "Maroon",
+  "#5c2a34": "Burgundy",
+  "#3f5a3a": "Olive",
+  "#5c7530": "Olive",
+  "#f5f2ea": "Beige",
+  "#f0d9b0": "Beige",
 };
 
 export default function ProductFilters({

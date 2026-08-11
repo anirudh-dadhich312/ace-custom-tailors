@@ -1,29 +1,28 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Section, Container } from "@/components/layout/page";
 import TestimonialCard from "./TestimonialCard";
-import { testimonials as staticTestimonials } from "@/data/customMadeSuits";
-import { getTestimonialCards } from "@/lib/strapi";
+import { GOOGLE_REVIEW_CARDS, type ReviewCard } from "@/lib/review-cards";
+
 interface TestimonialsnProps {
   sectionClassName?: string;
+  // Optional pre-fetched reviews (mapped to card shape). When omitted the
+  // component renders the curated Google-review fallback so it always shows
+  // content even without server-side fetching. Testimonials are sourced from
+  // Google reviews now — the Strapi testimonial content-type was removed.
+  reviews?: ReviewCard[];
 }
 const Testimonials = (
   {
     sectionClassName = "",
-  }
+    reviews,
+  }: TestimonialsnProps
 ) => {
-  // Live testimonials from Strapi (approved only); fall back to the bundled
-  // list so the carousel always renders.
-  const [testimonials, setTestimonials] = useState(staticTestimonials);
-  useEffect(() => {
-    getTestimonialCards().then((rows) => {
-      if (rows.length) setTestimonials(rows as typeof staticTestimonials);
-    });
-  }, []);
+  const testimonials = reviews && reviews.length ? reviews : GOOGLE_REVIEW_CARDS;
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,

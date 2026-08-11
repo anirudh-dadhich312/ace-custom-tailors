@@ -157,48 +157,8 @@ export const products = [
   },
 ]
 
-export const testimonials = [
-  {
-    customerName: 'Taylor S.',
-    location: 'Louisville, KY',
-    rating: 5,
-    reviewText:
-      'They did a beautiful job on my jumpsuit. It was too long in the legs and the waist; they fixed that and helped me keep it from gaping open with a hook and eye in the front. It took about a week and cost $80.',
-    displayOrder: 1,
-    source: 'Google',
-    isApproved: true,
-  },
-  {
-    customerName: 'Danny B.',
-    location: 'Louisville, KY',
-    rating: 5,
-    reviewText:
-      "I've been using Ace for 25 years! He's always pleasant, efficient and most importantly does a great job. I needed a quick turn for my son's baseball pants before his season started, and he saved me.",
-    displayOrder: 2,
-    source: 'Google',
-    isApproved: true,
-  },
-  {
-    customerName: 'Sidney J.',
-    location: 'Louisville, KY',
-    rating: 5,
-    reviewText:
-      'This place is awesome! Quaint and hospitable, and in business for over 40 years. The quality of work was amazing — more than I expected. I highly recommend this place!',
-    displayOrder: 3,
-    source: 'Google',
-    isApproved: true,
-  },
-  {
-    customerName: 'Keith L.',
-    location: 'Louisville, KY',
-    rating: 5,
-    reviewText:
-      'First suit I have made for me and I am very satisfied. Harry made the process easy and understandable. Quite fair pricing, and the quality of material shows.',
-    displayOrder: 4,
-    source: 'Google',
-    isApproved: true,
-  },
-]
+// Testimonials removed — reviews are now sourced from Google (client-side
+// lib/google-reviews.ts), not seeded into Strapi.
 
 export const weddingPackages = [
   {

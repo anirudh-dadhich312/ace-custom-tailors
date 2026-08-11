@@ -45,7 +45,7 @@ function SearchResults() {
   };
 
   return (
-    <Section className="py-12 lg:py-16">
+    <Section className="pb-12 pt-6 lg:pb-16">
       <div className="container-site">
         <form onSubmit={submit} className="mb-8">
           <SearchBar
@@ -91,16 +91,24 @@ function SearchResults() {
 
 export default function SearchPage() {
   return (
-    <Suspense
-      fallback={
-        <Section className="py-16">
-          <div className="container-site text-center text-neutral-400">
-            Loading search…
-          </div>
-        </Section>
-      }
-    >
-      <SearchResults />
-    </Suspense>
+    <>
+      {/* H1 lives outside Suspense so it is in the server-rendered HTML (SEO). */}
+      <Section className="pt-12 lg:pt-16">
+        <div className="container-site">
+          <h1 className="font-bebas text-4xl text-black lg:text-5xl">Search</h1>
+        </div>
+      </Section>
+      <Suspense
+        fallback={
+          <Section className="py-16">
+            <div className="container-site text-center text-neutral-400">
+              Loading search…
+            </div>
+          </Section>
+        }
+      >
+        <SearchResults />
+      </Suspense>
+    </>
   );
 }

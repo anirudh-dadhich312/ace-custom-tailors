@@ -6,7 +6,6 @@ const PUBLIC_PERMISSIONS: Record<string, string[]> = {
   // Catalog — read only
   product: ['find', 'findOne'],
   category: ['find', 'findOne'],
-  testimonial: ['find', 'findOne'],
   'wedding-package': ['find', 'findOne'],
   'rental-category': ['find', 'findOne'],
   'rental-item': ['find', 'findOne'],

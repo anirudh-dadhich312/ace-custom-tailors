@@ -1,7 +1,6 @@
 import {
   categories,
   products,
-  testimonials,
   weddingPackages,
   productImageFiles,
   shopImageFiles,
@@ -118,14 +117,6 @@ export async function seed(strapi: any) {
 
   // --- Shop products (mirror client/data/shop.ts: 12 items, real images) ----
   await seedShopProductsIfMissing(strapi)
-
-  // --- Testimonials ---------------------------------------------------------
-  for (const t of testimonials) {
-    await strapi.entityService.create('api::testimonial.testimonial', {
-      data: t,
-    })
-  }
-  strapi.log.info(`[seed] created ${testimonials.length} testimonials`)
 
   // --- Wedding packages (each gets an image) --------------------------------
   let wi = 0

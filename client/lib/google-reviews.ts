@@ -22,7 +22,9 @@ export interface ReviewsResult {
 }
 
 // Curated fallback (the real Louisville reviews already used across the site).
-const FALLBACK: GoogleReview[] = [
+// Exported so other surfaces (e.g. the sub-page Testimonials carousel) render
+// the same curated set until the live Google API is configured.
+export const FALLBACK_REVIEWS: GoogleReview[] = [
   {
     author: 'Keith L.',
     rating: 5,
@@ -44,7 +46,7 @@ const FALLBACK: GoogleReview[] = [
   {
     author: 'Sidney J.',
     rating: 5,
-    text: 'This place is awesome! Quaint and hospitable, and it has been in business for over25 years. The quality of work was amazing. I highly recommend this place!',
+    text: 'This place is awesome! Quaint and hospitable, and it has been in business for over 25 years. The quality of work was amazing. I highly recommend this place!',
     relativeTime: '4 months ago',
   },
   {
@@ -58,9 +60,16 @@ const FALLBACK: GoogleReview[] = [
 function fallbackResult(): ReviewsResult {
   const rating =
     Math.round(
-      (FALLBACK.reduce((s, r) => s + r.rating, 0) / FALLBACK.length) * 10,
+      (FALLBACK_REVIEWS.reduce((s, r) => s + r.rating, 0) /
+        FALLBACK_REVIEWS.length) *
+        10,
     ) / 10
-  return { reviews: FALLBACK, rating, total: FALLBACK.length, live: false }
+  return {
+    reviews: FALLBACK_REVIEWS,
+    rating,
+    total: FALLBACK_REVIEWS.length,
+    live: false,
+  }
 }
 
 export async function getGoogleReviews(): Promise<ReviewsResult> {

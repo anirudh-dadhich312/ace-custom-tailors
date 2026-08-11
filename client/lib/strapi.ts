@@ -23,13 +23,31 @@ export async function strapiGet(
 }
 
 export async function strapiPost(endpoint: string, data: unknown) {
+  const body = JSON.stringify({ data })
   const res = await fetch(`${STRAPI_URL}/api/${endpoint}`, {
     method: 'POST',
     headers: authHeaders(),
-    body: JSON.stringify({ data }),
+    body,
   })
-  if (!res.ok) throw new Error(`Strapi POST failed: ${endpoint} (${res.status})`)
-  return res.json()
+  if (res.ok) return res.json()
+
+  // Public form submissions (contact / rental / suit-build) are also permitted
+  // for the Public role in Strapi. If the API token's role happens to lack
+  // `create` on this collection (401/403) — a common permission-drift footgun —
+  // retry once WITHOUT the token so a genuinely-public create still succeeds,
+  // rather than losing the customer's submission.
+  if ((res.status === 401 || res.status === 403) && STRAPI_TOKEN) {
+    const retry = await fetch(`${STRAPI_URL}/api/${endpoint}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+    })
+    if (retry.ok) return retry.json()
+    throw new Error(
+      `Strapi POST failed: ${endpoint} (${res.status}; public retry ${retry.status})`,
+    )
+  }
+  throw new Error(`Strapi POST failed: ${endpoint} (${res.status})`)
 }
 
 export async function strapiPut(endpoint: string, data: unknown) {
@@ -352,46 +370,10 @@ export async function getCategoryTiles(): Promise<CategoryTile[]> {
 export const getFeaturedProducts = () =>
   strapiGet('products?filters[isFeatured][$eq]=true&populate=*&pagination[pageSize]=100')
 
-export const getTestimonials = () =>
-  strapiGet('testimonials?filters[isApproved][$eq]=true&sort=displayOrder:asc')
-
-// Approved testimonials mapped to the carousel card shape. The testimonial
-// content-type has no image field, so a default avatar is supplied.
-export interface TestimonialCardData {
-  id: number
-  review: string
-  name: string
-  location: string
-  image: string
-}
-
-// Real avatar images that exist in public/; the testimonial content-type has
-// no image field, so we cycle these across the CMS testimonials.
-const TESTIMONIAL_AVATARS = [
-  '/images/testimonials/Ellipse 644.png',
-  '/images/testimonials/Ellipse 645.png',
-  '/images/testimonials/Ellipse 646.png',
-  '/images/testimonials/Ellipse 647.png',
-]
-
-export async function getTestimonialCards(): Promise<TestimonialCardData[]> {
-  try {
-    const res = await getTestimonials()
-    const rows = Array.isArray(res?.data) ? res.data : []
-    return rows.map((r: any, i: number) => {
-      const a = r.attributes ?? r
-      return {
-        id: r.id,
-        review: a.reviewText,
-        name: a.customerName,
-        location: a.location || '',
-        image: TESTIMONIAL_AVATARS[i % TESTIMONIAL_AVATARS.length],
-      }
-    })
-  } catch {
-    return []
-  }
-}
+// Note: testimonials are now sourced from Google reviews (lib/google-reviews.ts
+// → lib/review-cards.ts), not Strapi. The Strapi `testimonial` content-type and
+// its getTestimonials/getTestimonialCards helpers were removed to avoid a
+// CMS section that looked editable but never reached the site.
 
 export const getWeddingPackages = () =>
   strapiGet('wedding-packages?filters[isActive][$eq]=true&populate=*')

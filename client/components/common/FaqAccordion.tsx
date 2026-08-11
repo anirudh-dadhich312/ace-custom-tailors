@@ -24,7 +24,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Where can I find the best custom made suits in Louisville, KY, USA?',
-    a: 'Ace Custom Tailors has been crafting bespoke suits in Louisville for over25 years, combining premium fabrics with master tailoring for a flawless, personalized fit.',
+    a: 'Ace Custom Tailors has been crafting bespoke suits in Louisville for over 25 years, combining premium fabrics with master tailoring for a flawless, personalized fit.',
   },
   {
     q: 'Who is the top-rated suit tailor in Louisville, KY, USA?',

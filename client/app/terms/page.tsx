@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Ace Custom Tailors",
+  title: { absolute: "Terms and Conditions for Customers | Ace Custom Tailors" },
   description:
-    "Terms and conditions for using the Ace Custom Tailors website and services.",
+    "Terms and conditions for Ace Custom Tailors in Louisville KY, covering orders, fittings, alterations, payments, cancellations and use of our website services.",
   alternates: {
     canonical: "https://www.acecustomtailors.com/terms",
   },

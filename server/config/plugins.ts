@@ -11,10 +11,10 @@ export default ({ env }) => {
   const apiSecret = env('CLOUDINARY_SECRET')
   const useCloudinary = Boolean(cloudName && apiKey && apiSecret)
 
-  if (!useCloudinary) return {}
+  const plugins: Record<string, unknown> = {}
 
-  return {
-    upload: {
+  if (useCloudinary) {
+    plugins.upload = {
       config: {
         provider: 'cloudinary',
         providerOptions: {
@@ -28,6 +28,44 @@ export default ({ env }) => {
           delete: {},
         },
       },
-    },
+    }
   }
+
+  // Transactional email via SMTP (nodemailer). Powers users-permissions emails —
+  // notably forgot-password / reset-password. Without this Strapi falls back to
+  // the `sendmail` provider, which cannot deliver on Render (no local MTA), so
+  // the reset email silently never arrives even though the API returns ok.
+  //
+  // Works with any SMTP host. For Resend, set:
+  //   SMTP_HOST=smtp.resend.com  SMTP_PORT=465  SMTP_USERNAME=resend
+  //   SMTP_PASSWORD=<RESEND_API_KEY>  EMAIL_FROM=no-reply@acecustomtailors.com
+  // Only activates when SMTP_HOST + credentials are present, so local dev and
+  // the current deployment keep working until the env vars are added on Render.
+  const smtpHost = env('SMTP_HOST')
+  const smtpUser = env('SMTP_USERNAME')
+  const smtpPass = env('SMTP_PASSWORD')
+  if (smtpHost && smtpUser && smtpPass) {
+    const fromAddress =
+      env('EMAIL_FROM') || 'no-reply@acecustomtailors.com'
+    plugins.email = {
+      config: {
+        provider: 'nodemailer',
+        providerOptions: {
+          host: smtpHost,
+          port: env.int('SMTP_PORT', 465),
+          secure: env.bool('SMTP_SECURE', true),
+          auth: {
+            user: smtpUser,
+            pass: smtpPass,
+          },
+        },
+        settings: {
+          defaultFrom: fromAddress,
+          defaultReplyTo: env('EMAIL_REPLY_TO') || fromAddress,
+        },
+      },
+    }
+  }
+
+  return plugins
 }

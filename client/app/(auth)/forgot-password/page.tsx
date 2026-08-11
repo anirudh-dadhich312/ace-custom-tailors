@@ -68,7 +68,18 @@ export default function ForgotPasswordPage() {
             <p className="font-medium">Check your email</p>
             <p className="mt-2 text-sm">
               If an account exists for <strong>{email}</strong>, you&rsquo;ll
-              receive a reset link shortly.
+              receive a reset link shortly. It can take a few minutes — remember
+              to check your spam folder.
+            </p>
+            <p className="mt-3 text-xs text-green-800/80">
+              Didn&rsquo;t get it? Email{" "}
+              <a
+                href="mailto:acecustomtailors@yahoo.com"
+                className="font-semibold underline"
+              >
+                acecustomtailors@yahoo.com
+              </a>{" "}
+              or call us and we&rsquo;ll reset it for you.
             </p>
             <Link
               href="/sign-in"

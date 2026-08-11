@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Ace Custom Tailors",
+  title: { absolute: "Privacy Policy and Data Protection | Ace Custom Tailors" },
   description:
-    "How Ace Custom Tailors collects, uses, and protects your personal information.",
+    "The privacy policy of Ace Custom Tailors in Louisville KY explains what personal information we collect, how it is used, stored and protected, and your rights.",
   alternates: {
     canonical: "https://www.acecustomtailors.com/privacy-policy",
   },

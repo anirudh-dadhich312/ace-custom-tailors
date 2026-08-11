@@ -9,11 +9,11 @@ import Link from "next/link";
 import Image from "next/image";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import { pantColors } from "@/data/women-hub/all-pants";
 import { allDresses } from "@/data/women-hub/all-dresses";
 import { getCollectionByCategory } from "@/lib/strapi";
+import { withColors, swatchesFor } from "@/lib/women-colors";
 
 type RentalCategory = {
   id: string | number;
@@ -71,6 +71,7 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
 
 export default function WomenTuxedoPage() {
   const [selectedTab, setSelectedTab] = useState("all-dresses");
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
   // Live products from Strapi (women-dresses category); fall back to static.
   const [dresses, setDresses] = useState(allDresses);
@@ -80,10 +81,16 @@ export default function WomenTuxedoPage() {
     });
   }, []);
 
-  const filteredDresses =
-    selectedTab === "all-dresses"
-      ? dresses
-      : dresses.filter((shirt) => shirt.category === selectedTab);
+  // Derive a base colour on each product + build swatches from what's present.
+  const dressesWithColor = useMemo(() => withColors(dresses), [dresses]);
+  const dressColors = useMemo(() => swatchesFor(dresses), [dresses]);
+
+  const filteredDresses = dressesWithColor.filter((item) => {
+    const matchesTab =
+      selectedTab === "all-dresses" || item.category === selectedTab;
+    const matchesColor = !selectedColor || item.color === selectedColor;
+    return matchesTab && matchesColor;
+  });
 
   const steps = [
     {
@@ -177,6 +184,14 @@ export default function WomenTuxedoPage() {
         buttonHref="/book-appointment?service=Women's Tailoring"
       />
 
+      <BrowseByColor
+        colors={dressColors}
+        selectedName={selectedColor}
+        onColorChange={(c) =>
+          setSelectedColor((prev) => (prev === c.name ? null : c.name))
+        }
+      />
+
       <SuitCollection
         heading="BROWSE BY DRESS TYPE"
         title="Dresses"
@@ -186,8 +201,6 @@ export default function WomenTuxedoPage() {
         activeTab={selectedTab}
         onTabChange={setSelectedTab}
       />
-
-      <BrowseByColor colors={pantColors} />
 
       <section className="py-8 mt-10">
         <div className="mx-auto w-[92%] max-w-[1280px]">

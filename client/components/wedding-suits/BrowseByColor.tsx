@@ -41,7 +41,7 @@ export default function BrowseByColor({
       <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
         {/* Heading */}
         <div className="text-center">
-          <h2 className="font-bebas text-[38px] leading-none text-[#171717] lg:text-[48px]">
+          <h2 className="font-bebas text-[30px] leading-none text-[#171717] lg:text-[48px]">
             {title}
           </h2>
 

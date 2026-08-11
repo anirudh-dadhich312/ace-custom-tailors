@@ -1,18 +1,43 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { PageShell } from "@/components/layout/page";
 import AccountSidebar from "@/components/my-account/AccountSidebar";
 import ProductCard from "@/components/shop/ProductCard";
 import { useWishlist } from "@/context/WishlistContext";
+import { useAuth } from "@/context/AuthContext";
 import { SlidersHorizontal, X, Heart } from "lucide-react";
 
 // Wishlist inside the account area — keeps the account sidebar/UI (unlike the
 // standalone /wishlist page), so the user never leaves "My Account".
 export default function AccountWishlistPage() {
   const { items } = useWishlist();
+  const { isAuthenticated, hydrated } = useAuth();
+  const router = useRouter();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  // Auth guard, matching the sibling account pages (profile/orders/change-
+  // password): redirect guests to sign-in once the session has hydrated.
+  useEffect(() => {
+    if (hydrated && !isAuthenticated) router.replace("/sign-in");
+  }, [hydrated, isAuthenticated, router]);
+
+  if (!hydrated) {
+    return (
+      <main className="container-site py-20 text-center">
+        <p className="text-neutral-500">Loading…</p>
+      </main>
+    );
+  }
+  if (!isAuthenticated) {
+    return (
+      <main className="container-site py-20 text-center">
+        <p className="text-neutral-500">Redirecting to sign in…</p>
+      </main>
+    );
+  }
 
   return (
     <main className="bg-[#F8F8F8] py-10">

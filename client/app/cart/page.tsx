@@ -8,8 +8,9 @@ import { useCart } from "@/context/CartContext";
 export default function CartPage() {
   const { lines, subtotal, setQuantity, remove, clear } = useCart();
 
-  // Mirror the checkout math (free shipping + 8% tax) so the total shown here
-  // matches what the customer actually pays on the checkout page.
+  // Pre-discount estimate (free shipping + 8% tax). Coupons are applied on the
+  // checkout page, so the final amount charged there may be LOWER than this if a
+  // code is used — the server recomputes the authoritative total at order time.
   const tax = Math.round(subtotal * 0.08 * 100) / 100;
   const total = subtotal + tax;
 
@@ -150,9 +151,12 @@ export default function CartPage() {
                   <dd className="font-medium">${tax.toFixed(2)}</dd>
                 </div>
                 <div className="flex justify-between border-t border-neutral-200 pt-3 text-base">
-                  <dt className="font-semibold text-ink">Total</dt>
+                  <dt className="font-semibold text-ink">Estimated Total</dt>
                   <dd className="font-bold text-ink">${total.toFixed(2)}</dd>
                 </div>
+                <p className="pt-1 text-xs text-neutral-500">
+                  Discount codes are applied at checkout.
+                </p>
               </dl>
 
               <Link

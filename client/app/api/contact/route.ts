@@ -43,7 +43,10 @@ export async function POST(req: Request) {
       phone: body.phone,
       serviceInterest: body.serviceInterest,
       message: body.message,
-      source: body.source ?? 'contact-form',
+      // `source` is NOT accepted from the client — otherwise a submitter could
+      // set it to an internal value (e.g. "suit-builder-draft") and hijack the
+      // abandoned-suit cron into emailing arbitrary addresses. Hard-code it.
+      source: 'contact-form',
     })
   } catch (e) {
     console.error('Strapi lead save failed:', e)

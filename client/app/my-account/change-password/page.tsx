@@ -58,10 +58,13 @@ export default function ChangePasswordPage() {
           passwordConfirmation: confirm,
         }),
       });
-      const json = await res.json();
+      // Guard the parse (matches the other auth handlers): a non-JSON body — a
+      // 502/HTML error page, a cold-start gateway timeout, an empty 204 — must
+      // not throw a SyntaxError before the status check and mask the real error.
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(
-          json?.error?.message || "Could not change password.",
+          (json as any)?.error?.message || "Could not change password.",
         );
       }
       setStatus("success");

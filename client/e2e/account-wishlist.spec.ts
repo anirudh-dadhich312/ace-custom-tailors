@@ -1,7 +1,28 @@
 import { test, expect } from '@playwright/test'
 
-// The account wishlist keeps the user inside the account UI (sidebar visible),
-// instead of bouncing to the standalone /wishlist page.
+// The account wishlist is auth-guarded (like the other /my-account/* pages), so
+// seed a session before visiting. It then keeps the user inside the account UI
+// (sidebar visible) instead of bouncing to the standalone /wishlist page.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'ace_auth_v1',
+      JSON.stringify({
+        token: 'e2e-fake-token',
+        user: { id: 1, username: 'e2euser', email: 'e2e@example.com' },
+      }),
+    )
+  })
+  // Stub the profile fetch so the guarded page renders without a live backend.
+  await page.route('**/api/users/me', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ id: 1, username: 'e2euser', email: 'e2e@example.com' }),
+    }),
+  )
+})
+
 test('account wishlist renders inside the account UI with the sidebar', async ({
   page,
 }) => {
@@ -30,4 +51,14 @@ test('account sidebar Wishlist link stays in the account area', async ({
     .getByRole('link', { name: /^wishlist$/i })
     .first()
   await expect(wishLink).toHaveAttribute('href', '/my-account/wishlist')
+})
+
+// The new guard: a genuine guest is redirected to sign-in.
+test('account wishlist redirects a guest to sign-in', async ({ browser }) => {
+  // Fresh context with NO seeded session.
+  const ctx = await browser.newContext()
+  const page = await ctx.newPage()
+  await page.goto('/my-account/wishlist', { waitUntil: 'domcontentloaded' })
+  await expect(page).toHaveURL(/\/sign-in/, { timeout: 8000 })
+  await ctx.close()
 })

@@ -38,6 +38,19 @@ async function safeSend(
 const FROM = 'Ace Custom Tailors <no-reply@acecustomtailors.com>'
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'acecustomtailors@yahoo.com'
 
+// Escape user-supplied values before interpolating them into email HTML. Every
+// field below originates from a public form POST; without escaping, a submitter
+// could inject markup (phishing links, tracking pixels, spoofed content) into
+// the admin inbox and customer confirmations, all sent from the trusted sender.
+function esc(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 export async function sendAppointmentConfirmation(data: {
   customerEmail: string
   customerName: string
@@ -51,12 +64,12 @@ export async function sendAppointmentConfirmation(data: {
     subject: 'Appointment Confirmed — Ace Custom Tailors',
     html: `
       <h2>Your appointment is confirmed!</h2>
-      <p>Hi ${data.customerName},</p>
+      <p>Hi ${esc(data.customerName)},</p>
       <p>We have received your appointment request.</p>
       <ul>
-        <li><strong>Service:</strong> ${data.serviceType}</li>
-        <li><strong>Date:</strong> ${data.date}</li>
-        <li><strong>Time:</strong> ${data.time}</li>
+        <li><strong>Service:</strong> ${esc(data.serviceType)}</li>
+        <li><strong>Date:</strong> ${esc(data.date)}</li>
+        <li><strong>Time:</strong> ${esc(data.time)}</li>
       </ul>
       <p>We will confirm your slot within 24 hours.</p>
       <p>— Ace Custom Tailors, Louisville KY</p>
@@ -80,13 +93,13 @@ export async function sendAppointmentAdminNotification(data: {
     subject: `New Appointment — ${data.serviceType} — ${data.preferredDate}`,
     html: `
       <h2>New Appointment Booking</h2>
-      <p><strong>Name:</strong> ${data.firstName} ${data.lastName}</p>
-      <p><strong>Email:</strong> ${data.email}</p>
-      <p><strong>Phone:</strong> ${data.phone}</p>
-      <p><strong>Service:</strong> ${data.serviceType}</p>
-      <p><strong>Date:</strong> ${data.preferredDate}</p>
-      <p><strong>Time:</strong> ${data.preferredTime}</p>
-      <p><strong>Notes:</strong> ${data.notes || 'None'}</p>
+      <p><strong>Name:</strong> ${esc(data.firstName)} ${esc(data.lastName)}</p>
+      <p><strong>Email:</strong> ${esc(data.email)}</p>
+      <p><strong>Phone:</strong> ${esc(data.phone)}</p>
+      <p><strong>Service:</strong> ${esc(data.serviceType)}</p>
+      <p><strong>Date:</strong> ${esc(data.preferredDate)}</p>
+      <p><strong>Time:</strong> ${esc(data.preferredTime)}</p>
+      <p><strong>Notes:</strong> ${esc(data.notes || 'None')}</p>
     `,
   })
 }
@@ -107,17 +120,17 @@ export async function sendSuitOrderConfirmation(data: {
     subject: 'Your Custom Suit Order — Ace Custom Tailors',
     html: `
       <h2>Thank you for your custom suit order!</h2>
-      <p>Hi ${data.customerName},</p>
+      <p>Hi ${esc(data.customerName)},</p>
       <p>We have received your suit configuration and will be in touch
          within 24 hours to confirm details and next steps.</p>
       <h3>Your Order Summary:</h3>
       <ul>
-        <li><strong>Fabric:</strong> ${data.fabric}</li>
-        <li><strong>Style:</strong> ${data.style}</li>
-        <li><strong>Lapel:</strong> ${data.lapel}</li>
-        <li><strong>Buttons:</strong> ${data.buttons}</li>
-        <li><strong>Lining:</strong> ${data.lining}</li>
-        <li><strong>Fit:</strong> ${data.fit}</li>
+        <li><strong>Fabric:</strong> ${esc(data.fabric)}</li>
+        <li><strong>Style:</strong> ${esc(data.style)}</li>
+        <li><strong>Lapel:</strong> ${esc(data.lapel)}</li>
+        <li><strong>Buttons:</strong> ${esc(data.buttons)}</li>
+        <li><strong>Lining:</strong> ${esc(data.lining)}</li>
+        <li><strong>Fit:</strong> ${esc(data.fit)}</li>
       </ul>
       <p>— Ace Custom Tailors, Louisville KY</p>
     `,
@@ -143,20 +156,20 @@ export async function sendSuitOrderAdminNotification(data: {
     subject: `New Custom Suit Order — ${data.customerName}`,
     html: `
       <h2>New Custom Suit Order</h2>
-      <p><strong>Name:</strong> ${data.customerName}</p>
-      <p><strong>Email:</strong> ${data.customerEmail}</p>
-      <p><strong>Phone:</strong> ${data.customerPhone || 'Not provided'}</p>
+      <p><strong>Name:</strong> ${esc(data.customerName)}</p>
+      <p><strong>Email:</strong> ${esc(data.customerEmail)}</p>
+      <p><strong>Phone:</strong> ${esc(data.customerPhone || 'Not provided')}</p>
       <h3>Configuration</h3>
       <ul>
-        <li><strong>Fabric:</strong> ${data.fabric}</li>
-        <li><strong>Style:</strong> ${data.style}</li>
-        <li><strong>Lapel:</strong> ${data.lapel}</li>
-        <li><strong>Buttons:</strong> ${data.buttons}</li>
-        <li><strong>Lining:</strong> ${data.lining}</li>
-        <li><strong>Fit:</strong> ${data.fit}</li>
+        <li><strong>Fabric:</strong> ${esc(data.fabric)}</li>
+        <li><strong>Style:</strong> ${esc(data.style)}</li>
+        <li><strong>Lapel:</strong> ${esc(data.lapel)}</li>
+        <li><strong>Buttons:</strong> ${esc(data.buttons)}</li>
+        <li><strong>Lining:</strong> ${esc(data.lining)}</li>
+        <li><strong>Fit:</strong> ${esc(data.fit)}</li>
       </ul>
-      <p><strong>Estimated Total:</strong> $${data.totalPrice}</p>
-      <p><strong>Notes:</strong> ${data.additionalNotes || 'None'}</p>
+      <p><strong>Estimated Total:</strong> $${esc(data.totalPrice)}</p>
+      <p><strong>Notes:</strong> ${esc(data.additionalNotes || 'None')}</p>
     `,
   })
 }
@@ -171,7 +184,7 @@ export async function sendAbandonedSuitFollowUp(data: {
     subject: 'You left something behind — your custom suit',
     html: `
       <h2>Your custom suit is waiting</h2>
-      <p>Hi ${data.customerName},</p>
+      <p>Hi ${esc(data.customerName)},</p>
       <p>We noticed you started designing your custom suit but did not
          complete your order. Your design has been saved.</p>
       <p>
@@ -203,18 +216,20 @@ export async function sendRentalAdminNotification(data: {
     subject: `New Rental Enquiry — ${data.eventType} — ${data.eventDate}`,
     html: `
       <h2>New Tuxedo Rental Enquiry</h2>
-      <p><strong>Name:</strong> ${data.customerName}</p>
-      <p><strong>Email:</strong> ${data.customerEmail}</p>
-      <p><strong>Phone:</strong> ${data.customerPhone || 'Not provided'}</p>
-      <p><strong>Event:</strong> ${data.eventType} on ${data.eventDate}</p>
-      <p><strong>Tuxedo Style:</strong> ${data.tuxedoStyle}</p>
-      <p><strong>Shirt Style:</strong> ${data.shirtStyle}</p>
+      <p><strong>Name:</strong> ${esc(data.customerName)}</p>
+      <p><strong>Email:</strong> ${esc(data.customerEmail)}</p>
+      <p><strong>Phone:</strong> ${esc(data.customerPhone || 'Not provided')}</p>
+      <p><strong>Event:</strong> ${esc(data.eventType)} on ${esc(data.eventDate)}</p>
+      <p><strong>Tuxedo Style:</strong> ${esc(data.tuxedoStyle)}</p>
+      <p><strong>Shirt Style:</strong> ${esc(data.shirtStyle)}</p>
       <p><strong>Accessories:</strong> ${
-        data.accessories.length ? data.accessories.join(', ') : 'None'
+        data.accessories.length
+          ? esc(data.accessories.join(', '))
+          : 'None'
       }</p>
-      <p><strong>Rental Period:</strong> ${data.rentalStartDate} → ${
-        data.rentalEndDate
-      }</p>
+      <p><strong>Rental Period:</strong> ${esc(data.rentalStartDate)} → ${esc(
+        data.rentalEndDate,
+      )}</p>
     `,
   })
 }
@@ -233,14 +248,14 @@ export async function sendContactAdminNotification(data: {
     subject: `New Contact Message — ${data.name}`,
     html: `
       <h2>New Contact Form Submission</h2>
-      <p><strong>Name:</strong> ${data.name}</p>
-      <p><strong>Email:</strong> ${data.email}</p>
-      <p><strong>Phone:</strong> ${data.phone || 'Not provided'}</p>
-      <p><strong>Service Interest:</strong> ${
-        data.serviceInterest || 'Not specified'
-      }</p>
+      <p><strong>Name:</strong> ${esc(data.name)}</p>
+      <p><strong>Email:</strong> ${esc(data.email)}</p>
+      <p><strong>Phone:</strong> ${esc(data.phone || 'Not provided')}</p>
+      <p><strong>Service Interest:</strong> ${esc(
+        data.serviceInterest || 'Not specified',
+      )}</p>
       <p><strong>Message:</strong></p>
-      <p>${data.message}</p>
+      <p>${esc(data.message)}</p>
     `,
   })
 }
@@ -255,7 +270,7 @@ export async function sendContactAutoReply(data: {
     subject: 'We received your message — Ace Custom Tailors',
     html: `
       <h2>Thank you for reaching out!</h2>
-      <p>Hi ${data.name},</p>
+      <p>Hi ${esc(data.name)},</p>
       <p>We have received your message and will respond within 24 hours.</p>
       <p>— Ace Custom Tailors, Louisville KY</p>
     `,

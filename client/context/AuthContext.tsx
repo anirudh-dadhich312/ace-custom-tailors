@@ -156,19 +156,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         typeof data?.error?.message === "string" &&
         /username/i.test(data.error.message) &&
         /taken/i.test(data.error.message);
-      // Strapi returns a combined "Email or Username are already taken" for
-      // both cases. Only the email is guaranteed-unique here, so if the FIRST
-      // attempt (name-based username) fails, retry with unique usernames; if
-      // those keep failing, the conflict is genuinely the email.
-      let { res, data } = await attempt(username);
-      for (let i = 0; !res.ok && i < 3; i++) {
-        const suffix = Math.random().toString(36).slice(2, 7);
-        ({ res, data } = await attempt(`${username}-${suffix}`.toLowerCase()));
-      }
+
+      // The username is internal (login is by email), so we make it unique up
+      // front by appending a short random suffix. This is a SINGLE register call
+      // in every normal case — the previous approach tried the clean name first,
+      // which failed-as-taken and then retried, firing the API twice whenever
+      // two people shared a name. Because the suffixed username effectively can't
+      // collide, any failure here is a genuine EMAIL conflict (or other error),
+      // so there's no reason to retry.
+      const uniqueUsername = `${username}-${Math.random()
+        .toString(36)
+        .slice(2, 7)}`.toLowerCase();
+      const { res, data } = await attempt(uniqueUsername);
 
       if (!res.ok) {
-        // After retries, a remaining conflict is the email (or another genuine
-        // error). Give a clear, email-specific message for the common case.
+        // The username is unique, so a "taken" conflict here is the EMAIL.
+        // Give a clear, email-specific message for that common case.
         const raw = data?.error?.message || "Could not create your account.";
         throw new Error(
           isUsernameTaken(data) || /taken/i.test(raw)

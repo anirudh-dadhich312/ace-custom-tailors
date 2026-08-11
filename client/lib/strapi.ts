@@ -627,18 +627,60 @@ export interface MeProfile {
   cart?: any
 }
 
+// Dedupe concurrent getMe() calls. The profile page mounts several sections
+// (ProfileHeader, PersonalInformation, Address, Measurements, Preferences) that
+// each independently fetch the profile — without this they fire ~5 identical
+// GET /api/users/me requests. Cache the in-flight promise (and its result for a
+// short window) per token so those collapse into one request. updateMe clears
+// the cache so edits are reflected immediately.
+const ME_CACHE_TTL_MS = 5000
+let _meCache: {
+  token: string
+  promise: Promise<MeProfile | null>
+  at: number
+} | null = null
+
+export function clearMeCache(): void {
+  _meCache = null
+}
+
 export async function getMe(token: string): Promise<MeProfile | null> {
   if (!token) return null
-  try {
-    const res = await fetch(`${STRAPI_URL}/api/users/me`, {
-      headers: { Authorization: `Bearer ${token}` },
-      cache: 'no-store',
-    })
-    if (!res.ok) return null
-    return res.json()
-  } catch {
-    return null
+
+  const now = Date.now()
+  if (
+    _meCache &&
+    _meCache.token === token &&
+    now - _meCache.at < ME_CACHE_TTL_MS
+  ) {
+    return _meCache.promise
   }
+
+  const promise = (async () => {
+    try {
+      const res = await fetch(`${STRAPI_URL}/api/users/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
+      })
+      if (!res.ok) return null
+      return (await res.json()) as MeProfile
+    } catch {
+      return null
+    }
+  })()
+
+  _meCache = { token, promise, at: now }
+  // If the request fails/returns null, drop the cache so the next mount can
+  // retry rather than being stuck with a cached null for the whole TTL.
+  promise
+    .then((v) => {
+      if (v === null && _meCache?.promise === promise) _meCache = null
+    })
+    .catch(() => {
+      if (_meCache?.promise === promise) _meCache = null
+    })
+
+  return promise
 }
 
 // Update the caller's own profile. Body fields are whitelisted server-side.
@@ -647,6 +689,8 @@ export async function updateMe(
   data: Record<string, unknown>,
 ): Promise<MeProfile | null> {
   if (!token) return null
+  // A write invalidates the cached profile so subsequent getMe() reflects it.
+  clearMeCache()
   try {
     const res = await fetch(`${STRAPI_URL}/api/users/me`, {
       method: 'PUT',

@@ -63,7 +63,11 @@ const PAGE_IMAGE_PLAN: Array<{
     uid: 'api::alterations-page.alterations-page',
     heroImage: 'page-alterations-hero.png',
     heroBackground: 'page-alterations-hero.png',
-    whyChooseUsImage: 'page-alterations-hero.png',
+    // Distinct image per slot so each CMS field has its own media key (not all
+    // pointing at "page-alterations-hero"). whyChooseUs + fitCta reuse the two
+    // real alterations assets that exist; the frontend prefers these CMS images.
+    whyChooseUsImage: 'page-alterations-gallery.png',
+    fitCtaImage: 'page-alterations-hero.png',
     galleryImage: 'page-alterations-gallery.png',
   },
   {

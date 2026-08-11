@@ -667,6 +667,8 @@ export async function updateMe(
 export interface AboutPageContent {
   story?: string
   yearsOfExperience?: number
+  // Editable hero stats ({ number, label }), e.g. "23+ Products Delivered".
+  stats?: CmsStat[]
   seoTitle?: string
   seoDescription?: string
 }
@@ -674,7 +676,7 @@ export interface AboutPageContent {
 export async function getAboutPage(): Promise<AboutPageContent | null> {
   try {
     const res = await strapiGet(
-      'about-page?populate[hero][populate]=*&populate[features][populate]=*&populate[sections][populate]=*',
+      'about-page?populate[hero][populate]=*&populate[features][populate]=*&populate[sections][populate]=*&populate[stats][populate]=*',
       { revalidate: 300 },
     )
     const a = res?.data?.attributes
@@ -682,6 +684,9 @@ export async function getAboutPage(): Promise<AboutPageContent | null> {
     return {
       story: a.story,
       yearsOfExperience: a.yearsOfExperience,
+      stats: Array.isArray(a.stats)
+        ? a.stats.map((s: any) => ({ number: s.number, label: s.label }))
+        : undefined,
       seoTitle: a.seoTitle,
       seoDescription: a.seoDescription,
     }

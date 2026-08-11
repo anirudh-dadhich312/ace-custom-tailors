@@ -55,23 +55,26 @@ export default async function AlterationsPage() {
         }))
       : serviceHighlights;
 
-  // Map CMS fitCta (title/subtitle/description/buttonText) → component shape.
+  // Map CMS fitCta (title/subtitle/description/buttonText + image) → component
+  // shape. Prefer the CMS image so each section can have its own distinct image.
   const mergedFitCta = cms?.fitCta
     ? {
         heading1: cms.fitCta.title ?? fitCta.heading1,
         heading2: cms.fitCta.subtitle ?? fitCta.heading2,
         paragraph: cms.fitCta.description ?? fitCta.paragraph,
         ctaLabel: cms.fitCta.buttonText ?? fitCta.ctaLabel,
-        image: fitCta.image,
+        image: cms.fitCta.image ?? fitCta.image,
       }
     : fitCta;
 
   return (
     <main>
-      <AlterationsHero />
+      <AlterationsHero
+        backgroundImage={cms?.hero?.backgroundImage ?? cms?.hero?.image}
+      />
       <PageShell>
         <ContentWithImage
-          image="/images/alterations/Rectangle 2747.png"
+          image={cms?.whyChooseUs?.image ?? "/images/alterations/Rectangle 2747.png"}
           imageAlt="measureabout"
           eyebrow={cms?.whyChooseUs?.eyebrow ?? "ALTERATIONS"}
           title={cms?.whyChooseUs?.title ?? "Why Choose Ace for Your Alterations?"}

@@ -274,6 +274,7 @@ async function seedSingletons(
         sections: await buildSections(aboutPage.sections),
         features: aboutPage.features,
         yearsOfExperience: aboutPage.yearsOfExperience,
+        stats: aboutPage.stats,
         seoTitle: aboutPage.seoTitle,
         seoDescription: aboutPage.seoDescription,
       },

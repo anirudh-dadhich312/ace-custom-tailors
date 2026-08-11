@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactInfo from "@/components/contact/ContactInfo";
 import FindUsSection from "@/components/contact/FindUs";
+import NewsletterForm from "@/components/contact/NewsletterForm";
 import Image from "next/image";
 
 export const metadata: Metadata = {
@@ -152,65 +153,8 @@ export default function ContactHero() {
               </p>
             </div>
 
-            {/* Right */}
-            <form
-              className="
-          flex
-          w-full
-          max-w-[540px]
-          overflow-hidden
-          rounded-[4px]
-          lg:h-[67px]
-          lg:w-[537px]
-        "
-            >
-              <input
-                type="email"
-                placeholder="Enter Your Email Address"
-                className="
-            h-[56px]
-            flex-1
-            border
-            border-r-0
-            border-[#483B3B]
-            bg-white
-            px-5
-            font-roboto
-            text-[14px]
-            text-[#222]
-            outline-none
-            placeholder:text-[#A8A8A8]
-            sm:h-[60px]
-            sm:px-6
-            sm:text-[15px]
-            lg:h-full
-          "
-              />
-
-              <button
-                type="submit"
-                className="
-            flex
-            h-[56px]
-            w-[56px]
-            items-center
-            justify-center
-            bg-[#867739]
-            text-[22px]
-            text-white
-            transition-colors
-            hover:bg-[#8A7936]
-            sm:h-[60px]
-            sm:w-[60px]
-            sm:text-[24px]
-            lg:h-full
-            lg:w-[59px]
-            lg:text-[26px]
-          "
-              >
-                →
-              </button>
-            </form>
+            {/* Right — working newsletter subscribe (posts to /api/contact) */}
+            <NewsletterForm />
           </div>
         </div>
       </section>

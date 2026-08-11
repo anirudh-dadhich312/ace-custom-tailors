@@ -2,14 +2,19 @@ import Image from "next/image";
 import { heroContent } from "@/lib/alterations-data";
 import Link from "next/link";
 
-export default function AlterationsHero() {
+export default function AlterationsHero({
+  backgroundImage,
+}: {
+  // Optional CMS-driven hero background; falls back to the static design image.
+  backgroundImage?: string;
+} = {}) {
   const { images } = heroContent;
 
   return (
     <section className="relative h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] overflow-hidden bg-[#151311]">
       <div className="container-site">
         <Image
-          src={images.background}
+          src={backgroundImage || images.background}
           alt=""
           fill
           priority

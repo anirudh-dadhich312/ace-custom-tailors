@@ -441,10 +441,16 @@ export const aboutPage = {
     { title: 'Premium Fabrics', description: 'Sourced from the finest mills.', icon: 'fabric' },
     { title: 'Perfect Fit', description: 'Guaranteed on every garment.', icon: 'fit' },
   ],
-  yearsOfExperience: 40,
-  seoTitle: 'About Ace Custom Tailors | 40+ Years in Louisville, KY',
+  yearsOfExperience: 25,
+  // Editable hero stats shown on the About page. Fully CMS-driven.
+  stats: [
+    { number: '25+', label: 'Years of Experience' },
+    { number: '23+', label: 'Product Delivered' },
+    { number: '10K+', label: 'Happy Customer' },
+  ],
+  seoTitle: 'About Ace Custom Tailors | 25+ Years in Louisville, KY',
   seoDescription:
-    'Learn about Ace Custom Tailors — over 40 years of bespoke tailoring, premium alterations, and custom-fit designs in Louisville, KY.',
+    'Learn about Ace Custom Tailors — over 25 years of bespoke tailoring, premium alterations, and custom-fit designs in Louisville, KY.',
 }
 
 export const contactInfo = {

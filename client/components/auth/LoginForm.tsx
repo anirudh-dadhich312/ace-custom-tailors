@@ -78,11 +78,11 @@ export default function LoginForm() {
 
       {/* RIGHT */}
 
-      <div className="flex items-center justify-center px-8 py-10">
+      <div className="flex items-center justify-center px-5 sm:px-8 py-8 sm:py-10">
 
         <div className="w-full max-w-md">
 
-          <div className="text-right text-sm mb-10">
+          <div className="text-right text-xs sm:text-sm mb-6 sm:mb-10">
 
             New to Ace Custom?
 
@@ -99,28 +99,28 @@ export default function LoginForm() {
 
             <div className="flex items-center justify-center mb-2">
             {/* Left Line */}
-            <div className="flex items-center flex-1 max-w-24">
+            <div className="flex items-center flex-1 max-w-10 sm:max-w-24">
                 <div className="h-[1px] flex-1 bg-[#867739]"></div>
                 <div className="w-2 h-2 rounded-full bg-[#867739] "></div>
             </div>
 
             {/* Text */}
-            <p className="mx-4 text-[#867739] text-xl tracking-widest uppercase whitespace-nowrap">
+            <p className="mx-4 text-[#867739] text-sm sm:text-lg md:text-xl tracking-widest uppercase whitespace-nowrap">
                 Welcome Back
             </p>
 
             {/* Right Line */}
-            <div className="flex items-center flex-1 max-w-24">
+            <div className="flex items-center flex-1 max-w-10 sm:max-w-24">
                 <div className="w-2 h-2 rounded-full bg-[#867739] "></div>
                 <div className="h-[1px] flex-1 bg-[#867739]"></div>
             </div>
             </div>
 
-            <h1 className="text-5xl font-serif">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif">
               SIGN IN
             </h1>
 
-            <p className="text-[#454343] text-xl mt-3">
+            <p className="text-[#454343] text-sm sm:text-base md:text-xl mt-2 sm:mt-3">
               Please Sign in to continue your account
             </p>
 
@@ -128,7 +128,7 @@ export default function LoginForm() {
 
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className="mt-10 space-y-6"
+            className="mt-6 sm:mt-8 md:mt-10 space-y-4 sm:space-y-6"
           >
 
             {/* Email */}
@@ -209,7 +209,7 @@ export default function LoginForm() {
 
             {/* Remember */}
 
-            <div className="flex justify-between items-center text-sm">
+            <div className="flex justify-between items-center text-xs sm:text-sm gap-2">
 
               <label className="flex items-center gap-2">
 
@@ -251,7 +251,7 @@ export default function LoginForm() {
 
           {/* Divider */}
 
-          <div className="flex items-center gap-4 my-8">
+          <div className="flex items-center gap-4 my-6 sm:my-8">
 
             <div className="flex-1 h-px bg-black" />
 

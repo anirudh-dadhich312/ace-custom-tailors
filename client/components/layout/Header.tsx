@@ -295,13 +295,54 @@ export default function Header() {
             />
           </Link>
 
-          <button
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open menu"
-            className="rounded-full p-2 text-ink hover:bg-cream"
-          >
-            <MenuIcon className="h-6 w-6" />
-          </button>
+          <div className="flex items-center gap-1">
+            {/* Cart */}
+            <Link
+              href="/cart"
+              aria-label="Cart"
+              className="relative rounded-full p-2 text-ink hover:bg-cream"
+            >
+              <CartIcon className="h-5 w-5" />
+
+              {cartCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+
+            {/* Wishlist */}
+            <Link
+              href="/wishlist"
+              aria-label="Wishlist"
+              className="relative rounded-full p-2 text-ink hover:bg-cream"
+            >
+              <HeartIcon className="h-5 w-5" />
+
+              {wishlistCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-white">
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
+
+            {/* Account */}
+            <Link
+              href={isAuthenticated ? "/my-account/profile" : "/sign-in"}
+              aria-label="Account"
+              className="rounded-full p-2 text-ink hover:bg-cream"
+            >
+              <UserIcon className="h-5 w-5" />
+            </Link>
+
+            <button
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
+              className="rounded-full p-2 text-ink hover:bg-cream"
+            >
+              <MenuIcon className="h-6 w-6" />
+            </button>
+          </div>
         </div>
       </header>
 

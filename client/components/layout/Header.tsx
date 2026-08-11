@@ -83,8 +83,8 @@ export default function Header() {
         )}
       >
         {/* ================= TOP HEADER ================= */}
-        <div className="hidden border-b border-gray-100 xl:block">
-          <div className="mx-auto flex h-[78px] max-w-[1280px] items-center px-8">
+        <div className="hidden  xl:block">
+          <div className="mx-auto flex h-[78px] max-w-[1480px] items-center px-8">
             {/* Logo */}
             <Link
               href="/"
@@ -93,15 +93,15 @@ export default function Header() {
               <Image
                 src="/images/logo.png"
                 alt="Ace Custom Tailors"
-                width={100}
-                height={60}
+                width={80}
+                height={40}
                 priority
-                className="h-[58px] w-auto object-contain"
+                className="w-auto object-contain"
               />
             </Link>
 
             {/* Search */}
-            <div className="ml-10 flex-1 max-w-[680px] ">
+            <div className="ml-24 flex-1 max-w-[680px] ">
               <form
                 onSubmit={handleSearch}
                 className="relative"
@@ -172,94 +172,115 @@ export default function Header() {
         </div>
 
         {/* ================= NAVIGATION ================= */}
-        <div className="hidden border-b border-gray-100 bg-white xl:block">
-          <div className="mx-auto flex h-[52px] max-w-[1280px] items-center px-8">
-            <nav
-              className="flex w-full items-center justify-center"
-              aria-label="Main"
+    <div className="hidden border-b border-gray-100 bg-white xl:block">
+  <div className="mx-auto flex h-[52px] max-w-[1480px] items-center px-8">
+    <nav
+      className="flex w-full items-center justify-center"
+      aria-label="Main"
+    >
+      {MAIN_NAV.map((item) => {
+        const active = isActive(item);
+
+        return (
+          <div
+            key={item.label}
+            className="group relative"
+          >
+            <Link
+              href={item.href || "#"}
+              className={cn(
+                "relative flex items-center gap-1 px-5 py-4 text-[16px] font-medium transition-colors",
+                "after:absolute after:bottom-2 after:left-5 after:right-5 after:h-[2px] after:rounded-full after:bg-[#9A843A] after:transition-opacity",
+                active
+                  ? "font-semibold text-[#9A843A] after:opacity-100"
+                  : "text-ink after:opacity-0 hover:text-[#9A843A]",
+              )}
             >
-              {MAIN_NAV.map((item) => (
-                <div
-                  key={item.label}
-                  className="group relative"
-                >
-                  <Link
-                    href={item.href || "#"}
-                    className={cn(
-                      "flex items-center gap-1 px-5 py-4 text-[16px] font-medium text-ink transition-colors",
-                      isActive(item)
-                        ? "text-gold"
-                        : "hover:text-gold",
-                    )}
-                  >
-                    {item.label}
+              {item.label}
 
-                    {item.children && (
-                      <ChevronDownIcon className="h-3 w-3" />
-                    )}
-                  </Link>
-
-                  {/* Dropdown */}
-                  {item.children && (
-                    <div className="invisible absolute left-0 top-full z-50 min-w-[190px] rounded-md border border-black/5 bg-white py-2 opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className="block px-4 py-2.5 text-sm text-ink/70 transition-colors hover:bg-cream hover:text-gold"
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </div>
+              {item.children && (
+                <ChevronDownIcon
+                  className={cn(
+                    "h-3 w-3",
+                    active ? "text-[#9A843A]" : "text-ink",
                   )}
-                </div>
-              ))}
+                />
+              )}
+            </Link>
 
-              {/* Icon Actions */}
-              <div className="ml-6 flex items-center gap-4">
-                {/* Cart */}
-                <Link
-                  href="/cart"
-                  aria-label="Cart"
-                  className="relative p-1 text-ink transition-colors hover:text-gold"
-                >
-                  <CartIcon className="h-[18px] w-[18px]" />
+            {/* Dropdown */}
+            {item.children && (
+              <div className="invisible absolute left-0 top-full z-50 min-w-[190px] rounded-md border border-black/5 bg-white py-2 opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100">
+                {item.children.map((child) => {
+                  const childActive =
+                    pathname === child.href ||
+                    pathname.startsWith(child.href + "/");
 
-                  {cartCount > 0 && (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-white">
-                      {cartCount}
-                    </span>
-                  )}
-                </Link>
-
-                {/* Wishlist */}
-                <Link
-                  href="/wishlist"
-                  aria-label="Wishlist"
-                  className="relative p-1 text-ink transition-colors hover:text-gold"
-                >
-                  <HeartIcon className="h-[18px] w-[18px]" />
-
-                  {wishlistCount > 0 && (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-white">
-                      {wishlistCount}
-                    </span>
-                  )}
-                </Link>
-
-                {/* Account */}
-                <Link
-                  href="/my-account/profile"
-                  aria-label="Account"
-                  className="p-1 text-ink transition-colors hover:text-gold"
-                >
-                  <UserIcon className="h-[18px] w-[18px]" />
-                </Link>
+                  return (
+                    <Link
+                      key={child.href}
+                      href={child.href}
+                      className={cn(
+                        "block px-4 py-2.5 text-sm transition-colors",
+                        childActive
+                          ? "bg-cream font-medium text-[#9A843A]"
+                          : "text-ink/70 hover:bg-cream hover:text-[#9A843A]",
+                      )}
+                    >
+                      {child.label}
+                    </Link>
+                  );
+                })}
               </div>
-            </nav>
+            )}
           </div>
-        </div>
+        );
+      })}
+
+      {/* Icon Actions */}
+      <div className="ml-6 flex items-center gap-4">
+        {/* Cart */}
+        <Link
+          href="/cart"
+          aria-label="Cart"
+          className="relative p-1 text-ink transition-colors hover:text-[#9A843A]"
+        >
+          <CartIcon className="h-[18px] w-[18px]" />
+
+          {cartCount > 0 && (
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-white">
+              {cartCount}
+            </span>
+          )}
+        </Link>
+
+        {/* Wishlist */}
+        <Link
+          href="/wishlist"
+          aria-label="Wishlist"
+          className="relative p-1 text-ink transition-colors hover:text-[#9A843A]"
+        >
+          <HeartIcon className="h-[18px] w-[18px]" />
+
+          {wishlistCount > 0 && (
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-white">
+              {wishlistCount}
+            </span>
+          )}
+        </Link>
+
+        {/* Account */}
+        <Link
+          href="/my-account/profile"
+          aria-label="Account"
+          className="p-1 text-ink transition-colors hover:text-[#9A843A]"
+        >
+          <UserIcon className="h-[18px] w-[18px]" />
+        </Link>
+      </div>
+    </nav>
+  </div>
+</div>
 
         {/* ================= MOBILE ================= */}
         <div className="flex items-center justify-between px-4 py-3 xl:hidden">
@@ -274,13 +295,54 @@ export default function Header() {
             />
           </Link>
 
-          <button
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open menu"
-            className="rounded-full p-2 text-ink hover:bg-cream"
-          >
-            <MenuIcon className="h-6 w-6" />
-          </button>
+          <div className="flex items-center gap-1">
+            {/* Cart */}
+            <Link
+              href="/cart"
+              aria-label="Cart"
+              className="relative rounded-full p-2 text-ink hover:bg-cream"
+            >
+              <CartIcon className="h-5 w-5" />
+
+              {cartCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+
+            {/* Wishlist */}
+            <Link
+              href="/wishlist"
+              aria-label="Wishlist"
+              className="relative rounded-full p-2 text-ink hover:bg-cream"
+            >
+              <HeartIcon className="h-5 w-5" />
+
+              {wishlistCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-white">
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
+
+            {/* Account */}
+            <Link
+              href={isAuthenticated ? "/my-account/profile" : "/sign-in"}
+              aria-label="Account"
+              className="rounded-full p-2 text-ink hover:bg-cream"
+            >
+              <UserIcon className="h-5 w-5" />
+            </Link>
+
+            <button
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
+              className="rounded-full p-2 text-ink hover:bg-cream"
+            >
+              <MenuIcon className="h-6 w-6" />
+            </button>
+          </div>
         </div>
       </header>
 

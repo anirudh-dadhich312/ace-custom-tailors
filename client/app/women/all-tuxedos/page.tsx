@@ -204,7 +204,7 @@ export default function WomenTuxedoPage() {
 
       <section className="py-8 mt-10">
         <div className="mx-auto w-[92%] max-w-[1280px]">
-          <h2 className="text-center font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+          <h2 className="text-center font-bebas text-[30px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
             Why Choose Our Tuxedos?{" "}
           </h2>
           <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0 mt-10">
@@ -253,7 +253,7 @@ export default function WomenTuxedoPage() {
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0">
           {/* Heading */}
           <div className="text-center">
-            <h2 className="font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+            <h2 className="font-bebas text-[30px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
               Our Made-to-Measure Process
             </h2>
 
@@ -303,7 +303,7 @@ export default function WomenTuxedoPage() {
 
       <section className="py-20">
         <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
-          <h2 className="text-center font-bebas text-[48px] uppercase text-[#171717]">
+          <h2 className="text-center font-bebas text-[30px] lg:text-[48px] uppercase text-[#171717]">
             Timeless Tuxedo Styling Ideas
           </h2>
 

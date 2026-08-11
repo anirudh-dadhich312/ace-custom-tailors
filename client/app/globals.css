@@ -49,6 +49,46 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /* Paper-thin gold scrollbar used for premium horizontal-scroll tab bars. */
+.scrollbar-premium {
+  scrollbar-width: thin;
+  scrollbar-color: #8f7b2f #e9e4d5;
+}
+
+/* Mobile - keep existing UI */
+.scrollbar-premium::-webkit-scrollbar {
+  height: 2px;
+}
+
+.scrollbar-premium::-webkit-scrollbar-track {
+  background: #e9e4d5;
+  border-radius: 9999px;
+}
+
+.scrollbar-premium::-webkit-scrollbar-thumb {
+  background: #8f7b2f;
+  border-radius: 9999px;
+}
+
+.scrollbar-premium::-webkit-scrollbar-thumb:hover {
+  background: #6e5f24;
+}
+
+/* Chrome/Edge on desktop render arrow buttons at each end of a classic
+   (non-overlay) scrollbar; hide them so only the thin gold track shows.
+   !important is required here — the UA default for scrollbar-button
+   otherwise wins even when display:none is set without it. */
+.scrollbar-premium::-webkit-scrollbar-button,
+.scrollbar-premium::-webkit-scrollbar-button:start,
+.scrollbar-premium::-webkit-scrollbar-button:end,
+.scrollbar-premium::-webkit-scrollbar-button:horizontal:decrement,
+.scrollbar-premium::-webkit-scrollbar-button:horizontal:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
 }
 
 

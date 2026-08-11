@@ -19,8 +19,8 @@ export default function PromoBanner() {
   const telHref = `tel:+1${phone.replace(/\D/g, '')}`
 
   return (
-<div className="bg-[#1C1811] text-white">
-  <div className="relative mx-auto flex h-[44px] max-w-[1280px] items-center justify-center px-8">
+<div className="bg-[#1C1811] text-white hidden lg:block">
+  <div className="relative mx-auto flex h-[44px] max-w-[1480px] items-center justify-center px-8">
     {/* Center Content */}
     <div className="flex items-center justify-center gap-2">
       <p className="font-nav text-sm font-medium text-white">

@@ -44,7 +44,7 @@ export default function RentalCard({ item }: RentalCardProps) {
         </p>
 
         <Link
-          href="#rental-enquiry"
+          href="/shop"
           className="
             mt-auto
             flex
@@ -63,7 +63,7 @@ export default function RentalCard({ item }: RentalCardProps) {
             hover:text-white
           "
         >
-          Book Now
+          Shop Now
         </Link>
       </div>
     </article>

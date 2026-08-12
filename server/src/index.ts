@@ -170,5 +170,11 @@ export default {
     } catch (e) {
       strapi.log.error(`[bootstrap] filter enrich failed: ${e}`)
     }
+    try {
+      const { seedAboutStats } = await import('./seed/aboutStats')
+      await seedAboutStats(strapi)
+    } catch (e) {
+      strapi.log.error(`[bootstrap] about stats seed failed: ${e}`)
+    }
   },
 }

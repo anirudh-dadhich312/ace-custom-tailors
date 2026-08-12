@@ -99,6 +99,9 @@
     },
     "cart": {
       "type": "json"
+    },
+    "wishlist": {
+      "type": "json"
     }
   }
 }

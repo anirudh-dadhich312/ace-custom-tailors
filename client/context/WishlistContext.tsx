@@ -4,19 +4,23 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   useCallback,
   type ReactNode,
 } from "react";
 import type { Product } from "@/types/shop";
 import { useAuth } from "@/context/AuthContext";
+import { getMe, updateMe } from "@/lib/strapi";
 
-// Wishlist storage is scoped PER IDENTITY so it can't leak between accounts on a
-// shared browser. Guests use the base key; a logged-in user gets their own
-// suffixed key. On login/logout the provider reloads from the new identity's key.
-const BASE_KEY = "ace_wishlist_v1";
-const keyFor = (userId: number | string | null | undefined) =>
-  userId ? `${BASE_KEY}_${userId}` : BASE_KEY;
+// Wishlist persistence mirrors the cart:
+//  - Guests: localStorage, scoped per identity so nothing leaks on a shared
+//    browser (base key for guest; suffixed key never actually used while logged
+//    in, but kept as an offline fallback).
+//  - Logged-in users: persisted to the user's Strapi record (user.wishlist), so
+//    it follows them across devices. On login the guest wishlist is merged into
+//    the server wishlist (union by product id), then the guest key is cleared.
+const GUEST_KEY = "ace_wishlist_v1";
 
 interface WishlistContextValue {
   items: Product[];
@@ -30,43 +34,108 @@ interface WishlistContextValue {
 
 const WishlistContext = createContext<WishlistContextValue | null>(null);
 
+function safeArray(v: unknown): Product[] {
+  return Array.isArray(v) ? (v as Product[]) : [];
+}
+
+// Union two wishlists by product id (a wishlist has no quantity — dedupe only).
+function mergeWishlists(a: Product[], b: Product[]): Product[] {
+  const out: Product[] = [...a];
+  for (const p of b) {
+    if (!out.some((x) => x.id === p.id)) out.push(p);
+  }
+  return out;
+}
+
 export function WishlistProvider({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
-  const userId = user?.id ?? null;
+  const { token, isAuthenticated, hydrated: authHydrated } = useAuth();
   const [items, setItems] = useState<Product[]>([]);
-  // Which identity's wishlist is currently loaded — guards the persist effect so
-  // an in-flight identity switch never writes one user's items to another's key.
-  const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  const [hydrated, setHydrated] = useState(false);
 
-  // (Re)load from the current identity's key whenever the identity changes.
-  // On logout (userId -> null) this swaps to the guest key, so User A's items
-  // never appear for User B or a guest on the same browser.
-  useEffect(() => {
-    const key = keyFor(userId);
-    let next: Product[] = [];
+  // Tracks the auth identity we last loaded a wishlist for, so the login-merge /
+  // logout-switch runs once per transition and the persist effect can't write
+  // one identity's items under another's storage.
+  const loadedForToken = useRef<string | null | undefined>(undefined);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const readGuest = (): Product[] => {
     try {
-      const raw = localStorage.getItem(key);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) next = parsed;
+      return safeArray(JSON.parse(localStorage.getItem(GUEST_KEY) || "[]"));
+    } catch {
+      return [];
+    }
+  };
+
+  // Initial + auth-transition load. Guest -> localStorage. Logged-in -> merge the
+  // guest wishlist into the server wishlist (once), then use the server copy.
+  useEffect(() => {
+    if (!authHydrated) return;
+    if (loadedForToken.current === (token ?? null)) return;
+    // "__loading__" matches neither old nor new token, blocking the persist
+    // effect until the correct wishlist is in state (prevents cross-user leak).
+    loadedForToken.current = "__loading__";
+
+    let active = true;
+    (async () => {
+      if (isAuthenticated && token) {
+        const guest = readGuest();
+        let serverWishlist: Product[] = [];
+        try {
+          const me = await getMe(token);
+          serverWishlist = safeArray(
+            (me as { wishlist?: unknown } | null)?.wishlist,
+          );
+        } catch {
+          serverWishlist = [];
+        }
+        const merged = mergeWishlists(serverWishlist, guest);
+        if (!active) return;
+        setItems(merged);
+        setHydrated(true);
+        loadedForToken.current = token;
+        try {
+          await updateMe(token, { wishlist: merged });
+          localStorage.removeItem(GUEST_KEY);
+        } catch {
+          /* keep local as a fallback if the save fails */
+        }
+      } else {
+        // Guest (or just logged out): load the guest localStorage wishlist. The
+        // guest key was cleared at login, so an ex-user's items never linger.
+        if (!active) return;
+        setItems(readGuest());
+        setHydrated(true);
+        loadedForToken.current = null;
       }
-    } catch {
-      /* ignore malformed storage */
-    }
-    setItems(next);
-    setLoadedFor(String(userId ?? "guest"));
-  }, [userId]);
+    })();
 
-  // Persist whenever items change — but only once the current identity's list
-  // has been loaded, so the reset above can't be mistaken for a user edit.
+    return () => {
+      active = false;
+    };
+  }, [authHydrated, isAuthenticated, token]);
+
+  // Persist on every change. Logged-in -> debounced server save. Guest -> local.
   useEffect(() => {
-    if (loadedFor !== String(userId ?? "guest")) return;
-    try {
-      localStorage.setItem(keyFor(userId), JSON.stringify(items));
-    } catch {
-      /* storage full / unavailable — ignore */
+    if (!hydrated) return;
+    // Block persistence during an identity transition (see cart) so the previous
+    // identity's items can't be written to the new identity's storage.
+    if (loadedForToken.current !== (token ?? null)) return;
+
+    if (isAuthenticated && token) {
+      if (saveTimer.current) clearTimeout(saveTimer.current);
+      saveTimer.current = setTimeout(() => {
+        updateMe(token, { wishlist: items }).catch(() => {
+          /* transient — next change retries */
+        });
+      }, 600);
+    } else {
+      try {
+        localStorage.setItem(GUEST_KEY, JSON.stringify(items));
+      } catch {
+        /* storage full / unavailable — ignore */
+      }
     }
-  }, [items, loadedFor, userId]);
+  }, [items, hydrated, isAuthenticated, token]);
 
   const isInWishlist = useCallback(
     (id: string) => items.some((p) => p.id === id),

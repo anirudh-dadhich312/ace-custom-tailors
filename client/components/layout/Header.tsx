@@ -84,7 +84,7 @@ export default function Header() {
       >
         {/* ================= TOP HEADER ================= */}
         <div className="hidden  xl:block">
-          <div className="mx-auto flex h-[78px] max-w-[1480px] items-center px-8">
+          <div className="mx-auto flex h-[78px] max-w-[1480px] items-center px-8  justify-between">
             {/* Logo */}
             <Link
               href="/"
@@ -101,7 +101,7 @@ export default function Header() {
             </Link>
 
             {/* Search */}
-            <div className="ml-24 flex-1 max-w-[680px] ">
+            <div className=" flex-1 max-w-[680px] ">
               <form
                 onSubmit={handleSearch}
                 className="relative"
@@ -128,7 +128,7 @@ export default function Header() {
             </div>
 
             {/* Right Actions */}
-            <div className="ml-auto flex items-center gap-5">
+            <div className=" flex items-center gap-5">
               {/* Find Store */}
               <Link
                 href="/contact"

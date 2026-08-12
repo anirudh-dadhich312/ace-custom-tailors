@@ -31,7 +31,7 @@ export default function LoginForm() {
     setError("");
     try {
       await login(data.email, data.password);
-      router.push("/");
+      router.push("/my-account/profile");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign in failed.");
     } finally {

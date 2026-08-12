@@ -271,7 +271,7 @@ export default function Header() {
 
         {/* Account */}
         <Link
-          href="/my-account/profile"
+          href={isAuthenticated ? "/my-account/profile" : "/sign-in"}
           aria-label="Account"
           className="p-1 text-ink transition-colors hover:text-[#9A843A]"
         >

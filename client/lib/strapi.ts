@@ -608,6 +608,49 @@ export async function getOrdersByEmail(
   }
 }
 
+// Appointments for a given customer email, soonest first. Used by the
+// /my-account dashboard to surface the next upcoming booking.
+export interface CustomerAppointment {
+  id: number
+  serviceType: string
+  preferredDate: string
+  preferredTime: string
+  status: string
+  notes?: string
+}
+
+export async function getAppointmentsByEmail(
+  email: string,
+  token?: string,
+): Promise<CustomerAppointment[]> {
+  if (!email) return []
+  try {
+    const q =
+      `appointments?filters[email][$eq]=${encodeURIComponent(email)}` +
+      `&sort=preferredDate:asc&pagination[pageSize]=50`
+    const res = await fetch(`${STRAPI_URL}/api/${q}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : authHeaders(),
+      cache: 'no-store',
+    })
+    if (!res.ok) return []
+    const json = await res.json()
+    const rows = Array.isArray(json?.data) ? json.data : []
+    return rows.map((r: any) => {
+      const a = r.attributes ?? r
+      return {
+        id: r.id,
+        serviceType: a.serviceType || '',
+        preferredDate: a.preferredDate,
+        preferredTime: a.preferredTime || '',
+        status: a.status || 'pending',
+        notes: a.notes || undefined,
+      }
+    })
+  } catch {
+    return []
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Authenticated user profile (uses the user's JWT, NOT the shared API token).
 // Backed by /api/users/me (GET) and our custom PUT /api/users/me self-update.

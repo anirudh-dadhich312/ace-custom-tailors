@@ -594,3 +594,49 @@ export const alterationsPage = {
   seoDescription:
     "Expert clothing alterations in Louisville, KY — suits, dresses, formalwear, and repairs. Precise tailoring with quick turnaround.",
 }
+
+// ---------------------------------------------------------------------------
+// Women's Alterations page — its OWN single-type so its content is managed
+// separately from the men's /alterations page.
+// ---------------------------------------------------------------------------
+export const womenAlterationsPage = {
+  heroImage: 'mosaic-women.png',
+  hero: {
+    eyebrow: "WOMEN'S ALTERATIONS",
+    heading: "Love Your Clothes Again with Our Tailored Women's Alterations",
+    subheading:
+      'Masterful tailoring to enhance your style and ensure the perfect fit for every garment.',
+    primaryCtaLabel: 'Schedule Your Fitting Today',
+    primaryCtaHref: '/book-appointment',
+  },
+  whyChooseUs: {
+    eyebrow: 'ALTERATIONS',
+    title: "Why Choose Us for Your Women's Alterations?",
+    paragraphs: [
+      "Our skilled tailors provide expert bridesmaid and prom dress alterations for a wide variety of women's garments, ensuring a perfect fit and flawless look for every occasion. We understand the unique construction and fabrics of different clothing types and offer meticulous adjustments to help you look and feel your best.",
+      'Every garment deserves a perfect fit. Our experienced tailors specialize in refining women\'s clothing with expert craftsmanship, delivering elegant alterations that enhance silhouette, comfort, and confidence for weddings, formal events, and everyday wear with exceptional attention to detail.',
+    ],
+    stats: [
+      { number: '10K+', label: 'Happy Customers' },
+      { number: '23K+', label: 'Product Delivered' },
+    ],
+    imageFile: 'mosaic-customize.png',
+  },
+  serviceHighlights: [
+    { title: 'Dress & Gown Alterations', description: 'Bridesmaid, prom, and evening gowns fitted to perfection.', icon: 'specialty' },
+    { title: 'Resizing & Reshaping', description: 'Take-in, let-out, and reshaping for a flattering silhouette.', icon: 'tailored' },
+    { title: 'Quick & Reliable Service', description: 'Most alterations completed within two weeks.', icon: 'quick' },
+  ],
+  fitCta: {
+    title: 'REDEFINE THE WAY',
+    subtitle: 'YOU WEAR!',
+    description:
+      'Transform your favorite garments — contact us for a flawless fit today.',
+    buttonText: 'Book a Fitting',
+    buttonHref: '/book-appointment?service=Alterations',
+    imageFile: 'mosaic-women.png',
+  },
+  seoTitle: "Women's Alterations in Louisville, KY | Ace Custom Tailors",
+  seoDescription:
+    "Expert women's clothing alterations in Louisville, KY — dresses, gowns, formalwear, and resizing. Precise tailoring with quick turnaround.",
+}

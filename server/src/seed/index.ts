@@ -14,6 +14,7 @@ import {
   contactInfo,
   madeToMeasurePage,
   alterationsPage,
+  womenAlterationsPage,
 } from './data'
 import { uploadImage, assetPath } from './upload'
 
@@ -365,5 +366,28 @@ async function seedSingletons(
       }
     )
     strapi.log.info('[seed] created alterations page')
+  }
+
+  // Women's Alterations page (separate single-type).
+  const womenAltExisting = await strapi.entityService.findMany(
+    'api::women-alterations-page.women-alterations-page'
+  )
+  if (!womenAltExisting) {
+    const p = womenAlterationsPage
+    await strapi.entityService.create(
+      'api::women-alterations-page.women-alterations-page',
+      {
+        data: {
+          hero: await buildHero(p.hero, p.heroImage),
+          whyChooseUs: await buildContentWithImage(p.whyChooseUs),
+          serviceHighlights: p.serviceHighlights,
+          fitCta: await buildCtaBanner(p.fitCta),
+          faqs: faqItems.slice(0, 4),
+          seoTitle: p.seoTitle,
+          seoDescription: p.seoDescription,
+        },
+      }
+    )
+    strapi.log.info('[seed] created women alterations page')
   }
 }

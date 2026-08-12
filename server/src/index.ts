@@ -17,6 +17,7 @@ const PUBLIC_PERMISSIONS: Record<string, string[]> = {
   'custom-dresses-page': ['find'],
   'made-to-measure-page': ['find'],
   'alterations-page': ['find'],
+  'women-alterations-page': ['find'],
   'about-page': ['find'],
   'contact-info': ['find'],
   faq: ['find'],

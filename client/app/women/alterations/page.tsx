@@ -45,8 +45,10 @@ const categories = [
   { src: "/images/categories/measure (1).png", label: "Suits" },
 ];
 export default async function WomentAlterations() {
-  // Share the alterations-page CMS FAQ (falls back to the built-in list).
-  const cms = await getLandingPage("alterations-page");
+  // Women's alterations page has its OWN CMS single-type so its content can be
+  // managed separately from the men's /alterations page (falls back to the
+  // built-in defaults below).
+  const cms = await getLandingPage("women-alterations-page");
   const cmsFaqs =
     cms?.faqs && cms.faqs.length > 0
       ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))

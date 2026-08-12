@@ -9,9 +9,10 @@ import Link from "next/link";
 import Image from "next/image";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
 
-import { useEffect, useState } from "react";
-import { allSkirts, skirtColors } from "@/data/women-hub/all-skirts";
+import { useEffect, useMemo, useState } from "react";
+import { allSkirts } from "@/data/women-hub/all-skirts";
 import { getCollectionByCategory } from "@/lib/strapi";
+import { withColors, swatchesFor } from "@/lib/women-colors";
 
 type RentalCategory = {
   id: string | number;
@@ -69,6 +70,7 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
 
 export default function WomenSkirtPage() {
   const [selectedTab, setSelectedTab] = useState("all-skirts");
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
   // Live products from Strapi (women-skirts category); fall back to static.
   const [skirts, setSkirts] = useState(allSkirts);
@@ -78,10 +80,16 @@ export default function WomenSkirtPage() {
     });
   }, []);
 
-  const filteredSkirts =
-    selectedTab === "all-skirts"
-      ? skirts
-      : skirts.filter((shirt) => shirt.category === selectedTab);
+  // Derive a base colour on each product + build swatches from what's present.
+  const skirtsWithColor = useMemo(() => withColors(skirts), [skirts]);
+  const skirtColors = useMemo(() => swatchesFor(skirts), [skirts]);
+
+  const filteredSkirts = skirtsWithColor.filter((item) => {
+    const matchesTab =
+      selectedTab === "all-skirts" || item.category === selectedTab;
+    const matchesColor = !selectedColor || item.color === selectedColor;
+    return matchesTab && matchesColor;
+  });
 
   const steps = [
     {
@@ -175,6 +183,14 @@ export default function WomenSkirtPage() {
         buttonHref="/book-appointment?service=Women's Tailoring"
       />
 
+      <BrowseByColor
+        colors={skirtColors}
+        selectedName={selectedColor}
+        onColorChange={(c) =>
+          setSelectedColor((prev) => (prev === c.name ? null : c.name))
+        }
+      />
+
       <SuitCollection
       heading="BROWSE BY SKIRT TYPE"
         title="Skirts"
@@ -185,11 +201,9 @@ export default function WomenSkirtPage() {
         onTabChange={setSelectedTab}
       />
 
-      <BrowseByColor colors={skirtColors} />
-
       <section className="py-8 mt-10">
         <div className="mx-auto w-[92%] max-w-[1280px]">
-          <h2 className="text-center font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+          <h2 className="text-center font-bebas text-[30px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
             Why Choose Our Skirts?{" "}
           </h2>
           <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0 mt-10">
@@ -238,7 +252,7 @@ export default function WomenSkirtPage() {
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0">
           {/* Heading */}
           <div className="text-center">
-            <h2 className="font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+            <h2 className="font-bebas text-[30px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
               Our Made-to-Measure Process
             </h2>
 
@@ -288,7 +302,7 @@ export default function WomenSkirtPage() {
 
       <section className="py-20">
         <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
-          <h2 className="text-center font-bebas text-[48px] uppercase text-[#171717]">
+          <h2 className="text-center font-bebas text-[30px] lg:text-[48px] uppercase text-[#171717]">
             Timeless Skirt Styling Ideas
           </h2>
 

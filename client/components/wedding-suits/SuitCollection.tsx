@@ -24,7 +24,6 @@ interface SuitCollectionProps {
 export default function SuitCollection({
   heading = "BROWSE BY CATEGORY",
   title,
-  total,
   suits,
   tabs,
   activeTab,
@@ -37,7 +36,7 @@ export default function SuitCollection({
     <section className="py-16 lg:py-20">
       <div className="mx-auto max-w-[1320px] px-4">
         <div className="text-center">
-          <h2 className="font-bebas text-[46px] text-[#171717]">
+          <h2 className="font-bebas text-[30px] lg:text-[48px] text-[#171717]">
             {heading}
           </h2>
 

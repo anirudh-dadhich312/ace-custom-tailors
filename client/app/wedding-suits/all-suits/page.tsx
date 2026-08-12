@@ -100,7 +100,19 @@ export default function WomenPantPage() {
   useEffect(() => {
     getCollectionByCategory("wedding-suits").then((rows) => {
       const styled = rows.filter((r) => SUIT_STYLES.includes(r.category));
-      if (styled.length) setSuits(styled as typeof allSuits);
+      if (!styled.length) return;
+      // getCollectionByCategory doesn't return `color`/`weddingType`, which the
+      // colour + wedding-type filters rely on. Merge the live row onto the
+      // matching static suit (by slug) so those attributes are preserved —
+      // otherwise selecting a colour or wedding type would filter every live
+      // product out. Live rows with no static match keep their live data (they
+      // just won't carry colour/type metadata, so they only show under "all").
+      const staticBySlug = new Map(allSuits.map((s) => [s.slug, s]));
+      const merged = styled.map((r) => {
+        const base = staticBySlug.get((r as { slug?: string }).slug ?? "");
+        return base ? { ...base, ...r } : r;
+      });
+      setSuits(merged as typeof allSuits);
     });
   }, []);
 

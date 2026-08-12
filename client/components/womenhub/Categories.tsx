@@ -10,7 +10,7 @@ export default function WomenCategories() {
       <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
         {/* Heading */}
         <div className="text-center">
-          <h2 className="font-bebas text-[38px] leading-none text-[#171717] lg:text-[48px]">
+          <h2 className="font-bebas text-[30px] leading-none text-[#171717] lg:text-[48px]">
             EXPLORE WOMEN&apos;S CATEGORIES
           </h2>
 
@@ -30,7 +30,7 @@ export default function WomenCategories() {
                 src={item.image}
                 alt={item.title}
                 fill
-                className="object-cover transition duration-500 group-hover:scale-105"
+                className="object-cover transition duration-500 group-hover:scale-105 object-top"
               />
 
               {/* Gradient */}

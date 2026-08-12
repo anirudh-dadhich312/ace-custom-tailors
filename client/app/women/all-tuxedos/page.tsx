@@ -9,11 +9,11 @@ import Link from "next/link";
 import Image from "next/image";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { allTuxedos } from "@/data/women-hub/all-tuxedos";
 import { getCollectionByCategory } from "@/lib/strapi";
-import { pantColors } from "@/data/women-hub/all-pants";
+import { withColors, swatchesFor } from "@/lib/women-colors";
 
 type RentalCategory = {
   id: string | number;
@@ -71,6 +71,7 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
 
 export default function WomenTuxedoPage() {
   const [selectedTab, setSelectedTab] = useState("all-tuxedos");
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
   // Live products from Strapi (women-tuxedos category); fall back to static.
   const [tuxedos, setTuxedos] = useState(allTuxedos);
@@ -80,10 +81,16 @@ export default function WomenTuxedoPage() {
     });
   }, []);
 
-  const filteredTuxedos =
-    selectedTab === "all-tuxedos"
-      ? tuxedos
-      : tuxedos.filter((shirt) => shirt.category === selectedTab);
+  // Derive a base colour on each product + build swatches from what's present.
+  const tuxedosWithColor = useMemo(() => withColors(tuxedos), [tuxedos]);
+  const tuxedoColors = useMemo(() => swatchesFor(tuxedos), [tuxedos]);
+
+  const filteredTuxedos = tuxedosWithColor.filter((item) => {
+    const matchesTab =
+      selectedTab === "all-tuxedos" || item.category === selectedTab;
+    const matchesColor = !selectedColor || item.color === selectedColor;
+    return matchesTab && matchesColor;
+  });
 
   const steps = [
     {
@@ -177,6 +184,14 @@ export default function WomenTuxedoPage() {
         buttonHref="/book-appointment?service=Women's Tailoring"
       />
 
+      <BrowseByColor
+        colors={tuxedoColors}
+        selectedName={selectedColor}
+        onColorChange={(c) =>
+          setSelectedColor((prev) => (prev === c.name ? null : c.name))
+        }
+      />
+
       <SuitCollection
       heading="BROWSE BY TUXEDO TYPE"
         title="Tuxedos"
@@ -187,11 +202,9 @@ export default function WomenTuxedoPage() {
         onTabChange={setSelectedTab}
       />
 
-      <BrowseByColor colors={pantColors} />
-
       <section className="py-8 mt-10">
         <div className="mx-auto w-[92%] max-w-[1280px]">
-          <h2 className="text-center font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+          <h2 className="text-center font-bebas text-[30px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
             Why Choose Our Tuxedos?{" "}
           </h2>
           <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0 mt-10">
@@ -240,7 +253,7 @@ export default function WomenTuxedoPage() {
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0">
           {/* Heading */}
           <div className="text-center">
-            <h2 className="font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+            <h2 className="font-bebas text-[30px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
               Our Made-to-Measure Process
             </h2>
 
@@ -290,7 +303,7 @@ export default function WomenTuxedoPage() {
 
       <section className="py-20">
         <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
-          <h2 className="text-center font-bebas text-[48px] uppercase text-[#171717]">
+          <h2 className="text-center font-bebas text-[30px] lg:text-[48px] uppercase text-[#171717]">
             Timeless Tuxedo Styling Ideas
           </h2>
 

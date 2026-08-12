@@ -57,7 +57,19 @@ export default async function Aboutus() {
   const cms = await getAboutPage();
   const yearsLabel = cms?.yearsOfExperience
     ? `${cms.yearsOfExperience}+`
-    : "12+";
+    : "25+";
+
+  // Editable hero stats. Uses the CMS `stats` array when present; otherwise the
+  // static design values. The years figure prefers the dedicated
+  // `yearsOfExperience` field so it stays in sync with the rest of the site.
+  const stats =
+    cms?.stats && cms.stats.length > 0
+      ? cms.stats
+      : [
+          { number: yearsLabel, label: "Years of Experience" },
+          { number: "23+", label: "Product Delivered" },
+          { number: "10K+", label: "Happy Customer" },
+        ];
   return (
     <>
       <div className="overflow-hidden ">
@@ -147,53 +159,37 @@ export default async function Aboutus() {
                 {/* Divider */}
                 <span className="absolute left-2/3 top-1/2 h-10 -translate-y-1/2 border-l border-white/20 sm:h-12" />
 
-                {/* Item 1 */}
-                <div className="flex flex-col items-center justify-center gap-1 text-center sm:flex-row sm:gap-4 sm:text-left">
-                  <h3 className="font-bebas text-[28px] leading-none text-white sm:text-[52px]">
-                    {yearsLabel}
-                  </h3>
+                {stats.map((stat, i) => {
+                  // Split the label onto two lines like the original design
+                  // ("Years of" / "Experience"): break at the last space.
+                  const label = stat.label ?? "";
+                  const lastSpace = label.lastIndexOf(" ");
+                  const line1 =
+                    lastSpace > 0 ? label.slice(0, lastSpace) : label;
+                  const line2 =
+                    lastSpace > 0 ? label.slice(lastSpace + 1) : "";
+                  return (
+                    <div
+                      key={`${stat.number}-${i}`}
+                      className="flex flex-col items-center justify-center gap-1 text-center sm:flex-row sm:gap-4 sm:text-left"
+                    >
+                      <h3 className="font-bebas text-[28px] leading-none text-white sm:text-[52px]">
+                        {stat.number}
+                      </h3>
 
-                  <div className="leading-tight">
-                    <p className="font-roboto text-[12px] font-semibold text-white sm:text-[16px]">
-                      Years of
-                    </p>
-                    <p className="font-roboto text-[12px] text-white/95 sm:text-[16px]">
-                      Experience
-                    </p>
-                  </div>
-                </div>
-
-                {/* Item 2 */}
-                <div className="flex flex-col items-center justify-center gap-1 text-center sm:flex-row sm:gap-4 sm:text-left">
-                  <h3 className="font-bebas text-[28px] leading-none text-white sm:text-[52px]">
-                    23+
-                  </h3>
-
-                  <div className="leading-tight">
-                    <p className="font-roboto text-[12px] font-semibold text-white sm:text-[16px]">
-                      Product
-                    </p>
-                    <p className="font-roboto text-[12px] text-white/95 sm:text-[16px]">
-                      Delivered
-                    </p>
-                  </div>
-                </div>
-
-                {/* Item 3 */}
-                <div className="flex flex-col items-center justify-center gap-1 text-center sm:flex-row sm:gap-4 sm:text-left">
-                  <h3 className="font-bebas text-[28px] leading-none text-white sm:text-[52px]">
-                    10K+
-                  </h3>
-
-                  <div className="leading-tight">
-                    <p className="font-roboto text-[12px] font-semibold text-white sm:text-[16px]">
-                      Happy
-                    </p>
-                    <p className="font-roboto text-[12px] text-white/95 sm:text-[16px]">
-                      Customer
-                    </p>
-                  </div>
-                </div>
+                      <div className="leading-tight">
+                        <p className="font-roboto text-[12px] font-semibold text-white sm:text-[16px]">
+                          {line1}
+                        </p>
+                        {line2 && (
+                          <p className="font-roboto text-[12px] text-white/95 sm:text-[16px]">
+                            {line2}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -34,8 +34,8 @@ export default function BookAppointmentPage() {
           title="book your appointment"
           subtitle="Experience personalized tailoring with trusted custom suit specialists"
           primaryButton={{
-            text: "Schedule Your Fitting Today",
-            href: "#appointment-form",
+            text: "Know More",
+            href: "/about",
           }}
           textColor="text-white"
           subtitleColor="text-white"

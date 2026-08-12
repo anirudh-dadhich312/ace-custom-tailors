@@ -10,9 +10,10 @@ import Image from "next/image";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
 
 
-import { useEffect, useState } from "react";
-import { allShirts, shirtColors } from "@/data/women-hub/all-shirts";
+import { useEffect, useMemo, useState } from "react";
+import { allShirts } from "@/data/women-hub/all-shirts";
 import { getCollectionByCategory } from "@/lib/strapi";
+import { withColors, swatchesFor } from "@/lib/women-colors";
 
 
 type RentalCategory = {
@@ -74,6 +75,7 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
 
 export default function WomenShirtPage() {
   const [selectedTab, setSelectedTab] = useState("all-shirts");
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
   // Live products from Strapi (women-shirts category); fall back to static.
   const [shirts, setShirts] = useState(allShirts);
@@ -83,10 +85,18 @@ export default function WomenShirtPage() {
     });
   }, []);
 
-const filteredShirts =
-  selectedTab === "all-shirts"
-    ? shirts
-    : shirts.filter((shirt) => shirt.category === selectedTab);
+  // Derive a base colour on each product (data carries none) so the colour
+  // filter has something to match, and build swatches from the colours actually
+  // present so no swatch is a dead filter.
+  const shirtsWithColor = useMemo(() => withColors(shirts), [shirts]);
+  const shirtColors = useMemo(() => swatchesFor(shirts), [shirts]);
+
+  const filteredShirts = shirtsWithColor.filter((shirt) => {
+    const matchesTab =
+      selectedTab === "all-shirts" || shirt.category === selectedTab;
+    const matchesColor = !selectedColor || shirt.color === selectedColor;
+    return matchesTab && matchesColor;
+  });
 
   const steps = [
     {
@@ -184,6 +194,14 @@ const filteredShirts =
         buttonHref="/book-appointment?service=Women's Tailoring"
       />
 
+      <BrowseByColor
+        colors={shirtColors}
+        selectedName={selectedColor}
+        onColorChange={(c) =>
+          setSelectedColor((prev) => (prev === c.name ? null : c.name))
+        }
+      />
+
       <SuitCollection
       heading="Browse By shirt Type"
         title="Shirts"
@@ -194,11 +212,9 @@ const filteredShirts =
         onTabChange={setSelectedTab}
       />
 
-      <BrowseByColor colors={shirtColors} />
-
       <section className="py-8 mt-10">
         <div className="mx-auto w-[92%] max-w-[1280px]">
-          <h2 className="text-center font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+          <h2 className="text-center font-bebas text-[30px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
             Why Choose Our Shirts?{" "}
           </h2>
           <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0 mt-10">
@@ -247,7 +263,7 @@ const filteredShirts =
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0">
           {/* Heading */}
           <div className="text-center">
-            <h2 className="font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+            <h2 className="font-bebas text-[30px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
               Our Made-to-Measure Process
             </h2>
 
@@ -297,7 +313,7 @@ const filteredShirts =
 
       <section className="py-20">
         <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
-          <h2 className="text-center font-bebas text-[48px] uppercase text-[#171717]">
+          <h2 className="text-center font-bebas text-[30px] lg:text-[48px] uppercase text-[#171717]">
             Timeless Shirt Styling Ideas
           </h2>
 

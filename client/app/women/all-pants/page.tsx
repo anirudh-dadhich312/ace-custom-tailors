@@ -8,10 +8,11 @@ import BrowseByColor from "@/components/wedding-suits/BrowseByColor";
 import Link from "next/link";
 import Image from "next/image";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
-import { allPants, pantColors } from "@/data/women-hub/all-pants";
+import { allPants } from "@/data/women-hub/all-pants";
 import { getCollectionByCategory } from "@/lib/strapi";
+import { withColors, swatchesFor } from "@/lib/women-colors";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 
 type RentalCategory = {
@@ -73,6 +74,7 @@ function RentalCategoryCard({ category }: { category: RentalCategory }) {
 
 export default function WomenPantPage() {
   const [selectedTab, setSelectedTab] = useState("all-pants");
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
   // Live products from Strapi (women-pants category); fall back to static.
   const [pants, setPants] = useState(allPants);
@@ -82,10 +84,16 @@ export default function WomenPantPage() {
     });
   }, []);
 
-  const filteredPants =
-    selectedTab === "all-pants"
-      ? pants
-      : pants.filter((item) => item.category === selectedTab);
+  // Derive a base colour on each product + build swatches from what's present.
+  const pantsWithColor = useMemo(() => withColors(pants), [pants]);
+  const pantColors = useMemo(() => swatchesFor(pants), [pants]);
+
+  const filteredPants = pantsWithColor.filter((item) => {
+    const matchesTab =
+      selectedTab === "all-pants" || item.category === selectedTab;
+    const matchesColor = !selectedColor || item.color === selectedColor;
+    return matchesTab && matchesColor;
+  });
 
   const steps = [
     {
@@ -183,6 +191,14 @@ export default function WomenPantPage() {
         buttonHref="/book-appointment?service=Women's Tailoring"
       />
 
+      <BrowseByColor
+        colors={pantColors}
+        selectedName={selectedColor}
+        onColorChange={(c) =>
+          setSelectedColor((prev) => (prev === c.name ? null : c.name))
+        }
+      />
+
       <SuitCollection
       heading="BROWSE BY PANT TYPE"
         title="Pants"
@@ -193,11 +209,9 @@ export default function WomenPantPage() {
         onTabChange={setSelectedTab}
       />
 
-      <BrowseByColor colors={pantColors} />
-
       <section className="py-8 mt-10">
         <div className="mx-auto w-[92%] max-w-[1280px]">
-          <h2 className="text-center font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+          <h2 className="text-center font-bebas text-[30px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
             Why Choose Our Pants?{" "}
           </h2>
           <div className="rounded-[4px] bg-[#24211E] px-4 py-8 sm:px-6 sm:py-10 lg:px-0 mt-10">
@@ -246,7 +260,7 @@ export default function WomenPantPage() {
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0">
           {/* Heading */}
           <div className="text-center">
-            <h2 className="font-bebas text-[28px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
+            <h2 className="font-bebas text-[30px] leading-none text-[#171717] sm:text-[36px] lg:text-[48px]">
               Our Made-to-Measure Process
             </h2>
 
@@ -296,7 +310,7 @@ export default function WomenPantPage() {
 
       <section className="py-20">
         <div className="mx-auto max-w-[1280px] px-4 lg:px-0">
-          <h2 className="text-center font-bebas text-[48px] uppercase text-[#171717]">
+          <h2 className="text-center font-bebas text-[30px] lg:text-[48px] uppercase text-[#171717]">
             Timeless Pant Styling Ideas
           </h2>
 

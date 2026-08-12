@@ -9,8 +9,14 @@ import {
   type ReactNode,
 } from "react";
 import type { Product } from "@/types/shop";
+import { useAuth } from "@/context/AuthContext";
 
-const STORAGE_KEY = "ace_wishlist_v1";
+// Wishlist storage is scoped PER IDENTITY so it can't leak between accounts on a
+// shared browser. Guests use the base key; a logged-in user gets their own
+// suffixed key. On login/logout the provider reloads from the new identity's key.
+const BASE_KEY = "ace_wishlist_v1";
+const keyFor = (userId: number | string | null | undefined) =>
+  userId ? `${BASE_KEY}_${userId}` : BASE_KEY;
 
 interface WishlistContextValue {
   items: Product[];
@@ -25,32 +31,42 @@ interface WishlistContextValue {
 const WishlistContext = createContext<WishlistContextValue | null>(null);
 
 export function WishlistProvider({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  const userId = user?.id ?? null;
   const [items, setItems] = useState<Product[]>([]);
-  const [hydrated, setHydrated] = useState(false);
+  // Which identity's wishlist is currently loaded — guards the persist effect so
+  // an in-flight identity switch never writes one user's items to another's key.
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
 
-  // Load from localStorage once on mount.
+  // (Re)load from the current identity's key whenever the identity changes.
+  // On logout (userId -> null) this swaps to the guest key, so User A's items
+  // never appear for User B or a guest on the same browser.
   useEffect(() => {
+    const key = keyFor(userId);
+    let next: Product[] = [];
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(key);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setItems(parsed);
+        if (Array.isArray(parsed)) next = parsed;
       }
     } catch {
       /* ignore malformed storage */
     }
-    setHydrated(true);
-  }, []);
+    setItems(next);
+    setLoadedFor(String(userId ?? "guest"));
+  }, [userId]);
 
-  // Persist whenever items change (after hydration).
+  // Persist whenever items change — but only once the current identity's list
+  // has been loaded, so the reset above can't be mistaken for a user edit.
   useEffect(() => {
-    if (!hydrated) return;
+    if (loadedFor !== String(userId ?? "guest")) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      localStorage.setItem(keyFor(userId), JSON.stringify(items));
     } catch {
       /* storage full / unavailable — ignore */
     }
-  }, [items, hydrated]);
+  }, [items, loadedFor, userId]);
 
   const isInWishlist = useCallback(
     (id: string) => items.some((p) => p.id === id),

@@ -86,11 +86,11 @@ export default function SignupForm() {
               RIGHT SIDE
       ============================ */}
 
-      <div className="flex items-center justify-center px-8 py-10">
+      <div className="flex items-center justify-center px-5 sm:px-8 py-8 sm:py-10">
         <div className="w-full max-w-xl">
           {/* Top Text */}
 
-          <div className="text-right text-sm mb-10">
+          <div className="text-right text-xs sm:text-sm mb-6 sm:mb-10">
             Already have an account?
             <Link href="/sign-in" className="ml-2 font-semibold text-[#867739]">
               Sign In
@@ -101,26 +101,26 @@ export default function SignupForm() {
 
           <div className="text-center">
             <div className="flex items-center justify-center mb-2">
-              <div className="flex items-center flex-1 max-w-20">
+              <div className="flex items-center flex-1 max-w-10 sm:max-w-20">
                 <div className="h-[1px] flex-1 bg-[#867739]" />
 
                 <div className="w-2 h-2 rounded-full bg-[#867739]" />
               </div>
 
-              <p className="mx-4 uppercase tracking-widest text-[#867739]">
+              <p className="mx-4 uppercase tracking-widest text-[#867739] text-sm sm:text-base">
                 Welcome
               </p>
 
-              <div className="flex items-center flex-1 max-w-20">
+              <div className="flex items-center flex-1 max-w-10 sm:max-w-20">
                 <div className="w-2 h-2 rounded-full bg-[#867739]" />
 
                 <div className="h-[1px] flex-1 bg-[#867739]" />
               </div>
             </div>
 
-            <h1 className="text-5xl font-serif">Create Your Account</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif">Create Your Account</h1>
 
-            <p className="text-[#454343] mt-3 text-lg">
+            <p className="text-[#454343] mt-2 sm:mt-3 text-sm sm:text-base md:text-lg">
               Fill in the details below to get started
             </p>
           </div>
@@ -129,12 +129,12 @@ export default function SignupForm() {
                   FORM
           ============================ */}
 
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-10 space-y-5">
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-6 sm:mt-8 md:mt-10 space-y-4 sm:space-y-5">
             {/* ===================
                 First & Last Name
             ==================== */}
 
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-2 gap-4 sm:gap-5">
               <div>
                 <label className="font-medium text-[#2C2C2C]">
                   First Name*
@@ -232,13 +232,13 @@ export default function SignupForm() {
                 Phone Number*
               </label>
 
-              <div className="grid grid-cols-[90px_1fr] gap-2 mt-2">
+              <div className="grid grid-cols-[76px_1fr] sm:grid-cols-[90px_1fr] gap-2 mt-2">
                 {/* Country Code */}
 
                 <select
                   {...register("countryCode")}
                   defaultValue="+91"
-                  className="h-12 border rounded-md px-2 outline-none focus:border-black bg-white"
+                  className="h-12 border rounded-md px-1 sm:px-2 text-sm outline-none focus:border-black bg-white"
                 >
                   <option value="+91">🇮🇳 +91</option>
                   <option value="+1">🇺🇸 +1</option>
@@ -429,7 +429,7 @@ export default function SignupForm() {
                   DIVIDER
           ============================ */}
 
-          <div className="flex items-center gap-4 my-8">
+          <div className="flex items-center gap-4 my-6 sm:my-8">
             <div className="flex-1 h-px bg-black"></div>
 
             <span className="text-sm text-gray-500">Or</span>

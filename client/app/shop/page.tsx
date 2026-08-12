@@ -317,7 +317,7 @@ const ShopPage = () => {
             </button>
 
             <span className="text-sm text-neutral-500">
-              {paginatedProducts.length} Products
+              {filteredProducts.length} Products
             </span>
           </div>
 

@@ -114,10 +114,25 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
     const shippingFee = 0
     const total = Math.round((taxable + tax + shippingFee) * 100) / 100
 
+    // Ownership key: orders are scoped by customerEmail. For a logged-in caller,
+    // FORCE it to their authenticated email (never the client-supplied value) so
+    // one user can't file an order under another's address, and reads always
+    // match. Normalize to lowercase so the case-sensitive $eq/=== read filters
+    // (users-permissions lowercases emails at registration) can't miss the
+    // caller's own order. Guests keep their submitted email (also lowercased).
+    const authEmail = ctx.state.user?.email
+      ? String(ctx.state.user.email).trim().toLowerCase()
+      : null
+    const submittedEmail =
+      typeof body.customerEmail === 'string'
+        ? body.customerEmail.trim().toLowerCase()
+        : body.customerEmail
+    const customerEmail = authEmail ?? submittedEmail
+
     // Rebuild the payload from scratch — only these fields are client-settable.
     const baseData = {
       customerName: body.customerName,
-      customerEmail: body.customerEmail,
+      customerEmail,
       customerPhone: body.customerPhone,
       shippingAddress: body.shippingAddress,
       billingAddress: body.billingAddress,
@@ -162,12 +177,14 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
     if (!user?.email) {
       return ctx.unauthorized('You must be logged in to view orders.')
     }
-    // Overwrite any client-supplied email filter with the caller's own.
+    // Overwrite any client-supplied email filter with the caller's own. Use the
+    // case-insensitive operator ($eqi) so an order stored with different casing
+    // (e.g. from autofill) still matches the caller.
     ctx.query = {
       ...ctx.query,
       filters: {
         ...(ctx.query?.filters as object),
-        customerEmail: { $eq: user.email },
+        customerEmail: { $eqi: user.email },
       },
     }
     return super.find(ctx)
@@ -178,13 +195,24 @@ export default factories.createCoreController('api::order.order', ({ strapi }) =
     if (!user?.email) {
       return ctx.unauthorized('You must be logged in to view this order.')
     }
-    const response = await super.findOne(ctx)
-    // Only return the order if it provably belongs to the caller. Deny on a
-    // missing/blank email too — a record with no matching owner must not leak.
-    const email = (response as any)?.data?.attributes?.customerEmail
-    if (!email || email !== user.email) {
+    // Verify ownership from a DEDICATED lookup by id — NOT from super.findOne,
+    // whose response shape honors the client-controlled `fields`/`populate`
+    // query (a caller narrowing `fields` to exclude customerEmail would strip
+    // the very field we check and get wrongly 403'd). Fetch the owner email
+    // directly, compare case-insensitively, then return the normal response.
+    const id = ctx.params?.id
+    const record: any = id
+      ? await strapi.entityService.findOne('api::order.order', id, {
+          fields: ['customerEmail'],
+        })
+      : null
+    const email = record?.customerEmail
+      ? String(record.customerEmail).trim().toLowerCase()
+      : null
+    const caller = String(user.email).trim().toLowerCase()
+    if (!email || email !== caller) {
       return ctx.forbidden('This order does not belong to you.')
     }
-    return response
+    return super.findOne(ctx)
   },
 }))

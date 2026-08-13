@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/page";
 import AccountSidebar from "@/components/my-account/AccountSidebar";
+import Pagination from "@/components/shop/Pagination";
 import { useAuth } from "@/context/AuthContext";
 import { getOrdersByEmail, type CustomerOrder } from "@/lib/strapi";
 import { SlidersHorizontal, X } from "lucide-react";
@@ -18,12 +19,15 @@ const STATUS_STYLES: Record<string, string> = {
   cancelled: "bg-red-50 text-red-600",
 };
 
+const PAGE_SIZE = 10;
+
 export default function OrdersPage() {
   const { user, token, isAuthenticated, hydrated } = useAuth();
   const router = useRouter();
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     // Wait until the stored session has been read before deciding anything.
@@ -44,6 +48,13 @@ export default function OrdersPage() {
       active = false;
     };
   }, [hydrated, user, token, isAuthenticated, router]);
+
+  const totalPages = Math.max(1, Math.ceil(orders.length / PAGE_SIZE));
+  const page = Math.min(currentPage, totalPages);
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+  const paginatedOrders = orders.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
     <main className="bg-[#F8F8F8] py-10">
@@ -119,7 +130,7 @@ export default function OrdersPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {orders.map((o) => (
+                      {paginatedOrders.map((o) => (
                         <tr
                           key={o.id}
                           className="border-b border-neutral-100 last:border-0"
@@ -152,6 +163,14 @@ export default function OrdersPage() {
                       ))}
                     </tbody>
                   </table>
+
+                  {totalPages > 1 && (
+                    <Pagination
+                      currentPage={page}
+                      totalPages={totalPages}
+                      onPageChange={setCurrentPage}
+                    />
+                  )}
                 </div>
               )}
             </div>

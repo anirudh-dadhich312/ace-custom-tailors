@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { getOrdersByEmail, type CustomerOrder } from "@/lib/strapi";
+import Pagination from "@/components/shop/Pagination";
 
 const STATUS_STYLES: Record<string, string> = {
   placed: "bg-[#EAF3FB] text-[#2F6FB0]",
@@ -15,7 +16,7 @@ const STATUS_STYLES: Record<string, string> = {
   cancelled: "bg-red-50 text-red-600",
 };
 
-const RECENT_COUNT = 2;
+const PAGE_SIZE = 5;
 
 // TODO: remove once this page is gated behind real auth again — only shown
 // when there's no logged-in session, so the design can be reviewed while
@@ -55,6 +56,107 @@ const DUMMY_ORDERS: CustomerOrder[] = [
       },
     ],
   },
+    {
+    id: -3,
+    orderNumber: "ACE1024",
+    total: 1295,
+    orderStatus: "in-production",
+    paymentStatus: "paid",
+    createdAt: "2026-08-12",
+    items: [
+      {
+        name: "Navy Custom Suit",
+        fabric: "Navy Blue",
+        size: "40R",
+        fit: "Slim Fit",
+        image: "/images/no_image.jpg",
+      },
+    ],
+  },
+  {
+    id: -4,
+    orderNumber: "ACE0987",
+    total: 995,
+    orderStatus: "delivered",
+    paymentStatus: "paid",
+    createdAt: "2026-07-28",
+    items: [
+      {
+        name: "Black Tuxedo",
+        fabric: "Black",
+        size: "40R",
+        fit: "Slim Fit",
+        image: "/images/no_image.jpg",
+      },
+    ],
+  },  {
+    id: -5,
+    orderNumber: "ACE0987",
+    total: 995,
+    orderStatus: "delivered",
+    paymentStatus: "paid",
+    createdAt: "2026-07-28",
+    items: [
+      {
+        name: "Black Tuxedo",
+        fabric: "Black",
+        size: "40R",
+        fit: "Slim Fit",
+        image: "/images/no_image.jpg",
+      },
+    ],
+  },
+    {
+    id: -6,
+    orderNumber: "ACE0987",
+    total: 995,
+    orderStatus: "delivered",
+    paymentStatus: "paid",
+    createdAt: "2026-07-28",
+    items: [
+      {
+        name: "Black Tuxedo",
+        fabric: "Black",
+        size: "40R",
+        fit: "Slim Fit",
+        image: "/images/no_image.jpg",
+      },
+    ],
+  },
+    {
+    id: -7,
+    orderNumber: "ACE0987",
+    total: 995,
+    orderStatus: "delivered",
+    paymentStatus: "paid",
+    createdAt: "2026-07-28",
+    items: [
+      {
+        name: "Black Tuxedo",
+        fabric: "Black",
+        size: "40R",
+        fit: "Slim Fit",
+        image: "/images/no_image.jpg",
+      },
+    ],
+  },
+    {
+    id: -8,
+    orderNumber: "ACE0987",
+    total: 995,
+    orderStatus: "delivered",
+    paymentStatus: "paid",
+    createdAt: "2026-07-28",
+    items: [
+      {
+        name: "Black Tuxedo",
+        fabric: "Black",
+        size: "40R",
+        fit: "Slim Fit",
+        image: "/images/no_image.jpg",
+      },
+    ],
+  },
 ];
 
 function formatDate(value?: string) {
@@ -68,6 +170,7 @@ export default function RecentOrders() {
   const { user, token } = useAuth();
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     if (!user?.email) {
@@ -78,7 +181,7 @@ export default function RecentOrders() {
     let active = true;
     getOrdersByEmail(user.email, token ?? undefined).then((rows) => {
       if (active) {
-        setOrders(rows.slice(0, RECENT_COUNT));
+        setOrders(rows);
         setLoading(false);
       }
     });
@@ -86,6 +189,13 @@ export default function RecentOrders() {
       active = false;
     };
   }, [user, token]);
+
+  const totalPages = Math.max(1, Math.ceil(orders.length / PAGE_SIZE));
+  const page = Math.min(currentPage, totalPages);
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+  const paginatedOrders = orders.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
     <div className="flex-1 border border-[#E6E6E6] bg-white p-6">
@@ -120,7 +230,7 @@ export default function RecentOrders() {
               </tr>
             </thead>
             <tbody>
-              {orders.map((o) => {
+              {paginatedOrders.map((o) => {
                 const first = Array.isArray(o.items) ? o.items[0] : undefined;
                 const extraCount = Array.isArray(o.items) ? o.items.length - 1 : 0;
                 return (
@@ -175,6 +285,10 @@ export default function RecentOrders() {
               })}
             </tbody>
           </table>
+
+          {totalPages > 1 && (
+            <Pagination currentPage={page} totalPages={totalPages} onPageChange={setCurrentPage} />
+          )}
         </div>
       )}
     </div>

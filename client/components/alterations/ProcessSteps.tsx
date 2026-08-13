@@ -1,21 +1,29 @@
 import Image from "next/image";
 import { processIntro, processSteps } from "@/lib/alterations-data";
 
-export default function ProcessSteps() {
+// Heading + intro text are CMS-editable (fall back to the built-in copy). The
+// per-step visuals stay the designed static images.
+export default function ProcessSteps({
+  heading,
+  text,
+}: {
+  heading?: string;
+  text?: string;
+} = {}) {
   return (
     <section className="bg-white py-[50px] sm:py-[60px] md:py-[70px]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
 
-   
+
         <div className="text-center">
           <h2 className="font-bebas text-2xl sm:text-3xl md:text-4xl  leading-none text-[#151311] uppercase scale-y-110">
-            {processIntro.heading}
+            {heading || processIntro.heading}
           </h2>
 
           <div className="mx-auto mt-2 sm:mt-3 h-[2px] w-[120px] sm:w-[145px] bg-[#A58A36]" />
 
           <p className="mx-auto mt-4 sm:mt-5 md:mt-6 max-w-[900px] text-[14px] sm:text-[16px] md:text-[18px] leading-[28px] sm:leading-[32px] md:leading-[42px] text-[#707070]">
-            {processIntro.paragraph}
+            {text || processIntro.paragraph}
           </p>
         </div>
 

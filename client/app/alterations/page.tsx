@@ -44,6 +44,10 @@ const heroContent = {
 export default async function AlterationsPage() {
   // CMS content (Strapi single-type), every field falling back to static.
   const cms = await getLandingPage("alterations-page");
+  const cmsFaqs =
+    cms?.faqs && cms.faqs.length > 0
+      ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
+      : undefined;
 
   // Merge CMS serviceHighlights into static (keep static images).
   const highlights =
@@ -96,11 +100,14 @@ export default async function AlterationsPage() {
         />
         {/* <ServiceHighlights /> */}
         <ServiceHighlights
-          heading="TAILORED SERVICES WITH SWIFT TURNAROUND"
+          heading={cms?.whyChooseTitle ?? "TAILORED SERVICES WITH SWIFT TURNAROUND"}
           serviceHighlights={highlights}
         />
-        <ProcessSteps />
-        <RequestedServices />
+        <ProcessSteps
+          heading={cms?.processIntroHeading}
+          text={cms?.processIntroText}
+        />
+        <RequestedServices services={cms?.requestedServices} />
         <FitCta fitCta={mergedFitCta} />
         {/* <SmileyShelf /> */}
         <ImageSection
@@ -112,7 +119,7 @@ export default async function AlterationsPage() {
           // sectionClassName="py-16"
         />
         <Testimonials sectionClassName="py-16" />
-        <FAQ />
+        <FAQ faqs={cmsFaqs} />
       </PageShell>
     </main>
   );

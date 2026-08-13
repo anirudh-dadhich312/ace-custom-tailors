@@ -1,7 +1,31 @@
 import Image from "next/image";
 import { requestedServices } from "@/lib/alterations-data";
 
-export default function RequestedServices() {
+interface CmsRequestedService {
+  title?: string;
+  description?: string;
+  items?: string[];
+}
+
+// Text (title/description/items) is CMS-editable per group; images stay static.
+export default function RequestedServices({
+  services,
+}: {
+  services?: CmsRequestedService[];
+} = {}) {
+  const groups =
+    services && services.length > 0
+      ? requestedServices.map((g, i) => ({
+          ...g,
+          title: services[i]?.title ?? g.title,
+          description: services[i]?.description ?? g.description,
+          items:
+            services[i]?.items && services[i]!.items!.length > 0
+              ? services[i]!.items!
+              : g.items,
+        }))
+      : requestedServices;
+
   return (
     <section className="bg-white pb-12 sm:pb-16 md:pb-20">
       <div className="mx-auto max-w-[80vw] px-4 sm:px-6">
@@ -14,7 +38,7 @@ export default function RequestedServices() {
 
         
         <div className="mt-8 sm:mt-10 grid h-auto gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-1 lg:grid-cols-2">
-          {requestedServices.map((group) => (
+          {groups.map((group) => (
             <div
               key={group.id}
               className="grid grid-cols-1 sm:grid-cols-2 overflow-hidden bg-[#F6F6F6]"

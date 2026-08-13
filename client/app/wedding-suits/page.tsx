@@ -76,6 +76,22 @@ export default async function WeddingSuits() {
   const heroTitle = cms?.hero?.heading
     ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`
     : "MAKE A STATEMENT\nON YOUR WEDDING DAY";
+
+  // WhyChooseUs: CMS eyebrow/title + merged CMS feature text (static images kept).
+  const whyChooseUs = {
+    ...weddingWhyChooseUs,
+    eyebrow: cms?.whyChooseEyebrow ?? weddingWhyChooseUs.eyebrow,
+    title: cms?.whyChooseTitle ?? weddingWhyChooseUs.title,
+    features:
+      cms?.features && cms.features.length > 0
+        ? weddingWhyChooseUs.features.map((f, i) => ({
+            ...f,
+            title: cms.features?.[i]?.title ?? f.title,
+            description: cms.features?.[i]?.description ?? f.description,
+          }))
+        : weddingWhyChooseUs.features,
+  };
+
   return (
     <>
       {/* <Hero {...weddingHero} /> */}
@@ -123,8 +139,16 @@ export default async function WeddingSuits() {
           }
         />
         <ShopByCategory title="Browse Weddings by Type" categories={shopCategories} />
-        <WhyChooseUs {...weddingWhyChooseUs} />
-        <ProcessTimeline />
+        <WhyChooseUs {...whyChooseUs} />
+        <ProcessTimeline
+          steps={cms?.processSteps
+            ?.filter((s) => s.image)
+            .map((s) => ({
+              title: s.title ?? "",
+              description: s.description ?? "",
+              icon: s.image as string,
+            }))}
+        />
         {/* promise */}
         <Section className="bg-white py-16 ">
           <Container>
@@ -159,11 +183,19 @@ export default async function WeddingSuits() {
         </Section>
         {/* <ConsultationBanner /> */}
         <CTABanner
-          title={consultationBanner.title}
-          subtitle={consultationBanner.subtitle}
-          description={consultationBanner.description}
-          buttonText={consultationBanner.buttonText}
-          image={consultationBanner.image}
+          title={cms?.consultationBanner?.title ?? consultationBanner.title}
+          subtitle={
+            cms?.consultationBanner?.subtitle ?? consultationBanner.subtitle
+          }
+          description={
+            cms?.consultationBanner?.description ??
+            consultationBanner.description
+          }
+          buttonText={
+            cms?.consultationBanner?.buttonText ??
+            consultationBanner.buttonText
+          }
+          image={cms?.consultationBanner?.image ?? consultationBanner.image}
           imageposition="right-[0px]"
         />
         {/* <Gallery  /> */}

@@ -55,6 +55,22 @@ export default async function CustomSuits() {
   const heroTitle = cms?.hero?.heading
     ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`
     : "Custom Dresses\nTO DEFINE YOUR STYLE";
+
+  // WhyChooseUs: CMS eyebrow/title + merged CMS feature text (static images kept).
+  const whyChooseUs = {
+    ...measureWhyChooseUs,
+    eyebrow: cms?.whyChooseEyebrow ?? measureWhyChooseUs.eyebrow,
+    title: cms?.whyChooseTitle ?? measureWhyChooseUs.title,
+    features:
+      cms?.features && cms.features.length > 0
+        ? measureWhyChooseUs.features.map((f, i) => ({
+            ...f,
+            title: cms.features?.[i]?.title ?? f.title,
+            description: cms.features?.[i]?.description ?? f.description,
+          }))
+        : measureWhyChooseUs.features,
+  };
+
   return (
     <>
       {/* <Hero {...measureHero} /> */}
@@ -85,8 +101,16 @@ export default async function CustomSuits() {
         />
         <ShopByCategory title="Shop by Category" categories={shopCategories} />
 
-        <WhyChooseUs {...measureWhyChooseUs} />
-        <ProcessTimeline />
+        <WhyChooseUs {...whyChooseUs} />
+        <ProcessTimeline
+          steps={cms?.processSteps
+            ?.filter((s) => s.image)
+            .map((s) => ({
+              title: s.title ?? "",
+              description: s.description ?? "",
+              icon: s.image as string,
+            }))}
+        />
       </PageShell>
 
       {/* CTA banner */}

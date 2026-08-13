@@ -11,6 +11,45 @@ import {
   type ContactInfo,
 } from "@/lib/strapi";
 import { SERVICE_TYPES, BUSINESS_INFO } from "@/lib/constants";
+import Modal from "@/components/ui/Modal";
+
+// TODO: replace with a real "all appointments" list once that endpoint/page exists.
+const DUMMY_ALL_APPOINTMENTS: CustomerAppointment[] = [
+  {
+    id: -1,
+    serviceType: "measurement",
+    preferredDate: "2026-08-18",
+    preferredTime: "11:00 AM",
+    status: "confirmed",
+  },
+  {
+    id: -2,
+    serviceType: "fitting",
+    preferredDate: "2026-07-30",
+    preferredTime: "3:30 PM",
+    status: "completed",
+  },
+  {
+    id: -3,
+    serviceType: "consultation",
+    preferredDate: "2026-07-05",
+    preferredTime: "10:00 AM",
+    status: "completed",
+  },
+  {
+    id: -4,
+    serviceType: "measurement",
+    preferredDate: "2026-06-20",
+    preferredTime: "2:00 PM",
+    status: "cancelled",
+  },
+];
+
+const APPOINTMENT_STATUS_STYLES: Record<string, string> = {
+  confirmed: "bg-[#EAF3FB] text-[#2F6FB0]",
+  completed: "bg-[#EAF7EE] text-[#2E8B57]",
+  cancelled: "bg-red-50 text-red-600",
+};
 
 function serviceLabel(serviceType: string) {
   return SERVICE_TYPES.find((s) => s.id === serviceType)?.label || "Consultation";
@@ -50,6 +89,7 @@ export default function UpcomingAppointment() {
     undefined,
   );
   const [contact, setContact] = useState<ContactInfo | null>(null);
+  const [isAllOpen, setIsAllOpen] = useState(false);
 
   useEffect(() => {
     if (!user?.email) {
@@ -82,12 +122,13 @@ export default function UpcomingAppointment() {
           Upcoming Appointment
         </h2>
 
-        <Link
-          href="/book-appointment"
+        <button
+          type="button"
+          onClick={() => setIsAllOpen(true)}
           className="font-roboto text-[13px] font-medium text-[#9B8538] hover:text-[#7C6B29]"
         >
           View All Appointments →
-        </Link>
+        </button>
       </div>
 
       {appointment === undefined ? (
@@ -116,7 +157,9 @@ export default function UpcomingAppointment() {
           </div>
 
           <div className="mt-4 flex items-start gap-3">
-            <MapPin size={18} className="mt-0.5 shrink-0 text-[#9B8538]" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
+              <MapPin size={18} className="text-[#9B8538]" />
+            </div>
             <div>
               <p className="text-[14px] font-medium text-[#1E1E1E]">{storeName}</p>
               <p className="text-[13px] text-[#6F6F6F]">{address}</p>
@@ -126,13 +169,14 @@ export default function UpcomingAppointment() {
       )}
 
       <div className="mt-5 flex flex-wrap gap-3">
-        <Link
-          href="/my-account/orders"
+        <button
+          type="button"
+          onClick={() => setIsAllOpen(true)}
           className="inline-flex items-center gap-2 border border-[#9B8538] px-5 py-2.5 text-[13px] font-medium text-[#9B8538] transition hover:bg-[#9B8538] hover:text-white"
         >
-          View All Orders
+          View All Appointments
           <ArrowRight size={14} />
-        </Link>
+        </button>
 
         <Link
           href="/book-appointment"
@@ -142,6 +186,39 @@ export default function UpcomingAppointment() {
           <ArrowRight size={14} />
         </Link>
       </div>
+
+      <Modal open={isAllOpen} onClose={() => setIsAllOpen(false)} title="All Appointments">
+        <div className="space-y-3">
+          {DUMMY_ALL_APPOINTMENTS.map((a) => (
+            <div
+              key={a.id}
+              className="flex items-start gap-3 border border-[#E6E6E6] bg-[#FAFAFA] p-4"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
+                <CalendarDays size={18} className="text-[#9B8538]" />
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-roboto text-[15px] font-medium text-[#1E1E1E]">
+                    {serviceLabel(a.serviceType)}
+                  </p>
+                  <span
+                    className={`inline-block shrink-0 rounded-full px-3 py-1 text-xs font-medium capitalize ${
+                      APPOINTMENT_STATUS_STYLES[a.status] ?? "bg-neutral-100 text-neutral-600"
+                    }`}
+                  >
+                    {a.status}
+                  </span>
+                </div>
+                <p className="mt-1 text-[13px] text-[#6F6F6F]">
+                  {formatDate(a.preferredDate)} &bull; {a.preferredTime}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Modal>
     </div>
   );
 }

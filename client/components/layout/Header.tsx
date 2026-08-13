@@ -141,7 +141,7 @@ export default function Header() {
               {/* Sign In */}
               {isAuthenticated ? (
                 <Link
-                  href="/account"
+                  href="/my-account"
                   className="flex h-[34px] items-center gap-2 rounded-md bg-gold px-4 text-sm font-medium text-white transition-colors hover:bg-gold-dark"
                 >
                   <UserIcon className="h-4 w-4" />

@@ -6,6 +6,15 @@ const TypedFaqAccordion = FaqAccordion as ComponentType<{
   faqs: typeof alterationFaqs;
 }>;
 
-export default function FAQ() {
-  return <TypedFaqAccordion faqs={alterationFaqs} />;
+// Accepts CMS FAQs; falls back to the built-in alterations list when omitted.
+export default function FAQ({
+  faqs,
+}: {
+  faqs?: { q: string; a: string }[];
+}) {
+  return (
+    <TypedFaqAccordion
+      faqs={(faqs && faqs.length > 0 ? faqs : alterationFaqs) as typeof alterationFaqs}
+    />
+  );
 }

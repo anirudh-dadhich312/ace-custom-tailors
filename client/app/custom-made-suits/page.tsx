@@ -67,9 +67,26 @@ const galleryImages = {
 } as const;
 
 export default async function CustomMadeSuitsPage() {
-  // CMS-driven FAQs (falls back to the component's built-in list if empty).
+  // CMS-driven content (falls back to the built-in design values if empty).
   const cms = await getLandingPage("custom-suits-page");
   const cmsFaqs = (cms?.faqs ?? []).map((f) => ({ q: f.question, a: f.answer }));
+
+  // WhyChooseUs: override eyebrow/title from the CMS and merge CMS feature
+  // text onto the static features (which keep their images the CMS doesn't hold).
+  const whyChooseUs = {
+    ...customMadeWhyChooseUs,
+    eyebrow: cms?.whyChooseEyebrow ?? customMadeWhyChooseUs.eyebrow,
+    title: cms?.whyChooseTitle ?? customMadeWhyChooseUs.title,
+    features:
+      cms?.features && cms.features.length > 0
+        ? customMadeWhyChooseUs.features.map((f, i) => ({
+            ...f,
+            title: cms.features?.[i]?.title ?? f.title,
+            description: cms.features?.[i]?.description ?? f.description,
+          }))
+        : customMadeWhyChooseUs.features,
+  };
+
   return (
     <>
       <Section
@@ -184,36 +201,65 @@ export default async function CustomMadeSuitsPage() {
       <PageShell>
         {/* <AboutSection /> */}
         <ContentWithImage
-          image="/images/custom-made/discover-suit.png"
+          image={cms?.intro?.image ?? "/images/custom-made/discover-suit.png"}
           imageAlt="Custom Suit"
-          eyebrow="CUSTOM MADE SUITS"
-          title="DISCOVER YOUR PERFECT FIT WITH OUR CUSTOM SUITS"
-          description={[
-            "As one of the best online custom tailors, we source our fabrics from the world's most renowned textile mills, ensuring that every piece is crafted using only the finest wool, cashmere, linen, cotton, silk, and premium blended fabrics. Each material is carefully selected for its superior texture, durability, breathability, and refined appearance, allowing you to enjoy unmatched comfort while maintaining a sophisticated look.",
-            "Our tailoring process is centered around personalization. Every client has unique preferences, body measurements, and style requirements, which is why we never believe in one-size-fits-all clothing. Whether you prefer a classic fit, modern slim fit, or a completely bespoke design, every garment is custom-made to your exact specifications. From lapel styles and button selections to lining colors, stitching details, and personalized monograms, every element can be customized to create a truly one-of-a-kind masterpiece.Quality is at the heart of everything we do. Our skilled artisans pay close attention to every stitch, seam, and finishing detail to ensure each garment meets the highest standards of tailoring excellence.",
-          ]}
-          stats={[
-            {
-              number: "10K+",
-              label: "Happy Customers",
-            },
-            {
-              number: "23K+",
-              label: "Product Delivered",
-            },
-          ]}
+          eyebrow={cms?.intro?.eyebrow ?? "CUSTOM MADE SUITS"}
+          title={
+            cms?.intro?.title ??
+            "DISCOVER YOUR PERFECT FIT WITH OUR CUSTOM SUITS"
+          }
+          description={
+            cms?.intro?.paragraphs && cms.intro.paragraphs.length > 0
+              ? cms.intro.paragraphs
+              : [
+                  "As one of the best online custom tailors, we source our fabrics from the world's most renowned textile mills, ensuring that every piece is crafted using only the finest wool, cashmere, linen, cotton, silk, and premium blended fabrics. Each material is carefully selected for its superior texture, durability, breathability, and refined appearance, allowing you to enjoy unmatched comfort while maintaining a sophisticated look.",
+                  "Our tailoring process is centered around personalization. Every client has unique preferences, body measurements, and style requirements, which is why we never believe in one-size-fits-all clothing. Whether you prefer a classic fit, modern slim fit, or a completely bespoke design, every garment is custom-made to your exact specifications. From lapel styles and button selections to lining colors, stitching details, and personalized monograms, every element can be customized to create a truly one-of-a-kind masterpiece.Quality is at the heart of everything we do. Our skilled artisans pay close attention to every stitch, seam, and finishing detail to ensure each garment meets the highest standards of tailoring excellence.",
+                ]
+          }
+          stats={
+            cms?.intro?.stats && cms.intro.stats.length > 0
+              ? cms.intro.stats
+              : [
+                  { number: "10K+", label: "Happy Customers" },
+                  { number: "23K+", label: "Product Delivered" },
+                ]
+          }
         />
-        <FabricCollection />
+        <FabricCollection
+          fabrics={cms?.fabrics
+            ?.filter((f) => f.image)
+            .map((f) => ({
+              title: f.name ?? "",
+              subtitle: f.subtitle ?? "",
+              image: f.image as string,
+            }))}
+        />
         {/* <WhyChooseUs /> */}
-        <WhyChooseUs {...customMadeWhyChooseUs} />
-        <ProcessTimeline />
+        <WhyChooseUs {...whyChooseUs} />
+        <ProcessTimeline
+          steps={cms?.processSteps
+            ?.filter((s) => s.image)
+            .map((s) => ({
+              title: s.title ?? "",
+              description: s.description ?? "",
+              icon: s.image as string,
+            }))}
+        />
         {/* <ConsultationBanner /> */}
         <CTABanner
-          title={consultationBanner.title}
-          subtitle={consultationBanner.subtitle}
-          description={consultationBanner.description}
-          buttonText={consultationBanner.buttonText}
-          image={consultationBanner.image}
+          title={cms?.consultationBanner?.title ?? consultationBanner.title}
+          subtitle={
+            cms?.consultationBanner?.subtitle ?? consultationBanner.subtitle
+          }
+          description={
+            cms?.consultationBanner?.description ??
+            consultationBanner.description
+          }
+          buttonText={
+            cms?.consultationBanner?.buttonText ??
+            consultationBanner.buttonText
+          }
+          image={cms?.consultationBanner?.image ?? consultationBanner.image}
           imageposition="right-[92px]"
         />
         {/* <Gallery title={galleryImages.title} images={galleryImages.images} /> */}

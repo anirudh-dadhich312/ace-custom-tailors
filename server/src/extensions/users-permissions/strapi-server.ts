@@ -16,6 +16,7 @@ const EDITABLE_FIELDS = [
   'preferences',
   'measurements',
   'cart',
+  'wishlist',
 ] as const;
 
 // These are unbounded json columns — cap their serialized size so a client
@@ -25,6 +26,7 @@ const JSON_FIELDS = [
   'preferences',
   'measurements',
   'cart',
+  'wishlist',
 ] as const;
 const MAX_JSON_BYTES = 64 * 1024; // 64 KB — cart can hold more lines than a profile field.
 

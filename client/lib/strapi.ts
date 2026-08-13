@@ -625,6 +625,7 @@ export interface MeProfile {
   preferences?: any
   measurements?: any
   cart?: any
+  wishlist?: any
 }
 
 // Dedupe concurrent getMe() calls. The profile page mounts several sections

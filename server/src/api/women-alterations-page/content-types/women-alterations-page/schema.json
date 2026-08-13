@@ -1,0 +1,68 @@
+{
+  "kind": "singleType",
+  "collectionName": "women_alterations_pages",
+  "info": {
+    "singularName": "women-alterations-page",
+    "pluralName": "women-alterations-pages",
+    "displayName": "Women Alterations Page",
+    "description": "Content for the Women's Alterations landing page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "component": "sections.hero",
+      "repeatable": false
+    },
+    "whyChooseUs": {
+      "type": "component",
+      "component": "sections.content-with-image",
+      "repeatable": false
+    },
+    "serviceHighlights": {
+      "type": "component",
+      "component": "sections.feature",
+      "repeatable": true
+    },
+    "processIntroHeading": {
+      "type": "string"
+    },
+    "processIntroText": {
+      "type": "text"
+    },
+    "processSteps": {
+      "type": "component",
+      "component": "sections.process-step",
+      "repeatable": true
+    },
+    "requestedServices": {
+      "type": "component",
+      "component": "sections.requested-service",
+      "repeatable": true
+    },
+    "fitCta": {
+      "type": "component",
+      "component": "sections.cta-banner",
+      "repeatable": false
+    },
+    "galleryImage": {
+      "type": "component",
+      "component": "sections.image-block",
+      "repeatable": false
+    },
+    "faqs": {
+      "type": "component",
+      "component": "sections.faq-item",
+      "repeatable": true
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    }
+  }
+}

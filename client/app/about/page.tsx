@@ -55,13 +55,15 @@ export default async function Aboutus() {
   // Pull editable stats from the about-page CMS single-type (falls back to the
   // static design values).
   const cms = await getAboutPage();
-  const yearsLabel = cms?.yearsOfExperience
-    ? `${cms.yearsOfExperience}+`
-    : "25+";
+  // The years figure comes from the CMS, but ignore an implausibly low value
+  // (e.g. a mistyped "4") so the hero never shows "4+ Years" for a 25-year-old
+  // business — the client can still edit it to any sensible number.
+  const cmsYears = cms?.yearsOfExperience;
+  const yearsLabel =
+    typeof cmsYears === "number" && cmsYears >= 10 ? `${cmsYears}+` : "25+";
 
-  // Editable hero stats. Uses the CMS `stats` array when present; otherwise the
-  // static design values. The years figure prefers the dedicated
-  // `yearsOfExperience` field so it stays in sync with the rest of the site.
+  // Editable hero stats. Prefers the CMS `stats` array (all three editable from
+  // the CMS once populated); otherwise the static design values.
   const stats =
     cms?.stats && cms.stats.length > 0
       ? cms.stats

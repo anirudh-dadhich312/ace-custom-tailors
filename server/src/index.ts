@@ -17,6 +17,7 @@ const PUBLIC_PERMISSIONS: Record<string, string[]> = {
   'custom-dresses-page': ['find'],
   'made-to-measure-page': ['find'],
   'alterations-page': ['find'],
+  'women-alterations-page': ['find'],
   'about-page': ['find'],
   'contact-info': ['find'],
   faq: ['find'],
@@ -169,6 +170,12 @@ export default {
       await enrichFilters(strapi)
     } catch (e) {
       strapi.log.error(`[bootstrap] filter enrich failed: ${e}`)
+    }
+    try {
+      const { seedAboutStats } = await import('./seed/aboutStats')
+      await seedAboutStats(strapi)
+    } catch (e) {
+      strapi.log.error(`[bootstrap] about stats seed failed: ${e}`)
     }
   },
 }

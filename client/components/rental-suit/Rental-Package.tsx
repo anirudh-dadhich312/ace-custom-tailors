@@ -72,7 +72,7 @@ export default function RentalPackages({
           {packages.map((pkg) => (
             <div
               key={pkg.title}
-              className={`relative mx-auto w-full max-w-[405px] overflow-hidden rounded-[4px] border ${
+              className={`relative mx-auto flex h-full w-full max-w-[405px] flex-col overflow-hidden rounded-[4px] border ${
                 pkg.featured
                   ? "border-[#444444] bg-[#3F3F3F] text-white"
                   : "border-[#D8D8D8] bg-white text-[#171717]"
@@ -85,7 +85,7 @@ export default function RentalPackages({
                 </div>
               )}
 
-              <div className="p-4 sm:p-4">
+              <div className="flex h-full flex-col p-4 sm:p-4">
                 {/* Title */}
                 <h3 className="text-center font-roboto text-[18px] font-bold sm:text-[20px]">
                   {pkg.title}
@@ -156,31 +156,34 @@ export default function RentalPackages({
                   ))}
                 </div>
 
-                {/* Divider */}
-                <div
-                  className={`my-5 border-t ${
-                    pkg.featured ? "border-white/20" : "border-[#E5E5E5]"
-                  }`}
-                />
+                {/* Bottom section: pinned to the card's bottom regardless of content above */}
+                <div className="mt-auto">
+                  {/* Divider */}
+                  <div
+                    className={`my-5 border-t ${
+                      pkg.featured ? "border-white/20" : "border-[#E5E5E5]"
+                    }`}
+                  />
 
-                {/* Price */}
-                {showPrice && pkg.price && (
-                  <div className="text-center">
-                    <p className="text-[15px] font-semibold">Starting From</p>
-                    <p className="mt-2 text-[34px] font-bold leading-none sm:text-[42px]">
-                      {pkg.price}
-                    </p>
-                  </div>
-                )}
+                  {/* Price */}
+                  {showPrice && pkg.price && (
+                    <div className="text-center">
+                      <p className="text-[15px] font-semibold">Starting From</p>
+                      <p className="mt-2 text-[34px] font-bold leading-none sm:text-[42px]">
+                        {pkg.price}
+                      </p>
+                    </div>
+                  )}
 
-                {/* Button */}
-                <Link
-                  href={ctaLink}
-                  className="mt-6 flex h-[46px] w-full items-center justify-center text-[15px] font-semibold text-white transition sm:text-[16px]"
-                  style={{ backgroundColor: accentColor }}
-                >
-                  {ctaText}
-                </Link>
+                  {/* Button */}
+                  <Link
+                    href={ctaLink}
+                    className="mt-6 flex h-[46px] w-full items-center justify-center text-[15px] font-semibold text-white transition sm:text-[16px]"
+                    style={{ backgroundColor: accentColor }}
+                  >
+                    {ctaText}
+                  </Link>
+                </div>
               </div>
             </div>
           ))}

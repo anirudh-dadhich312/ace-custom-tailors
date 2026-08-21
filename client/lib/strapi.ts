@@ -10,16 +10,30 @@ function authHeaders(): Record<string, string> {
   return headers
 }
 
+// Read timeout so a cold/slow/hanging Strapi (Render free tier) can NEVER block
+// a request indefinitely. Callers like getLandingPage catch the resulting error
+// and fall back to static content. Without this, a hanging fetch during static
+// page generation exceeds Next's 60s limit and FAILS THE BUILD.
+const STRAPI_GET_TIMEOUT_MS = 15_000
+
 export async function strapiGet(
   endpoint: string,
   options: { revalidate?: number } = {}
 ) {
-  const res = await fetch(`${STRAPI_URL}/api/${endpoint}`, {
-    headers: authHeaders(),
-    next: { revalidate: options.revalidate ?? 60 },
-  })
-  if (!res.ok) throw new Error(`Strapi GET failed: ${endpoint} (${res.status})`)
-  return res.json()
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), STRAPI_GET_TIMEOUT_MS)
+  try {
+    const res = await fetch(`${STRAPI_URL}/api/${endpoint}`, {
+      headers: authHeaders(),
+      next: { revalidate: options.revalidate ?? 60 },
+      signal: controller.signal,
+    })
+    if (!res.ok)
+      throw new Error(`Strapi GET failed: ${endpoint} (${res.status})`)
+    return res.json()
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 export async function strapiPost(endpoint: string, data: unknown) {

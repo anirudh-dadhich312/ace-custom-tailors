@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   description:
     "Contact Ace Custom Tailors in Louisville KY. Visit 3042 Bardstown Rd, call +1 502 432 4366, or send a message and our team will reply the same working day.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/contact",
+    canonical: "https://ace-custom-tailors.vercel.app/contact",
   },
   openGraph: {
     title: "Contact Our Louisville KY Tailor Shop | Ace Custom Tailors",
     description:
       "Contact Ace Custom Tailors in Louisville KY. Visit 3042 Bardstown Rd, call +1 502 432 4366, or send a message and our team will reply the same working day.",
-    url: "https://www.acecustomtailors.com/contact",
+    url: "https://ace-custom-tailors.vercel.app/contact",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

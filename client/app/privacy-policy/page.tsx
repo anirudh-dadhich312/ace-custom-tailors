@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     "The privacy policy of Ace Custom Tailors in Louisville KY explains what personal information we collect, how it is used, stored and protected, and your rights.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/privacy-policy",
+    canonical: "https://ace-custom-tailors.vercel.app/privacy-policy",
   },
 };
 

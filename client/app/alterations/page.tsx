@@ -18,12 +18,12 @@ export const metadata = {
   title: { absolute: "Clothing Alterations Louisville KY | Ace Custom Tailors" },
   description:
     "Clothing alterations in Louisville KY for men and women, covering hems, taper work, sleeve length, waist adjustments and repairs on suits, shirts and dresses.",
-  alternates: { canonical: "https://www.acecustomtailors.com/alterations" },
+  alternates: { canonical: "https://ace-custom-tailors.vercel.app/alterations" },
   openGraph: {
     title: "Clothing Alterations Louisville KY | Ace Custom Tailors",
     description:
       "Clothing alterations in Louisville KY for men and women, covering hems, taper work, sleeve length, waist adjustments and repairs on suits, shirts and dresses.",
-    url: "https://www.acecustomtailors.com/alterations",
+    url: "https://ace-custom-tailors.vercel.app/alterations",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

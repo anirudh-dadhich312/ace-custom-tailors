@@ -12,12 +12,12 @@ export const metadata: Metadata = {
   title: { absolute: "About Our Louisville KY Tailoring Shop | Ace Custom Tailors" },
   description:
     "Ace Custom Tailors has been cutting suits, shirts and dresses in Louisville KY for years, combining hand finishing with fittings that put the fit first.",
-  alternates: { canonical: "https://www.acecustomtailors.com/about" },
+  alternates: { canonical: "https://ace-custom-tailors.vercel.app/about" },
   openGraph: {
     title: "About Our Louisville KY Tailoring Shop | Ace Custom Tailors",
     description:
       "Ace Custom Tailors has been cutting suits, shirts and dresses in Louisville KY for years, combining hand finishing with fittings that put the fit first.",
-    url: "https://www.acecustomtailors.com/about",
+    url: "https://ace-custom-tailors.vercel.app/about",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

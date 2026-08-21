@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   title: { absolute: "Build Your Own Custom Suit Online | Ace Custom Tailors" },
   description:
     "Build your own custom suit online by choosing cloth, lapel, lining, buttons and fit, then confirm every detail with a tailor at our Louisville KY studio.",
-  alternates: { canonical: "https://www.acecustomtailors.com/build-your-suit" },
+  alternates: { canonical: "https://ace-custom-tailors.vercel.app/build-your-suit" },
   openGraph: {
     title: "Build Your Own Custom Suit Online | Ace Custom Tailors",
     description:
       "Build your own custom suit online by choosing cloth, lapel, lining, buttons and fit, then confirm every detail with a tailor at our Louisville KY studio.",
-    url: "https://www.acecustomtailors.com/build-your-suit",
+    url: "https://ace-custom-tailors.vercel.app/build-your-suit",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

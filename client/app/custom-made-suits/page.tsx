@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   description:
     "Custom made suits cut from premium wool, linen and seasonal blends, hand finished to your measurements by Ace Custom Tailors in Louisville KY. Book a fitting.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/custom-made-suits",
+    canonical: "https://ace-custom-tailors.vercel.app/custom-made-suits",
   },
   openGraph: {
     title: "Custom Made Suits | Bespoke Elegance | Ace Custom Tailors",
     description:
       "Custom made suits cut from premium wool, linen and seasonal blends, hand finished to your measurements by Ace Custom Tailors in Louisville KY. Book a fitting.",
-    url: "https://www.acecustomtailors.com/custom-made-suits",
+    url: "https://ace-custom-tailors.vercel.app/custom-made-suits",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

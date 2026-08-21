@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getShopProducts } from "@/lib/strapi";
 
-const BASE = "https://www.acecustomtailors.com";
+const BASE = "https://ace-custom-tailors.vercel.app";
 
 // Static routes that exist in the app today.
 const STATIC_ROUTES = [

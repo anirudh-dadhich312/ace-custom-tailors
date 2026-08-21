@@ -32,13 +32,13 @@ export const metadata: Metadata = {
   description:
     "Made to measure suits shaped to your posture and proportions, cut from cloth you choose and ready in weeks at Ace Custom Tailors in Louisville KY. Book now.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/made-to-measure",
+    canonical: "https://ace-custom-tailors.vercel.app/made-to-measure",
   },
   openGraph: {
     title: "Made to Measure Suits Louisville KY | Ace Custom Tailors",
     description:
       "Made to measure suits shaped to your posture and proportions, cut from cloth you choose and ready in weeks at Ace Custom Tailors in Louisville KY. Book now.",
-    url: "https://www.acecustomtailors.com/made-to-measure",
+    url: "https://ace-custom-tailors.vercel.app/made-to-measure",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

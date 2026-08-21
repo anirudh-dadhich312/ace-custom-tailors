@@ -64,13 +64,13 @@ export const metadata: Metadata = {
   description:
     "Wedding packages for grooms and groomsmen in Louisville KY, with coordinated fabrics, group pricing and priority fittings so the whole party is ready on time.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/wedding-packages",
+    canonical: "https://ace-custom-tailors.vercel.app/wedding-packages",
   },
   openGraph: {
     title: "Wedding Packages for Groomsmen | Ace Custom Tailors",
     description:
       "Wedding packages for grooms and groomsmen in Louisville KY, with coordinated fabrics, group pricing and priority fittings so the whole party is ready on time.",
-    url: "https://www.acecustomtailors.com/wedding-packages",
+    url: "https://ace-custom-tailors.vercel.app/wedding-packages",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

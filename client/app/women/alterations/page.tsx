@@ -20,13 +20,13 @@ export const metadata: Metadata = {
   description:
     "Women's alterations in Louisville KY, from dress hems and waist adjustments to resizing jackets and skirts, handled by tailors who fit garments every day.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/women/alterations",
+    canonical: "https://ace-custom-tailors.vercel.app/women/alterations",
   },
   openGraph: {
     title: "Women's Alterations in Louisville KY | Ace Custom Tailors",
     description:
       "Women's alterations in Louisville KY, from dress hems and waist adjustments to resizing jackets and skirts, handled by tailors who fit garments every day.",
-    url: "https://www.acecustomtailors.com/women/alterations",
+    url: "https://ace-custom-tailors.vercel.app/women/alterations",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

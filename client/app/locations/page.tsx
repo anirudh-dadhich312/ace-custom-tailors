@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   description:
     "Ace Custom Tailors is located at 3042 Bardstown Rd in Louisville KY. Store hours, directions, parking and phone details are listed here for walk in visits.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/locations",
+    canonical: "https://ace-custom-tailors.vercel.app/locations",
   },
   openGraph: {
     title: "Store Location and Hours Louisville | Ace Custom Tailors",
     description:
       "Ace Custom Tailors is located at 3042 Bardstown Rd in Louisville KY. Store hours, directions, parking and phone details are listed here for walk in visits.",
-    url: "https://www.acecustomtailors.com/locations",
+    url: "https://ace-custom-tailors.vercel.app/locations",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

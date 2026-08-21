@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   description:
     "Book a fitting appointment with Ace Custom Tailors in Louisville KY for bespoke suits, made to measure shirts, wedding attire or alterations. Slots fill fast.",
   alternates: {
-    canonical: "https://www.acecustomtailors.com/book-appointment",
+    canonical: "https://ace-custom-tailors.vercel.app/book-appointment",
   },
   openGraph: {
     title: "Book a Tailoring Fitting Appointment | Ace Custom Tailors",
     description:
       "Book a fitting appointment with Ace Custom Tailors in Louisville KY for bespoke suits, made to measure shirts, wedding attire or alterations. Slots fill fast.",
-    url: "https://www.acecustomtailors.com/book-appointment",
+    url: "https://ace-custom-tailors.vercel.app/book-appointment",
     siteName: "Ace Custom Tailors",
     type: "website",
   },

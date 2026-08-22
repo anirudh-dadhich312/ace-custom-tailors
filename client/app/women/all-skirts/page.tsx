@@ -72,6 +72,12 @@ export default function WomenSkirtPage() {
   const [selectedTab, setSelectedTab] = useState("all-skirts");
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
+  // Pre-select a sub-category tab from a ?type= deep link.
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get("type");
+    if (type && skirtTypes.some((t) => t.slug === type)) setSelectedTab(type);
+  }, []);
+
   // Live products from Strapi (women-skirts category); fall back to static.
   const [skirts, setSkirts] = useState(allSkirts);
   useEffect(() => {

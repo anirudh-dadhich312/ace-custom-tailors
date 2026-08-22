@@ -8,6 +8,7 @@ import RentalPackages from "@/components/rental-suit/Rental-Package";
 import Image from "next/image";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { rentalPackages, rentalPageConfig } from "@/data/wedding-packages";
+import { weddingPackagesFaqs } from "@/data/page-faqs";
 
 const TRUST_BADGES = [
   {
@@ -348,7 +349,7 @@ export default async function WeddingPackagesPage() {
         </div>
       </section>
 
-      <FaqAccordion />
+      <FaqAccordion faqs={weddingPackagesFaqs} />
     </>
   );
 }

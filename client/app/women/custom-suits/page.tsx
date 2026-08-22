@@ -6,6 +6,7 @@ import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline
 import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import { womenCustomSuitsFaqs } from "@/data/page-faqs";
 import Hero from "@/components/common/Hero";
 import ImageSection from "@/components/common/ImageSection";
 import { measureWhyChooseUs } from "@/data/womenCustom";
@@ -51,7 +52,7 @@ export default async function CustomSuits() {
   const cmsFaqs =
     cms?.faqs && cms.faqs.length > 0
       ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
-      : undefined;
+      : womenCustomSuitsFaqs;
   const heroTitle = cms?.hero?.heading
     ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`
     : "Custom Dresses\nTO DEFINE YOUR STYLE";

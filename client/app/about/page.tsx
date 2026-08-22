@@ -7,6 +7,8 @@ import Section from "@/components/layout/page/Section";
 import { Allison } from "next/font/google";
 import Image from "next/image";
 import { getAboutPage } from "@/lib/strapi";
+import FaqAccordion from "@/components/common/FaqAccordion";
+import { aboutFaqs } from "@/data/page-faqs";
 
 export const metadata: Metadata = {
   title: { absolute: "About Our Louisville KY Tailoring Shop | Ace Custom Tailors" },
@@ -274,6 +276,8 @@ export default async function Aboutus() {
             </div>
           </Container>
         </Section>
+
+        <FaqAccordion faqs={aboutFaqs} />
       </div>
     </>
   );

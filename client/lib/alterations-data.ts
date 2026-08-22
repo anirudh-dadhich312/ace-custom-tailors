@@ -171,27 +171,23 @@ export const testimonialsContent = {
 
 export const alterationFaqs = [
   {
-    q: "Who provides the best clothing alterations in Louisville, KY, USA?",
-    a: "Ace Custom Tailors is known for expert clothing alterations in Louisville, offering precise tailoring for men's, women's, and formal garments with exceptional craftsmanship and personalized service.",
+    q: "What alteration services do you offer for men and women?",
+    a: "We handle jacket tailoring, pants tapering, waistband adjustment, shirt resizing, cuff and hem alterations, plus women's wedding dresses, gowns, and skirts.",
   },
   {
-    q: "Where can I get tailoring alterations in Louisville, KY, USA?",
-    a: "You can visit Ace Custom Tailors for professional tailoring alterations, including suit adjustments, dress alterations, hemming, resizing, repairs, and custom garment modifications.",
+    q: "How quickly can alterations be completed?",
+    a: "Most alterations are done within two weeks, with a specific timeline confirmed based on your garment's complexity.",
   },
   {
-    q: "Are there affordable alteration services in Louisville, KY, USA?",
-    a: "Yes. Ace Custom Tailors provides high-quality alteration services at competitive prices while maintaining exceptional attention to detail and customer satisfaction.",
+    q: "Do you offer same-day or rush alterations?",
+    a: "Yes, same-day and rush services are available for select garments depending on the alteration type and current workload.",
   },
   {
-    q: "Who offers top-rated tailor alterations in Louisville, KY, USA?",
-    a: "Ace Custom Tailors is a top-rated tailoring shop trusted for expert alterations, quick turnaround times, and decades of experience serving customers throughout Louisville.",
+    q: "Can you handle complex repairs like zipper replacement or reconstruction?",
+    a: "Yes, our specialty alterations include zipper replacement and full garment reconstruction handled with precision.",
   },
   {
-    q: "Where can I find affordable garment alterations?",
-    a: "Ace Custom Tailors offers affordable garment alterations for suits, dresses, jackets, pants, shirts, wedding gowns, and other clothing without compromising on quality.",
-  },
-  {
-    q: "Do you offer same-day or rush alteration services?",
-    a: "Yes. Same-day and rush alteration services are available for select garments based on the type of alteration and our current workload. Contact us to check availability.",
+    q: "Are alteration prices competitive in Louisville?",
+    a: "Yes, we offer high-quality alteration services at competitive prices without compromising on craftsmanship or attention to detail.",
   },
 ];

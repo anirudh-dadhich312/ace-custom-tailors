@@ -26,9 +26,8 @@ export default function OrderItem({
         <Image
           src={item.image}
           alt={item.name}
-          width={100}
-          height={500}
-          className="object-cover"
+         fill
+          className="object-cover "
         />
       </div>
 

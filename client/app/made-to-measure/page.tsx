@@ -5,6 +5,7 @@ import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline
 import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import { madeToMeasureFaqs } from "@/data/page-faqs";
 import ImageSection from "@/components/common/ImageSection";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import {
@@ -88,7 +89,7 @@ export default async function MadeToMeasure() {
   const cmsFaqs =
     cms?.faqs && cms.faqs.length > 0
       ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
-      : undefined;
+      : madeToMeasureFaqs;
 
   const heroTitle = cms?.hero?.heading
     ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`

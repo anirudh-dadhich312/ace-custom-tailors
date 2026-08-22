@@ -5,6 +5,7 @@ import SuitCollection from "@/components/wedding-suits/SuitCollection";
 import { shirtTypes } from "@/data/womenhub";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { womenAllShirtsFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import BrowseByColor from "@/components/wedding-suits/BrowseByColor";
 import Link from "next/link";
 import Image from "next/image";
@@ -445,6 +446,7 @@ Book a complimentary consultation with our tailoring specialists and experience 
       </section>
 
       <FaqAccordion faqs={womenAllShirtsFaqs} />
+      <SchemaMarkup type="faq" faqs={womenAllShirtsFaqs} />
     </>
   );
 }

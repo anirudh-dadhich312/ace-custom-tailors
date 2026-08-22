@@ -8,6 +8,7 @@ import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { customMadeSuitsFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import ImageSection from "@/components/common/ImageSection";
 import Image from "next/image";
 import Link from "next/link";
@@ -276,7 +277,8 @@ export default async function CustomMadeSuitsPage() {
          sectionClassName = "py-16"
         />
         <CTASection />
-        <FaqAccordion faqs={cmsFaqs.length ? cmsFaqs : customMadeSuitsFaqs} />
+        <FaqAccordion faqs={faqs} />
+        <SchemaMarkup type="faq" faqs={faqs} />
       </PageShell>
     </>
   );

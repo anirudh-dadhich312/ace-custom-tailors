@@ -5,6 +5,7 @@ import SuitCollection from "@/components/wedding-suits/SuitCollection";
 import {  tuxedoTypes } from "@/data/womenhub";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { womenAllTuxedosFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import BrowseByColor from "@/components/wedding-suits/BrowseByColor";
 import Link from "next/link";
 import Image from "next/image";
@@ -423,6 +424,7 @@ export default function WomenTuxedoPage() {
       </section>
 
       <FaqAccordion faqs={womenAllTuxedosFaqs} />
+      <SchemaMarkup type="faq" faqs={womenAllTuxedosFaqs} />
     </>
   );
 }

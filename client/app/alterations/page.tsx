@@ -11,7 +11,8 @@ import ImageSection from "@/components/common/ImageSection";
 import ServiceHighlights from "@/components/common/ServiceHighlights";
 import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import { PageShell } from "@/components/layout/page";
-import { fitCta, serviceHighlights } from "@/lib/alterations-data";
+import { alterationFaqs, fitCta, serviceHighlights } from "@/lib/alterations-data";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import { getLandingPage } from "@/lib/strapi";
 
 export const metadata = {
@@ -113,6 +114,7 @@ export default async function AlterationsPage() {
         />
         <Testimonials sectionClassName="py-16" />
         <FAQ />
+        <SchemaMarkup type="faq" faqs={alterationFaqs} />
       </PageShell>
     </main>
   );

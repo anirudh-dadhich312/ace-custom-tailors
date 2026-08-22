@@ -9,6 +9,7 @@ import Image from "next/image";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { rentalPackages, rentalPageConfig } from "@/data/wedding-packages";
 import { weddingPackagesFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 
 const TRUST_BADGES = [
   {
@@ -350,6 +351,7 @@ export default async function WeddingPackagesPage() {
       </section>
 
       <FaqAccordion faqs={weddingPackagesFaqs} />
+      <SchemaMarkup type="faq" faqs={weddingPackagesFaqs} />
     </>
   );
 }

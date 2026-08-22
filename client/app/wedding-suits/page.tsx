@@ -7,6 +7,7 @@ import ProcessTimeline from "@/components/common/ProcessTimeline/ProcessTimeline
 import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import Hero from "@/components/common/Hero";
 import {
   consultationBanner,
@@ -73,6 +74,7 @@ export default async function WeddingSuits() {
     cms?.faqs && cms.faqs.length > 0
       ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
       : undefined;
+  const faqs = cmsFaqs ?? weddingFaqs;
   const heroTitle = cms?.hero?.heading
     ? `${cms.hero.heading}${cms.hero.highlight ? " " + cms.hero.highlight : ""}`
     : "MAKE A STATEMENT\nON YOUR WEDDING DAY";
@@ -176,7 +178,8 @@ export default async function WeddingSuits() {
         />
         <Testimonials sectionClassName="py-16" />
         <CTASection />
-        <FaqAccordion faqs={cmsFaqs ?? weddingFaqs} />
+        <FaqAccordion faqs={faqs} />
+        <SchemaMarkup type="faq" faqs={faqs} />
       </PageShell>
     </>
   );

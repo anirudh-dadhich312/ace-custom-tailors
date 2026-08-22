@@ -4,6 +4,7 @@ import { PageShell, Section } from "@/components/layout/page";
 import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { womenAlterationsFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import ImageSection from "@/components/common/ImageSection";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import {
@@ -146,6 +147,7 @@ export default async function WomentAlterations() {
         <Testimonials />
         {/* <CTASection /> */}
         <FaqAccordion faqs={cmsFaqs} />
+        <SchemaMarkup type="faq" faqs={cmsFaqs} />
       </PageShell>
     </main>
   );

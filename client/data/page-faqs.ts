@@ -1,6 +1,29 @@
 // Page/service-specific FAQ sets. Passed to the shared <FaqAccordion faqs={...}>
 // so each page shows FAQs relevant to its service (instead of the shared default).
 
+export const homeFaqs = [
+  {
+    q: "What services does Ace Custom Tailors offer in Louisville, KY?",
+    a: "Ace Custom Tailors offers custom-made suits, made-to-measure suits, women's custom suits and alterations, wedding suits, tuxedo rentals, and full alteration services from our Bardstown Road studio.",
+  },
+  {
+    q: "Where is Ace Custom Tailors located?",
+    a: "We're at 3042 Bardstown Rd, Louisville, KY 40205, open Monday–Friday 10am–6pm and Saturday 10am–4pm.",
+  },
+  {
+    q: "Do I need an appointment to visit the store?",
+    a: "No appointment is needed for consultations, walk in anytime during business hours to browse fabrics or discuss a fitting.",
+  },
+  {
+    q: "How long has Ace Custom Tailors been in business?",
+    a: "We've been crafting bespoke suits and handling alterations in Louisville for over 25 years.",
+  },
+  {
+    q: "Can I get a quick price estimate before booking?",
+    a: "Yes, use our online Build Your Suit tool for an instant estimate, or call 502-432-4366 to speak with our team directly.",
+  },
+];
+
 export const madeToMeasureFaqs = [
   {
     q: "How fast can I get a made-to-measure suit?",

@@ -6,6 +6,7 @@ import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { madeToMeasureFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import ImageSection from "@/components/common/ImageSection";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import {
@@ -208,6 +209,7 @@ export default async function MadeToMeasure() {
         <Testimonials sectionClassName="py-0" />
         {/* <CTASection /> */}
         <FaqAccordion faqs={cmsFaqs} />
+        <SchemaMarkup type="faq" faqs={cmsFaqs} />
       </PageShell>
     </>
   );

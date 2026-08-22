@@ -11,6 +11,7 @@ import GoogleReviews from "@/components/home/GoogleReviews";
 import FaqAccordion from "@/components/common/FaqAccordion";
 
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import { homeFaqs } from "@/data/page-faqs";
 
 
 
@@ -44,6 +45,7 @@ export default async function Home() {
       <FaqAccordion />
       
       <SchemaMarkup type="localBusiness" />
+      <SchemaMarkup type="faq" faqs={homeFaqs} />
     </>
   );
 }

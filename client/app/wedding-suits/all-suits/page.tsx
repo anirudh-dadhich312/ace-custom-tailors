@@ -5,6 +5,7 @@ import SuitCollection from "@/components/wedding-suits/SuitCollection";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import BrowseByColor from "@/components/wedding-suits/BrowseByColor";
 import { allWeddingSuitsFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import Link from "next/link";
 import Image from "next/image";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
@@ -536,6 +537,7 @@ export default function WomenPantPage() {
       </section>
 
       <FaqAccordion faqs={allWeddingSuitsFaqs} />
+      <SchemaMarkup type="faq" faqs={allWeddingSuitsFaqs} />
     </>
   );
 }

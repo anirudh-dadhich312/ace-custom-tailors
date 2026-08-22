@@ -7,6 +7,7 @@ import { featuredRentals } from "@/data/rental-suit";
 import Link from "next/link";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { rentalFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import RentalPackages from "@/components/rental-suit/Rental-Package";
 import RentalEnquiryForm from "@/components/rental/RentalEnquiryForm";
 import { rentalPackages, rentalPageConfig } from "@/data/rental-suit";
@@ -403,6 +404,7 @@ export default async function RentalSuitPage() {
 
         {/* FAQ Section */}
         <FaqAccordion faqs={rentalFaqs} />
+        <SchemaMarkup type="faq" faqs={rentalFaqs} />
         
       </main>
     </>

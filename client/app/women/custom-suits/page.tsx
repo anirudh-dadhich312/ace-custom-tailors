@@ -7,6 +7,7 @@ import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import CTASection from "@/components/common/CTASection";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { womenCustomSuitsFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import Hero from "@/components/common/Hero";
 import ImageSection from "@/components/common/ImageSection";
 import { measureWhyChooseUs } from "@/data/womenCustom";
@@ -126,6 +127,7 @@ export default async function CustomSuits() {
         <Testimonials sectionClassName="pb-16" />
         <CTASection />
         <FaqAccordion faqs={cmsFaqs} />
+        <SchemaMarkup type="faq" faqs={cmsFaqs} />
       </PageShell>
     </>
   );

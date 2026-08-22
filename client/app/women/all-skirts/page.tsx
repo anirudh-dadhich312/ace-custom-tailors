@@ -5,6 +5,7 @@ import SuitCollection from "@/components/wedding-suits/SuitCollection";
 import { skirtTypes } from "@/data/womenhub";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { womenAllSkirtsFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import BrowseByColor from "@/components/wedding-suits/BrowseByColor";
 import Link from "next/link";
 import Image from "next/image";
@@ -421,6 +422,7 @@ export default function WomenSkirtPage() {
       </section>
 
       <FaqAccordion faqs={womenAllSkirtsFaqs} />
+      <SchemaMarkup type="faq" faqs={womenAllSkirtsFaqs} />
     </>
   );
 }

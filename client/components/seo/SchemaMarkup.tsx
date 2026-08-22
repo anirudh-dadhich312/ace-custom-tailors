@@ -8,6 +8,11 @@ export interface ReviewItem {
   text: string
 }
 
+export interface FaqItem {
+  q: string
+  a: string
+}
+
 type SchemaProps =
   | { type: 'localBusiness' }
   | { type: 'product'; product: Product }
@@ -18,6 +23,7 @@ type SchemaProps =
       ratingValue: number
       reviewCount: number
     }
+  | { type: 'faq'; faqs: FaqItem[] }
 
 function JsonLd({ data }: { data: object }) {
   return (
@@ -105,6 +111,26 @@ export default function SchemaMarkup(props: SchemaProps) {
               bestRating: 5,
             },
             reviewBody: r.text,
+          })),
+        }}
+      />
+    )
+  }
+
+  if (props.type === 'faq') {
+    if (!props.faqs.length) return null
+    return (
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: props.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.a,
+            },
           })),
         }}
       />

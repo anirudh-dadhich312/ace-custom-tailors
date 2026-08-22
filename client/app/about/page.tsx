@@ -9,6 +9,7 @@ import Image from "next/image";
 import { getAboutPage } from "@/lib/strapi";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { aboutFaqs } from "@/data/page-faqs";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
 
 export const metadata: Metadata = {
   title: { absolute: "About Our Louisville KY Tailoring Shop | Ace Custom Tailors" },
@@ -276,6 +277,7 @@ export default async function Aboutus() {
         </Section>
 
         <FaqAccordion faqs={aboutFaqs} />
+        <SchemaMarkup type="faq" faqs={aboutFaqs} />
       </div>
     </>
   );

@@ -78,6 +78,14 @@ export default function WomenPantPage() {
   const [selectedTab, setSelectedTab] = useState("all-pants");
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
+  // Pre-select a sub-category tab from a ?type= deep link (e.g. a homepage/nav
+  // link like /women/all-pants?type=wide-leg-pants), so the page lands on that
+  // subcategory. Only applies a value that's a real tab.
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get("type");
+    if (type && pantTypes.some((t) => t.slug === type)) setSelectedTab(type);
+  }, []);
+
   // Live products from Strapi (women-pants category); fall back to static.
   const [pants, setPants] = useState(allPants);
   useEffect(() => {

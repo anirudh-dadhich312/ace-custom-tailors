@@ -141,5 +141,6 @@ export const STORE_LOCATIONS = [
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://ace-custom-tailors.vercel.app'
 
-// Canonical/production domain used for metadata + sitemap.
+// Canonical/production domain used for metadata + sitemap. Points at the live
+// Vercel deployment (the app's current production URL).
 export const CANONICAL_URL = 'https://ace-custom-tailors.vercel.app'

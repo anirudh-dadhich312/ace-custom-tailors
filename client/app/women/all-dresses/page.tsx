@@ -75,6 +75,12 @@ export default function WomenTuxedoPage() {
   const [selectedTab, setSelectedTab] = useState("all-dresses");
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
+  // Pre-select a sub-category tab from a ?type= deep link.
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get("type");
+    if (type && dressTypes.some((t) => t.slug === type)) setSelectedTab(type);
+  }, []);
+
   // Live products from Strapi (women-dresses category); fall back to static.
   const [dresses, setDresses] = useState(allDresses);
   useEffect(() => {

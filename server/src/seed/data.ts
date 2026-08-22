@@ -37,6 +37,13 @@ export const categories = [
     displayOrder: 5,
     isActive: true,
   },
+  {
+    name: 'Accessories',
+    slug: 'accessories',
+    description: 'Shoes, watches and finishing touches to complete your look.',
+    displayOrder: 6,
+    isActive: true,
+  },
 ]
 
 // Products reference categories by slug (resolved at seed time).
@@ -246,6 +253,13 @@ export const shopProducts = [
   { name: 'Slate Grey Business Suit', slug: 'slate-grey-business-suit', productType: 'Business Suit', pattern: 'Striped', categorySlug: 'custom-made-suits', price: 409, salePrice: 319, img: 'shop-2849.png' },
   { name: 'Champagne Wedding Suit', slug: 'champagne-wedding-suit', productType: 'Wedding Suit', pattern: 'Solid', categorySlug: 'wedding-suits', price: 549, salePrice: 419, img: 'shop-2855.png' },
   { name: 'Tailored Green Blazer', slug: 'tailored-green-blazer', productType: 'Blazer', pattern: 'Checked', categorySlug: 'custom-made-suits', price: 369, salePrice: 289, img: 'shop-2864.png' },
+  // Accessories — sample products (client updates images/details in the CMS).
+  { name: 'Classic Oxford Shoes', slug: 'classic-oxford-shoes', productType: 'Shoes', pattern: 'Solid', categorySlug: 'accessories', price: 199, salePrice: 159, img: 'shop-shoes.png' },
+  { name: 'Leather Derby Shoes', slug: 'leather-derby-shoes', productType: 'Shoes', pattern: 'Solid', categorySlug: 'accessories', price: 219, salePrice: 179, img: 'shop-shoes.png' },
+  { name: 'Suede Loafers', slug: 'suede-loafers', productType: 'Shoes', pattern: 'Solid', categorySlug: 'accessories', price: 189, salePrice: 149, img: 'shop-shoes.png' },
+  { name: 'Classic Analog Watch', slug: 'classic-analog-watch', productType: 'Watches', pattern: 'Solid', categorySlug: 'accessories', price: 249, salePrice: 199, img: 'shop-watches.png' },
+  { name: 'Chronograph Watch', slug: 'chronograph-watch', productType: 'Watches', pattern: 'Solid', categorySlug: 'accessories', price: 329, salePrice: 269, img: 'shop-watches.png' },
+  { name: 'Minimalist Leather Watch', slug: 'minimalist-leather-watch', productType: 'Watches', pattern: 'Solid', categorySlug: 'accessories', price: 229, salePrice: 189, img: 'shop-watches.png' },
 ]
 
 // Enrichment applied to every product at seed time (Figma detail-page fields).

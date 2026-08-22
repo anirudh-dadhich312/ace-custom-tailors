@@ -15,28 +15,24 @@ interface FaqAccordionProps {
 
 const FAQS: Faq[] = [
   {
-    q: 'When should you make an appointment?',
-    a: 'For custom suits and weddings we recommend booking 6–8 weeks before your event to allow time for fittings. Alterations can often be turned around in a few days — book anytime that suits you.',
+    q: 'What services does Ace Custom Tailors offer in Louisville, KY?',
+    a: "Ace Custom Tailors offers custom-made suits, made-to-measure suits, women's custom suits and alterations, wedding suits, tuxedo rentals, and full alteration services from our Bardstown Road studio.",
   },
   {
-    q: 'Do you do home and office visits?',
-    a: 'Yes. For groups and corporate clients we offer on-site measurement and consultation across the Louisville area. Contact us to arrange a visit.',
+    q: 'Where is Ace Custom Tailors located?',
+    a: "We're at 3042 Bardstown Rd, Louisville, KY 40205, open Monday–Friday 10am–6pm and Saturday 10am–4pm.",
   },
   {
-    q: 'Where can I find the best custom made suits in Louisville, KY, USA?',
-    a: 'Ace Custom Tailors has been crafting bespoke suits in Louisville for over 25 years, combining premium fabrics with master tailoring for a flawless, personalized fit.',
+    q: 'Do I need an appointment to visit the store?',
+    a: 'No appointment is needed for consultations, walk in anytime during business hours to browse fabrics or discuss a fitting.',
   },
   {
-    q: 'Who is the top-rated suit tailor in Louisville, KY, USA?',
-    a: 'Our experienced master tailors are consistently rated among the best in Louisville for quality, fit, and service — see our customer reviews above.',
+    q: 'How long has Ace Custom Tailors been in business?',
+    a: "We've been crafting bespoke suits and handling alterations in Louisville for over 25 years.",
   },
   {
-    q: 'Where can I get affordable bespoke suits in Louisville, KY, USA?',
-    a: 'We offer custom tailoring across a range of fabrics and price points. Use our suit builder for an instant estimate, or book a consultation for a personalized quote.',
-  },
-  {
-    q: 'Who is the top rated suit tailor in Louisville, KY, USA?',
-    a: 'Our experienced master tailors are consistently rated among the best in Louisville for quality, fit, and service — see our customer reviews above.',
+    q: 'Can I get a quick price estimate before booking?',
+    a: 'Yes, use our online Build Your Suit tool for an instant estimate, or call 502-432-4366 to speak with our team directly.',
   },
 ]
 

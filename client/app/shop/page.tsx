@@ -6,6 +6,7 @@ import ProductCard from "@/components/shop/ProductCard";
 import ProductFilters from "@/components/shop/ProductFilters";
 import SearchBar from "@/components/shop/SearchBar";
 import { products as staticProducts } from "@/data/shop";
+import { shopFaqs } from "@/data/page-faqs";
 import { getShopProducts } from "@/lib/strapi";
 import { FilterState, Product } from "@/types/shop";
 import { SlidersHorizontal, X } from "lucide-react";
@@ -433,7 +434,7 @@ const ShopPage = () => {
           </div>
         </div>
       </section>
-      <FaqAccordion/>
+      <FaqAccordion faqs={shopFaqs}/>
     </main>
   );
 };

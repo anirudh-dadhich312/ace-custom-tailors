@@ -7,6 +7,7 @@ import { featuredCollection } from "@/data/womenhub";
 import FeatureShowcase from "@/components/common/FeatureShowcase";
 import SplitBanner from "@/components/common/SplitBanner";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import { womenFaqs } from "@/data/page-faqs";
 export default function WomenHub() {
 
 
@@ -340,7 +341,7 @@ export default function WomenHub() {
 
 
 
-      <FaqAccordion/>
+      <FaqAccordion faqs={womenFaqs}/>
 
         
     </>

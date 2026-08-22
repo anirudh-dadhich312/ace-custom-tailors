@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageShell, Section } from "@/components/layout/page";
 import Testimonials from "@/components/common/Testimonials/GoogleTestimonials";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import { womenAlterationsFaqs } from "@/data/page-faqs";
 import ImageSection from "@/components/common/ImageSection";
 import ContentWithImage from "@/components/common/ContentWithImage";
 import {
@@ -50,7 +51,7 @@ export default async function WomentAlterations() {
   const cmsFaqs =
     cms?.faqs && cms.faqs.length > 0
       ? cms.faqs.map((f) => ({ q: f.question, a: f.answer }))
-      : undefined;
+      : womenAlterationsFaqs;
   return (
     <main className="bg-[#F9F9F9]">
       {/* <Hero {...AlterationsHero} /> */}

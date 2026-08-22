@@ -3,6 +3,7 @@ import ConsultationBanner from "@/components/build-suit/ConsultationBanner";
 import HowItWorks from "@/components/build-suit/HowItWorks";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import Hero from "@/components/common/Hero";
+import { buildYourSuitFaqs } from "@/data/page-faqs";
 import BuilderWizard from "@/components/suit-builder/BuilderWizard";
 
 export const metadata: Metadata = {
@@ -53,7 +54,7 @@ export default function BuildYourSuitPage() {
 
       <ConsultationBanner />
 
-      <FaqAccordion />
+      <FaqAccordion faqs={buildYourSuitFaqs} />
     </>
   );
 }

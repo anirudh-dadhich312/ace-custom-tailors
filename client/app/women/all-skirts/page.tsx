@@ -4,6 +4,7 @@ import WomenHero from "@/components/common/WomenHero";
 import SuitCollection from "@/components/wedding-suits/SuitCollection";
 import { skirtTypes } from "@/data/womenhub";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import { womenAllSkirtsFaqs } from "@/data/page-faqs";
 import BrowseByColor from "@/components/wedding-suits/BrowseByColor";
 import Link from "next/link";
 import Image from "next/image";
@@ -419,7 +420,7 @@ export default function WomenSkirtPage() {
         </div>
       </section>
 
-      <FaqAccordion />
+      <FaqAccordion faqs={womenAllSkirtsFaqs} />
     </>
   );
 }

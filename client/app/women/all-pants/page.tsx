@@ -4,6 +4,7 @@ import WomenHero from "@/components/common/WomenHero";
 import SuitCollection from "@/components/wedding-suits/SuitCollection";
 import { pantTypes } from "@/data/womenhub";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import { womenAllPantsFaqs } from "@/data/page-faqs";
 import BrowseByColor from "@/components/wedding-suits/BrowseByColor";
 import Link from "next/link";
 import Image from "next/image";
@@ -427,7 +428,7 @@ export default function WomenPantPage() {
         </div>
       </section>
 
-      <FaqAccordion />
+      <FaqAccordion faqs={womenAllPantsFaqs} />
     </>
   );
 }

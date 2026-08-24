@@ -210,8 +210,8 @@ export default async function WeddingSuits() {
         />
         <Testimonials sectionClassName="py-16" />
         <CTASection />
-        <FaqAccordion faqs={faqs} />
-        <SchemaMarkup type="faq" faqs={faqs} />
+        <FaqAccordion faqs={cmsFaqs ?? weddingFaqs} />
+        <SchemaMarkup type="faq" faqs={cmsFaqs ?? weddingFaqs} />
       </PageShell>
     </>
   );

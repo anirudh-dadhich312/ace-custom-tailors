@@ -15,19 +15,18 @@ interface Collection {
   href: string
 }
 
-// Each tile deep-links to a real, filtered destination. Garment categories go
-// to their dedicated hub pages; catalog categories (Shirts / Pants / Shoes /
-// Watches) deep-link into /shop pre-filtered via ?category= (the shop reads and
-// applies it against the live catalog).
+// Every tile deep-links into the unified /shop, pre-filtered by its category
+// group via ?category=. The shop expands each group to all matching product
+// types (e.g. Shirts -> every *-shirts type) — see CATEGORY_GROUPS in shop/page.
 const QUICK_CATEGORIES: QuickCategory[] = [
-  { label: "Men's Suits", image: '/images/home/categories/mens-suits.png', href: '/custom-made-suits' },
-  { label: "Women's Suits", image: '/images/home/categories/womens-suits.png', href: '/women/custom-suits' },
-  { label: 'Shirts', image: '/images/home/categories/shirts.png', href: '/women/all-shirts' },
-  { label: 'Skirts', image: '/images/home/categories/skirts.png', href: '/women/all-skirts' },
-  { label: 'Pants', image: '/images/home/categories/jeans.png', href: '/women/all-pants' },
+  { label: "Men's Suits", image: '/images/home/categories/mens-suits.png', href: '/shop?category=Suits' },
+  { label: "Women's Suits", image: '/images/home/categories/womens-suits.png', href: '/shop?category=Dresses' },
+  { label: 'Shirts', image: '/images/home/categories/shirts.png', href: '/shop?category=Shirts' },
+  { label: 'Skirts', image: '/images/home/categories/skirts.png', href: '/shop?category=Skirts' },
+  { label: 'Pants', image: '/images/home/categories/jeans.png', href: '/shop?category=Pants' },
   { label: 'Shoes', image: '/images/home/categories/shoes.png', href: '/shop?category=Shoes' },
   { label: 'Watches', image: '/images/home/categories/watches.png', href: '/shop?category=Watches' },
-  { label: 'Tuxedos', image: '/images/home/categories/tuxedos.png', href: '/women/all-tuxedos' },
+  { label: 'Tuxedos', image: '/images/home/categories/tuxedos.png', href: '/shop?category=Tuxedos' },
 ]
 
 const COLLECTIONS: Collection[] = [

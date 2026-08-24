@@ -45,6 +45,37 @@ const COLOR_NAME_TO_HEX: Record<string, string[]> = {
   green: ["#3f5a3a", "#5c7530"],
 };
 
+// Broad category GROUPS used by the homepage "Shop by Category" tiles. A single
+// tile like "Shirts" must match every shirt product-type (business-shirts,
+// oxford-shirts, …), and "Suits" every suit type. Each group is matched against
+// a product's `category` (its productType) by substring tokens, case-insensitive.
+// A ?category= value that isn't a group falls back to an exact productType match.
+const CATEGORY_GROUPS: Record<string, string[]> = {
+  Suits: ["suit"],
+  Shirts: ["shirt"],
+  Skirts: ["skirt"],
+  Pants: ["pant", "trouser"],
+  Tuxedos: ["tuxedo"],
+  Dresses: ["dress", "gown"],
+  Blazers: ["blazer"],
+  Shoes: ["shoe", "loafer", "oxford", "derby"],
+  Watches: ["watch"],
+};
+
+// True when a product's category satisfies the selected filter value — handling
+// "all", an exact productType, and a broad group (matched by tokens).
+function categoryMatches(
+  productCategory: string | undefined,
+  filterValue: string,
+): boolean {
+  if (filterValue === "all") return true;
+  const pc = (productCategory ?? "").toLowerCase();
+  if (pc === filterValue.toLowerCase()) return true;
+  const tokens = CATEGORY_GROUPS[filterValue];
+  if (tokens) return tokens.some((t) => pc.includes(t));
+  return false;
+}
+
 const ShopPage = () => {
   // Live products from Strapi; fall back to the bundled static list so the page
   // always renders (empty API, offline backend, etc.).
@@ -118,10 +149,25 @@ const ShopPage = () => {
 
     let matchedCategory: string | undefined;
     if (catParam) {
-      const m = allProducts.find(
-        (p) => p.category?.toLowerCase() === catParam.toLowerCase(),
+      // A known GROUP (e.g. "Shirts") is kept as-is — categoryMatches() expands
+      // it to all matching product-types. Otherwise resolve to the exact
+      // productType label a product actually uses (case-insensitive).
+      const groupKey = Object.keys(CATEGORY_GROUPS).find(
+        (g) => g.toLowerCase() === catParam.toLowerCase(),
       );
-      matchedCategory = m?.category;
+      if (groupKey) {
+        // Only apply the group if the catalog actually has a product in it,
+        // so a link never selects an empty group.
+        const hasAny = allProducts.some((p) =>
+          categoryMatches(p.category, groupKey),
+        );
+        if (hasAny) matchedCategory = groupKey;
+      } else {
+        const m = allProducts.find(
+          (p) => p.category?.toLowerCase() === catParam.toLowerCase(),
+        );
+        matchedCategory = m?.category;
+      }
     }
 
     let matchedColors: string[] = [];
@@ -176,8 +222,7 @@ const ShopPage = () => {
         product.salePrice >= filters.priceMin &&
         product.salePrice <= filters.priceMax;
 
-      const matchesCategory =
-        filters.category === "all" || product.category === filters.category;
+      const matchesCategory = categoryMatches(product.category, filters.category);
 
       // Size / colour / pattern: a product matches if it has ANY of the
       // selected values (empty selection = no constraint).
@@ -227,6 +272,24 @@ const ShopPage = () => {
     urlFiltersResolved.current = true;
     setFilters(next);
     setCurrentPage(1);
+
+    // Keep the URL's ?category in sync with the selected category chip, so the
+    // address bar always reflects the current filter (and the link is
+    // shareable). Uses replaceState — no navigation/reload.
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (next.category && next.category !== "all") {
+        params.set("category", next.category);
+      } else {
+        params.delete("category");
+      }
+      const qs = params.toString();
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${qs ? `?${qs}` : ""}`,
+      );
+    }
   };
 
   // Note: ProductCard already wires the heart → wishlist and + → cart via

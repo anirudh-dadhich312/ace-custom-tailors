@@ -33,17 +33,19 @@ export const metadata: Metadata = {
   },
 };
 const categories = [
-  { src: "/images/categories/measure (1).png", label: "Suits" },
+  { src: "/images/categories/measure (1).png", label: "Tuxedos", href: "/women/all-tuxedos" },
   {
     src: "/images/categories/measure (2).png",
     label: "Dresses",
+    href: "/women/all-dresses",
   },
-  { src: "/images/categories/measure (3).png", label: "Shirts" },
+  { src: "/images/categories/measure (3).png", label: "Shirts", href: "/women/all-shirts" },
   {
     src: "/images/categories/measure (4).png",
     label: "Pants",
+    href: "/women/all-pants",
   },
-  { src: "/images/categories/measure (1).png", label: "Suits" },
+  { src: "/images/categories/measure (1).png", label: "Tuxedos", href: "/women/all-tuxedos" },
 ];
 export default async function CustomSuits() {
   // CMS content (Strapi single-type custom-dresses-page), falling back to static.

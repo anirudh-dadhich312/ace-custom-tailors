@@ -99,9 +99,25 @@ export default function ContactInfo() {
                   {item.title}
                 </h4>
 
-                <p className="mt-1 font-roboto text-[15px] leading-6 text-[#8D8D8D] sm:text-[16px] lg:mt-[6px] lg:text-[18px] lg:leading-[22px]">
-                  {item.value}
-                </p>
+                {item.icon === "mail" ? (
+                  <a
+                    href={`mailto:${item.value}`}
+                    className="mt-1 block font-roboto text-[15px] leading-6 text-[#8D8D8D] transition-colors hover:text-[#9A843A] sm:text-[16px] lg:mt-[6px] lg:text-[18px] lg:leading-[22px]"
+                  >
+                    {item.value}
+                  </a>
+                ) : item.icon === "phone" ? (
+                  <a
+                    href={`tel:${item.value.replace(/[^\d+]/g, "")}`}
+                    className="mt-1 block font-roboto text-[15px] leading-6 text-[#8D8D8D] transition-colors hover:text-[#9A843A] sm:text-[16px] lg:mt-[6px] lg:text-[18px] lg:leading-[22px]"
+                  >
+                    {item.value}
+                  </a>
+                ) : (
+                  <p className="mt-1 font-roboto text-[15px] leading-6 text-[#8D8D8D] sm:text-[16px] lg:mt-[6px] lg:text-[18px] lg:leading-[22px]">
+                    {item.value}
+                  </p>
+                )}
               </div>
             </div>
           );

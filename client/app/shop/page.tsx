@@ -16,7 +16,7 @@ import React, { useEffect, useMemo, useState } from "react";
 
 const MIN_PRICE = 29;
 const MAX_PRICE = 1000;
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 15;
 
 // Colours in the catalog are stored as hex values, but deep-links (e.g. from the
 // wedding page) arrive as human names like "Navy". This maps a name → the hex(es)

@@ -10,7 +10,7 @@ const SUBTITLE =
   "From Men's And Women's Suiting To Fine Accessories — Handcrafted Locally, Fitted To You."
 
 const PRIMARY_CTA = { label: 'Shop Now', href: '/shop' }
-const SECONDARY_CTA = { label: 'Explore Collections', href: '/shop' }
+const SECONDARY_CTA = { label: 'Book Appointment', href: '/book-appointment' }
 
 export default function HeroSlider() {
   return (

@@ -277,8 +277,8 @@ export default async function CustomMadeSuitsPage() {
          sectionClassName = "py-16"
         />
         <CTASection />
-        <FaqAccordion faqs={cmsFaqs} />
-        <SchemaMarkup type="faq" faqs={cmsFaqs} />
+        <FaqAccordion faqs={customMadeSuitsFaqs} />
+        <SchemaMarkup type="faq" faqs={customMadeSuitsFaqs} />
       </PageShell>
     </>
   );

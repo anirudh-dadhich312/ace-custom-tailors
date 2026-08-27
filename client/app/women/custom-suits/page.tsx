@@ -45,7 +45,7 @@ const categories = [
     label: "Pants",
     href: "/women/all-pants",
   },
-  { src: "/images/categories/measure (1).png", label: "Tuxedos", href: "/women/all-tuxedos" },
+  { src: "/images/categories/measure (1).png", label: "Skirts", href: "/women/all-skirts" },
 ];
 export default async function CustomSuits() {
   // CMS content (Strapi single-type custom-dresses-page), falling back to static.

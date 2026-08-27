@@ -119,8 +119,9 @@ export default async function AlterationsPage() {
           // priority
           // sectionClassName="py-16"
         />
-        <Testimonials sectionClassName="py-16" />
-        <FAQ faqs={cmsFaqs} />
+            <Testimonials sectionClassName="py-16" />
+        <FAQ />
+        <SchemaMarkup type="faq" faqs={alterationFaqs} />
       </PageShell>
     </main>
   );

@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Design tokens from the Figma file. Use as bg-ink, text-gold-600, font-display, etc. */
+@theme {
+  --color-ink: #111111;
+  --color-gold-50: #faf7ee;
+  --color-gold-100: #f2ecd6;
+  --color-gold-300: #cdbb7a;
+  --color-gold-500: #9a843a;
+  --color-gold-600: #756929;
+  --color-gold-700: #5c5220;
+  --color-gold-800: #3f3817;
+  --color-n-200: #e8e5dd;
+  --color-n-300: #d6d2c8;
+  --color-n-50: #faf9f6;
+  --color-n-400: #a9a59c;
+  --color-n-600: #6b6862;
+  --color-n-700: #3a3836;
+  --color-err: #b3261e;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-roboto: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-500;
+  }
+}
